@@ -1,6 +1,0 @@
-node_modules/
-dist/
-.nx/
-*.tsbuildinfo
-graph.json
-.DS_Store
