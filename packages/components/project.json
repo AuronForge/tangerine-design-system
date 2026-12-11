@@ -1,0 +1,14 @@
+{
+  "name": "tangerine-components",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/components/src",
+  "projectType": "library",
+  "tags": [
+    "type:components"
+  ],
+  "targets": {
+    "build": {
+      "executor": "nx:noop"
+    }
+  }
+}
