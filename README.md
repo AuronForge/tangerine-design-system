@@ -54,3 +54,10 @@ Problemas e sugestões vão como issue neste repositório do GitHub.
 ## Licença
 
 Licença proprietária, titular AuronForge. O texto completo está em [LICENSE.md](LICENSE.md).
+
+## Autor
+
+José Eduardo Trindade E Marques  
+Empresa: AuronForge  
+E-mail: edu.temarques@gmail.com  
+LinkedIn: https://linkedin.com/in/edu-marques29
