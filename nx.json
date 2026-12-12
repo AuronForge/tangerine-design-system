@@ -70,6 +70,9 @@
         "projectsRelationship": "fixed",
         "releaseTag": {
           "pattern": "v{version}"
+        },
+        "version": {
+          "fallbackCurrentVersionResolver": "disk"
         }
       }
     },
@@ -79,7 +82,7 @@
     "conventionalCommits": {
       "types": {
         "feat": {
-          "semverBump": "minor",
+          "semverBump": "major",
           "changelog": {
             "title": "Funcionalidades"
           }
