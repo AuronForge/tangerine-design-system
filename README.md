@@ -59,5 +59,6 @@ Licença proprietária, titular AuronForge. O texto completo está em [LICENSE.m
 
 José Eduardo Trindade E Marques  
 Empresa: AuronForge  
+Site: https://auronforge-site-institucional.vercel.app/  
 E-mail: edu.temarques@gmail.com  
 LinkedIn: https://linkedin.com/in/edu-marques29
