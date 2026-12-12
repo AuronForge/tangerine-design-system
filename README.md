@@ -1,10 +1,9 @@
 # Tangerine Design System
 
-[![CI](https://github.com/AuronForge/tangerine-design-system/actions/workflows/pr.yml/badge.svg)](https://github.com/AuronForge/tangerine-design-system/actions/workflows/pr.yml)
 ![Licença: Proprietária](https://img.shields.io/badge/licen%C3%A7a-Propriet%C3%A1ria-lightgrey)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)
 ![Nx](https://img.shields.io/badge/Nx-24-143055?logo=nx&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-22+-5FA04E?logo=nodedotjs&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-22%20a%2024-5FA04E?logo=nodedotjs&logoColor=white)
 ![npm workspaces](https://img.shields.io/badge/npm-workspaces-CB3837?logo=npm&logoColor=white)
 ![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-FE5196?logo=conventionalcommits&logoColor=white)
 
@@ -51,7 +50,7 @@ Ficam nas páginas de tokens e de temas da documentação, para não duplicar co
 
 ## Contribuição
 
-O processo de desenvolvimento (papéis, fluxo de uma história, portões do PR, bugs e mudanças) está descrito em `processo/` do projeto. Ao abrir um PR, o título segue Conventional Commits; veja [CONTRIBUTING.md](CONTRIBUTING.md).
+Para contribuir, veja o [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Issues
 
@@ -59,7 +58,7 @@ Problemas e sugestões vão como issue neste repositório do GitHub.
 
 ## Licença
 
-Licença proprietária, titular AuronForge. O texto completo está em [LICENSE.md](LICENSE.md).
+Licença proprietária, titular Auronforge Consultoria e Serviços Ltda., conforme o [LICENSE.md](LICENSE.md).
 
 ## Autor
 
