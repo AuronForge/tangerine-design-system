@@ -4,7 +4,13 @@
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
+
+const raizRepo = resolve('.');
+// Executa sempre com o mesmo Node, por caminho absoluto, sem depender do PATH.
+const npmCli = process.env.npm_execpath ?? join(dirname(process.execPath), '..', 'lib', 'node_modules', 'npm', 'bin', 'npm-cli.js');
+const publint = join(resolve('.'), 'node_modules', 'publint', 'src', 'cli.js');
+const attw = join(resolve('.'), 'node_modules', '@arethetypeswrong', 'cli', 'dist', 'index.js');
 
 const hash = (arquivo) => createHash('sha256').update(readFileSync(arquivo)).digest('hex');
 const licencaRaiz = hash('LICENSE.md');
@@ -27,7 +33,7 @@ for (const pasta of readdirSync('packages')) {
   }
   if (pkg.publishConfig?.access !== 'public') falha(nome, 'publishConfig.access deve ser public');
 
-  const saida = execFileSync('npm', ['pack', '--dry-run', '--json'], { cwd: dir, encoding: 'utf8' });
+  const saida = execFileSync(process.execPath, [npmCli, 'pack', '--dry-run', '--json'], { cwd: dir, encoding: 'utf8' });
   const arquivos = JSON.parse(saida)[0].files.map((f) => f.path);
   for (const obrigatorio of ['LICENSE.md', 'THIRD-PARTY-NOTICES.md', 'README.md', 'dist/index.js', 'dist/index.d.ts']) {
     if (!arquivos.includes(obrigatorio)) falha(nome, `tarball sem ${obrigatorio}`);
@@ -35,11 +41,11 @@ for (const pasta of readdirSync('packages')) {
   const indevidos = arquivos.filter((f) => f.startsWith('src/') || f.endsWith('.map') || f.includes('tsbuildinfo'));
   if (indevidos.length) falha(nome, `tarball com arquivos indevidos: ${indevidos.join(', ')}`);
 
-  for (const comando of [['publint'], ['attw', '--pack', '.', '--profile', 'esm-only']]) {
+  for (const [ferramenta, ...args] of [['publint', publint], ['attw', attw, '--pack', '.', '--profile', 'esm-only']]) {
     try {
-      execFileSync('npx', ['--no-install', ...comando], { cwd: dir, stdio: 'pipe' });
+      execFileSync(process.execPath, args, { cwd: join(raizRepo, dir), stdio: 'pipe' });
     } catch (e) {
-      falha(nome, `${comando[0]} falhou:\n${e.stdout?.toString() ?? ''}${e.stderr?.toString() ?? ''}`);
+      falha(nome, `${ferramenta} falhou:\n${e.stdout?.toString() ?? ''}${e.stderr?.toString() ?? ''}`);
     }
   }
 }

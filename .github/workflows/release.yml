@@ -121,7 +121,7 @@ jobs:
           cache: npm
           registry-url: https://registry.npmjs.org
       - name: npm 11 (exigido pelo trusted publishing)
-        run: npm install -g npm@11
+        run: npm install -g npm@11.21.3 --ignore-scripts
       - name: instalar dependências
         run: npm ci --ignore-scripts
       - name: aplicar a versão na cópia de trabalho (sem commit, sem tag)
@@ -160,7 +160,10 @@ jobs:
           VERSAO: ${{ inputs.versao }}
         run: |
           marcador=""
-          case "$VERSAO" in *-rc.*) marcador="--prerelease" ;; esac
+          case "$VERSAO" in
+            *-rc.*) marcador="--prerelease" ;;
+            *) marcador="" ;;
+          esac
           gh release create "v$VERSAO" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title "v$VERSAO" --generate-notes $marcador
 
