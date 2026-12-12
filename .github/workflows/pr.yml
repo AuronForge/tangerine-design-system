@@ -28,7 +28,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - name: instalar dependências
-        run: npm ci
+        run: npm ci --ignore-scripts
       - name: cache do Nx (local)
         uses: actions/cache@v4
         with:
