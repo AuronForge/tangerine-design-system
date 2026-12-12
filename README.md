@@ -62,8 +62,8 @@ Licença proprietária, titular Auronforge Consultoria e Serviços Ltda., confor
 
 ## Autor
 
-José Eduardo Trindade E Marques  
+José Eduardo Trindade e Marques  
 Empresa: AuronForge  
 Site: https://auronforge-site-institucional.vercel.app/  
-E-mail: edu.temarques@gmail.com  
+E-mail: auron.forge@gmail.com  
 LinkedIn: https://linkedin.com/in/edu-marques29
