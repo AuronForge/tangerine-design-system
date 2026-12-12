@@ -3,6 +3,11 @@
   "version": "0.0.0",
   "description": "Adaptador Angular do Tangerine",
   "license": "SEE LICENSE IN LICENSE.md",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AuronForge/tangerine-design-system.git",
+    "directory": "packages/angular"
+  },
   "type": "module",
   "sideEffects": false,
   "main": "./dist/index.js",

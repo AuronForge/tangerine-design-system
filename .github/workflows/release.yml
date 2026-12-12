@@ -2,7 +2,8 @@ name: Release
 
 # Publicação no npm com trusted publishing (OIDC) e procedência. Sem token guardado.
 # A versão sai da tag: os manifestos ficam em 0.0.0 no repositório e o job aplica a versão
-# só na cópia de trabalho, sem commit em branch protegida (X3, opção A).
+# só na cópia de trabalho, sem commit em branch protegida (X3, opção A). Por isso a tag aponta
+# para um commit cujos manifestos ainda dizem 0.0.0; o que vale é a versão publicada no npm.
 # Nesta história só há disparo manual. Os gatilhos de `release` e `main` entram na HIST-06.
 
 on:
@@ -33,16 +34,20 @@ env:
   PROJETO_SONAR: AuronForge_tangerine-design-system
 
 jobs:
-  validar:
-    name: validar
+  entrada:
+    name: entrada
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    if: inputs.acao != 'registrar-tag'
+    timeout-minutes: 10
+    # Só roda em branch protegida: um disparo em branch qualquer nunca chega à publicação.
+    if: github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/release' || github.ref == 'refs/heads/main'
     permissions:
       contents: read
-      checks: read
+    outputs:
+      dist_tag: ${{ steps.versao.outputs.dist_tag }}
+      prerelease: ${{ steps.versao.outputs.prerelease }}
     steps:
       - name: validar a versão informada
+        id: versao
         env:
           VERSAO: ${{ inputs.versao }}
         run: |
@@ -50,6 +55,65 @@ jobs:
             echo "::error::Versão inválida: '$VERSAO'. Use x.y.z ou x.y.z-rc.n."
             exit 1
           fi
+          case "$VERSAO" in
+            *-rc.*)
+              echo "dist_tag=next" >> "$GITHUB_OUTPUT"
+              echo "prerelease=true" >> "$GITHUB_OUTPUT"
+              ;;
+            *)
+              echo "dist_tag=latest" >> "$GITHUB_OUTPUT"
+              echo "prerelease=false" >> "$GITHUB_OUTPUT"
+              ;;
+          esac
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: conferir que a tag e o GitHub Release ainda não existem
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSAO: ${{ inputs.versao }}
+          REPO: ${{ github.repository }}
+        run: |
+          if gh api "repos/$REPO/git/ref/tags/v$VERSAO" >/dev/null 2>&1; then
+            echo "::error::A tag v$VERSAO já existe. Escolha outra versão."
+            exit 1
+          fi
+          if gh api "repos/$REPO/releases/tags/v$VERSAO" >/dev/null 2>&1; then
+            echo "::error::O GitHub Release v$VERSAO já existe."
+            exit 1
+          fi
+      - name: conferir o estado dos pacotes no npm
+        env:
+          VERSAO: ${{ inputs.versao }}
+          ACAO: ${{ inputs.acao }}
+        run: |
+          existentes=0
+          for pacote in tokens icons components react angular; do
+            estado=0
+            tools/npm-versao.sh "@auronforge/tangerine-$pacote" "$VERSAO" || estado=$?
+            case "$estado" in
+              0) echo "@auronforge/tangerine-$pacote@$VERSAO já está no npm"; existentes=$((existentes + 1)) ;;
+              1) echo "@auronforge/tangerine-$pacote@$VERSAO ainda não está no npm" ;;
+              *) echo "::error::Não foi possível consultar o npm."; exit 1 ;;
+            esac
+          done
+          if [ "$ACAO" = "registrar-tag" ] && [ "$existentes" -ne 5 ]; then
+            echo "::error::registrar-tag exige os cinco pacotes já publicados em $VERSAO (há $existentes)."
+            exit 1
+          fi
+          if [ "$ACAO" != "registrar-tag" ] && [ "$existentes" -eq 5 ]; then
+            echo "::error::Os cinco pacotes já estão em $VERSAO; nada a publicar. Use registrar-tag."
+            exit 1
+          fi
+
+  validar:
+    name: validar
+    needs: entrada
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    if: inputs.acao != 'registrar-tag'
+    permissions:
+      contents: read
+      checks: read
+    steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
@@ -66,7 +130,7 @@ jobs:
         run: |
           npx nx run-many -t build
           npm run verificar:pacotes
-      - name: exigir Quality Gate do SonarCloud (a publicação não ocorre se falhar)
+      - name: exigir Quality Gate do SonarCloud no commit publicado (falha fechada)
         env:
           GH_TOKEN: ${{ github.token }}
           SHA: ${{ github.sha }}
@@ -74,36 +138,32 @@ jobs:
           BRANCH: ${{ github.ref_name }}
         run: |
           set -euo pipefail
-          # 1) check do SonarCloud no commit que será publicado
+          # 1) check do SonarCloud exatamente neste commit
           conclusao=$(gh api "repos/$REPO/commits/$SHA/check-runs?per_page=100" \
             --jq '[.check_runs[] | select(.name | test("SonarCloud"; "i"))] | map(.conclusion) | if length == 0 then "ausente" elif all(. == "success") then "success" else "falha" end')
-          echo "Check do SonarCloud no commit: $conclusao"
+          echo "Check do SonarCloud no commit $SHA: $conclusao"
           if [ "$conclusao" = "success" ]; then exit 0; fi
           if [ "$conclusao" = "falha" ]; then
             echo "::error::O Quality Gate do SonarCloud não passou neste commit."
             exit 1
           fi
-          # 2) sem check no commit (por exemplo, commit de squash em branch): consulta o gate da branch
+          # 2) sem check no commit: aceita o gate da branch só se a última análise for deste mesmo commit
+          revisao=$(curl -fsS "https://sonarcloud.io/api/project_analyses/search?project=$PROJETO_SONAR&branch=$BRANCH&ps=1" | jq -r '.analyses[0].revision // "nenhuma"')
+          echo "Revisão da última análise da branch $BRANCH: $revisao"
+          if [ "$revisao" != "$SHA" ]; then
+            echo "::error::A última análise do SonarCloud não é do commit $SHA. Publicação bloqueada."
+            exit 1
+          fi
           estado=$(curl -fsS "https://sonarcloud.io/api/qualitygates/project_status?projectKey=$PROJETO_SONAR&branch=$BRANCH" | jq -r '.projectStatus.status')
           echo "Quality Gate da branch $BRANCH: $estado"
           if [ "$estado" != "OK" ]; then
-            echo "::error::Sem aprovação do Quality Gate do SonarCloud. Publicação bloqueada."
+            echo "::error::Quality Gate do SonarCloud sem aprovação. Publicação bloqueada."
             exit 1
           fi
-      - name: conferir que a versão ainda não existe no npm
-        env:
-          VERSAO: ${{ inputs.versao }}
-        run: |
-          for pacote in tokens icons components react angular; do
-            if npm view "@auronforge/tangerine-$pacote@$VERSAO" version >/dev/null 2>&1; then
-              echo "::error::@auronforge/tangerine-$pacote@$VERSAO já existe no npm."
-              exit 1
-            fi
-          done
 
   publicar:
     name: publicar
-    needs: validar
+    needs: [entrada, validar]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment: npm-publish
@@ -134,20 +194,32 @@ jobs:
         run: npm run verificar:pacotes
       - name: publicar (ensaio, sem publicar nada)
         if: inputs.acao == 'ensaio'
+        env:
+          DIST_TAG: ${{ needs.entrada.outputs.dist_tag }}
         run: |
           for pacote in tokens icons components react angular; do
-            npm publish "packages/$pacote" --access public --dry-run
+            npm publish "packages/$pacote" --access public --tag "$DIST_TAG" --dry-run
           done
-      - name: publicar com procedência
+      - name: publicar com procedência (pula o que já está no npm, para poder retomar)
         if: inputs.acao == 'publicar'
+        env:
+          VERSAO: ${{ inputs.versao }}
+          DIST_TAG: ${{ needs.entrada.outputs.dist_tag }}
         run: |
           for pacote in tokens icons components react angular; do
-            npm publish "packages/$pacote" --access public --provenance
+            estado=0
+            tools/npm-versao.sh "@auronforge/tangerine-$pacote" "$VERSAO" || estado=$?
+            case "$estado" in
+              0) echo "@auronforge/tangerine-$pacote@$VERSAO já publicado; pulando."; continue ;;
+              1) ;;
+              *) echo "::error::Não foi possível consultar o npm."; exit 1 ;;
+            esac
+            npm publish "packages/$pacote" --access public --provenance --tag "$DIST_TAG"
           done
 
   registrar:
     name: registrar-tag
-    needs: [validar, publicar]
+    needs: [entrada, publicar]
     if: ${{ !cancelled() && inputs.acao == 'publicar' && needs.publicar.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -158,27 +230,35 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           VERSAO: ${{ inputs.versao }}
+          PRERELEASE: ${{ needs.entrada.outputs.prerelease }}
         run: |
-          marcador=""
-          case "$VERSAO" in
-            *-rc.*) marcador="--prerelease" ;;
-            *) marcador="" ;;
-          esac
-          gh release create "v$VERSAO" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "v$VERSAO" --generate-notes $marcador
+          if [ "$PRERELEASE" = "true" ]; then
+            gh release create "v$VERSAO" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "v$VERSAO" --generate-notes --prerelease
+          else
+            gh release create "v$VERSAO" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "v$VERSAO" --generate-notes
+          fi
 
   registrar-manual:
     name: registrar-tag-manual
+    needs: entrada
     if: inputs.acao == 'registrar-tag'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: write
     steps:
-      - name: criar tag e GitHub Release (publicação feita à mão)
+      - name: criar tag e GitHub Release (publicação feita à mão; os cinco pacotes já foram conferidos na entrada)
         env:
           GH_TOKEN: ${{ github.token }}
           VERSAO: ${{ inputs.versao }}
+          PRERELEASE: ${{ needs.entrada.outputs.prerelease }}
         run: |
-          gh release create "v$VERSAO" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "v$VERSAO" --generate-notes
+          if [ "$PRERELEASE" = "true" ]; then
+            gh release create "v$VERSAO" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "v$VERSAO" --generate-notes --prerelease
+          else
+            gh release create "v$VERSAO" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "v$VERSAO" --generate-notes
+          fi
