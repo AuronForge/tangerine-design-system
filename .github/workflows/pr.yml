@@ -1,0 +1,69 @@
+name: PR
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NX_BASE: origin/${{ github.base_ref }}
+      NX_HEAD: HEAD
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: instalar dependências
+        run: npm ci --ignore-scripts
+      - name: cache do Nx (local)
+        uses: actions/cache@v4
+        with:
+          path: |
+            .nx/cache
+            .nx/workspace-data
+          key: nx-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ github.sha }}
+          restore-keys: |
+            nx-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
+            nx-${{ runner.os }}-
+      - name: lint
+        run: npx nx affected -t lint
+      - name: tipos
+        run: npx nx affected -t typecheck
+      - name: testes
+        run: npx nx affected -t test
+      - name: build
+        run: npx nx affected -t build
+      - name: auditoria de dependências (informativa)
+        continue-on-error: true
+        run: npm audit --omit=dev --audit-level=high
+
+  titulo-pr:
+    name: titulo-pr
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: validar título em Conventional Commits
+        env:
+          TITULO: ${{ github.event.pull_request.title }}
+        run: |
+          padrao='^(feat|fix|chore|docs|refactor|test|build|ci|perf)(\([a-z0-9._/-]+\))?!?: .+'
+          if printf '%s' "$TITULO" | grep -Eq "$padrao"; then
+            echo "Título válido: $TITULO"
+          else
+            echo "::error::Título fora de Conventional Commits: '$TITULO'. Use tipo(escopo): descrição, com tipo em feat, fix, chore, docs, refactor, test, build, ci ou perf (feat! ou BREAKING CHANGE para quebra)."
+            exit 1
+          fi
