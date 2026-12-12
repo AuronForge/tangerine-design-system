@@ -45,7 +45,7 @@ Ficam nas páginas de tokens e de temas da documentação, para não duplicar co
 
 ## Contribuição
 
-O processo de desenvolvimento (papéis, fluxo de uma história, portões do PR, bugs e mudanças) está descrito em `processo/` do projeto. Ao abrir um PR, o título segue Conventional Commits; veja [CONTRIBUTING.md](CONTRIBUTING.md) quando estiver disponível na `develop`.
+O processo de desenvolvimento (papéis, fluxo de uma história, portões do PR, bugs e mudanças) está descrito em `processo/` do projeto. Ao abrir um PR, o título segue Conventional Commits; veja [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Issues
 
