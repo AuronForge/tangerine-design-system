@@ -1,6 +1,12 @@
 # Tangerine Design System
 
+[![CI](https://github.com/AuronForge/tangerine-design-system/actions/workflows/pr.yml/badge.svg)](https://github.com/AuronForge/tangerine-design-system/actions/workflows/pr.yml)
 ![Licença: Proprietária](https://img.shields.io/badge/licen%C3%A7a-Propriet%C3%A1ria-lightgrey)
+![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)
+![Nx](https://img.shields.io/badge/Nx-24-143055?logo=nx&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-22+-5FA04E?logo=nodedotjs&logoColor=white)
+![npm workspaces](https://img.shields.io/badge/npm-workspaces-CB3837?logo=npm&logoColor=white)
+![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-FE5196?logo=conventionalcommits&logoColor=white)
 
 Sistema de design da AuronForge: componentes web com Lit e Shadow DOM, tokens de design e temas claro e escuro, feitos para os produtos internos. Cada componente é um custom element com prefixo `tg-`, que funciona em HTML puro e tem adaptadores para React e Angular.
 
