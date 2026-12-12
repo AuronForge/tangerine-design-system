@@ -1,0 +1,182 @@
+name: Deploy no Cloudflare Pages
+
+# Documentação e Storybook no Cloudflare Pages (ADR-0019): o build roda aqui com Nx e o Pages só
+# recebe o resultado por `wrangler pages deploy` (envio direto, sem integração Git).
+# - PR do próprio repositório: prévia por branch, com comentário no PR.
+# - push em `release`: endereço fixo da entrega (release.<projeto>.pages.dev).
+# - push em `main`: produção.
+# O deploy de cada site só roda quando o `nx affected` aponta o projeto; senão o job registra o motivo.
+# Segurança: evento `pull_request` (nunca `pull_request_target`), segredos só para PR do mesmo
+# repositório, token da Cloudflare com escopo só de Pages.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main, release]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  implantar:
+    name: implantar-${{ matrix.site }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # PR de fork nunca chega aqui: o segredo não pode ser exposto a código externo.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - site: docs
+            projeto_nx: docs
+            projeto_pages: tangerine-docs
+          - site: storybook
+            projeto_nx: storybook
+            projeto_pages: tangerine-storybook
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: instalar dependências
+        run: npm ci --ignore-scripts
+      - name: calcular se o site foi afetado (nx affected)
+        id: afetado
+        env:
+          EVENTO: ${{ github.event_name }}
+          BASE_PR: ${{ github.event.pull_request.base.sha }}
+          BASE_PUSH: ${{ github.event.before }}
+          PROJETO_NX: ${{ matrix.projeto_nx }}
+        run: |
+          set -euo pipefail
+          base="$BASE_PR"
+          if [ "$EVENTO" = "push" ]; then base="$BASE_PUSH"; fi
+          if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+            echo "Sem base de comparação confiável; tratando o site como afetado."
+            echo "afetado=true" >> "$GITHUB_OUTPUT"
+            echo "motivo=sem base de comparação (primeiro push ou histórico indisponível)" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          afetados=$(npx nx show projects --affected --base="$base" --head=HEAD)
+          if printf '%s\n' "$afetados" | grep -qx "$PROJETO_NX"; then
+            echo "afetado=true" >> "$GITHUB_OUTPUT"
+            echo "motivo=o nx affected aponta o projeto $PROJETO_NX" >> "$GITHUB_OUTPUT"
+          else
+            echo "afetado=false" >> "$GITHUB_OUTPUT"
+            echo "motivo=nenhuma mudança relevante para $PROJETO_NX desde ${base:0:7}" >> "$GITHUB_OUTPUT"
+          fi
+      - name: resumo da decisão
+        env:
+          AFETADO: ${{ steps.afetado.outputs.afetado }}
+          MOTIVO: ${{ steps.afetado.outputs.motivo }}
+          SITE: ${{ matrix.site }}
+        run: |
+          if [ "$AFETADO" = "true" ]; then
+            echo "### Deploy de $SITE: executado ($MOTIVO)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "### Deploy de $SITE: pulado ($MOTIVO)" >> "$GITHUB_STEP_SUMMARY"
+            echo "Deploy de $SITE pulado: $MOTIVO"
+          fi
+      - name: build
+        if: steps.afetado.outputs.afetado == 'true'
+        env:
+          PROJETO_NX: ${{ matrix.projeto_nx }}
+        run: npx nx run "$PROJETO_NX:build"
+      - name: enviar ao Cloudflare Pages
+        if: steps.afetado.outputs.afetado == 'true'
+        id: envio
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PROJETO_PAGES: ${{ matrix.projeto_pages }}
+          SITE: ${{ matrix.site }}
+          EVENTO: ${{ github.event_name }}
+          RAMO_PR: ${{ github.head_ref }}
+          RAMO_PUSH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          ramo="$RAMO_PUSH"
+          if [ "$EVENTO" = "pull_request" ]; then ramo="$RAMO_PR"; fi
+          npx wrangler pages deploy "apps/$SITE/dist" \
+            --project-name="$PROJETO_PAGES" --branch="$ramo" --commit-dirty=true | tee saida-wrangler.txt
+          url=$(grep -Eo 'https://[A-Za-z0-9.-]+\.pages\.dev' saida-wrangler.txt | tail -n 1 || true)
+          if [ -z "$url" ]; then
+            echo "::error::O wrangler não informou o endereço do deploy."
+            exit 1
+          fi
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "Deploy de $SITE em $url (branch $ramo)" >> "$GITHUB_STEP_SUMMARY"
+      - name: guardar o endereço da prévia
+        if: github.event_name == 'pull_request'
+        env:
+          SITE: ${{ matrix.site }}
+          AFETADO: ${{ steps.afetado.outputs.afetado }}
+          MOTIVO: ${{ steps.afetado.outputs.motivo }}
+          URL: ${{ steps.envio.outputs.url }}
+        run: |
+          mkdir -p previa
+          jq -n --arg site "$SITE" --arg afetado "$AFETADO" --arg motivo "$MOTIVO" --arg url "$URL" \
+            '{site: $site, afetado: ($afetado == "true"), motivo: $motivo, url: $url}' > "previa/$SITE.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.event_name == 'pull_request'
+        with:
+          name: previa-${{ matrix.site }}
+          path: previa/${{ matrix.site }}.json
+          retention-days: 1
+
+  comentar-previa:
+    name: comentar-previa
+    needs: implantar
+    if: ${{ !cancelled() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: previa-*
+          path: previas
+          merge-multiple: true
+      - name: comentar os endereços de prévia no PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          marcador='<!-- tangerine-previa -->'
+          {
+            echo "$marcador"
+            echo "### Prévias do Tangerine"
+            echo
+            for site in docs storybook; do
+              arquivo="previas/$site.json"
+              if [ ! -f "$arquivo" ]; then
+                echo "- **$site:** sem resultado (o job falhou ou foi cancelado)."
+              elif [ "$(jq -r .afetado "$arquivo")" = "true" ]; then
+                echo "- **$site:** $(jq -r .url "$arquivo")"
+              else
+                echo "- **$site:** deploy pulado — $(jq -r .motivo "$arquivo")."
+              fi
+            done
+            echo
+            echo "_Atualizado a cada push. Gerado pelo workflow deploy-pages._"
+          } > comentario.md
+          id=$(gh api "repos/$REPO/issues/$PR/comments?per_page=100" --jq "[.[] | select(.body | startswith(\"$marcador\"))][0].id // empty")
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$REPO/issues/comments/$id" -F body=@comentario.md >/dev/null
+          else
+            gh api -X POST "repos/$REPO/issues/$PR/comments" -F body=@comentario.md >/dev/null
+          fi
