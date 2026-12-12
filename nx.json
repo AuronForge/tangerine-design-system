@@ -77,7 +77,11 @@
       }
     },
     "version": {
-      "conventionalCommits": true
+      "conventionalCommits": true,
+      "git": {
+        "commit": false,
+        "tag": false
+      }
     },
     "conventionalCommits": {
       "types": {
@@ -90,7 +94,7 @@
         "fix": {
           "semverBump": "patch",
           "changelog": {
-            "title": "Correções"
+            "title": "Corre\u00e7\u00f5es"
           }
         },
         "perf": {
@@ -132,13 +136,17 @@
     },
     "changelog": {
       "workspaceChangelog": {
-        "file": "CHANGELOG.md",
-        "createRelease": false,
+        "file": false,
+        "createRelease": "github",
         "renderOptions": {
           "authors": false
         }
       },
-      "projectChangelogs": false
+      "projectChangelogs": false,
+      "git": {
+        "commit": false,
+        "tag": false
+      }
     }
   }
 }

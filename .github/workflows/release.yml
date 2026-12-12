@@ -1,0 +1,181 @@
+name: Release
+
+# Publicação no npm com trusted publishing (OIDC) e procedência. Sem token guardado.
+# A versão sai da tag: os manifestos ficam em 0.0.0 no repositório e o job aplica a versão
+# só na cópia de trabalho, sem commit em branch protegida (X3, opção A).
+# Nesta história só há disparo manual. Os gatilhos de `release` e `main` entram na HIST-06.
+
+on:
+  workflow_dispatch:
+    inputs:
+      versao:
+        description: "Versão a publicar, por exemplo 0.0.2"
+        required: true
+        type: string
+      acao:
+        description: "ensaio (não publica nada), publicar ou registrar-tag (só tag e GitHub Release, depois de uma publicação manual)"
+        required: true
+        default: ensaio
+        type: choice
+        options:
+          - ensaio
+          - publicar
+          - registrar-tag
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  PROJETO_SONAR: AuronForge_tangerine-design-system
+
+jobs:
+  validar:
+    name: validar
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    if: inputs.acao != 'registrar-tag'
+    permissions:
+      contents: read
+      checks: read
+    steps:
+      - name: validar a versão informada
+        env:
+          VERSAO: ${{ inputs.versao }}
+        run: |
+          if ! printf '%s' "$VERSAO" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-rc\.[0-9]+)?$'; then
+            echo "::error::Versão inválida: '$VERSAO'. Use x.y.z ou x.y.z-rc.n."
+            exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: instalar dependências
+        run: npm ci --ignore-scripts
+      - name: lint, tipos e testes
+        run: npx nx run-many -t lint,typecheck,test
+      - name: build e conferência dos pacotes
+        run: |
+          npx nx run-many -t build
+          npm run verificar:pacotes
+      - name: exigir Quality Gate do SonarCloud (a publicação não ocorre se falhar)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.sha }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          # 1) check do SonarCloud no commit que será publicado
+          conclusao=$(gh api "repos/$REPO/commits/$SHA/check-runs?per_page=100" \
+            --jq '[.check_runs[] | select(.name | test("SonarCloud"; "i"))] | map(.conclusion) | if length == 0 then "ausente" elif all(. == "success") then "success" else "falha" end')
+          echo "Check do SonarCloud no commit: $conclusao"
+          if [ "$conclusao" = "success" ]; then exit 0; fi
+          if [ "$conclusao" = "falha" ]; then
+            echo "::error::O Quality Gate do SonarCloud não passou neste commit."
+            exit 1
+          fi
+          # 2) sem check no commit (por exemplo, commit de squash em branch): consulta o gate da branch
+          estado=$(curl -fsS "https://sonarcloud.io/api/qualitygates/project_status?projectKey=$PROJETO_SONAR&branch=$BRANCH" | jq -r '.projectStatus.status')
+          echo "Quality Gate da branch $BRANCH: $estado"
+          if [ "$estado" != "OK" ]; then
+            echo "::error::Sem aprovação do Quality Gate do SonarCloud. Publicação bloqueada."
+            exit 1
+          fi
+      - name: conferir que a versão ainda não existe no npm
+        env:
+          VERSAO: ${{ inputs.versao }}
+        run: |
+          for pacote in tokens icons components react angular; do
+            if npm view "@auronforge/tangerine-$pacote@$VERSAO" version >/dev/null 2>&1; then
+              echo "::error::@auronforge/tangerine-$pacote@$VERSAO já existe no npm."
+              exit 1
+            fi
+          done
+
+  publicar:
+    name: publicar
+    needs: validar
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: npm-publish
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - name: npm 11 (exigido pelo trusted publishing)
+        run: npm install -g npm@11
+      - name: instalar dependências
+        run: npm ci --ignore-scripts
+      - name: aplicar a versão na cópia de trabalho (sem commit, sem tag)
+        env:
+          VERSAO: ${{ inputs.versao }}
+        run: npx nx release version "$VERSAO"
+      - name: build
+        run: npx nx run-many -t build
+      - name: conferir o que será publicado
+        run: npm run verificar:pacotes
+      - name: publicar (ensaio, sem publicar nada)
+        if: inputs.acao == 'ensaio'
+        run: |
+          for pacote in tokens icons components react angular; do
+            npm publish "packages/$pacote" --access public --dry-run
+          done
+      - name: publicar com procedência
+        if: inputs.acao == 'publicar'
+        run: |
+          for pacote in tokens icons components react angular; do
+            npm publish "packages/$pacote" --access public --provenance
+          done
+
+  registrar:
+    name: registrar-tag
+    needs: [validar, publicar]
+    if: ${{ !cancelled() && inputs.acao == 'publicar' && needs.publicar.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: criar tag e GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSAO: ${{ inputs.versao }}
+        run: |
+          marcador=""
+          case "$VERSAO" in *-rc.*) marcador="--prerelease" ;; esac
+          gh release create "v$VERSAO" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "v$VERSAO" --generate-notes $marcador
+
+  registrar-manual:
+    name: registrar-tag-manual
+    if: inputs.acao == 'registrar-tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: criar tag e GitHub Release (publicação feita à mão)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSAO: ${{ inputs.versao }}
+        run: |
+          gh release create "v$VERSAO" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "v$VERSAO" --generate-notes

@@ -1,0 +1,51 @@
+// Verifica o que o npm vai publicar em cada pacote (HIST-04): licença idêntica à da raiz,
+// campos do package.json apontando para dist, conteúdo do tarball, publint e attw.
+// Uso: npm run verificar:pacotes (depois do build).
+import { createHash } from 'node:crypto';
+import { readFileSync, readdirSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { join } from 'node:path';
+
+const hash = (arquivo) => createHash('sha256').update(readFileSync(arquivo)).digest('hex');
+const licencaRaiz = hash('LICENSE.md');
+const erros = [];
+const falha = (pacote, msg) => erros.push(`${pacote}: ${msg}`);
+
+for (const pasta of readdirSync('packages')) {
+  const dir = join('packages', pasta);
+  const pkg = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8'));
+  const nome = pkg.name;
+
+  if (pkg.license !== 'SEE LICENSE IN LICENSE.md') falha(nome, `campo license inesperado: ${pkg.license}`);
+  if (hash(join(dir, 'LICENSE.md')) !== licencaRaiz) falha(nome, 'LICENSE.md diferente da raiz');
+  for (const campo of ['main', 'types']) {
+    if (!String(pkg[campo]).startsWith('./dist/')) falha(nome, `${campo} não aponta para dist: ${pkg[campo]}`);
+  }
+  const raiz = pkg.exports?.['.'];
+  if (!raiz || !String(raiz.default).startsWith('./dist/') || !String(raiz.types).startsWith('./dist/')) {
+    falha(nome, 'exports "." não aponta para dist');
+  }
+  if (pkg.publishConfig?.access !== 'public') falha(nome, 'publishConfig.access deve ser public');
+
+  const saida = execFileSync('npm', ['pack', '--dry-run', '--json'], { cwd: dir, encoding: 'utf8' });
+  const arquivos = JSON.parse(saida)[0].files.map((f) => f.path);
+  for (const obrigatorio of ['LICENSE.md', 'THIRD-PARTY-NOTICES.md', 'README.md', 'dist/index.js', 'dist/index.d.ts']) {
+    if (!arquivos.includes(obrigatorio)) falha(nome, `tarball sem ${obrigatorio}`);
+  }
+  const indevidos = arquivos.filter((f) => f.startsWith('src/') || f.endsWith('.map') || f.includes('tsbuildinfo'));
+  if (indevidos.length) falha(nome, `tarball com arquivos indevidos: ${indevidos.join(', ')}`);
+
+  for (const comando of [['publint'], ['attw', '--pack', '.', '--profile', 'esm-only']]) {
+    try {
+      execFileSync('npx', ['--no-install', ...comando], { cwd: dir, stdio: 'pipe' });
+    } catch (e) {
+      falha(nome, `${comando[0]} falhou:\n${e.stdout?.toString() ?? ''}${e.stderr?.toString() ?? ''}`);
+    }
+  }
+}
+
+if (erros.length) {
+  console.error(erros.join('\n'));
+  process.exit(1);
+}
+console.log('Pacotes conferidos: licença, campos, tarball, publint e attw.');
