@@ -1,0 +1,32 @@
+name: Simulação de release
+
+on:
+  pull_request:
+    branches: [develop, release]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-dry-run-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  simulacao-release:
+    name: simulacao-release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: instalar dependências
+        run: npm ci --ignore-scripts
+      - name: nx release --dry-run (não publica, não cria tag nem commit)
+        run: npx nx release --dry-run

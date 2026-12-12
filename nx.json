@@ -8,7 +8,10 @@
     ],
     "sharedGlobals": [
       "{workspaceRoot}/tsconfig.base.json",
-      "{workspaceRoot}/eslint.config.mjs"
+      "{workspaceRoot}/eslint.config.mjs",
+      "{workspaceRoot}/package-lock.json",
+      "{workspaceRoot}/.nvmrc",
+      "{workspaceRoot}/.github/workflows/**/*"
     ]
   },
   "plugins": [
@@ -53,5 +56,85 @@
     }
   },
   "neverConnectToCloud": true,
-  "cacheDirectory": ".nx/cache"
+  "cacheDirectory": ".nx/cache",
+  "release": {
+    "groups": {
+      "tangerine": {
+        "projects": [
+          "tangerine-tokens",
+          "tangerine-icons",
+          "tangerine-components",
+          "tangerine-react",
+          "tangerine-angular"
+        ],
+        "projectsRelationship": "fixed",
+        "releaseTag": {
+          "pattern": "v{version}"
+        }
+      }
+    },
+    "version": {
+      "conventionalCommits": true
+    },
+    "conventionalCommits": {
+      "types": {
+        "feat": {
+          "semverBump": "minor",
+          "changelog": {
+            "title": "Funcionalidades"
+          }
+        },
+        "fix": {
+          "semverBump": "patch",
+          "changelog": {
+            "title": "Correções"
+          }
+        },
+        "perf": {
+          "semverBump": "patch",
+          "changelog": {
+            "title": "Desempenho"
+          }
+        },
+        "docs": {
+          "semverBump": "none",
+          "changelog": false
+        },
+        "chore": {
+          "semverBump": "none",
+          "changelog": false
+        },
+        "ci": {
+          "semverBump": "none",
+          "changelog": false
+        },
+        "test": {
+          "semverBump": "none",
+          "changelog": false
+        },
+        "build": {
+          "semverBump": "none",
+          "changelog": false
+        },
+        "refactor": {
+          "semverBump": "none",
+          "changelog": false
+        },
+        "style": {
+          "semverBump": "none",
+          "changelog": false
+        }
+      }
+    },
+    "changelog": {
+      "workspaceChangelog": {
+        "file": "CHANGELOG.md",
+        "createRelease": false,
+        "renderOptions": {
+          "authors": false
+        }
+      },
+      "projectChangelogs": false
+    }
+  }
 }
