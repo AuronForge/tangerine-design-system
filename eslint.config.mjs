@@ -1,0 +1,47 @@
+import nx from '@nx/eslint-plugin';
+import importX from 'eslint-plugin-import-x';
+
+// Direção de dependência de arquitetura/08. App pode depender de qualquer pacote; pacote nunca depende de app.
+export default [
+  ...nx.configs['flat/base'],
+  ...nx.configs['flat/typescript'],
+  { ignores: ['**/dist', '**/node_modules', '**/.nx'] },
+  {
+    files: ['**/*.ts', '**/*.tsx', '**/*.js', '**/*.mjs'],
+    rules: {
+      '@nx/enforce-module-boundaries': [
+        'error',
+        {
+          enforceBuildableLibDependency: false,
+          allow: [],
+          depConstraints: [
+            { sourceTag: 'type:tokens', onlyDependOnLibsWithTags: [] },
+            { sourceTag: 'type:icons', onlyDependOnLibsWithTags: [] },
+            { sourceTag: 'type:components', onlyDependOnLibsWithTags: ['type:icons'] },
+            { sourceTag: 'type:adapter', onlyDependOnLibsWithTags: ['type:components'] },
+            {
+              sourceTag: 'type:app',
+              onlyDependOnLibsWithTags: ['type:tokens', 'type:icons', 'type:components', 'type:adapter'],
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    // Dependência fantasma (hoisting do npm): todo import externo precisa estar no package.json do projeto (ADR-0002, risco T3).
+    files: ['packages/**/*.ts', 'apps/**/*.ts'],
+    plugins: { 'import-x': importX },
+    rules: {
+      'import-x/no-unresolved': 'error',
+      'import-x/no-extraneous-dependencies': ['error', { devDependencies: false, includeInternal: true }],
+    },
+  },
+  {
+    files: ['**/package.json'],
+    rules: {
+      '@nx/dependency-checks': ['error', { ignoredFiles: ['{projectRoot}/eslint.config.{js,cjs,mjs,ts}'], checkObsoleteDependencies: false }],
+    },
+    languageOptions: { parser: await import('jsonc-eslint-parser') },
+  },
+];
