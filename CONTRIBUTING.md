@@ -18,6 +18,8 @@ Todos os pacotes publicados têm sempre a mesma versão (grupo fixo do Nx Releas
 | `perf` | sobe o `patch` | sim, em "Desempenho" |
 | `docs`, `chore`, `ci`, `test`, `build`, `refactor`, `style` | não gera versão | não |
 
+O escopo (`feat(tokens): ...`) não interfere na versão: vale o tipo, em qualquer escopo.
+
 Em 0.x, quebra e funcionalidade sobem o `minor` e correção sobe o `patch` (decisão do Mantenedor).
 Para isso o `nx.json` marca `feat` como `major`, que o Nx reduz a `minor` enquanto a versão é 0.x. **Na 1.0.0 é preciso trocar `feat` para `minor` no `nx.json`**, senão toda funcionalidade viraria `major`.
 

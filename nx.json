@@ -127,7 +127,8 @@
           "semverBump": "none",
           "changelog": false
         }
-      }
+      },
+      "useCommitScope": false
     },
     "changelog": {
       "workspaceChangelog": {
