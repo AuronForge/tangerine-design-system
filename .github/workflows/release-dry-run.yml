@@ -28,5 +28,5 @@ jobs:
           cache: npm
       - name: instalar dependências
         run: npm ci --ignore-scripts
-      - name: nx release --dry-run (não publica, não cria tag nem commit)
-        run: npx nx release --dry-run
+      - name: nx release version --dry-run (não publica, não cria tag nem commit)
+        run: npx nx release version --dry-run
