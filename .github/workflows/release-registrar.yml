@@ -48,4 +48,4 @@ jobs:
             exit 1
           fi
           echo "Changelog de $ultima até $GITHUB_SHA para v$VERSAO"
-          npx nx release changelog "$VERSAO" --from="$ultima" --to="$GITHUB_SHA"
+          npx nx release changelog "$VERSAO" --from="$ultima" --to="$GITHUB_SHA" --git-push=false
