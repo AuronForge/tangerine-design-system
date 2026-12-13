@@ -1,0 +1,113 @@
+/**
+ * Tema padrão do Tangerine: variáveis semânticas (--tg-*) em claro e escuro.
+ * Arquivo gerado por scripts/gerar-tokens.mjs a partir de src/tokens. Não edite à mão.
+ */
+
+:root,
+[data-tg-mode="light"] {
+  --tg-color-surface: #ffffff;
+  --tg-color-surface-subtle: #f5f6f7;
+  --tg-color-surface-raised: #ffffff;
+  --tg-color-text-primary: #121619;
+  --tg-color-text-secondary: #4a5057;
+  --tg-color-text-disabled: #646b73;
+  --tg-color-text-on-action: #ffffff;
+  --tg-color-brand: #f28c28;
+  --tg-color-action-primary: #b3560a;
+  --tg-color-action-primary-hover: #8a4108;
+  --tg-color-action-primary-pressed: #5c2c07;
+  --tg-color-action-secondary-text: #b3560a;
+  --tg-color-action-secondary-border: #b3560a;
+  --tg-color-action-secondary-background-hover: #fff6ed;
+  --tg-color-action-secondary-background-pressed: #ffe8d1;
+  --tg-color-action-secondary-text-pressed: #8a4108;
+  --tg-color-action-disabled-background: #e9ebed;
+  --tg-color-action-disabled-text: #646b73;
+  --tg-color-link: #b3560a;
+  --tg-color-link-hover: #8a4108;
+  --tg-color-focus-ring: #b3560a;
+  --tg-color-border-field: #858c94;
+  --tg-color-border-field-hover: #646b73;
+  --tg-color-border-divider: #d3d7db;
+  --tg-color-feedback-success: #15803d;
+  --tg-color-feedback-warning: #92600a;
+  --tg-color-feedback-error: #c81e1e;
+  --tg-color-feedback-info: #1d64d8;
+  --tg-font-family-text: Geist, system-ui, sans-serif;
+  --tg-font-family-mono: "Geist Mono", ui-monospace, monospace;
+  --tg-font-weight-regular: 400;
+  --tg-font-weight-medium: 500;
+  --tg-font-weight-semibold: 600;
+  --tg-font-weight-bold: 700;
+  --tg-font-size-xs: 12px;
+  --tg-font-size-sm: 14px;
+  --tg-font-size-md: 16px;
+  --tg-font-size-lg: 18px;
+  --tg-font-size-xl: 20px;
+  --tg-font-size-2xl: 24px;
+  --tg-font-size-3xl: 32px;
+  --tg-font-size-4xl: 40px;
+  --tg-font-size-5xl: 52px;
+}
+[data-tg-mode="dark"] {
+  --tg-color-surface: #121619;
+  --tg-color-surface-subtle: #181c20;
+  --tg-color-surface-raised: #22272c;
+  --tg-color-text-primary: #f5f6f7;
+  --tg-color-text-secondary: #aeb4ba;
+  --tg-color-text-disabled: #9aa1a9;
+  --tg-color-text-on-action: #121619;
+  --tg-color-brand: #f28c28;
+  --tg-color-action-primary: #f28c28;
+  --tg-color-action-primary-hover: #f7993f;
+  --tg-color-action-primary-pressed: #fdb06b;
+  --tg-color-action-secondary-text: #fdb06b;
+  --tg-color-action-secondary-border: #fdb06b;
+  --tg-color-action-secondary-background-hover: #2a1e14;
+  --tg-color-action-secondary-background-pressed: #3a2716;
+  --tg-color-action-secondary-text-pressed: #fdb06b;
+  --tg-color-action-disabled-background: #22272c;
+  --tg-color-action-disabled-text: #9aa1a9;
+  --tg-color-link: #fdb06b;
+  --tg-color-link-hover: #ffcfa3;
+  --tg-color-focus-ring: #f7993f;
+  --tg-color-border-field: #646b73;
+  --tg-color-border-field-hover: #858c94;
+  --tg-color-border-divider: #343a40;
+  --tg-color-feedback-success: #4ade80;
+  --tg-color-feedback-warning: #facc15;
+  --tg-color-feedback-error: #f87171;
+  --tg-color-feedback-info: #60a5fa;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tg-mode="light"]) {
+    --tg-color-surface: #121619;
+    --tg-color-surface-subtle: #181c20;
+    --tg-color-surface-raised: #22272c;
+    --tg-color-text-primary: #f5f6f7;
+    --tg-color-text-secondary: #aeb4ba;
+    --tg-color-text-disabled: #9aa1a9;
+    --tg-color-text-on-action: #121619;
+    --tg-color-brand: #f28c28;
+    --tg-color-action-primary: #f28c28;
+    --tg-color-action-primary-hover: #f7993f;
+    --tg-color-action-primary-pressed: #fdb06b;
+    --tg-color-action-secondary-text: #fdb06b;
+    --tg-color-action-secondary-border: #fdb06b;
+    --tg-color-action-secondary-background-hover: #2a1e14;
+    --tg-color-action-secondary-background-pressed: #3a2716;
+    --tg-color-action-secondary-text-pressed: #fdb06b;
+    --tg-color-action-disabled-background: #22272c;
+    --tg-color-action-disabled-text: #9aa1a9;
+    --tg-color-link: #fdb06b;
+    --tg-color-link-hover: #ffcfa3;
+    --tg-color-focus-ring: #f7993f;
+    --tg-color-border-field: #646b73;
+    --tg-color-border-field-hover: #858c94;
+    --tg-color-border-divider: #343a40;
+    --tg-color-feedback-success: #4ade80;
+    --tg-color-feedback-warning: #facc15;
+    --tg-color-feedback-error: #f87171;
+    --tg-color-feedback-info: #60a5fa;
+  }
+}

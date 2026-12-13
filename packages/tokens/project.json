@@ -10,10 +10,11 @@
     "build": {
       "executor": "nx:run-commands",
       "outputs": [
-        "{projectRoot}/dist"
+        "{projectRoot}/dist",
+        "{projectRoot}/generated"
       ],
       "options": {
-        "command": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+        "command": "node scripts/preparar-build.mjs && tsc -p tsconfig.build.json && node scripts/copiar-gerados.mjs",
         "cwd": "{projectRoot}"
       }
     },
@@ -27,7 +28,7 @@
     "test": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "node --test",
+        "command": "node --test \"test/*.test.mjs\"",
         "cwd": "{projectRoot}"
       }
     }
