@@ -259,7 +259,7 @@ jobs:
           DIST_TAG: ${{ needs.entrada.outputs.dist_tag }}
         run: |
           for pacote in tokens icons components react angular; do
-            npm publish "packages/$pacote" --access public --tag "$DIST_TAG" --dry-run
+            npm publish "./packages/$pacote" --access public --tag "$DIST_TAG" --dry-run
           done
       - name: publicar com procedência (pula o que já está no npm, para poder retomar)
         if: needs.versao.outputs.acao == 'publicar'
@@ -275,7 +275,7 @@ jobs:
               1) ;;
               *) echo "::error::Não foi possível consultar o npm."; exit 1 ;;
             esac
-            npm publish "packages/$pacote" --access public --provenance --tag "$DIST_TAG"
+            npm publish "./packages/$pacote" --access public --provenance --tag "$DIST_TAG"
           done
 
   registrar:
