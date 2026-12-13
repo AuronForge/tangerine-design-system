@@ -145,7 +145,8 @@
       "projectChangelogs": false,
       "git": {
         "commit": false,
-        "tag": false
+        "tag": false,
+        "push": false
       }
     }
   }

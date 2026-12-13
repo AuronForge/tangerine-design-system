@@ -1,0 +1,51 @@
+name: Registrar tag e GitHub Release
+
+# Cria a tag `v<versão>` e o GitHub Release com o changelog do Nx Release (feat, fix e perf, títulos
+# em português, DA-31). A tag nasce no commit publicado (X3, opção A): nada é commitado em branch
+# protegida. Para RC, o prerelease é marcado pelo Nx a partir da versão `x.y.z-rc.n`.
+# Chamado por release.yml; não tem gatilho próprio.
+
+on:
+  workflow_call:
+    inputs:
+      versao:
+        description: "Versão publicada, por exemplo 0.1.0 ou 0.1.0-rc.1"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  registrar:
+    name: criar tag e GitHub Release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: instalar dependências
+        run: npm ci --ignore-scripts
+      - name: criar o GitHub Release com o changelog do Nx
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          VERSAO: ${{ inputs.versao }}
+        run: |
+          set -euo pipefail
+          # O changelog cobre tudo desde a última tag estável, também em RC (uma RC nova repete as
+          # mudanças das anteriores, para a validação ver a entrega inteira).
+          ultima=$(git tag --list 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1 || true)
+          if [ -z "$ultima" ]; then
+            echo "::error::Nenhuma tag estável encontrada para delimitar o changelog."
+            exit 1
+          fi
+          echo "Changelog de $ultima até $GITHUB_SHA para v$VERSAO"
+          npx nx release changelog "$VERSAO" --from="$ultima" --to="$GITHUB_SHA"
