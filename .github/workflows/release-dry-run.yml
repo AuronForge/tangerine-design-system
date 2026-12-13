@@ -30,3 +30,13 @@ jobs:
         run: npm ci --ignore-scripts
       - name: nx release version --dry-run (não publica, não cria tag nem commit)
         run: npx nx release version --dry-run
+      - name: versão que seria publicada (RC e final, sem publicar nada)
+        run: |
+          {
+            echo "### Simulação de versão"
+            echo '```'
+            echo "RC:    $(node tools/calcular-versao.mjs rc 2>/dev/null | sed -n 's/^versao=//p')"
+            echo "Final: $(node tools/calcular-versao.mjs final 2>/dev/null | sed -n 's/^versao=//p')"
+            echo '```'
+            echo "Vazio significa que não há mudança publicável (feat, fix ou perf) desde a última tag estável."
+          } | tee -a "$GITHUB_STEP_SUMMARY"

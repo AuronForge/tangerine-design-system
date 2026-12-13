@@ -4,9 +4,15 @@ name: Release
 # A versão sai da tag: os manifestos ficam em 0.0.0 no repositório e o job aplica a versão
 # só na cópia de trabalho, sem commit em branch protegida (X3, opção A). Por isso a tag aponta
 # para um commit cujos manifestos ainda dizem 0.0.0; o que vale é a versão publicada no npm.
-# Nesta história só há disparo manual. Os gatilhos de `release` e `main` entram na HIST-06.
+# Gatilhos (HIST-06): push em `release` publica a RC `x.y.z-rc.n` (dist-tag `next`); push em `main`
+# publica `x.y.z` (dist-tag `latest`); o disparo manual continua para ensaio e recuperação.
+# A versão automática sai de `tools/calcular-versao.mjs` (regra de commits do nx.json + tags Git).
+# Cada publicação passa pela aprovação do ambiente `npm-publish` (Mantenedor). O deploy de
+# `release.<projeto>.pages.dev` e da produção é do workflow deploy-pages (HIST-05).
 
 on:
+  push:
+    branches: [release, main]
   workflow_dispatch:
     inputs:
       versao:
@@ -34,12 +40,67 @@ env:
   PROJETO_SONAR: AuronForge_tangerine-design-system
 
 jobs:
-  entrada:
-    name: entrada
+  versao:
+    name: versao
     runs-on: ubuntu-latest
     timeout-minutes: 10
     # Só roda em branch protegida: um disparo em branch qualquer nunca chega à publicação.
     if: github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/release' || github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+    outputs:
+      versao: ${{ steps.definir.outputs.versao }}
+      acao: ${{ steps.definir.outputs.acao }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: instalar dependências
+        run: npm ci --ignore-scripts
+      - name: definir a versão e a ação
+        id: definir
+        env:
+          EVENTO: ${{ github.event_name }}
+          RAMO: ${{ github.ref_name }}
+          VERSAO_MANUAL: ${{ inputs.versao }}
+          ACAO_MANUAL: ${{ inputs.acao }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENTO" = "workflow_dispatch" ]; then
+            echo "versao=$VERSAO_MANUAL" >> "$GITHUB_OUTPUT"
+            echo "acao=$ACAO_MANUAL" >> "$GITHUB_OUTPUT"
+            echo "### Disparo manual: $ACAO_MANUAL de $VERSAO_MANUAL" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          case "$RAMO" in
+            release) modo=rc ;;
+            main) modo=final ;;
+            *) echo "::error::Push em $RAMO não publica nada."; exit 1 ;;
+          esac
+          node tools/calcular-versao.mjs "$modo" > calculo.txt
+          cat calculo.txt
+          versao=$(sed -n 's/^versao=//p' calculo.txt)
+          echo "versao=$versao" >> "$GITHUB_OUTPUT"
+          if [ -z "$versao" ]; then
+            echo "acao=nada" >> "$GITHUB_OUTPUT"
+            echo "### Nada a publicar" >> "$GITHUB_STEP_SUMMARY"
+            echo "Nenhuma mudança publicável (feat, fix ou perf) desde a última tag estável." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "acao=publicar" >> "$GITHUB_OUTPUT"
+            echo "### Versão calculada: $versao ($modo)" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  entrada:
+    name: entrada
+    needs: versao
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    if: needs.versao.outputs.acao != 'nada'
     permissions:
       contents: read
     outputs:
@@ -49,7 +110,7 @@ jobs:
       - name: validar a versão informada
         id: versao
         env:
-          VERSAO: ${{ inputs.versao }}
+          VERSAO: ${{ needs.versao.outputs.versao }}
         run: |
           if ! printf '%s' "$VERSAO" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-rc\.[0-9]+)?$'; then
             echo "::error::Versão inválida: '$VERSAO'. Use x.y.z ou x.y.z-rc.n."
@@ -69,7 +130,7 @@ jobs:
       - name: conferir que a tag e o GitHub Release ainda não existem
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSAO: ${{ inputs.versao }}
+          VERSAO: ${{ needs.versao.outputs.versao }}
           REPO: ${{ github.repository }}
         run: |
           if gh api "repos/$REPO/git/ref/tags/v$VERSAO" >/dev/null 2>&1; then
@@ -82,8 +143,8 @@ jobs:
           fi
       - name: conferir o estado dos pacotes no npm
         env:
-          VERSAO: ${{ inputs.versao }}
-          ACAO: ${{ inputs.acao }}
+          VERSAO: ${{ needs.versao.outputs.versao }}
+          ACAO: ${{ needs.versao.outputs.acao }}
         run: |
           existentes=0
           for pacote in tokens icons components react angular; do
@@ -106,10 +167,10 @@ jobs:
 
   validar:
     name: validar
-    needs: entrada
+    needs: [versao, entrada]
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    if: inputs.acao != 'registrar-tag'
+    if: needs.versao.outputs.acao != 'registrar-tag'
     permissions:
       contents: read
       checks: read
@@ -163,7 +224,7 @@ jobs:
 
   publicar:
     name: publicar
-    needs: [entrada, validar]
+    needs: [versao, entrada, validar]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment: npm-publish
@@ -186,24 +247,24 @@ jobs:
         run: npm ci --ignore-scripts
       - name: aplicar a versão na cópia de trabalho (sem commit, sem tag)
         env:
-          VERSAO: ${{ inputs.versao }}
+          VERSAO: ${{ needs.versao.outputs.versao }}
         run: npx nx release version "$VERSAO"
       - name: build
         run: npx nx run-many -t build
       - name: conferir o que será publicado
         run: npm run verificar:pacotes
       - name: publicar (ensaio, sem publicar nada)
-        if: inputs.acao == 'ensaio'
+        if: needs.versao.outputs.acao == 'ensaio'
         env:
           DIST_TAG: ${{ needs.entrada.outputs.dist_tag }}
         run: |
           for pacote in tokens icons components react angular; do
-            npm publish "packages/$pacote" --access public --tag "$DIST_TAG" --dry-run
+            npm publish "./packages/$pacote" --access public --tag "$DIST_TAG" --dry-run
           done
       - name: publicar com procedência (pula o que já está no npm, para poder retomar)
-        if: inputs.acao == 'publicar'
+        if: needs.versao.outputs.acao == 'publicar'
         env:
-          VERSAO: ${{ inputs.versao }}
+          VERSAO: ${{ needs.versao.outputs.versao }}
           DIST_TAG: ${{ needs.entrada.outputs.dist_tag }}
         run: |
           for pacote in tokens icons components react angular; do
@@ -214,51 +275,26 @@ jobs:
               1) ;;
               *) echo "::error::Não foi possível consultar o npm."; exit 1 ;;
             esac
-            npm publish "packages/$pacote" --access public --provenance --tag "$DIST_TAG"
+            npm publish "./packages/$pacote" --access public --provenance --tag "$DIST_TAG"
           done
 
   registrar:
     name: registrar-tag
-    needs: [entrada, publicar]
-    if: ${{ !cancelled() && inputs.acao == 'publicar' && needs.publicar.result == 'success' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+    needs: [versao, entrada, publicar]
+    if: ${{ !cancelled() && needs.versao.outputs.acao == 'publicar' && needs.publicar.result == 'success' }}
+    uses: ./.github/workflows/release-registrar.yml
     permissions:
       contents: write
-    steps:
-      - name: criar tag e GitHub Release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          VERSAO: ${{ inputs.versao }}
-          PRERELEASE: ${{ needs.entrada.outputs.prerelease }}
-        run: |
-          if [ "$PRERELEASE" = "true" ]; then
-            gh release create "v$VERSAO" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-              --title "v$VERSAO" --generate-notes --prerelease
-          else
-            gh release create "v$VERSAO" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-              --title "v$VERSAO" --generate-notes
-          fi
+    with:
+      versao: ${{ needs.versao.outputs.versao }}
 
   registrar-manual:
     name: registrar-tag-manual
-    needs: entrada
-    if: inputs.acao == 'registrar-tag'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+    needs: [versao, entrada]
+    # Publicação feita à mão: os cinco pacotes já foram conferidos na entrada.
+    if: needs.versao.outputs.acao == 'registrar-tag'
+    uses: ./.github/workflows/release-registrar.yml
     permissions:
       contents: write
-    steps:
-      - name: criar tag e GitHub Release (publicação feita à mão; os cinco pacotes já foram conferidos na entrada)
-        env:
-          GH_TOKEN: ${{ github.token }}
-          VERSAO: ${{ inputs.versao }}
-          PRERELEASE: ${{ needs.entrada.outputs.prerelease }}
-        run: |
-          if [ "$PRERELEASE" = "true" ]; then
-            gh release create "v$VERSAO" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-              --title "v$VERSAO" --generate-notes --prerelease
-          else
-            gh release create "v$VERSAO" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-              --title "v$VERSAO" --generate-notes
-          fi
+    with:
+      versao: ${{ needs.versao.outputs.versao }}
