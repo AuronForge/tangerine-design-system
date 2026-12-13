@@ -8,6 +8,16 @@
     "url": "git+https://github.com/AuronForge/tangerine-design-system.git",
     "directory": "packages/tokens"
   },
+  "homepage": "https://github.com/AuronForge/tangerine-design-system#readme",
+  "bugs": {
+    "url": "https://github.com/AuronForge/tangerine-design-system/issues"
+  },
+  "keywords": [
+    "design-tokens",
+    "design-system",
+    "css-variables",
+    "tangerine"
+  ],
   "type": "module",
   "sideEffects": false,
   "main": "./dist/index.js",
