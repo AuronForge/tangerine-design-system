@@ -5,6 +5,8 @@
 
 :root,
 [data-tg-mode="light"] {
+  /* Atenção: ao trocar uma cor, confira o contraste. Texto sobre fundo precisa de 4,5:1 e foco, bordas e
+     componentes de interface, de 3:1, nos dois modos. O tema padrão é testado; o seu não é, até você testar. */
   /* --tg-color-surface: #ffffff; */
   /* --tg-color-surface-subtle: #f5f6f7; */
   /* --tg-color-surface-raised: #ffffff; */
@@ -77,6 +79,8 @@
   /* --tg-font-size-5xl: 52px; */
 }
 [data-tg-mode="dark"] {
+  /* Atenção: ao trocar uma cor, confira o contraste. Texto sobre fundo precisa de 4,5:1 e foco, bordas e
+     componentes de interface, de 3:1, nos dois modos. O tema padrão é testado; o seu não é, até você testar. */
   /* --tg-color-surface: #121619; */
   /* --tg-color-surface-subtle: #181c20; */
   /* --tg-color-surface-raised: #22272c; */
@@ -111,6 +115,8 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:where(:not([data-tg-mode="light"])) {
+    /* Atenção: ao trocar uma cor, confira o contraste. Texto sobre fundo precisa de 4,5:1 e foco, bordas e
+       componentes de interface, de 3:1, nos dois modos. O tema padrão é testado; o seu não é, até você testar. */
     /* --tg-color-surface: #121619; */
     /* --tg-color-surface-subtle: #181c20; */
     /* --tg-color-surface-raised: #22272c; */

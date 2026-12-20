@@ -38,6 +38,12 @@ test('CT-10.02: o modelo lista, comentado, todo token sobrescrevível do tokens.
   assert.equal(/^\s*--tg-/m.test(modelo), false, 'o modelo não pode ter nenhuma variável ativa');
 });
 
+test('CT-10.02: o modelo avisa, junto das cores, que trocar cor exige conferir o contraste (4,5:1 e 3:1)', async () => {
+  const modelo = await ler('../generated/theme-template.css');
+  const avisos = modelo.match(/ao trocar uma cor, confira o contraste[\s\S]*?4,5:1[\s\S]*?3:1/g) ?? [];
+  assert.equal(avisos.length, 3, 'um aviso em cada bloco (claro, escuro e escuro automático)');
+});
+
 test('CT-10.02: um token faltando no modelo seria detectado', () => {
   assert.notDeepEqual(comentadas('  /* --tg-a: 1; */').sort(), ['--tg-a', '--tg-b']);
 });
