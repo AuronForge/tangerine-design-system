@@ -59,3 +59,17 @@ test('CT-07.04 (negativo): um arquivo editado à mão é detectado', async () =>
   await writeFile(path.join(copia, 'tangerine.css'), `${await readFile(path.join(copia, 'tangerine.css'), 'utf8')}\n/* editado à mão */\n`);
   assert.deepEqual(await arquivosDiferentes(copia), ['tangerine.css']);
 });
+
+test('CT-09.01: o tangerine.css declara os modos nos seletores do contrato (doc 07)', async () => {
+  const css = await readFile(new URL('../generated/tangerine.css', import.meta.url), 'utf8');
+  // claro: :root e [data-tg-mode="light"]; escuro: [data-tg-mode="dark"]
+  assert.match(css, /:root,\n\[data-tg-mode="light"\] \{\n\s*color-scheme: light;/);
+  assert.match(css, /^\[data-tg-mode="dark"\] \{\n\s*color-scheme: dark;/m);
+  // automático: dentro de prefers-color-scheme: dark, com :where para a especificidade ficar em (0,1,0)
+  assert.match(
+    css,
+    /@media \(prefers-color-scheme: dark\) \{\n\s*:root:where\(:not\(\[data-tg-mode="light"\]\)\) \{\n\s*color-scheme: dark;/,
+  );
+  // o seletor antigo (especificidade maior) não pode voltar
+  assert.doesNotMatch(css, /:root:not\(\[data-tg-mode="light"\]\)/);
+});

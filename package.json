@@ -25,14 +25,17 @@
     "@nx/eslint-plugin": "24.1.1",
     "@nx/js": "24.1.1",
     "@typescript-eslint/parser": "^8.75.0",
+    "@vitest/browser-playwright": "^5.1.2",
     "eslint": "^10.17.0",
     "eslint-import-resolver-node": "^0.4.0",
     "eslint-plugin-import-x": "^4.20.0",
     "jsonc-eslint-parser": "^2.4.0",
     "nx": "24.1.1",
+    "playwright": "^1.66.1",
     "publint": "^0.3.25",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2",
     "wrangler": "4.173.1"
   }
 }

@@ -44,7 +44,7 @@ export function lerBlocosCss(css) {
   const variaveis = (texto) => new Map([...texto.matchAll(/^\s*(--tg-[a-z0-9-]+):\s*(.+);$/gm)].map((m) => [m[1], m[2]]));
   const claro = /:root,\n\[data-tg-mode="light"\] \{\n([\s\S]*?)\n\}/.exec(css);
   const escuro = /^\[data-tg-mode="dark"\] \{\n([\s\S]*?)\n\}/m.exec(css);
-  const auto = /@media \(prefers-color-scheme: dark\) \{\n\s*:root:not\(\[data-tg-mode="light"\]\) \{\n([\s\S]*?)\n\s*\}\n\}/.exec(css);
+  const auto = /@media \(prefers-color-scheme: dark\) \{\n\s*:root:where\(:not\(\[data-tg-mode="light"\]\)\) \{\n([\s\S]*?)\n\s*\}\n\}/.exec(css);
   return {
     claro: variaveis(claro?.[1] ?? ''),
     escuro: variaveis(escuro?.[1] ?? ''),

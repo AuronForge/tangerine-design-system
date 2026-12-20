@@ -5,7 +5,7 @@ import importX from 'eslint-plugin-import-x';
 export default [
   ...nx.configs['flat/base'],
   ...nx.configs['flat/typescript'],
-  { ignores: ['**/dist', '**/node_modules', '**/.nx'] },
+  { ignores: ['**/dist', '**/node_modules', '**/.nx', '**/.astro'] },
   {
     files: ['**/*.ts', '**/*.tsx', '**/*.js', '**/*.mjs'],
     rules: {
@@ -34,14 +34,14 @@ export default [
     files: ['packages/**/*.ts', 'apps/**/*.ts'],
     plugins: { 'import-x': importX },
     rules: {
-      'import-x/no-unresolved': 'error',
+      'import-x/no-unresolved': ['error', { ignore: ['^astro:'] }],
       'import-x/no-extraneous-dependencies': ['error', { devDependencies: false, includeInternal: true }],
     },
   },
   {
     files: ['**/package.json'],
     rules: {
-      '@nx/dependency-checks': ['error', { ignoredFiles: ['{projectRoot}/eslint.config.{js,cjs,mjs,ts}', '{projectRoot}/scripts/**', '{projectRoot}/test/**'], checkObsoleteDependencies: false }],
+      '@nx/dependency-checks': ['error', { ignoredFiles: ['{projectRoot}/eslint.config.{js,cjs,mjs,ts}', '{projectRoot}/scripts/**', '{projectRoot}/test/**', '{projectRoot}/test-browser/**', '{projectRoot}/vitest.config.mjs'], checkObsoleteDependencies: false }],
     },
     languageOptions: { parser: await import('jsonc-eslint-parser') },
   },

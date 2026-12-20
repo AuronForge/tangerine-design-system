@@ -15,7 +15,7 @@ const SEM_VARIAVEL_CSS = new Set(['breakpoint', 'motion', 'z-index']);
 // A estrutura de modos é a de arquitetura/07: claro em :root, escuro explícito e escuro automático.
 const SELETOR_CLARO = ':root,\n[data-tg-mode="light"]';
 const SELETOR_ESCURO = '[data-tg-mode="dark"]';
-const SELETOR_AUTO = ':root:not([data-tg-mode="light"])';
+const SELETOR_AUTO = ':root:where(:not([data-tg-mode="light"]))';
 
 StyleDictionary.registerTransform({
   name: 'tangerine/name',
@@ -66,13 +66,14 @@ function flatten(no, saida = {}) {
   return saida;
 }
 
-function bloco(seletor, tokens, comentar) {
-  const linhas = tokens.map((t) => (comentar ? `  /* ${t.name}: ${t.$value}; */` : `  ${t.name}: ${t.$value};`));
+function bloco(seletor, tokens, comentar, esquema) {
+  // `color-scheme` acompanha o modo (CA2); o modelo de tema não o repete: é decisão do tema padrão.
+  const linhas = (esquema && !comentar ? [`  color-scheme: ${esquema};`] : []).concat(tokens.map((t) => (comentar ? `  /* ${t.name}: ${t.$value}; */` : `  ${t.name}: ${t.$value};`)));
   return `${seletor} {\n${linhas.join('\n')}\n}`;
 }
 
 function bloco_media(tokens, comentar) {
-  const interno = bloco(SELETOR_AUTO, tokens, comentar).replace(/^/gm, '  ');
+  const interno = bloco(SELETOR_AUTO, tokens, comentar, 'dark').replace(/^/gm, '  ');
   return `@media (prefers-color-scheme: dark) {\n${interno}\n}`;
 }
 
@@ -91,8 +92,8 @@ export async function gerarTokens(saida = path.join(raiz, 'generated')) {
 
   const css = [
     cabecalho('Tema padrão do Tangerine: variáveis semânticas (--tg-*) em claro e escuro.'),
-    bloco(SELETOR_CLARO, comVariavel(claro.lista), false),
-    bloco(SELETOR_ESCURO, escuras, false),
+    bloco(SELETOR_CLARO, comVariavel(claro.lista), false, 'light'),
+    bloco(SELETOR_ESCURO, escuras, false, 'dark'),
     bloco_media(escuras, false),
     '',
   ].join('\n');
