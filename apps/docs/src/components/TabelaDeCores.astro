@@ -1,0 +1,36 @@
+---
+// Lê tokens.json do pacote de tokens (leitura direta, sem lista escrita à mão).
+import tokens from '@auronforge/tangerine-tokens/tokens.json';
+
+interface Props { grupo?: string }
+const { grupo } = Astro.props;
+
+type Token = { $value: string; $description?: string };
+const ehToken = (no: unknown): no is Token => typeof no === 'object' && no !== null && '$value' in no;
+
+function achatar(no: Record<string, unknown>, caminho: string[] = [], saida: [string, Token][] = []) {
+  for (const [chave, valor] of Object.entries(no)) {
+    if (chave === '$root') continue;
+    if (ehToken(valor)) saida.push([[...caminho, chave].join('-'), valor]);
+    else if (typeof valor === 'object' && valor) achatar(valor as Record<string, unknown>, [...caminho, chave], saida);
+  }
+  return saida;
+}
+
+const claras = achatar((tokens.modes.light.color ?? {}) as Record<string, unknown>);
+const escuras = new Map(achatar((tokens.modes.dark.color ?? {}) as Record<string, unknown>));
+const linhas = claras.filter(([nome]) => !grupo || nome.startsWith(grupo));
+---
+<table>
+  <thead><tr><th>Variável</th><th>Amostra (modo atual)</th><th>Claro</th><th>Escuro</th></tr></thead>
+  <tbody>
+    {linhas.map(([nome, token]) => (
+      <tr>
+        <td><code>--tg-color-{nome}</code></td>
+        <td><div class="tg-amostra"><span class="tg-amostra__cor" style={`background: var(--tg-color-${nome})`}></span></div></td>
+        <td><code>{token.$value}</code></td>
+        <td><code>{escuras.get(nome)?.$value ?? token.$value}</code></td>
+      </tr>
+    ))}
+  </tbody>
+</table>

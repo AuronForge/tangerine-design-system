@@ -1,0 +1,3 @@
+.tg-amostra { display: flex; align-items: center; gap: var(--tg-space-3); padding: var(--tg-space-2) 0; }
+.tg-amostra__cor { inline-size: var(--tg-size-control-lg); block-size: var(--tg-size-control-md); border-radius: var(--tg-radius-md); border: var(--tg-border-width-thin) solid var(--tg-color-border-divider); flex: none; }
+.tg-amostra code { font-size: 0.85em; }

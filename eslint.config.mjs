@@ -5,7 +5,7 @@ import importX from 'eslint-plugin-import-x';
 export default [
   ...nx.configs['flat/base'],
   ...nx.configs['flat/typescript'],
-  { ignores: ['**/dist', '**/node_modules', '**/.nx'] },
+  { ignores: ['**/dist', '**/node_modules', '**/.nx', '**/.astro'] },
   {
     files: ['**/*.ts', '**/*.tsx', '**/*.js', '**/*.mjs'],
     rules: {
@@ -34,7 +34,7 @@ export default [
     files: ['packages/**/*.ts', 'apps/**/*.ts'],
     plugins: { 'import-x': importX },
     rules: {
-      'import-x/no-unresolved': 'error',
+      'import-x/no-unresolved': ['error', { ignore: ['^astro:'] }],
       'import-x/no-extraneous-dependencies': ['error', { devDependencies: false, includeInternal: true }],
     },
   },
