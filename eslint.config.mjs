@@ -17,7 +17,8 @@ export default [
           depConstraints: [
             { sourceTag: 'type:tokens', onlyDependOnLibsWithTags: [] },
             { sourceTag: 'type:icons', onlyDependOnLibsWithTags: [] },
-            { sourceTag: 'type:components', onlyDependOnLibsWithTags: ['type:icons'] },
+            // DA-37: components lê tokens só em build (devDependency); o dist nunca importa tangerine-tokens (conferido em tools/verificar-pacotes.mjs).
+            { sourceTag: 'type:components', onlyDependOnLibsWithTags: ['type:icons', 'type:tokens'] },
             { sourceTag: 'type:adapter', onlyDependOnLibsWithTags: ['type:components'] },
             {
               sourceTag: 'type:app',

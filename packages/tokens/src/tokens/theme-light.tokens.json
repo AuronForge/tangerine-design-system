@@ -134,5 +134,76 @@
         "$value": "{color.info.700}"
       }
     }
+  },
+  "shadow": {
+    "sm": {
+      "$type": "shadow",
+      "$value": {
+        "color": "#12161914",
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 1,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 2,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Sombra no modo claro. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+    },
+    "md": {
+      "$type": "shadow",
+      "$value": {
+        "color": "#1216191f",
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 4,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 12,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Sombra no modo claro. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+    },
+    "lg": {
+      "$type": "shadow",
+      "$value": {
+        "color": "#12161929",
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 12,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 32,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Sombra no modo claro. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+    }
   }
 }

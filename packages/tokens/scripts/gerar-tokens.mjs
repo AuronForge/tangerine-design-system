@@ -9,6 +9,8 @@ const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const origem = path.join(raiz, 'src', 'tokens');
 const PREFIXO = 'tg';
 const VERSAO_DTCG = '2025.10';
+// Grupos que existem só em tokens.json: não viram variável CSS (arquitetura/06). Movimento e z-index são resolvidos no build dos componentes.
+const SEM_VARIAVEL_CSS = new Set(['breakpoint', 'motion', 'z-index']);
 
 // A estrutura de modos é a de arquitetura/07: claro em :root, escuro explícito e escuro automático.
 const SELETOR_CLARO = ':root,\n[data-tg-mode="light"]';
@@ -39,7 +41,7 @@ StyleDictionary.registerTransform({
 });
 StyleDictionary.registerTransformGroup({
   name: 'tangerine/css',
-  transforms: ['tangerine/name', 'color/css', 'tangerine/dimension', 'tangerine/font-family'],
+  transforms: ['tangerine/name', 'color/css', 'tangerine/dimension', 'tangerine/font-family', 'shadow/css/shorthand'],
 });
 
 async function exportar(arquivos) {
@@ -47,10 +49,12 @@ async function exportar(arquivos) {
     log: { verbosity: 'silent', warnings: 'error' },
     include: [path.join(origem, 'primitives.tokens.json')],
     source: arquivos.map((a) => path.join(origem, a)),
-    platforms: { css: { transformGroup: 'tangerine/css' } },
+    // `bruto` resolve as referências sem transformar o valor: é o que o tokens.json guarda (valores DTCG, não CSS).
+    platforms: { css: { transformGroup: 'tangerine/css' }, bruto: { transforms: [] } },
   });
-  const tokens = await sd.getPlatformTokens('css');
-  const todos = Object.values(flatten(tokens));
+  const todos = Object.values(flatten(await sd.getPlatformTokens('css')));
+  const brutos = new Map(Object.values(flatten(await sd.getPlatformTokens('bruto'))).map((t) => [t.path.join('.'), t.$value]));
+  for (const token of todos) token.valorBruto = brutos.get(token.path.join('.'));
   return { lista: todos.filter((t) => t.isSource), primitivos: todos.filter((t) => !t.isSource) };
 }
 
@@ -76,20 +80,20 @@ function cabecalho(titulo) {
   return `/**\n * ${titulo}\n * Arquivo gerado por scripts/gerar-tokens.mjs a partir de src/tokens. Não edite à mão.\n */\n`;
 }
 
-function somenteCor(lista) {
-  return lista.filter((t) => t.path[0] === 'color');
-}
+const comVariavel = (lista) => lista.filter((t) => !SEM_VARIAVEL_CSS.has(t.path[0]));
+// O que o tema escuro redefine: tudo o que vem do arquivo do tema escuro (cores e sombras).
+const doTemaEscuro = (lista) => lista.filter((t) => t.filePath.endsWith('theme-dark.tokens.json'));
 
 export async function gerarTokens(saida = path.join(raiz, 'generated')) {
-  const claro = await exportar(['theme-light.tokens.json', 'typography.tokens.json']);
-  const escuro = await exportar(['theme-dark.tokens.json', 'typography.tokens.json']);
-  const coresEscuras = somenteCor(escuro.lista);
+  const claro = await exportar(['theme-light.tokens.json', 'scale.tokens.json', 'typography.tokens.json']);
+  const escuro = await exportar(['theme-dark.tokens.json', 'scale.tokens.json', 'typography.tokens.json']);
+  const escuras = doTemaEscuro(escuro.lista);
 
   const css = [
     cabecalho('Tema padrão do Tangerine: variáveis semânticas (--tg-*) em claro e escuro.'),
-    bloco(SELETOR_CLARO, claro.lista, false),
-    bloco(SELETOR_ESCURO, coresEscuras, false),
-    bloco_media(coresEscuras, false),
+    bloco(SELETOR_CLARO, comVariavel(claro.lista), false),
+    bloco(SELETOR_ESCURO, escuras, false),
+    bloco_media(escuras, false),
     '',
   ].join('\n');
 
@@ -97,9 +101,9 @@ export async function gerarTokens(saida = path.join(raiz, 'generated')) {
     cabecalho(
       'Modelo de tema do produto: lista oficial do que pode ser sobrescrito. Descomente a variável e troque o valor.',
     ),
-    bloco(SELETOR_CLARO, claro.lista, true),
-    bloco(SELETOR_ESCURO, coresEscuras, true),
-    bloco_media(coresEscuras, true),
+    bloco(SELETOR_CLARO, comVariavel(claro.lista), true),
+    bloco(SELETOR_ESCURO, escuras, true),
+    bloco_media(escuras, true),
     '',
   ].join('\n');
 
@@ -134,7 +138,7 @@ function arvore(lista) {
     let no = raizArvore;
     for (const parte of token.path.slice(0, -1)) no = no[parte] ??= {};
     const ultimo = token.path.at(-1);
-    no[ultimo] = { $type: token.$type, $value: token.$value, ...(token.$description ? { $description: token.$description } : {}) };
+    no[ultimo] = { $type: token.$type, $value: token.valorBruto, ...(token.$description ? { $description: token.$description } : {}) };
   }
   return raizArvore;
 }

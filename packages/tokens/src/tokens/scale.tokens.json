@@ -1,0 +1,302 @@
+{
+  "space": {
+    "0": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      },
+      "$description": "Espaçamento da grade de 4 px. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+    },
+    "1": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Espaçamento da grade de 4 px. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Espaçamento da grade de 4 px. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Espaçamento da grade de 4 px. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Espaçamento da grade de 4 px. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+    },
+    "5": {
+      "$type": "dimension",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "Espaçamento da grade de 4 px. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Espaçamento da grade de 4 px. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "Espaçamento da grade de 4 px. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+    },
+    "10": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$description": "Espaçamento da grade de 4 px. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$description": "Espaçamento da grade de 4 px. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      },
+      "$description": "Espaçamento da grade de 4 px. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+    }
+  },
+  "size": {
+    "control": {
+      "sm": {
+        "$type": "dimension",
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        },
+        "$description": "Altura de controle. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        },
+        "$description": "Altura de controle. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        },
+        "$description": "Altura de controle. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+      }
+    }
+  },
+  "radius": {
+    "none": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      },
+      "$description": "Raio de borda. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Raio de borda. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Raio de borda. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Raio de borda. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+    },
+    "full": {
+      "$type": "dimension",
+      "$value": {
+        "value": 9999,
+        "unit": "px"
+      },
+      "$description": "Raio de borda. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+    }
+  },
+  "border": {
+    "width": {
+      "thin": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1,
+          "unit": "px"
+        },
+        "$description": "Espessura de borda. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+      },
+      "thick": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        },
+        "$description": "Espessura de borda. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+      }
+    }
+  },
+  "font": {
+    "line-height": {
+      "body": {
+        "$type": "number",
+        "$value": 1.5,
+        "$description": "Altura de linha. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+      },
+      "heading": {
+        "$type": "number",
+        "$value": 1.25,
+        "$description": "Altura de linha. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+      },
+      "control": {
+        "$type": "number",
+        "$value": 1.25,
+        "$description": "Altura de linha. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+      }
+    }
+  },
+  "breakpoint": {
+    "sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 640,
+        "unit": "px"
+      },
+      "$description": "Breakpoint para a documentação e o Grid, sem variável CSS. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 768,
+        "unit": "px"
+      },
+      "$description": "Breakpoint para a documentação e o Grid, sem variável CSS. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1024,
+        "unit": "px"
+      },
+      "$description": "Breakpoint para a documentação e o Grid, sem variável CSS. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1280,
+        "unit": "px"
+      },
+      "$description": "Breakpoint para a documentação e o Grid, sem variável CSS. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+    }
+  },
+  "motion": {
+    "duration": {
+      "fast": {
+        "$type": "duration",
+        "$value": {
+          "value": 100,
+          "unit": "ms"
+        },
+        "$description": "Duração de movimento, resolvida no build, sem variável CSS. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+      },
+      "default": {
+        "$type": "duration",
+        "$value": {
+          "value": 200,
+          "unit": "ms"
+        },
+        "$description": "Duração de movimento, resolvida no build, sem variável CSS. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+      },
+      "slow": {
+        "$type": "duration",
+        "$value": {
+          "value": 300,
+          "unit": "ms"
+        },
+        "$description": "Duração de movimento, resolvida no build, sem variável CSS. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+      }
+    },
+    "easing": {
+      "default": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.2,
+          0,
+          0,
+          1
+        ],
+        "$description": "Curva padrão, resolvida no build, sem variável CSS. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+      }
+    }
+  },
+  "z-index": {
+    "dropdown": {
+      "$type": "number",
+      "$value": 100,
+      "$description": "Camada de empilhamento, resolvida no build, sem variável CSS. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+    },
+    "sticky": {
+      "$type": "number",
+      "$value": 200,
+      "$description": "Camada de empilhamento, resolvida no build, sem variável CSS. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+    },
+    "overlay": {
+      "$type": "number",
+      "$value": 300,
+      "$description": "Camada de empilhamento, resolvida no build, sem variável CSS. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+    },
+    "dialog": {
+      "$type": "number",
+      "$value": 400,
+      "$description": "Camada de empilhamento, resolvida no build, sem variável CSS. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+    },
+    "toast": {
+      "$type": "number",
+      "$value": 500,
+      "$description": "Camada de empilhamento, resolvida no build, sem variável CSS. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+    }
+  }
+}

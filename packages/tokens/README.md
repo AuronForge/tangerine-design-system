@@ -18,3 +18,4 @@ Os nomes seguem `--tg-{categoria}-{papel}-{variante}-{estado}`, em inglês e keb
 - `nx build tangerine-tokens` regenera `generated/` (que é versionado) e copia os arquivos para `dist/`.
 - `nx test tangerine-tokens` falha se `generated/` estiver diferente da saída do build, ou seja, se alguém editar um arquivo gerado à mão.
 - Em `src/tokens`, um caminho que é token e grupo ao mesmo tempo usa `$root` (por exemplo `color.action.primary.$root` e `color.action.primary.hover`).
+- Movimento, z-index e breakpoint existem só em `tokens.json`: não viram variável CSS. Os componentes recebem movimento e z-index resolvidos no build (DA-37), então o `dist` de `tangerine-components` nunca importa este pacote.
