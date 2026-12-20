@@ -1,0 +1,44 @@
+// CT-17: o custom-elements.json descreve exatamente a API do contrato do Button (ADR-0006, HIST-17 CA7).
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { test } from 'node:test';
+
+const manifesto = JSON.parse(await readFile(new URL('../dist/custom-elements.json', import.meta.url), 'utf8'));
+const botao = manifesto.modules.flatMap((m) => m.declarations ?? []).find((d) => d.tagName === 'tg-button');
+
+// Tabela de `arquitetura/contratos/e04-button-contrato.md`.
+const CONTRATO = [
+  { propriedade: 'variant', atributo: 'variant', tipo: "TgButtonVariant", padrao: "'primary'" },
+  { propriedade: 'size', atributo: 'size', tipo: 'TgButtonSize', padrao: "'md'" },
+  { propriedade: 'type', atributo: 'type', tipo: 'TgButtonType', padrao: "'button'" },
+  { propriedade: 'disabled', atributo: 'disabled', tipo: 'boolean', padrao: 'false' },
+  { propriedade: 'label', atributo: 'label', tipo: 'string', padrao: "''" },
+  { propriedade: 'accessibleLabel', atributo: 'accessible-label', tipo: 'string', padrao: "''" },
+  { propriedade: 'accessibleDescription', atributo: 'accessible-description', tipo: 'string', padrao: "''" },
+];
+
+test('CT-17.07: o manifesto descreve o tg-button com a classe TgButton', () => {
+  assert.ok(botao, 'tg-button ausente do manifesto');
+  assert.equal(botao.name, 'TgButton');
+  assert.equal(botao.customElement, true);
+});
+
+test('CT-17.07: propriedades e atributos são exatamente os do contrato, com tipo e padrão', () => {
+  const atributos = botao.attributes.map((a) => ({ propriedade: a.fieldName, atributo: a.name, tipo: a.type.text, padrao: a.default }));
+  assert.deepEqual(atributos, CONTRATO);
+  const publicos = botao.members.filter((m) => m.kind === 'field' && m.privacy !== 'private' && m.privacy !== 'protected' && !m.static).map((m) => m.name);
+  assert.deepEqual(publicos, CONTRATO.map((c) => c.propriedade));
+});
+
+test('CT-17.07: slot padrão, parts base e label, sem eventos e sem métodos próprios', () => {
+  assert.deepEqual(botao.slots.map((s) => s.name), ['']);
+  assert.deepEqual(botao.cssParts.map((p) => p.name).sort(), ['base', 'label']);
+  assert.equal(botao.events, undefined, 'não pode haver eventos customizados');
+  assert.deepEqual(botao.members.filter((m) => m.kind === 'method' && m.privacy !== 'private' && m.privacy !== 'protected' && !m.static), []);
+});
+
+test('CT-17.07: nada fora do escopo da E04 (loading, prefix, suffix, href, name, value)', () => {
+  const nomes = JSON.stringify(botao);
+  for (const proibido of ['loading', 'prefix', 'suffix', 'href']) assert.equal(nomes.includes(`"name":"${proibido}"`), false, proibido);
+  assert.equal(botao.attributes.some((a) => ['name', 'value'].includes(a.name)), false);
+});
