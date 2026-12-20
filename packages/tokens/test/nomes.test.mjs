@@ -11,7 +11,12 @@ const PALAVRAS = {
     'surface', 'subtle', 'raised', 'text', 'primary', 'secondary', 'disabled', 'on', 'action', 'brand', 'link', 'focus', 'ring',
     'border', 'field', 'divider', 'feedback', 'success', 'warning', 'error', 'info', 'background', 'hover', 'pressed',
   ],
-  font: ['family', 'text', 'mono', 'weight', 'regular', 'medium', 'semibold', 'bold', 'size', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', '5xl'],
+  space: ['0', '1', '2', '3', '4', '5', '6', '8', '10', '12', '16'],
+  size: ['control', 'sm', 'md', 'lg'],
+  radius: ['none', 'sm', 'md', 'lg', 'full'],
+  border: ['width', 'thin', 'thick'],
+  shadow: ['sm', 'md', 'lg'],
+  font: ['line', 'height', 'body', 'heading', 'control', 'family', 'text', 'mono', 'weight', 'regular', 'medium', 'semibold', 'bold', 'size', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', '5xl'],
 };
 
 /** Devolve o motivo da reprovação de um nome, ou null se estiver conforme. */

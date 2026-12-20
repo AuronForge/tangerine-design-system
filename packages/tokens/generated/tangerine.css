@@ -33,6 +33,33 @@
   --tg-color-feedback-warning: #92600a;
   --tg-color-feedback-error: #c81e1e;
   --tg-color-feedback-info: #1d64d8;
+  --tg-shadow-sm: 0px 1px 2px 0px #12161914;
+  --tg-shadow-md: 0px 4px 12px 0px #1216191f;
+  --tg-shadow-lg: 0px 12px 32px 0px #12161929;
+  --tg-space-0: 0px;
+  --tg-space-1: 4px;
+  --tg-space-2: 8px;
+  --tg-space-3: 12px;
+  --tg-space-4: 16px;
+  --tg-space-5: 20px;
+  --tg-space-6: 24px;
+  --tg-space-8: 32px;
+  --tg-space-10: 40px;
+  --tg-space-12: 48px;
+  --tg-space-16: 64px;
+  --tg-size-control-sm: 32px;
+  --tg-size-control-md: 40px;
+  --tg-size-control-lg: 48px;
+  --tg-radius-none: 0px;
+  --tg-radius-sm: 4px;
+  --tg-radius-md: 8px;
+  --tg-radius-lg: 12px;
+  --tg-radius-full: 9999px;
+  --tg-border-width-thin: 1px;
+  --tg-border-width-thick: 2px;
+  --tg-font-line-height-body: 1.5;
+  --tg-font-line-height-heading: 1.25;
+  --tg-font-line-height-control: 1.25;
   --tg-font-family-text: Geist, system-ui, sans-serif;
   --tg-font-family-mono: "Geist Mono", ui-monospace, monospace;
   --tg-font-weight-regular: 400;
@@ -78,6 +105,9 @@
   --tg-color-feedback-warning: #facc15;
   --tg-color-feedback-error: #f87171;
   --tg-color-feedback-info: #60a5fa;
+  --tg-shadow-sm: 0px 1px 2px 0px #00000066;
+  --tg-shadow-md: 0px 4px 12px 0px #00000080;
+  --tg-shadow-lg: 0px 12px 32px 0px #00000099;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-tg-mode="light"]) {
@@ -109,5 +139,8 @@
     --tg-color-feedback-warning: #facc15;
     --tg-color-feedback-error: #f87171;
     --tg-color-feedback-info: #60a5fa;
+    --tg-shadow-sm: 0px 1px 2px 0px #00000066;
+    --tg-shadow-md: 0px 4px 12px 0px #00000080;
+    --tg-shadow-lg: 0px 12px 32px 0px #00000099;
   }
 }

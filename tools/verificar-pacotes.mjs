@@ -45,6 +45,12 @@ for (const pasta of readdirSync('packages')) {
       if (!arquivos.includes(arquivo)) falha(nome, `exports "${subcaminho}" aponta para ${alvo}, que não está no tarball`);
     }
   }
+  // DA-37: o dist dos componentes não pode importar tangerine-tokens (valores de movimento e z-index entram embutidos no build).
+  if (nome === '@auronforge/tangerine-components') {
+    for (const arquivo of arquivos.filter((f) => /^dist\/.*\.(m?js|d\.ts)$/.test(f))) {
+      if (/tangerine-tokens/.test(readFileSync(join(dir, arquivo), 'utf8'))) falha(nome, `${arquivo} importa tangerine-tokens`);
+    }
+  }
   const indevidos = arquivos.filter((f) => f.startsWith('src/') || f.endsWith('.map') || f.includes('tsbuildinfo'));
   if (indevidos.length) falha(nome, `tarball com arquivos indevidos: ${indevidos.join(', ')}`);
 
