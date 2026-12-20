@@ -6,6 +6,34 @@ import TabelaDeCores from '../../../components/TabelaDeCores.astro';
 
 As cores do Tangerine são variáveis CSS `--tg-color-*`. Use sempre as semânticas (texto, superfície, ação); as primitivas existem só para compor o tema.
 
-Troque o tema da página no seletor do topo para ver a coluna **Amostra** mudar de modo. A tabela é gerada do `tokens.json` do pacote `@auronforge/tangerine-tokens`.
+Cada linha mostra o mesmo token nos dois modos, lado a lado, sobre a superfície do respectivo modo. As amostras são fixas e não mudam com o seletor de tema da página. A razão de contraste é calculada a partir dos valores gerados do `tokens.json`; o texto precisa de pelo menos 4,5:1, e bordas e foco, de 3:1.
 
-<TabelaDeCores />
+## Texto
+
+Cores para textos e rótulos. Use o principal para o conteúdo, o secundário para apoio e o desabilitado só em controles indisponíveis.
+
+<TabelaDeCores grupo="texto" prefixos={['text']} />
+
+## Superfície
+
+Cores de fundo de páginas, cartões e áreas elevadas. Use o padrão como base e as outras para separar áreas. O contraste mostrado é o do texto principal sobre a superfície.
+
+<TabelaDeCores grupo="superficie" prefixos={['surface']} />
+
+## Ação
+
+Cores de botões e links que o usuário aciona. Use a primária para a ação principal e a secundária para alternativas.
+
+<TabelaDeCores grupo="acao" prefixos={['action', 'link']} />
+
+## Borda
+
+Cores de contornos e divisores, como campos e separadores. Não use para texto.
+
+<TabelaDeCores grupo="borda" prefixos={['border']} />
+
+## Foco
+
+Cor do anel que mostra o elemento com foco no teclado. Deve ficar sempre visível; não remova nem reduza o anel.
+
+<TabelaDeCores grupo="foco" prefixos={['focus']} />

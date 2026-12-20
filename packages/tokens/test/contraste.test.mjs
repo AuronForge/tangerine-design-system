@@ -23,9 +23,13 @@ test('CT-09.04: a função de contraste confere valores conhecidos do WCAG', () 
 
 test('CT-09.04: pares do tema padrão cumprem 4,5:1 (texto) e 3:1 (borda e foco), em claro e escuro', async () => {
   const { pares } = JSON.parse(await ler('./pares-de-contraste.json'));
-  const { claro, escuro } = lerBlocosCss(await ler('../generated/tangerine.css'));
+  const { claro, escuro, auto } = lerBlocosCss(await ler('../generated/tangerine.css'));
   const falhas = [];
-  for (const [modo, cores] of [['claro', claro], ['escuro', new Map([...claro, ...escuro])]]) {
+  for (const [modo, cores] of [
+    ['claro', claro],
+    ['escuro', new Map([...claro, ...escuro])],
+    ['escuro automático', new Map([...claro, ...auto])],
+  ]) {
     for (const { frente, fundo, minimo } of pares) {
       const a = cores.get(`--tg-${frente}`);
       const b = cores.get(`--tg-${fundo}`);

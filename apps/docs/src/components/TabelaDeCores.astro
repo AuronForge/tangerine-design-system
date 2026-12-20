@@ -1,35 +1,84 @@
 ---
 // Lê tokens.json do pacote de tokens (leitura direta, sem lista escrita à mão).
+// Mostra, por grupo, duas amostras fixas (claro e escuro) lado a lado, independentes do seletor de tema da página.
 import tokens from '@auronforge/tangerine-tokens/tokens.json';
 
-interface Props { grupo?: string }
-const { grupo } = Astro.props;
+interface Props { grupo: string; prefixos: string[] }
+const { prefixos } = Astro.props;
 
-type Token = { $value: string; $description?: string };
+type Token = { $value: string };
 const ehToken = (no: unknown): no is Token => typeof no === 'object' && no !== null && '$value' in no;
 
-function achatar(no: Record<string, unknown>, caminho: string[] = [], saida: [string, Token][] = []) {
+function achatar(no: Record<string, unknown>, caminho: string[] = [], saida = new Map<string, string>()) {
   for (const [chave, valor] of Object.entries(no)) {
-    if (chave === '$root') continue;
-    if (ehToken(valor)) saida.push([[...caminho, chave].join('-'), valor]);
-    else if (typeof valor === 'object' && valor) achatar(valor as Record<string, unknown>, [...caminho, chave], saida);
+    // `$root` é o próprio token do grupo (ex.: action.primary), não um filho.
+    const novo = chave === '$root' ? caminho : [...caminho, chave];
+    if (ehToken(valor)) saida.set(novo.join('-'), valor.$value.toLowerCase());
+    else if (typeof valor === 'object' && valor) achatar(valor as Record<string, unknown>, novo, saida);
   }
   return saida;
 }
 
-const claras = achatar((tokens.modes.light.color ?? {}) as Record<string, unknown>);
-const escuras = new Map(achatar((tokens.modes.dark.color ?? {}) as Record<string, unknown>));
-const linhas = claras.filter(([nome]) => !grupo || nome.startsWith(grupo));
+const claro = achatar(tokens.modes.light.color as Record<string, unknown>);
+// O escuro redefine só parte dos tokens; o resto vale o valor do claro.
+const escuro = new Map([...claro, ...achatar(tokens.modes.dark.color as Record<string, unknown>)]);
+const modos = [
+  { id: 'light', nome: 'Claro', cores: claro },
+  { id: 'dark', nome: 'Escuro', cores: escuro },
+] as const;
+
+function luminancia(hex: string) {
+  const [r, g, b] = [1, 3, 5]
+    .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+const razao = (a: string, b: string) => {
+  const [alto, baixo] = [luminancia(a), luminancia(b)].sort((x, y) => y - x);
+  return (alto + 0.05) / (baixo + 0.05);
+};
+
+// Com o que cada token forma par para o contraste: [frente, fundo] em função do próprio token.
+function par(nome: string, cores: Map<string, string>): [string, string] | null {
+  const c = (n: string) => cores.get(n)!;
+  if (nome.startsWith('surface')) return [c('text-primary'), c(nome)];
+  if (nome === 'text-on-action') return [c(nome), c('action-primary')];
+  if (nome === 'action-secondary-background-hover') return [c('action-secondary-text'), c(nome)];
+  if (nome === 'action-secondary-background-pressed') return [c('action-secondary-text-pressed'), c(nome)];
+  if (nome === 'action-disabled-background') return [c('action-disabled-text'), c(nome)];
+  if (nome.startsWith('action-primary')) return [c('text-on-action'), c(nome)];
+  return [c(nome), c('surface')];
+}
+
+const nomes = [...claro.keys()].filter((n) => prefixos.some((p) => n === p || n.startsWith(`${p}-`)));
+const linhas = nomes.map((nome) => ({
+  nome,
+  modos: modos.map((m) => {
+    const [frente, fundo] = par(nome, m.cores) ?? [m.cores.get(nome)!, m.cores.get('surface')!];
+    return { ...m, valor: m.cores.get(nome)!, frente, fundo, razao: razao(frente, fundo), superficie: m.cores.get('surface')! };
+  }),
+}));
 ---
 <table>
-  <thead><tr><th>Variável</th><th>Amostra (modo atual)</th><th>Claro</th><th>Escuro</th></tr></thead>
+  <thead>
+    <tr><th>Variável</th><th>Claro</th><th>Escuro</th></tr>
+  </thead>
   <tbody>
-    {linhas.map(([nome, token]) => (
+    {linhas.map((linha) => (
       <tr>
-        <td><code>--tg-color-{nome}</code></td>
-        <td><div class="tg-amostra"><span class="tg-amostra__cor" style={`background: var(--tg-color-${nome})`}></span></div></td>
-        <td><code>{token.$value}</code></td>
-        <td><code>{escuras.get(nome)?.$value ?? token.$value}</code></td>
+        <td><code>--tg-color-{linha.nome}</code></td>
+        {linha.modos.map((m) => (
+          <td>
+            <div class="tg-amostra" data-modo={m.id} style={`background: ${m.superficie}`}>
+              <span class="tg-amostra__cor" style={`background: ${m.valor}`}></span>
+              <span class="tg-amostra__aa" style={`color: ${m.valor}`} aria-hidden="true">Aa</span>
+              <span class="tg-amostra__texto" style={`color: ${m.cores.get('text-primary')}`}>
+                <code style={`color: inherit`}>{m.valor}</code><br />
+                <small>contraste {m.razao.toFixed(2).replace('.', ',')}:1</small>
+              </span>
+            </div>
+          </td>
+        ))}
       </tr>
     ))}
   </tbody>
