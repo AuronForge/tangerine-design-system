@@ -5,7 +5,8 @@ name: Release
 # só na cópia de trabalho, sem commit em branch protegida (X3, opção A). Por isso a tag aponta
 # para um commit cujos manifestos ainda dizem 0.0.0; o que vale é a versão publicada no npm.
 # Gatilhos (HIST-06): push em `release` publica a RC `x.y.z-rc.n` (dist-tag `next`); push em `main`
-# publica `x.y.z` (dist-tag `latest`); o disparo manual continua para ensaio e recuperação.
+# publica `x.y.z` (dist-tag `latest`); o SonarCloud é obrigatório só em `develop` (PRs), e a release
+# não repete o gate; o disparo manual continua para ensaio e recuperação.
 # A versão automática sai de `tools/calcular-versao.mjs` (regra de commits do nx.json + tags Git).
 # Cada publicação passa pela aprovação do ambiente `npm-publish` (Mantenedor). O deploy de
 # `release.<projeto>.pages.dev` e da produção é do workflow deploy-pages (HIST-05).
@@ -35,9 +36,6 @@ permissions:
 concurrency:
   group: release
   cancel-in-progress: false
-
-env:
-  PROJETO_SONAR: AuronForge_tangerine-design-system
 
 jobs:
   versao:
@@ -173,7 +171,6 @@ jobs:
     if: needs.versao.outputs.acao != 'registrar-tag'
     permissions:
       contents: read
-      checks: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -191,36 +188,6 @@ jobs:
         run: |
           npx nx run-many -t build
           npm run verificar:pacotes
-      - name: exigir Quality Gate do SonarCloud no commit publicado (falha fechada)
-        env:
-          GH_TOKEN: ${{ github.token }}
-          SHA: ${{ github.sha }}
-          REPO: ${{ github.repository }}
-          BRANCH: ${{ github.ref_name }}
-        run: |
-          set -euo pipefail
-          # 1) check do SonarCloud exatamente neste commit
-          conclusao=$(gh api "repos/$REPO/commits/$SHA/check-runs?per_page=100" \
-            --jq '[.check_runs[] | select(.name | test("SonarCloud"; "i"))] | map(.conclusion) | if length == 0 then "ausente" elif all(. == "success") then "success" else "falha" end')
-          echo "Check do SonarCloud no commit $SHA: $conclusao"
-          if [ "$conclusao" = "success" ]; then exit 0; fi
-          if [ "$conclusao" = "falha" ]; then
-            echo "::error::O Quality Gate do SonarCloud não passou neste commit."
-            exit 1
-          fi
-          # 2) sem check no commit: aceita o gate da branch só se a última análise for deste mesmo commit
-          revisao=$(curl -fsS "https://sonarcloud.io/api/project_analyses/search?project=$PROJETO_SONAR&branch=$BRANCH&ps=1" | jq -r '.analyses[0].revision // "nenhuma"')
-          echo "Revisão da última análise da branch $BRANCH: $revisao"
-          if [ "$revisao" != "$SHA" ]; then
-            echo "::error::A última análise do SonarCloud não é do commit $SHA. Publicação bloqueada."
-            exit 1
-          fi
-          estado=$(curl -fsS "https://sonarcloud.io/api/qualitygates/project_status?projectKey=$PROJETO_SONAR&branch=$BRANCH" | jq -r '.projectStatus.status')
-          echo "Quality Gate da branch $BRANCH: $estado"
-          if [ "$estado" != "OK" ]; then
-            echo "::error::Quality Gate do SonarCloud sem aprovação. Publicação bloqueada."
-            exit 1
-          fi
 
   publicar:
     name: publicar
