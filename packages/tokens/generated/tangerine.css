@@ -5,6 +5,7 @@
 
 :root,
 [data-tg-mode="light"] {
+  color-scheme: light;
   --tg-color-surface: #ffffff;
   --tg-color-surface-subtle: #f5f6f7;
   --tg-color-surface-raised: #ffffff;
@@ -77,6 +78,7 @@
   --tg-font-size-5xl: 52px;
 }
 [data-tg-mode="dark"] {
+  color-scheme: dark;
   --tg-color-surface: #121619;
   --tg-color-surface-subtle: #181c20;
   --tg-color-surface-raised: #22272c;
@@ -110,7 +112,8 @@
   --tg-shadow-lg: 0px 12px 32px 0px #00000099;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-tg-mode="light"]) {
+  :root:where(:not([data-tg-mode="light"])) {
+    color-scheme: dark;
     --tg-color-surface: #121619;
     --tg-color-surface-subtle: #181c20;
     --tg-color-surface-raised: #22272c;
