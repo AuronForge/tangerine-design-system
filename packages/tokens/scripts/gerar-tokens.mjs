@@ -1,6 +1,6 @@
 // Gera tangerine.css, theme-template.css e tokens.json a partir do DTCG 2025.10 em src/tokens (HIST-07).
 // Uso: node scripts/gerar-tokens.mjs [pasta-de-saida]   (padrão: generated/)
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import StyleDictionary from 'style-dictionary';
@@ -119,7 +119,12 @@ export async function gerarTokens(saida = path.join(raiz, 'generated')) {
     'theme-template.css': modelo,
     'tokens.json': `${JSON.stringify(json, null, 2)}\n`,
   };
-  for (const [nome, conteudo] of Object.entries(arquivos)) await writeFile(path.join(saida, nome), conteudo);
+  // Escrita atômica (arquivo temporário e rename), para um teste que leia generated/ nunca ver um arquivo pela metade.
+  for (const [nome, conteudo] of Object.entries(arquivos)) {
+    const destino = path.join(saida, nome);
+    await writeFile(`${destino}.tmp`, conteudo);
+    await rename(`${destino}.tmp`, destino);
+  }
   return arquivos;
 }
 

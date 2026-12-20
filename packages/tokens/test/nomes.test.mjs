@@ -5,35 +5,46 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { raiz } from './auxiliar.mjs';
 
-const CATEGORIAS = ['color', 'font'];
-const ESTADOS = ['hover', 'pressed', 'disabled', 'focus'];
+// Vocabulário fechado (contrato do Arquiteto, 12/12). Uma palavra fora dele reprova o nome.
+const PALAVRAS = {
+  color: [
+    'surface', 'subtle', 'raised', 'text', 'primary', 'secondary', 'disabled', 'on', 'action', 'brand', 'link', 'focus', 'ring',
+    'border', 'field', 'divider', 'feedback', 'success', 'warning', 'error', 'info', 'background', 'hover', 'pressed',
+  ],
+  font: ['family', 'text', 'mono', 'weight', 'regular', 'medium', 'semibold', 'bold', 'size', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', '5xl'],
+};
 
 /** Devolve o motivo da reprovação de um nome, ou null se estiver conforme. */
 export function problemaNoNome(nome) {
   if (!/^--tg-[a-z0-9]+(-[a-z0-9]+)+$/.test(nome)) return 'fora do kebab-case --tg-...';
-  const partes = nome.slice('--tg-'.length).split('-');
-  if (!CATEGORIAS.includes(partes[0])) return `categoria desconhecida: ${partes[0]}`;
-  if (partes.includes('default')) return 'o estado default é omitido do nome';
-  if (/(portugu|padrao|primaria|secundaria|pressionado|desabilitad)/.test(nome)) return 'nome em português';
+  const [categoria, ...resto] = nome.slice('--tg-'.length).split('-');
+  if (!(categoria in PALAVRAS)) return `categoria desconhecida: ${categoria}`;
+  if (resto.includes('default')) return 'o estado default é omitido do nome';
+  const fora = resto.filter((palavra) => !PALAVRAS[categoria].includes(palavra));
+  if (fora.length) return `palavra fora do vocabulário: ${fora.join(', ')}`;
   return null;
 }
 
-test('CT-07.02: os nomes gerados seguem o padrão e estão em inglês', async () => {
+async function nomesGerados() {
   const css = await readFile(path.join(raiz, 'generated', 'tangerine.css'), 'utf8');
-  const nomes = [...new Set([...css.matchAll(/^\s*(--[a-z0-9-]+):/gm)].map((m) => m[1]))];
+  return [...new Set([...css.matchAll(/^\s*(--[a-z0-9-]+):/gm)].map((m) => m[1]))];
+}
+
+test('CT-07.02: os nomes gerados seguem o padrão, em inglês e dentro do vocabulário', async () => {
+  const nomes = await nomesGerados();
   assert.ok(nomes.length > 40, 'poucos tokens gerados');
   for (const nome of nomes) assert.equal(problemaNoNome(nome), null, `${nome}: ${problemaNoNome(nome)}`);
 });
 
-test('CT-07.02: um estado só aparece no nome se for um estado válido', async () => {
-  const css = await readFile(path.join(raiz, 'generated', 'tangerine.css'), 'utf8');
-  const comEstado = [...css.matchAll(/^\s*(--tg-color-[a-z0-9-]+):/gm)].map((m) => m[1]).filter((n) => /-(hover|pressed|disabled|focus)(-|$)/.test(n));
-  assert.ok(comEstado.length > 0);
-  for (const nome of comEstado) assert.ok(ESTADOS.some((e) => nome.includes(`-${e}`)), nome);
-});
-
-test('CT-07.02 (negativo): o validador recusa nome fora do padrão', () => {
-  for (const ruim of ['--tg-color-action-primary-default', '--tgColorSurface', '--tg-color-acao-primaria', '--color-surface', '--tg-cor-fundo']) {
-    assert.notEqual(problemaNoNome(ruim), null, `${ruim} deveria ser recusado`);
-  }
+test('CT-07.02 (negativo): o validador recusa nome fora do padrão ou do vocabulário', () => {
+  const ruins = [
+    '--tg-color-action-primary-default',
+    '--tgColorSurface',
+    '--tg-color-acao-primaria',
+    '--color-surface',
+    '--tg-cor-fundo',
+    '--tg-color-acao-sucesso',
+    '--tg-color-action-primary-bogus',
+  ];
+  for (const ruim of ruins) assert.notEqual(problemaNoNome(ruim), null, `${ruim} deveria ser recusado`);
 });
