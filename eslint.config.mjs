@@ -41,7 +41,7 @@ export default [
   {
     files: ['**/package.json'],
     rules: {
-      '@nx/dependency-checks': ['error', { ignoredFiles: ['{projectRoot}/eslint.config.{js,cjs,mjs,ts}', '{projectRoot}/scripts/**', '{projectRoot}/test/**'], checkObsoleteDependencies: false }],
+      '@nx/dependency-checks': ['error', { ignoredFiles: ['{projectRoot}/eslint.config.{js,cjs,mjs,ts}', '{projectRoot}/scripts/**', '{projectRoot}/test/**', '{projectRoot}/test-browser/**', '{projectRoot}/vitest.config.mjs'], checkObsoleteDependencies: false }],
     },
     languageOptions: { parser: await import('jsonc-eslint-parser') },
   },

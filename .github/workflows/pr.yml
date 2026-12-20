@@ -43,6 +43,13 @@ jobs:
         run: npx nx affected -t lint
       - name: tipos
         run: npx nx affected -t typecheck
+      - name: navegador para os testes (Chromium)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - name: instalar Chromium do Playwright
+        run: npx playwright install --with-deps chromium
       - name: testes
         run: npx nx affected -t test
       - name: build

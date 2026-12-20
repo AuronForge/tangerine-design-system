@@ -1,0 +1,29 @@
+{
+  "$description": "Pares de texto/fundo e borda/foco do tema padrão (WCAG 2.2 AA). Cada par vale para os dois modos. Texto: 4.5:1; borda, foco e componente de interface: 3:1. Acrescente aqui todo par novo de tokens.",
+  "pares": [
+    { "frente": "color-text-primary", "fundo": "color-surface", "minimo": 4.5 },
+    { "frente": "color-text-primary", "fundo": "color-surface-subtle", "minimo": 4.5 },
+    { "frente": "color-text-primary", "fundo": "color-surface-raised", "minimo": 4.5 },
+    { "frente": "color-text-secondary", "fundo": "color-surface", "minimo": 4.5 },
+    { "frente": "color-text-secondary", "fundo": "color-surface-subtle", "minimo": 4.5 },
+    { "frente": "color-text-secondary", "fundo": "color-surface-raised", "minimo": 4.5 },
+    { "frente": "color-text-disabled", "fundo": "color-surface", "minimo": 4.5 },
+    { "frente": "color-text-on-action", "fundo": "color-action-primary", "minimo": 4.5 },
+    { "frente": "color-text-on-action", "fundo": "color-action-primary-hover", "minimo": 4.5 },
+    { "frente": "color-text-on-action", "fundo": "color-action-primary-pressed", "minimo": 4.5 },
+    { "frente": "color-action-secondary-text", "fundo": "color-surface", "minimo": 4.5 },
+    { "frente": "color-action-secondary-text", "fundo": "color-action-secondary-background-hover", "minimo": 4.5 },
+    { "frente": "color-action-secondary-text-pressed", "fundo": "color-action-secondary-background-pressed", "minimo": 4.5 },
+    { "frente": "color-action-disabled-text", "fundo": "color-action-disabled-background", "minimo": 4.5 },
+    { "frente": "color-link", "fundo": "color-surface", "minimo": 4.5 },
+    { "frente": "color-link-hover", "fundo": "color-surface", "minimo": 4.5 },
+    { "frente": "color-feedback-success", "fundo": "color-surface", "minimo": 4.5 },
+    { "frente": "color-feedback-warning", "fundo": "color-surface", "minimo": 4.5 },
+    { "frente": "color-feedback-error", "fundo": "color-surface", "minimo": 4.5 },
+    { "frente": "color-feedback-info", "fundo": "color-surface", "minimo": 4.5 },
+    { "frente": "color-focus-ring", "fundo": "color-surface", "minimo": 3 },
+    { "frente": "color-focus-ring", "fundo": "color-surface-raised", "minimo": 3 },
+    { "frente": "color-border-field", "fundo": "color-surface", "minimo": 3 },
+    { "frente": "color-action-secondary-border", "fundo": "color-surface", "minimo": 3 }
+  ]
+}
