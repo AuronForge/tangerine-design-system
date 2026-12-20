@@ -5,3 +5,4 @@ dist/
 graph.json
 .DS_Store
 .astro/
+.vitest/
