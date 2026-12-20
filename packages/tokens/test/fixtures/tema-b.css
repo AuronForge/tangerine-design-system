@@ -1,0 +1,54 @@
+/**
+ * Tema B: folha de exemplo de produto, só para provar a sobrescrita (HIST-10).
+ * Não faz parte dos `exports` do pacote: seria API. Material de teste e de playground.
+ * Primária #315E48 no claro e #5FA27F no escuro; raio e tipografia distintos do padrão.
+ */
+
+:root,
+[data-tg-mode="light"] {
+  --tg-color-action-primary: #315e48;
+  --tg-color-action-primary-hover: #254838;
+  --tg-color-action-primary-pressed: #1a3427;
+  --tg-color-action-secondary-text: #315e48;
+  --tg-color-action-secondary-border: #315e48;
+  --tg-color-action-secondary-background-hover: #eef5f1;
+  --tg-color-action-secondary-background-pressed: #dcebe3;
+  --tg-color-action-secondary-text-pressed: #254838;
+  --tg-color-link: #315e48;
+  --tg-color-link-hover: #254838;
+  --tg-color-focus-ring: #315e48;
+  --tg-radius-sm: 2px;
+  --tg-radius-md: 4px;
+  --tg-radius-lg: 6px;
+  --tg-font-family-text: Georgia, "Times New Roman", serif;
+}
+
+[data-tg-mode="dark"] {
+  --tg-color-action-primary: #5fa27f;
+  --tg-color-action-primary-hover: #6fb08e;
+  --tg-color-action-primary-pressed: #8ec7a9;
+  --tg-color-action-secondary-text: #8ec7a9;
+  --tg-color-action-secondary-border: #8ec7a9;
+  --tg-color-action-secondary-background-hover: #14221b;
+  --tg-color-action-secondary-background-pressed: #1b2f24;
+  --tg-color-action-secondary-text-pressed: #8ec7a9;
+  --tg-color-link: #8ec7a9;
+  --tg-color-link-hover: #b3dcc6;
+  --tg-color-focus-ring: #6fb08e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-tg-mode="light"])) {
+    --tg-color-action-primary: #5fa27f;
+    --tg-color-action-primary-hover: #6fb08e;
+    --tg-color-action-primary-pressed: #8ec7a9;
+    --tg-color-action-secondary-text: #8ec7a9;
+    --tg-color-action-secondary-border: #8ec7a9;
+    --tg-color-action-secondary-background-hover: #14221b;
+    --tg-color-action-secondary-background-pressed: #1b2f24;
+    --tg-color-action-secondary-text-pressed: #8ec7a9;
+    --tg-color-link: #8ec7a9;
+    --tg-color-link-hover: #b3dcc6;
+    --tg-color-focus-ring: #6fb08e;
+  }
+}

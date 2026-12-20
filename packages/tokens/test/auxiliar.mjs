@@ -51,3 +51,41 @@ export function lerBlocosCss(css) {
     auto: variaveis(auto?.[1] ?? ''),
   };
 }
+
+/** Luminância relativa WCAG 2.x de uma cor #rrggbb. Lança erro com outro formato, para o teste não passar em silêncio. */
+export function luminancia(hex) {
+  if (!/^#[0-9a-f]{6}$/i.test(hex)) throw new Error(`Cor fora do formato #rrggbb: ${hex}`);
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+export function razao(a, b) {
+  const [claro, escuro] = [luminancia(a), luminancia(b)].sort((x, y) => y - x);
+  return (claro + 0.05) / (escuro + 0.05);
+}
+
+/** Confere os pares contra um mapa de variáveis; devolve a lista de falhas (vazia se todos passam). */
+export function validarPares(pares, cores, modo) {
+  const falhas = [];
+  for (const { frente, fundo, minimo } of pares) {
+    const a = cores.get(`--tg-${frente}`);
+    const b = cores.get(`--tg-${fundo}`);
+    if (!a || !b) {
+      falhas.push(`${modo}: par com token inexistente: ${frente} / ${fundo}`);
+      continue;
+    }
+    const valor = razao(a, b);
+    if (!(valor >= minimo)) falhas.push(`${modo}: ${frente} (${a}) sobre ${fundo} (${b}) = ${valor.toFixed(2)}:1, mínimo ${minimo}:1`);
+  }
+  return falhas;
+}
+
+/** Modos efetivos de um produto: tema padrão e, depois, a folha do produto (a ordem de carga decide, doc 07). */
+export function modosEfetivos(padrao, produto = { claro: new Map(), escuro: new Map(), auto: new Map() }) {
+  const claro = new Map([...padrao.claro, ...produto.claro]);
+  return {
+    claro,
+    escuro: new Map([...padrao.claro, ...padrao.escuro, ...produto.claro, ...produto.escuro]),
+    auto: new Map([...padrao.claro, ...padrao.auto, ...produto.claro, ...produto.auto]),
+  };
+}
