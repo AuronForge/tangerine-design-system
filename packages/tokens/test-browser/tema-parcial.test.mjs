@@ -17,7 +17,14 @@ afterEach(() => raiz.removeAttribute('data-tg-mode'));
 
 describe('CT-10.01: tema parcial', () => {
   it('uma folha com uma variável muda só ela; o restante do padrão permanece', () => {
+    // O padrão precisa estar de fato carregado: valores conhecidos, não só o que a própria folha devolve.
+    expect(VARIAVEIS.length).toBeGreaterThan(50);
+    expect(variavel('--tg-color-surface')).toBe('#ffffff');
+    expect(variavel('--tg-color-action-primary')).toBe('#b3560a');
+    expect(variavel('--tg-radius-md')).toBe('8px');
+    expect(variavel('--tg-space-4')).toBe('16px');
     const padrao = Object.fromEntries(VARIAVEIS.map((v) => [v, variavel(v)]));
+    for (const v of VARIAVEIS) expect(padrao[v], v).not.toBe('');
     const produto = injetar(':root { --tg-color-action-primary: #123456; }');
     try {
       expect(variavel('--tg-color-action-primary')).toBe('#123456');
@@ -30,17 +37,21 @@ describe('CT-10.01: tema parcial', () => {
 
 describe('CT-10.03: tema B', () => {
   it('troca a primária, o raio e a tipografia, nos dois modos', () => {
-    const padrao = {
-      claro: [variavel('--tg-color-action-primary'), variavel('--tg-radius-md'), variavel('--tg-font-family-text')],
-    };
+    const padrao = { raio: variavel('--tg-radius-md'), fonte: variavel('--tg-font-family-text') };
+    const RAIO_B = '4px';
+    const FONTE_B = 'Georgia, "Times New Roman", serif';
     const produto = injetar(temaB);
     try {
       raiz.setAttribute('data-tg-mode', 'light');
       expect(variavel('--tg-color-action-primary')).toBe('#315e48');
-      expect(variavel('--tg-radius-md')).not.toBe(padrao.claro[1]);
-      expect(variavel('--tg-font-family-text')).not.toBe(padrao.claro[2]);
+      expect(variavel('--tg-radius-md')).toBe(RAIO_B);
+      expect(variavel('--tg-font-family-text')).toBe(FONTE_B);
+      expect([RAIO_B, FONTE_B]).not.toEqual([padrao.raio, padrao.fonte]);
       raiz.setAttribute('data-tg-mode', 'dark');
       expect(variavel('--tg-color-action-primary')).toBe('#5fa27f');
+      // Raio e tipografia valem nos dois modos (declarados só no bloco claro, que não depende do modo).
+      expect(variavel('--tg-radius-md')).toBe(RAIO_B);
+      expect(variavel('--tg-font-family-text')).toBe(FONTE_B);
       // O que o tema B não declara continua do padrão.
       expect(variavel('--tg-color-surface')).toBe('#121619');
     } finally {
