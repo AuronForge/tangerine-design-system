@@ -1,6 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import '../src/button.js';
 import { TgButton } from '../src/button.js';
+import type { TgButtonSize, TgButtonType, TgButtonVariant } from '../src/button.js';
+import { TgButton as TgButtonDoAgregado } from '../src/index.js';
+import type { TgButtonSize as SizeDoAgregado, TgButtonType as TypeDoAgregado, TgButtonVariant as VariantDoAgregado } from '../src/index.js';
 
 const criados: HTMLElement[] = [];
 function criar(html: string): TgButton {
@@ -146,7 +149,7 @@ describe('CT-17.16 nome e descrição acessíveis no botão interno', () => {
     expect(interno().hasAttribute('aria-label')).toBe(false);
   });
 
-  it('accessibleDescription cria um elemento escondido (não display:none) ligado por aria-describedby, só enquanto preenchido', async () => {
+  it('accessibleDescription cria um elemento hidden ligado por aria-describedby (a descrição continua calculada), só enquanto preenchido', async () => {
     const botao = criar('<tg-button accessible-description="Grava as alterações">Salvar</tg-button>');
     await botao.updateComplete;
     const raiz = botao.shadowRoot!;
@@ -155,11 +158,40 @@ describe('CT-17.16 nome e descrição acessíveis no botão interno', () => {
     expect(id).toBeTruthy();
     const descricao = raiz.getElementById(id!)!;
     expect(descricao.textContent).toBe('Grava as alterações');
-    expect(getComputedStyle(descricao).display).not.toBe('none');
-    expect(getComputedStyle(descricao).position).toBe('absolute');
+    // `hidden` tira o texto da árvore de leitura; o aria-describedby ainda o usa para calcular a descrição.
+    expect(descricao.hasAttribute('hidden')).toBe(true);
+    expect(descricao.className).toBe('');
     botao.accessibleDescription = '';
     await botao.updateComplete;
     expect(raiz.querySelector('button')!.hasAttribute('aria-describedby')).toBe(false);
     expect(raiz.getElementById(id!)).toBeNull();
+  });
+});
+
+describe('CT-17.16 ícone no slot com accessibleLabel', () => {
+  it('o botão interno leva o nome "Fechar" e não há aviso de nome vazio', async () => {
+    const aviso = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const botao = criar(
+      '<tg-button accessible-label="Fechar"><svg viewBox="0 0 8 8" width="8" height="8" aria-hidden="true"><path d="M0 0L8 8"/></svg></tg-button>',
+    );
+    await botao.updateComplete;
+    await new Promise((resolver) => requestAnimationFrame(() => resolver(undefined)));
+    expect(botao.shadowRoot!.querySelector('button')!.getAttribute('aria-label')).toBe('Fechar');
+    expect(botao.querySelector('svg')).not.toBeNull();
+    expect(aviso).not.toHaveBeenCalled();
+  });
+});
+
+describe('CT-17.13 exportações', () => {
+  it('TgButton sai de button.js e do agregado (a mesma classe)', () => {
+    expect(TgButton).toBe(TgButtonDoAgregado);
+  });
+
+  it('os tipos TgButtonVariant, TgButtonSize e TgButtonType existem nos dois caminhos', () => {
+    // Conferido na compilação (nx typecheck): um valor fora da união não compila.
+    const variante: TgButtonVariant & VariantDoAgregado = 'tertiary';
+    const tamanho: TgButtonSize & SizeDoAgregado = 'lg';
+    const tipo: TgButtonType & TypeDoAgregado = 'reset';
+    expect([variante, tamanho, tipo]).toEqual(['tertiary', 'lg', 'reset']);
   });
 });

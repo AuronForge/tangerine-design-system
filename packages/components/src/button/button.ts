@@ -99,7 +99,7 @@ export class TgButton extends LitElement {
       >
         <span part="label"><slot>${this.label}</slot></span>
       </button>
-      ${descricao ? html`<span id="descricao" class="sr-only">${descricao}</span>` : nothing}`;
+      ${descricao ? html`<span id="descricao" hidden>${descricao}</span>` : nothing}`;
   }
 }
 
