@@ -1,4 +1,5 @@
-import { LitElement, html } from 'lit';
+import { LitElement, html, nothing } from 'lit';
+import { ifDefined } from 'lit/directives/if-defined.js';
 import { avisar, registrar } from '../registro.js';
 import { estilos } from './button.styles.js';
 
@@ -88,9 +89,17 @@ export class TgButton extends LitElement {
   }
 
   override render() {
-    return html`<button part="base" type=${this.type} ?disabled=${this.disabled}>
-      <span part="label"><slot>${this.label}</slot></span>
-    </button>`;
+    const descricao = this.accessibleDescription;
+    return html`<button
+        part="base"
+        type=${this.type}
+        ?disabled=${this.disabled}
+        aria-label=${ifDefined(this.accessibleLabel || undefined)}
+        aria-describedby=${ifDefined(descricao ? 'descricao' : undefined)}
+      >
+        <span part="label"><slot>${this.label}</slot></span>
+      </button>
+      ${descricao ? html`<span id="descricao" class="sr-only">${descricao}</span>` : nothing}`;
   }
 }
 

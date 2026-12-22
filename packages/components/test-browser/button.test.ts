@@ -131,3 +131,35 @@ describe('CT-17.09 sem métodos próprios', () => {
     expect(proprios).toEqual([]);
   });
 });
+
+describe('CT-17.16 nome e descrição acessíveis no botão interno', () => {
+  it('accessibleLabel vira aria-label do button interno; vazio não coloca atributo', async () => {
+    const botao = criar('<tg-button>Salvar</tg-button>');
+    await botao.updateComplete;
+    const interno = () => botao.shadowRoot!.querySelector('button')!;
+    expect(interno().hasAttribute('aria-label')).toBe(false);
+    botao.accessibleLabel = 'Salvar cadastro';
+    await botao.updateComplete;
+    expect(interno().getAttribute('aria-label')).toBe('Salvar cadastro');
+    botao.accessibleLabel = '';
+    await botao.updateComplete;
+    expect(interno().hasAttribute('aria-label')).toBe(false);
+  });
+
+  it('accessibleDescription cria um elemento escondido (não display:none) ligado por aria-describedby, só enquanto preenchido', async () => {
+    const botao = criar('<tg-button accessible-description="Grava as alterações">Salvar</tg-button>');
+    await botao.updateComplete;
+    const raiz = botao.shadowRoot!;
+    const interno = raiz.querySelector('button')!;
+    const id = interno.getAttribute('aria-describedby');
+    expect(id).toBeTruthy();
+    const descricao = raiz.getElementById(id!)!;
+    expect(descricao.textContent).toBe('Grava as alterações');
+    expect(getComputedStyle(descricao).display).not.toBe('none');
+    expect(getComputedStyle(descricao).position).toBe('absolute');
+    botao.accessibleDescription = '';
+    await botao.updateComplete;
+    expect(raiz.querySelector('button')!.hasAttribute('aria-describedby')).toBe(false);
+    expect(raiz.getElementById(id!)).toBeNull();
+  });
+});

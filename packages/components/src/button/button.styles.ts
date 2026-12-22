@@ -37,6 +37,18 @@ export const estilos = css`
     line-height: var(--tg-font-line-height-control, 1.25);
     cursor: pointer;
   }
+  /* Escondido só visualmente: continua na árvore de acessibilidade (display:none tiraria a descrição). */
+  .sr-only {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
   button:disabled {
     cursor: not-allowed;
   }
