@@ -16,6 +16,8 @@ export function avisar(mensagem: string): void {
 
 /** Registra a tag. Se já existir, avisa e não redefine nada (DA-22). */
 export function registrar(tag: string, classe: CustomElementConstructor): void {
+  // Sem DOM (servidor ou teste de importação): importar o pacote não pode quebrar.
+  if (typeof customElements === 'undefined') return;
   if (customElements.get(tag)) {
     console.warn(`[tangerine] <${tag}> já está registrado; o registro repetido foi ignorado.`);
     return;

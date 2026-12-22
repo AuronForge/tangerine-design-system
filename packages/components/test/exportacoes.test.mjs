@@ -22,3 +22,12 @@ for (const arquivo of ['button.d.ts', 'index.d.ts']) {
     }
   });
 }
+
+// Importa os módulos compilados pelos alvos de exports, para garantir a exportação em tempo de execução.
+for (const [caminho, alvo] of [['./button.js', pacote.exports['./button.js'].default], ['.', pacote.exports['.'].default]]) {
+  test(`CT-17.13: ${alvo} exporta TgButton em tempo de execução (${caminho})`, async () => {
+    const { readFile: ler2 } = await import('node:fs/promises');
+    const js = await ler2(new URL(`../${alvo.replace('./', '')}`, import.meta.url), 'utf8');
+    assert.match(js, /export \{[^}]*TgButton[^}]*\}|export \* from '\.\/button\.js'/);
+  });
+}

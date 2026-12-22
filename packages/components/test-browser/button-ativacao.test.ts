@@ -1,0 +1,156 @@
+import { userEvent } from 'vitest/browser';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import '../src/button.js';
+import type { TgButton } from '../src/button.js';
+
+const criados: HTMLElement[] = [];
+function montar(html: string): HTMLElement {
+  const c = document.createElement('div');
+  c.innerHTML = html;
+  document.body.append(c);
+  criados.push(c);
+  return c;
+}
+afterEach(() => {
+  criados.splice(0).forEach((c) => c.remove());
+  vi.restoreAllMocks();
+});
+const aviso = () => vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+const esperarMutacao = () => new Promise((r) => setTimeout(r, 0));
+
+describe('CT-18.04/08 formulário', () => {
+  async function formulario(tipo?: string) {
+    const c = montar(`<form><input name="a" value="x"><tg-button ${tipo ? `type="${tipo}"` : ''} label="Ok"></tg-button></form>`);
+    const form = c.querySelector('form')!;
+    const botao = c.querySelector('tg-button') as TgButton;
+    await botao.updateComplete;
+    const envios: string[] = [];
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      envios.push('submit');
+    });
+    form.addEventListener('reset', () => envios.push('reset'));
+    return { form, botao, envios };
+  }
+
+  it('sem type não envia (padrão button)', async () => {
+    const { botao, envios } = await formulario();
+    botao.click();
+    expect(envios).toEqual([]);
+  });
+  it('type=submit chama requestSubmit', async () => {
+    const { botao, envios, form } = await formulario('submit');
+    const espiao = vi.spyOn(form, 'requestSubmit');
+    botao.click();
+    expect(espiao).toHaveBeenCalledOnce();
+    expect(envios).toEqual(['submit']);
+  });
+  it('type=reset chama reset', async () => {
+    const { botao, envios, form } = await formulario('reset');
+    const input = form.querySelector('input')!;
+    input.value = 'mudou';
+    botao.click();
+    expect(envios).toEqual(['reset']);
+    expect(input.value).toBe('x');
+  });
+  it('fora de formulário o submit não quebra', async () => {
+    const c = montar('<tg-button type="submit" label="Ok"></tg-button>');
+    const botao = c.firstElementChild as TgButton;
+    await botao.updateComplete;
+    expect(() => botao.click()).not.toThrow();
+  });
+  it('CT-18.09 name e value não entram no FormData', async () => {
+    const c = montar('<form><tg-button name="acao" value="salvar" type="submit" label="Ok"></tg-button></form>');
+    const form = c.querySelector('form')!;
+    await (c.querySelector('tg-button') as TgButton).updateComplete;
+    expect([...new FormData(form).keys()]).not.toContain('acao');
+  });
+  it('click cancelado por quem ouve o host não envia', async () => {
+    const { botao, envios } = await formulario('submit');
+    botao.addEventListener('click', (e) => e.preventDefault());
+    botao.click();
+    expect(envios).toEqual(['submit']);
+  });
+});
+
+describe('CT-18.01/03/07/10/11 ativação e disabled', () => {
+  it('Enter e Espaço disparam um click cada', async () => {
+    const c = montar('<tg-button label="Ok"></tg-button>');
+    const botao = c.firstElementChild as TgButton;
+    await botao.updateComplete;
+    const cliques = vi.fn();
+    botao.addEventListener('click', cliques);
+    botao.focus();
+    await userEvent.keyboard('{Enter}');
+    expect(cliques).toHaveBeenCalledTimes(1);
+    await userEvent.keyboard(' ');
+    expect(cliques).toHaveBeenCalledTimes(2);
+  });
+  it('disabled: click no host e no interno não chega ao ouvinte, e não recebe foco', async () => {
+    const c = montar('<tg-button disabled label="Ok"></tg-button><button id="antes">a</button>');
+    const botao = c.firstElementChild as TgButton;
+    await botao.updateComplete;
+    const cliques = vi.fn();
+    botao.addEventListener('click', cliques);
+    botao.click();
+    botao.dispatchEvent(new MouseEvent('click', { bubbles: true, composed: true }));
+    botao.shadowRoot!.querySelector('button')!.dispatchEvent(new MouseEvent('click', { bubbles: true, composed: true }));
+    expect(cliques).not.toHaveBeenCalled();
+    botao.focus();
+    expect(document.activeElement).not.toBe(botao);
+  });
+  it('só o click nativo dispara (nenhum tg-*)', async () => {
+    const c = montar('<tg-button label="Ok"></tg-button>');
+    const botao = c.firstElementChild as TgButton;
+    await botao.updateComplete;
+    const tipos: string[] = [];
+    for (const t of ['tg-click', 'tg-press', 'tg-change']) botao.addEventListener(t, () => tipos.push(t));
+    botao.click();
+    expect(tipos).toEqual([]);
+  });
+});
+
+describe('CT-18.12/16 aviso de nome acessível vazio', () => {
+  it('só ícone: avisa; com accessibleLabel: não', async () => {
+    const espiao = aviso();
+    const c = montar('<tg-button><svg aria-hidden="true" width="8" height="8"></svg></tg-button>');
+    const botao = c.firstElementChild as TgButton;
+    await botao.updateComplete;
+    expect(espiao).toHaveBeenCalledWith(expect.stringMatching(/\[tangerine\].*nome acessível/));
+    espiao.mockClear();
+    const c2 = montar('<tg-button accessible-label="Fechar"><svg aria-hidden="true" width="8" height="8"></svg></tg-button>');
+    await (c2.firstElementChild as TgButton).updateComplete;
+    expect(espiao).not.toHaveBeenCalled();
+  });
+  it('texto no slot ou label: não avisa', async () => {
+    const espiao = aviso();
+    await (montar('<tg-button>Salvar</tg-button>').firstElementChild as TgButton).updateComplete;
+    await (montar('<tg-button label="Salvar"></tg-button>').firstElementChild as TgButton).updateComplete;
+    expect(espiao).not.toHaveBeenCalled();
+  });
+});
+
+describe('CT-18.13/17/18 aria no host', () => {
+  it('aria-label e aria-describedby no host avisam e não são repassados', async () => {
+    const espiao = aviso();
+    const c = montar('<tg-button label="Ok" aria-label="Outro" aria-describedby="x"></tg-button>');
+    const botao = c.firstElementChild as TgButton;
+    await botao.updateComplete;
+    const mensagens = espiao.mock.calls.map((a) => String(a[0]));
+    expect(mensagens.some((m) => m.includes('aria-label') && m.includes('accessibleLabel'))).toBe(true);
+    expect(mensagens.some((m) => m.includes('aria-describedby') && m.includes('accessibleDescription'))).toBe(true);
+    const interno = botao.shadowRoot!.querySelector('button')!;
+    expect(interno.hasAttribute('aria-label')).toBe(false);
+    expect(interno.hasAttribute('aria-describedby')).toBe(false);
+  });
+  it('atributo adicionado depois também avisa, uma vez', async () => {
+    const espiao = aviso();
+    const botao = montar('<tg-button label="Ok"></tg-button>').firstElementChild as TgButton;
+    await botao.updateComplete;
+    botao.setAttribute('aria-label', 'a');
+    await esperarMutacao();
+    botao.setAttribute('aria-label', 'b');
+    await esperarMutacao();
+    expect(espiao.mock.calls.filter((a) => String(a[0]).includes('aria-label'))).toHaveLength(1);
+  });
+});

@@ -1,6 +1,6 @@
 import { LitElement, html, nothing } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { avisar, registrar } from '../registro.js';
+import { avisar, emDesenvolvimento, registrar } from '../registro.js';
 import { estilos } from './button.styles.js';
 
 export type TgButtonVariant = 'primary' | 'secondary' | 'tertiary';
@@ -35,6 +35,8 @@ export class TgButton extends LitElement {
   /** @internal */
   static override shadowRootOptions: ShadowRootInit = { ...LitElement.shadowRootOptions, mode: 'open', delegatesFocus: true };
   static override styles = estilos;
+  /** Participa do formulário só para chegar ao `<form>` dono (`ElementInternals.form`); não envia `name`/`value`. */
+  static formAssociated = true;
 
   static override properties = {
     variant: { reflect: true, converter: converter('variant', VARIANTES, 'primary') },
@@ -61,8 +63,30 @@ export class TgButton extends LitElement {
   /** Descrição acessível do botão interno. */
   declare accessibleDescription: string;
 
+  readonly #internals: ElementInternals = this.attachInternals();
+  #observador?: MutationObserver;
+  #avisouNomeVazio = false;
+  readonly #avisouAria = new Set<string>();
+
   constructor() {
     super();
+    // B7: com `disabled`, o clique não chega a quem ouve no host, mesmo fora do `<button>` interno.
+    this.addEventListener(
+      'click',
+      (evento) => {
+        if (this.disabled) {
+          evento.stopImmediatePropagation();
+          evento.preventDefault();
+        }
+      },
+      true,
+    );
+    // B6: o `<button>` do shadow não tem formulário dono; o host faz o submit/reset (só se ninguém cancelou o click).
+    this.addEventListener('click', (evento) => {
+      if (this.disabled || evento.defaultPrevented) return;
+      if (this.type === 'submit') this.#internals.form?.requestSubmit();
+      else if (this.type === 'reset') this.#internals.form?.reset();
+    });
     this.variant = 'primary';
     this.size = 'md';
     this.type = 'button';
@@ -88,6 +112,53 @@ export class TgButton extends LitElement {
     }
   }
 
+  override connectedCallback(): void {
+    super.connectedCallback();
+    if (!emDesenvolvimento) return;
+    this.#avisarAriaNoHost();
+    this.#observador ??= new MutationObserver(() => this.#avisarAriaNoHost());
+    this.#observador.observe(this, { attributes: true, attributeFilter: ['aria-label', 'aria-describedby'] });
+  }
+
+  override disconnectedCallback(): void {
+    super.disconnectedCallback();
+    this.#observador?.disconnect();
+  }
+
+  /** B8b: `aria-label` e `aria-describedby` no host não são repassados; avisa uma vez por atributo. */
+  #avisarAriaNoHost(): void {
+    const alvo: Record<string, string> = { 'aria-label': 'accessibleLabel', 'aria-describedby': 'accessibleDescription' };
+    for (const [atributo, propriedade] of Object.entries(alvo)) {
+      if (!this.hasAttribute(atributo) || this.#avisouAria.has(atributo)) continue;
+      this.#avisouAria.add(atributo);
+      avisar(`<tg-button> ${atributo} no host não é repassado ao botão interno. Use ${propriedade} (atributo ${propriedade === 'accessibleLabel' ? 'accessible-label' : 'accessible-description'}).`);
+    }
+  }
+
+  override updated(): void {
+    this.#verificarNome();
+  }
+
+  /** B8c: avisa (só em desenvolvimento) quando o nome acessível calculado está vazio. */
+  #verificarNome = (): void => {
+    if (!emDesenvolvimento) return;
+    const slot = this.shadowRoot?.querySelector('slot');
+    const nos = slot?.assignedNodes({ flatten: true }) ?? [];
+    const comNome = (no: Node): boolean => {
+      if (no.nodeType === Node.TEXT_NODE) return (no.textContent ?? '').trim() !== '';
+      if (!(no instanceof Element)) return false;
+      if ((no.getAttribute('aria-label') ?? no.getAttribute('alt') ?? '').trim() !== '') return true;
+      return (no.textContent ?? '').trim() !== '' || [...no.querySelectorAll('[aria-label],[alt]')].some((e) => (e.getAttribute('aria-label') ?? e.getAttribute('alt') ?? '').trim() !== '');
+    };
+    const temNome = this.accessibleLabel.trim() !== '' || (nos.length > 0 ? nos.some(comNome) : this.label.trim() !== '');
+    if (temNome) {
+      this.#avisouNomeVazio = false;
+    } else if (!this.#avisouNomeVazio) {
+      this.#avisouNomeVazio = true;
+      avisar('<tg-button> sem nome acessível: informe texto no slot, label ou accessibleLabel (botão só com ícone precisa de accessibleLabel).');
+    }
+  };
+
   override render() {
     const descricao = this.accessibleDescription;
     return html`<button
@@ -97,7 +168,7 @@ export class TgButton extends LitElement {
         aria-label=${ifDefined(this.accessibleLabel || undefined)}
         aria-describedby=${ifDefined(descricao ? 'descricao' : undefined)}
       >
-        <span part="label"><slot>${this.label}</slot></span>
+        <span part="label"><slot @slotchange=${this.#verificarNome}>${this.label}</slot></span>
       </button>
       ${descricao ? html`<span id="descricao" hidden>${descricao}</span>` : nothing}`;
   }

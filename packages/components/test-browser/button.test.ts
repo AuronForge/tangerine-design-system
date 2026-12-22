@@ -79,7 +79,7 @@ describe('CT-17.02 propriedades, padrões e reflexão', () => {
 describe('CT-17.03 valor inválido', () => {
   it('atributo inválido cai no padrão e avisa', async () => {
     const aviso = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
-    const botao = criar('<tg-button variant="gigante" size="xl" type="enviar"></tg-button>');
+    const botao = criar('<tg-button variant="gigante" size="xl" type="enviar" label="Ok"></tg-button>');
     await botao.updateComplete;
     expect([botao.variant, botao.size, botao.type]).toEqual(['primary', 'md', 'button']);
     expect(aviso).toHaveBeenCalledTimes(3);
@@ -130,7 +130,7 @@ describe('CT-17.09 sem métodos próprios', () => {
     expect(botao.shadowRoot!.activeElement?.tagName).toBe('BUTTON');
     botao.blur();
     expect(botao.shadowRoot!.activeElement).toBeNull();
-    const proprios = Object.getOwnPropertyNames(TgButton.prototype).filter((n) => !['constructor', 'render', 'willUpdate'].includes(n) && typeof (TgButton.prototype as never)[n] === 'function');
+    const proprios = Object.getOwnPropertyNames(TgButton.prototype).filter((n) => !['constructor', 'render', 'willUpdate', 'updated', 'connectedCallback', 'disconnectedCallback'].includes(n) && typeof (TgButton.prototype as never)[n] === 'function');
     expect(proprios).toEqual([]);
   });
 });
