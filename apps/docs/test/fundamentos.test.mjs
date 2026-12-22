@@ -44,3 +44,15 @@ test('CT-24: cada página tem os textos de "Quando usar" e "Evitar"', async () =
     assert.match(html, /Evitar/);
   }
 });
+
+test('A11y: toda tabela dos Fundamentos é focável pelo teclado e tem nome acessível (axe scrollable-region-focusable)', async () => {
+  for (const nome of ['tipografia', 'espacamento']) {
+    const html = await pagina(nome);
+    const tabelas = html.match(/<table[^>]*class="tg-tabela[^>]*>/g) ?? [];
+    assert.ok(tabelas.length >= 1, `${nome}: nenhuma tabela`);
+    for (const t of tabelas) {
+      assert.match(t, /tabindex="0"/, `${nome}: ${t}`);
+      assert.match(t, /aria-label="[^"]+"/, `${nome}: ${t}`);
+    }
+  }
+});

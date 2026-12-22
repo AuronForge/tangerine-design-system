@@ -4,6 +4,7 @@ import tokens from '@auronforge/tangerine-tokens/tokens.json';
 
 interface Props { grupo: 'family' | 'size' | 'weight' }
 const { grupo } = Astro.props;
+const legenda = { family: 'Tabela de famílias de fonte', size: 'Tabela de tamanhos de fonte', weight: 'Tabela de pesos de fonte' }[grupo];
 
 type Token = { $value: unknown };
 const fonte = tokens.modes.light.font as Record<string, Record<string, Token>>;
@@ -20,7 +21,7 @@ const estiloDaAmostra = (nome: string) =>
   grupo === 'family' ? `font-family: var(${nome})` : grupo === 'size' ? `font-size: var(${nome})` : `font-weight: var(${nome})`;
 const exemplo = grupo === 'family' ? 'Interfaces claras, código preciso.' : 'Interfaces claras com o Tangerine.';
 ---
-<table>
+<table class="tg-tabela" tabindex="0" aria-label={legenda}>
   <thead>
     <tr><th>Amostra</th><th>Token</th><th>Valor</th></tr>
   </thead>
