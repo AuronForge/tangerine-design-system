@@ -81,11 +81,15 @@ export class TgButton extends LitElement {
       },
       true,
     );
-    // B6: o `<button>` do shadow não tem formulário dono; o host faz o submit/reset (só se ninguém cancelou o click).
+    // B6: o `<button>` do shadow não tem formulário dono; o host faz o submit/reset. A decisão vem depois do
+    // despacho, para que `preventDefault()` em qualquer ouvinte (host ou ancestral) cancele a ação, como no nativo.
     this.addEventListener('click', (evento) => {
-      if (this.disabled || evento.defaultPrevented) return;
-      if (this.type === 'submit') this.#internals.form?.requestSubmit();
-      else if (this.type === 'reset') this.#internals.form?.reset();
+      if (this.disabled) return;
+      setTimeout(() => {
+        if (evento.defaultPrevented) return;
+        if (this.type === 'submit') this.#internals.form?.requestSubmit();
+        else if (this.type === 'reset') this.#internals.form?.reset();
+      }, 0);
     });
     this.variant = 'primary';
     this.size = 'md';

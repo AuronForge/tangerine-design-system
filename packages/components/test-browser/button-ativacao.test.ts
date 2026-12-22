@@ -1,4 +1,4 @@
-import { userEvent } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import '../src/button.js';
 import type { TgButton } from '../src/button.js';
@@ -17,6 +17,7 @@ afterEach(() => {
 });
 const aviso = () => vi.spyOn(console, 'warn').mockImplementation(() => undefined);
 const esperarMutacao = () => new Promise((r) => setTimeout(r, 0));
+const esperarAcao = () => new Promise((r) => setTimeout(r, 20));
 
 describe('CT-18.04/08 formulário', () => {
   async function formulario(tipo?: string) {
@@ -36,12 +37,14 @@ describe('CT-18.04/08 formulário', () => {
   it('sem type não envia (padrão button)', async () => {
     const { botao, envios } = await formulario();
     botao.click();
+    await esperarAcao();
     expect(envios).toEqual([]);
   });
   it('type=submit chama requestSubmit', async () => {
     const { botao, envios, form } = await formulario('submit');
     const espiao = vi.spyOn(form, 'requestSubmit');
     botao.click();
+    await esperarAcao();
     expect(espiao).toHaveBeenCalledOnce();
     expect(envios).toEqual(['submit']);
   });
@@ -50,6 +53,7 @@ describe('CT-18.04/08 formulário', () => {
     const input = form.querySelector('input')!;
     input.value = 'mudou';
     botao.click();
+    await esperarAcao();
     expect(envios).toEqual(['reset']);
     expect(input.value).toBe('x');
   });
@@ -58,6 +62,7 @@ describe('CT-18.04/08 formulário', () => {
     const botao = c.firstElementChild as TgButton;
     await botao.updateComplete;
     expect(() => botao.click()).not.toThrow();
+    await esperarAcao();
   });
   it('CT-18.09 name e value não entram no FormData', async () => {
     const c = montar('<form><tg-button name="acao" value="salvar" type="submit" label="Ok"></tg-button></form>');
@@ -65,11 +70,29 @@ describe('CT-18.04/08 formulário', () => {
     await (c.querySelector('tg-button') as TgButton).updateComplete;
     expect([...new FormData(form).keys()]).not.toContain('acao');
   });
-  it('click cancelado por quem ouve o host não envia', async () => {
-    const { botao, envios } = await formulario('submit');
-    botao.addEventListener('click', (e) => e.preventDefault());
-    botao.click();
-    expect(envios).toEqual(['submit']);
+  it('click cancelado por ouvinte do host não envia nem reseta', async () => {
+    for (const tipo of ['submit', 'reset']) {
+      const { botao, envios } = await formulario(tipo);
+      botao.addEventListener('click', (e) => e.preventDefault());
+      botao.click();
+      await esperarAcao();
+      expect(envios).toEqual([]);
+    }
+  });
+  it('click cancelado em ancestral (form, document) não envia nem reseta', async () => {
+    for (const tipo of ['submit', 'reset']) {
+      const { botao, form, envios } = await formulario(tipo);
+      const cancelar = (e: Event) => e.preventDefault();
+      form.addEventListener('click', cancelar);
+      botao.click();
+      await esperarAcao();
+      form.removeEventListener('click', cancelar);
+      document.addEventListener('click', cancelar);
+      botao.click();
+      await esperarAcao();
+      document.removeEventListener('click', cancelar);
+      expect(envios).toEqual([]);
+    }
   });
 });
 
@@ -107,6 +130,39 @@ describe('CT-18.01/03/07/10/11 ativação e disabled', () => {
     for (const t of ['tg-click', 'tg-press', 'tg-change']) botao.addEventListener(t, () => tipos.push(t));
     botao.click();
     expect(tipos).toEqual([]);
+  });
+});
+
+describe('CT-18.02/14 papel e nome acessível (árvore de acessibilidade)', () => {
+  const botaoPorNome = (nome: string) => page.getByRole('button', { name: nome, exact: true });
+
+  it('CT-18.02: papel de botão e nome vindo do rótulo; o host não tem role', async () => {
+    const botao = montar('<tg-button label="Enviar pedido"></tg-button>').firstElementChild as TgButton;
+    await botao.updateComplete;
+    const achado = botaoPorNome('Enviar pedido').element();
+    expect(achado).toBe(botao.shadowRoot!.querySelector('button'));
+    expect(botao.hasAttribute('role')).toBe(false);
+  });
+
+  it('CT-18.14: accessibleLabel vence o slot, o slot vence o label', async () => {
+    const botao = montar('<tg-button label="Do label" accessible-label="Do accessibleLabel">Do slot</tg-button>').firstElementChild as TgButton;
+    await botao.updateComplete;
+    const interno = botao.shadowRoot!.querySelector('button');
+    expect(botaoPorNome('Do accessibleLabel').element()).toBe(interno);
+
+    botao.accessibleLabel = '';
+    await botao.updateComplete;
+    expect(botaoPorNome('Do slot').element()).toBe(interno);
+
+    botao.textContent = '';
+    await botao.updateComplete;
+    expect(botaoPorNome('Do label').element()).toBe(interno);
+  });
+
+  it('CT-18.15: accessibleDescription vira a descrição do botão interno', async () => {
+    const botao = montar('<tg-button label="Excluir" accessible-description="Remove o item para sempre"></tg-button>').firstElementChild as TgButton;
+    await botao.updateComplete;
+    await expect.element(botaoPorNome('Excluir')).toHaveAccessibleDescription('Remove o item para sempre');
   });
 });
 
