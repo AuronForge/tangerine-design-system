@@ -1,0 +1,25 @@
+---
+// Lê a escala --tg-space-* do tokens.json (leitura direta). A barra tem a largura da medida, na mesma escala (1 px = 1 px).
+import tokens from '@auronforge/tangerine-tokens/tokens.json';
+
+type Dimensao = { $value: { value: number; unit: string } };
+const escala = tokens.modes.light.space as Record<string, Dimensao>;
+const linhas = Object.entries(escala).map(([passo, token]) => ({
+  nome: `--tg-space-${passo}`,
+  px: token.$value.value,
+}));
+---
+<table>
+  <thead>
+    <tr><th>Token</th><th>Valor</th><th>Medida</th></tr>
+  </thead>
+  <tbody>
+    {linhas.map((linha) => (
+      <tr>
+        <td><code>{linha.nome}</code></td>
+        <td>{linha.px} px</td>
+        <td><span class="tg-espaco" style={`inline-size: ${linha.px}px`} aria-hidden="true"></span></td>
+      </tr>
+    ))}
+  </tbody>
+</table>
