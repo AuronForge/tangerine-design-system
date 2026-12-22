@@ -38,26 +38,25 @@ const razao = (a: string, b: string) => {
   return (alto + 0.05) / (baixo + 0.05);
 };
 
-// Com o que cada token forma par para o contraste: [frente, fundo] em função do próprio token.
-function par(nome: string, cores: Map<string, string>): [string, string] | null {
+// Com o que cada token forma par para o contraste: [frente, fundo] e o que a legenda diz sobre o par.
+type Par = { frente: string; fundo: string; legenda: string };
+function par(nome: string, cores: Map<string, string>): Par {
   const c = (n: string) => cores.get(n)!;
-  if (nome.startsWith('surface')) return [c('text-primary'), c(nome)];
-  if (nome === 'text-on-action') return [c(nome), c('action-primary')];
-  if (nome === 'action-secondary-background-hover') return [c('action-secondary-text'), c(nome)];
-  if (nome === 'action-secondary-background-pressed') return [c('action-secondary-text-pressed'), c(nome)];
-  if (nome === 'action-disabled-background') return [c('action-disabled-text'), c(nome)];
-  if (nome.startsWith('action-primary')) return [c('text-on-action'), c(nome)];
-  return [c(nome), c('surface')];
+  if (nome.startsWith('surface')) return { frente: c('text-primary'), fundo: c(nome), legenda: 'texto principal sobre esta cor:' };
+  if (nome === 'text-on-action') return { frente: c(nome), fundo: c('action-primary'), legenda: 'sobre a ação primária:' };
+  if (nome === 'action-secondary-background-hover') return { frente: c('action-secondary-text'), fundo: c(nome), legenda: 'texto secundário sobre esta cor:' };
+  if (nome === 'action-secondary-background-pressed') return { frente: c('action-secondary-text-pressed'), fundo: c(nome), legenda: 'texto sobre esta cor:' };
+  if (nome === 'action-disabled-background') return { frente: c('action-disabled-text'), fundo: c(nome), legenda: 'texto desabilitado sobre esta cor:' };
+  if (nome.startsWith('action-primary')) return { frente: c('text-on-action'), fundo: c(nome), legenda: 'texto sobre esta cor:' };
+  return { frente: c(nome), fundo: c('surface'), legenda: 'sobre a superfície:' };
 }
 
 const nomes = [...claro.keys()].filter((n) => prefixos.some((p) => n === p || n.startsWith(`${p}-`)));
 const linhas = nomes.map((nome) => ({
   nome,
   modos: modos.map((m) => {
-    const [frente, fundo] = par(nome, m.cores) ?? [m.cores.get(nome)!, m.cores.get('surface')!];
-    const [f, g] = [frente, fundo];
-    // A amostra "Aa" e a razão descrevem o mesmo par: a legenda diz qual é.
-    const legenda = f === m.cores.get(nome) ? 'sobre a superfície:' : g === m.cores.get(nome) ? 'texto sobre esta cor:' : 'contraste:';
+    // A amostra "Aa" e a razão descrevem o mesmo par; a legenda diz qual é.
+    const { frente, fundo, legenda } = par(nome, m.cores);
     return { ...m, valor: m.cores.get(nome)!, frente, fundo, legenda, razao: razao(frente, fundo), superficie: m.cores.get('surface')! };
   }),
 }));
