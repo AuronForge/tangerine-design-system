@@ -41,8 +41,8 @@ describe('CT-18.04/08 formulário', () => {
     expect(envios).toEqual([]);
   });
   it('type=submit chama requestSubmit', async () => {
-    const { botao, envios, form } = await formulario('submit');
-    const espiao = vi.spyOn(form, 'requestSubmit');
+    const { botao, envios } = await formulario('submit');
+    const espiao = vi.spyOn(HTMLFormElement.prototype, 'requestSubmit');
     botao.click();
     await esperarAcao();
     expect(espiao).toHaveBeenCalledOnce();
@@ -93,6 +93,46 @@ describe('CT-18.04/08 formulário', () => {
       document.removeEventListener('click', cancelar);
       expect(envios).toEqual([]);
     }
+  });
+});
+
+describe('desabilitado por fieldset e atributos removidos', () => {
+  it('dentro de <fieldset disabled> o botão não foca, não dispara click e não envia', async () => {
+    const c = montar('<form><fieldset disabled><tg-button type="submit" label="Ok"></tg-button></fieldset></form>');
+    const form = c.querySelector('form')!;
+    const botao = c.querySelector('tg-button') as TgButton;
+    await botao.updateComplete;
+    const envios = vi.fn((e: Event) => e.preventDefault());
+    form.addEventListener('submit', envios);
+    const cliques = vi.fn();
+    botao.addEventListener('click', cliques);
+    botao.click();
+    await esperarAcao();
+    expect(cliques).not.toHaveBeenCalled();
+    expect(envios).not.toHaveBeenCalled();
+    expect(botao.shadowRoot!.querySelector('button')!.disabled).toBe(true);
+    c.querySelector('fieldset')!.disabled = false;
+    await botao.updateComplete;
+    expect(botao.shadowRoot!.querySelector('button')!.disabled).toBe(false);
+  });
+  it('remover accessible-label e label não quebra a atualização', async () => {
+    aviso();
+    const botao = montar('<tg-button label="Ok" accessible-label="A"></tg-button>').firstElementChild as TgButton;
+    await botao.updateComplete;
+    botao.removeAttribute('accessible-label');
+    botao.removeAttribute('label');
+    await expect(botao.updateComplete).resolves.toBe(true);
+  });
+  it('form com controle chamado reset ou requestSubmit ainda recebe a ação', async () => {
+    const c = montar('<form><input name="reset"><input name="requestSubmit"><tg-button type="submit" label="Ok"></tg-button></form>');
+    const form = c.querySelector('form')!;
+    const botao = c.querySelector('tg-button') as TgButton;
+    await botao.updateComplete;
+    const envios = vi.fn((e: Event) => e.preventDefault());
+    form.addEventListener('submit', envios);
+    botao.click();
+    await esperarAcao();
+    expect(envios).toHaveBeenCalledOnce();
   });
 });
 

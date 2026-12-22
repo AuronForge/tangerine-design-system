@@ -37,6 +37,16 @@ export class TgButton extends LitElement {
   static override styles = estilos;
   /** Participa do formulário só para chegar ao `<form>` dono (`ElementInternals.form`); não envia `name`/`value`. */
   static formAssociated = true;
+  /** Disabled herdado de um `<fieldset disabled>` ancestral (o navegador avisa por `formDisabledCallback`). */
+  #desabilitadoPeloFieldset = false;
+  get #desativado(): boolean {
+    return this.disabled || this.#desabilitadoPeloFieldset;
+  }
+  /** @internal */
+  formDisabledCallback(desabilitado: boolean): void {
+    this.#desabilitadoPeloFieldset = desabilitado;
+    this.requestUpdate();
+  }
 
   static override properties = {
     variant: { reflect: true, converter: converter('variant', VARIANTES, 'primary') },
@@ -74,7 +84,7 @@ export class TgButton extends LitElement {
     this.addEventListener(
       'click',
       (evento) => {
-        if (this.disabled) {
+        if (this.#desativado) {
           evento.stopImmediatePropagation();
           evento.preventDefault();
         }
@@ -84,11 +94,13 @@ export class TgButton extends LitElement {
     // B6: o `<button>` do shadow não tem formulário dono; o host faz o submit/reset. A decisão vem depois do
     // despacho, para que `preventDefault()` em qualquer ouvinte (host ou ancestral) cancele a ação, como no nativo.
     this.addEventListener('click', (evento) => {
-      if (this.disabled) return;
+      if (this.#desativado) return;
       setTimeout(() => {
         if (evento.defaultPrevented) return;
-        if (this.type === 'submit') this.#internals.form?.requestSubmit();
-        else if (this.type === 'reset') this.#internals.form?.reset();
+        const form = this.#internals.form;
+        // Pelo protótipo: um controle chamado `reset` ou `requestSubmit` no form sombrearia o método.
+        if (form && this.type === 'submit') HTMLFormElement.prototype.requestSubmit.call(form);
+        else if (form && this.type === 'reset') HTMLFormElement.prototype.reset.call(form);
       }, 0);
     });
     this.variant = 'primary';
@@ -154,7 +166,7 @@ export class TgButton extends LitElement {
       if ((no.getAttribute('aria-label') ?? no.getAttribute('alt') ?? '').trim() !== '') return true;
       return (no.textContent ?? '').trim() !== '' || [...no.querySelectorAll('[aria-label],[alt]')].some((e) => (e.getAttribute('aria-label') ?? e.getAttribute('alt') ?? '').trim() !== '');
     };
-    const temNome = this.accessibleLabel.trim() !== '' || (nos.length > 0 ? nos.some(comNome) : this.label.trim() !== '');
+    const temNome = (this.accessibleLabel ?? '').trim() !== '' || (nos.length > 0 ? nos.some(comNome) : (this.label ?? '').trim() !== '');
     if (temNome) {
       this.#avisouNomeVazio = false;
     } else if (!this.#avisouNomeVazio) {
@@ -168,8 +180,8 @@ export class TgButton extends LitElement {
     return html`<button
         part="base"
         type=${this.type}
-        ?disabled=${this.disabled}
-        aria-label=${ifDefined(this.accessibleLabel || undefined)}
+        ?disabled=${this.#desativado}
+        aria-label=${ifDefined(this.accessibleLabel?.trim() || undefined)}
         aria-describedby=${ifDefined(descricao ? 'descricao' : undefined)}
       >
         <span part="label"><slot @slotchange=${this.#verificarNome}>${this.label}</slot></span>

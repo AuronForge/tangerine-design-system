@@ -130,7 +130,7 @@ describe('CT-17.09 sem métodos próprios', () => {
     expect(botao.shadowRoot!.activeElement?.tagName).toBe('BUTTON');
     botao.blur();
     expect(botao.shadowRoot!.activeElement).toBeNull();
-    const proprios = Object.getOwnPropertyNames(TgButton.prototype).filter((n) => !['constructor', 'render', 'willUpdate', 'updated', 'connectedCallback', 'disconnectedCallback'].includes(n) && typeof (TgButton.prototype as never)[n] === 'function');
+    const proprios = Object.getOwnPropertyNames(TgButton.prototype).filter((n) => !['constructor', 'render', 'willUpdate', 'updated', 'connectedCallback', 'disconnectedCallback', 'formDisabledCallback'].includes(n) && typeof (TgButton.prototype as never)[n] === 'function');
     expect(proprios).toEqual([]);
   });
 });
