@@ -55,7 +55,10 @@ const linhas = nomes.map((nome) => ({
   nome,
   modos: modos.map((m) => {
     const [frente, fundo] = par(nome, m.cores) ?? [m.cores.get(nome)!, m.cores.get('surface')!];
-    return { ...m, valor: m.cores.get(nome)!, frente, fundo, razao: razao(frente, fundo), superficie: m.cores.get('surface')! };
+    const [f, g] = [frente, fundo];
+    // A amostra "Aa" e a razão descrevem o mesmo par: a legenda diz qual é.
+    const legenda = f === m.cores.get(nome) ? 'sobre a superfície:' : g === m.cores.get(nome) ? 'texto sobre esta cor:' : 'contraste:';
+    return { ...m, valor: m.cores.get(nome)!, frente, fundo, legenda, razao: razao(frente, fundo), superficie: m.cores.get('surface')! };
   }),
 }));
 ---
@@ -71,10 +74,10 @@ const linhas = nomes.map((nome) => ({
           <td>
             <div class="tg-amostra" data-modo={m.id} style={`background: ${m.superficie}`}>
               <span class="tg-amostra__cor" style={`background: ${m.valor}`}></span>
-              <span class="tg-amostra__aa" style={`color: ${m.valor}`} aria-hidden="true">Aa</span>
+              <span class="tg-amostra__aa" style={`background: ${m.fundo}; color: ${m.frente}`} aria-hidden="true">Aa</span>
               <span class="tg-amostra__texto" style={`color: ${m.cores.get('text-primary')}`}>
                 <code style={`color: inherit`}>{m.valor}</code><br />
-                <small>contraste {m.razao.toFixed(2).replace('.', ',')}:1</small>
+                <small>{m.legenda} {m.razao.toFixed(2).replace('.', ',')}:1</small>
               </span>
             </div>
           </td>

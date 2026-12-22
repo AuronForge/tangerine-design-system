@@ -66,9 +66,19 @@ function flatten(no, saida = {}) {
   return saida;
 }
 
+const AVISO_CONTRASTE = [
+  '  /* Atenção: ao trocar uma cor, confira o contraste. Texto sobre fundo precisa de 4,5:1 e foco, bordas e',
+  '     componentes de interface, de 3:1, nos dois modos. O tema padrão é testado; o seu não é, até você testar. */',
+];
+
 function bloco(seletor, tokens, comentar, esquema) {
   // `color-scheme` acompanha o modo (CA2); o modelo de tema não o repete: é decisão do tema padrão.
   const linhas = (esquema && !comentar ? [`  color-scheme: ${esquema};`] : []).concat(tokens.map((t) => (comentar ? `  /* ${t.name}: ${t.$value}; */` : `  ${t.name}: ${t.$value};`)));
+  // No modelo, o aviso de contraste vem junto das cores (A11y, CA2 da HIST-10).
+  if (comentar) {
+    const primeira = tokens.findIndex((t) => t.name.startsWith('--tg-color-'));
+    if (primeira >= 0) linhas.splice(primeira, 0, ...AVISO_CONTRASTE);
+  }
   return `${seletor} {\n${linhas.join('\n')}\n}`;
 }
 
