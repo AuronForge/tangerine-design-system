@@ -1,4 +1,5 @@
 import nx from '@nx/eslint-plugin';
+import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript';
 import importX from 'eslint-plugin-import-x';
 
 // Direção de dependência de arquitetura/08. App pode depender de qualquer pacote; pacote nunca depende de app.
@@ -33,10 +34,17 @@ export default [
     // Dependência fantasma (hoisting do npm): todo import externo precisa estar no package.json do projeto (ADR-0002, risco T3).
     files: ['packages/**/*.ts', 'apps/**/*.ts'],
     plugins: { 'import-x': importX },
+    // Imports `./x.js` apontam para `./x.ts` (ESM com extensão): o resolvedor lê o tsconfig do projeto.
+    settings: { 'import-x/resolver-next': [createTypeScriptImportResolver({ project: ['packages/*/tsconfig.json', 'apps/*/tsconfig.json'] })] },
     rules: {
       'import-x/no-unresolved': ['error', { ignore: ['^astro:'] }],
       'import-x/no-extraneous-dependencies': ['error', { devDependencies: false, includeInternal: true }],
     },
+  },
+  {
+    // Testes podem importar devDependencies (vitest).
+    files: ['packages/**/test-browser/**/*.ts', 'packages/**/test/**/*.ts'],
+    rules: { 'import-x/no-extraneous-dependencies': ['error', { devDependencies: true, includeInternal: true }] },
   },
   {
     files: ['**/package.json'],
