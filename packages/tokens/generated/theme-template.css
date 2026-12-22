@@ -78,6 +78,11 @@
   /* --tg-font-size-4xl: 40px; */
   /* --tg-font-size-5xl: 52px; */
 }
+/* Tokens de componente (opcionais): mudam só o componente, sem mexer na escala. */
+:root {
+  /* --tg-button-radius: var(--tg-radius-md); */
+  /* --tg-button-font-weight: var(--tg-font-weight-medium); */
+}
 [data-tg-mode="dark"] {
   /* Atenção: ao trocar uma cor, confira o contraste. Texto sobre fundo precisa de 4,5:1 e foco, bordas e
      componentes de interface, de 3:1, nos dois modos. O tema padrão é testado; o seu não é, até você testar. */

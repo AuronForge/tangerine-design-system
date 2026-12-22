@@ -91,6 +91,16 @@ function cabecalho(titulo) {
   return `/**\n * ${titulo}\n * Arquivo gerado por scripts/gerar-tokens.mjs a partir de src/tokens. Não edite à mão.\n */\n`;
 }
 
+// Tokens de componente (contrato da E04): poucos, só de forma, apontando para semânticos. Aparecem só no modelo, comentados.
+const COMPONENTES = [
+  ['--tg-button-radius', 'var(--tg-radius-md)'],
+  ['--tg-button-font-weight', 'var(--tg-font-weight-medium)'],
+];
+function blocoComponentes() {
+  const linhas = COMPONENTES.map(([nome, valor]) => `  /* ${nome}: ${valor}; */`);
+  return `/* Tokens de componente (opcionais): mudam só o componente, sem mexer na escala. */\n:root {\n${linhas.join('\n')}\n}`;
+}
+
 const comVariavel = (lista) => lista.filter((t) => !SEM_VARIAVEL_CSS.has(t.path[0]));
 // O que o tema escuro redefine: tudo o que vem do arquivo do tema escuro (cores e sombras).
 const doTemaEscuro = (lista) => lista.filter((t) => t.filePath.endsWith('theme-dark.tokens.json'));
@@ -113,6 +123,7 @@ export async function gerarTokens(saida = path.join(raiz, 'generated')) {
       'Modelo de tema do produto: lista oficial do que pode ser sobrescrito. Descomente a variável e troque o valor.',
     ),
     bloco(SELETOR_CLARO, comVariavel(claro.lista), true),
+    blocoComponentes(),
     bloco(SELETOR_ESCURO, escuras, true),
     bloco_media(escuras, true),
     '',

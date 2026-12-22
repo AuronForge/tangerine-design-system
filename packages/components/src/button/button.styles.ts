@@ -1,22 +1,51 @@
 import { css } from 'lit';
 
-// Só a estrutura (HIST-17). Cores das variantes, estados e foco entram na HIST-19, a partir dos semânticos --tg-color-*.
+// Cores só dos semânticos (`--tg-color-*`), resolvidas aqui dentro (contrato da E04): não há token por variante nem por estado.
+// Tokens de componente: só `--tg-button-radius` e `--tg-button-font-weight`. Movimento embutido (DA-37), sem variável exposta.
 export const estilos = css`
   :host {
     display: inline-block;
-    --_altura: var(--tg-size-control-md, 40px);
-    --_padding: var(--tg-space-4, 16px);
-    --_fonte: var(--tg-font-size-md, 16px);
+    /* Tamanhos em rem (A11y): 32, 40 e 48 px com a base de 16 px. */
+    --_altura: 2.5rem;
+    --_padding: 1rem;
+    --_fonte: var(--tg-font-size-md, 1rem);
+    /* primary (padrão) */
+    --_bg: var(--tg-color-action-primary);
+    --_fg: var(--tg-color-text-on-action);
+    --_borda: transparent;
+    --_bg-hover: var(--tg-color-action-primary-hover);
+    --_fg-hover: var(--tg-color-text-on-action);
+    --_bg-pressed: var(--tg-color-action-primary-pressed);
+    --_fg-pressed: var(--tg-color-text-on-action);
+  }
+  :host([variant='secondary']) {
+    --_bg: var(--tg-color-surface);
+    --_fg: var(--tg-color-action-secondary-text);
+    --_borda: var(--tg-color-action-secondary-border);
+    --_bg-hover: var(--tg-color-action-secondary-background-hover);
+    --_fg-hover: var(--tg-color-action-secondary-text);
+    --_bg-pressed: var(--tg-color-action-secondary-background-pressed);
+    --_fg-pressed: var(--tg-color-action-secondary-text-pressed);
+  }
+  /* tertiary reaproveita os semânticos do secondary, sem borda e com fundo transparente (Arquiteto, 22/12). */
+  :host([variant='tertiary']) {
+    --_bg: transparent;
+    --_fg: var(--tg-color-action-secondary-text);
+    --_borda: transparent;
+    --_bg-hover: var(--tg-color-action-secondary-background-hover);
+    --_fg-hover: var(--tg-color-action-secondary-text);
+    --_bg-pressed: var(--tg-color-action-secondary-background-pressed);
+    --_fg-pressed: var(--tg-color-action-secondary-text-pressed);
   }
   :host([size='sm']) {
-    --_altura: var(--tg-size-control-sm, 32px);
-    --_padding: var(--tg-space-3, 12px);
-    --_fonte: var(--tg-font-size-sm, 14px);
+    --_altura: 2rem;
+    --_padding: 0.75rem;
+    --_fonte: var(--tg-font-size-sm, 0.875rem);
   }
   :host([size='lg']) {
-    --_altura: var(--tg-size-control-lg, 48px);
-    --_padding: var(--tg-space-6, 24px);
-    --_fonte: var(--tg-font-size-lg, 18px);
+    --_altura: 3rem;
+    --_padding: 1.5rem;
+    --_fonte: var(--tg-font-size-lg, 1.125rem);
   }
   :host([hidden]) {
     display: none;
@@ -26,18 +55,59 @@ export const estilos = css`
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: var(--tg-space-2, 8px);
+    gap: 0.5rem;
     min-block-size: var(--_altura);
     padding-inline: var(--_padding);
-    border: var(--tg-border-width-thin, 1px) solid transparent;
-    border-radius: var(--tg-button-radius, var(--tg-radius-md, 8px));
+    border: 1px solid var(--_borda);
+    border-radius: var(--tg-button-radius, var(--tg-radius-md));
+    background-color: var(--_bg);
+    color: var(--_fg);
     font-family: var(--tg-font-family-text, system-ui, sans-serif);
     font-size: var(--_fonte);
-    font-weight: var(--tg-button-font-weight, var(--tg-font-weight-medium, 500));
+    font-weight: var(--tg-button-font-weight, var(--tg-font-weight-medium));
     line-height: var(--tg-font-line-height-control, 1.25);
     cursor: pointer;
+    transition:
+      background-color 100ms,
+      color 100ms,
+      border-color 100ms;
   }
-  button:disabled {
+  :host(:not(:disabled)) button:hover {
+    background-color: var(--_bg-hover);
+    color: var(--_fg-hover);
+  }
+  :host(:not(:disabled)) button:active {
+    background-color: var(--_bg-pressed);
+    color: var(--_fg-pressed);
+  }
+  button:focus-visible {
+    outline: 2px solid var(--tg-color-focus-ring);
+    outline-offset: 2px;
+  }
+  /* :host(:disabled) cobre o atributo e o disabled herdado de <fieldset disabled>. */
+  :host(:disabled) button {
+    background-color: var(--tg-color-action-disabled-background);
+    color: var(--tg-color-action-disabled-text);
+    border-color: transparent;
     cursor: not-allowed;
+  }
+  :host([variant='secondary']:disabled) button {
+    border: 1px dashed var(--tg-color-action-disabled-text);
+  }
+  :host([variant='tertiary']:disabled) button {
+    background-color: transparent;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    button {
+      transition-duration: 0ms;
+    }
+  }
+  @media (forced-colors: active) {
+    button {
+      border-color: ButtonText;
+    }
+    :host(:disabled) button {
+      border-color: GrayText;
+    }
   }
 `;

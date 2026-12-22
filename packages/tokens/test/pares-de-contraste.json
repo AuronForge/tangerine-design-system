@@ -72,6 +72,11 @@
       "minimo": 4.5
     },
     {
+      "frente": "color-action-disabled-text",
+      "fundo": "color-surface",
+      "minimo": 4.5
+    },
+    {
       "frente": "color-link",
       "fundo": "color-surface",
       "minimo": 4.5
