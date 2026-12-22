@@ -110,6 +110,31 @@ describe('CT-18.01/03/07/10/11 ativação e disabled', () => {
   });
 });
 
+describe('CT-18.06 roteiro de teclado: Tab e Shift+Tab (K1, K4)', () => {
+  it('Tab entra no botão e Shift+Tab sai dele; com disabled o Tab o pula', async () => {
+    const c = montar('<button id="antes">a</button><tg-button label="Ok"></tg-button><button id="depois">d</button>');
+    const antes = c.querySelector('#antes') as HTMLElement;
+    const depois = c.querySelector('#depois') as HTMLElement;
+    const botao = c.querySelector('tg-button') as TgButton;
+    await botao.updateComplete;
+    antes.focus();
+    await userEvent.tab();
+    expect(document.activeElement).toBe(botao);
+    expect(botao.shadowRoot!.activeElement?.tagName).toBe('BUTTON');
+    await userEvent.tab();
+    expect(document.activeElement).toBe(depois);
+    await userEvent.tab({ shift: true });
+    expect(document.activeElement).toBe(botao);
+    await userEvent.tab({ shift: true });
+    expect(document.activeElement).toBe(antes);
+
+    botao.disabled = true;
+    await botao.updateComplete;
+    await userEvent.tab();
+    expect(document.activeElement).toBe(depois);
+  });
+});
+
 describe('CT-18.12/16 aviso de nome acessível vazio', () => {
   it('só ícone: avisa; com accessibleLabel: não', async () => {
     const espiao = aviso();
