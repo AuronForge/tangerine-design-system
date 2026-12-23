@@ -75,6 +75,7 @@ export class TgButton extends LitElement {
 
   readonly #internals: ElementInternals = this.attachInternals();
   #observador?: MutationObserver;
+  #observadorDoSlot?: MutationObserver;
   #avisouNomeVazio = false;
   readonly #avisouAria = new Set<string>();
 
@@ -134,11 +135,15 @@ export class TgButton extends LitElement {
     this.#avisarAriaNoHost();
     this.#observador ??= new MutationObserver(() => this.#avisarAriaNoHost());
     this.#observador.observe(this, { attributes: true, attributeFilter: ['aria-label', 'aria-describedby'] });
+    // Mudanças dentro do conteúdo atribuído ao slot não disparam `slotchange`: observa texto e atributos de nome.
+    this.#observadorDoSlot ??= new MutationObserver(() => this.#verificarNome());
+    this.#observadorDoSlot.observe(this, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'alt', 'aria-hidden'] });
   }
 
   override disconnectedCallback(): void {
     super.disconnectedCallback();
     this.#observador?.disconnect();
+    this.#observadorDoSlot?.disconnect();
   }
 
   /** B8b: `aria-label` e `aria-describedby` no host não são repassados; avisa uma vez por atributo. */
@@ -160,11 +165,13 @@ export class TgButton extends LitElement {
     if (!emDesenvolvimento) return;
     const slot = this.shadowRoot?.querySelector('slot');
     const nos = slot?.assignedNodes({ flatten: true }) ?? [];
+    // Texto e rótulos alcançáveis pela árvore de acessibilidade: subárvores com aria-hidden="true" são ignoradas.
     const comNome = (no: Node): boolean => {
       if (no.nodeType === Node.TEXT_NODE) return (no.textContent ?? '').trim() !== '';
       if (!(no instanceof Element)) return false;
+      if (no.closest('[aria-hidden="true"]')) return false;
       if ((no.getAttribute('aria-label') ?? no.getAttribute('alt') ?? '').trim() !== '') return true;
-      return (no.textContent ?? '').trim() !== '' || [...no.querySelectorAll('[aria-label],[alt]')].some((e) => (e.getAttribute('aria-label') ?? e.getAttribute('alt') ?? '').trim() !== '');
+      return [...no.childNodes].some((filho) => (filho instanceof Element && filho.getAttribute('aria-hidden') === 'true' ? false : comNome(filho)));
     };
     const temNome = (this.accessibleLabel ?? '').trim() !== '' || (nos.length > 0 ? nos.some(comNome) : (this.label ?? '').trim() !== '');
     if (temNome) {
