@@ -71,3 +71,15 @@ test('o exemplo de contraste mostrado nas páginas não carrega comentários em 
     assert.ok(!(await dist(rota)).includes('Luminância relativa'), rota);
   }
 });
+
+test('HIST-15 x HIST-27: Changelog, Contribuição e Licenças existem nos três idiomas e o rodapé aponta para Licenças no idioma da página', async () => {
+  const esperado = { '': ['/licencas/', 'Licenças'], 'en/': ['/en/licencas/', 'Licenses'], 'es/': ['/es/licencas/', 'Licencias'] };
+  for (const [prefixo, [href, rotulo]] of Object.entries(esperado)) {
+    for (const rota of ['changelog', 'contribuicao', 'licencas']) {
+      const html = await dist(`${prefixo}${rota}`);
+      assert.ok(html.includes(`<a href="${href}">${rotulo}</a>`), `${prefixo}${rota}: rodapé`);
+    }
+  }
+  assert.match(await dist('en/licencas'), /<h3[^>]*>License<\/h3>/);
+  assert.match(await dist('es/licencas'), /<h3[^>]*>Licencia<\/h3>/);
+});

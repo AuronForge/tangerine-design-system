@@ -10,7 +10,7 @@
 .tg-espaco { display: block; block-size: 1rem; background: var(--tg-color-action-primary); border-radius: 2px; }
 .tg-tabela { max-inline-size: 100%; }
 .tg-tabela:focus-visible { outline: 2px solid var(--tg-color-focus-ring); outline-offset: 2px; }
-.tg-texto-puro { white-space: pre-wrap; overflow-wrap: anywhere; padding: 1rem; border: 1px solid #8884; border-radius: 0.5rem; font-size: 0.85rem; }
+.tg-texto-puro { white-space: pre-wrap; overflow-wrap: anywhere; padding: 1rem; border: 1px solid var(--tg-color-border-divider); border-radius: 0.5rem; font-family: var(--tg-font-family-text); font-size: 0.85rem; max-inline-size: 80ch; }
 .tg-release__corpo > :first-child { margin-block-start: 0; }
 .tg-exemplo-lado { display: flex; flex-wrap: wrap; gap: 1rem; }
 .tg-exemplo-tema { margin: 0; padding: 1rem; min-inline-size: 15rem; border: 1px solid #8886; border-radius: var(--tg-radius-lg); background: var(--tg-color-surface); color: var(--tg-color-text-primary); font-family: var(--tg-font-family-text); }

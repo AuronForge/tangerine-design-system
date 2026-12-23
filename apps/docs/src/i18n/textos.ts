@@ -9,6 +9,7 @@ export function idiomaDaPagina(url: URL): Idioma {
 
 export const textos = {
   pt: {
+    semReleases: 'Ainda não há releases publicadas.', licenca: 'Licença', avisos: 'Avisos de componentes de terceiros', rodapeLicencas: 'Licenças', rotaLicencas: '/licencas/',
     variavel: 'Variável', claro: 'Claro', escuro: 'Escuro', amostra: 'Amostra', token: 'Token', valor: 'Valor', medida: 'Medida',
     padraoClaro: 'Padrão (claro)',
     listaDeVariaveis: 'Variáveis que podem ser sobrescritas no tema, com o valor padrão do modo claro',
@@ -24,6 +25,7 @@ export const textos = {
     separadorDecimal: ',',
   },
   en: {
+    semReleases: 'There are no published releases yet.', licenca: 'License', avisos: 'Notices for third-party components', rodapeLicencas: 'Licenses', rotaLicencas: '/en/licencas/',
     variavel: 'Variable', claro: 'Light', escuro: 'Dark', amostra: 'Sample', token: 'Token', valor: 'Value', medida: 'Size',
     padraoClaro: 'Default (light)',
     listaDeVariaveis: 'Variables that can be overridden in the theme, with the default value of light mode',
@@ -39,6 +41,7 @@ export const textos = {
     separadorDecimal: '.',
   },
   es: {
+    semReleases: 'Aún no hay versiones publicadas.', licenca: 'Licencia', avisos: 'Avisos de componentes de terceros', rodapeLicencas: 'Licencias', rotaLicencas: '/es/licencas/',
     variavel: 'Variable', claro: 'Claro', escuro: 'Oscuro', amostra: 'Muestra', token: 'Token', valor: 'Valor', medida: 'Medida',
     padraoClaro: 'Predeterminado (claro)',
     listaDeVariaveis: 'Variables que se pueden sobrescribir en el tema, con el valor predeterminado del modo claro',

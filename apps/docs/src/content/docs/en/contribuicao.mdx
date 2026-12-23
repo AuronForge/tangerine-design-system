@@ -1,0 +1,16 @@
+---
+title: Contributing
+description: How to suggest a change or report a bug in Tangerine, and the path of a code contribution.
+---
+
+Tangerine accepts suggestions and bug reports as issues in the repository.
+
+To propose a code change, follow the flow: create a branch, open a pull request with a title in the Conventional Commits format, and follow the review gates until the merge.
+
+## The flow, step by step
+
+1. **Branch.** Create the branch from `develop`, named `feature/HIST-nn` for a story or `fix/BUG-nn` for a bug.
+2. **Pull request.** Open the PR against `develop` as a draft. The title follows Conventional Commits, such as `feat(components): short description`, with the scope of the package that changes.
+3. **Checks.** The automatic checks must pass: types, lint, tests, and build.
+4. **Review gates.** The PR goes through the quality, accessibility, technical, design, and scope reviews, in that order. A change that alters what was already approved goes back to draft and the reviews are redone.
+5. **Merge.** With all gates approved, the PR leaves draft and is merged by whoever maintains the repository.

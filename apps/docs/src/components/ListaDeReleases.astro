@@ -1,11 +1,13 @@
 ---
 // Uma seção por release, na ordem da API, com o corpo em Markdown renderizado no build (HIST-27).
+import { idiomaDaPagina, textos } from '../i18n/textos';
 import { lerReleases, renderizarCorpo } from '../lib/releases.mjs';
 
+const t = textos[idiomaDaPagina(Astro.url)];
 const releases = await lerReleases();
 const itens = releases.map((r) => ({ ...r, html: renderizarCorpo(r.corpo) }));
 ---
-{itens.length === 0 && <p>Ainda não há releases publicadas.</p>}
+{itens.length === 0 && <p>{t.semReleases}</p>}
 {itens.map((r) => (
   <section class="tg-release">
     <h2 id={r.tag}>{r.url ? <a href={r.url}>{r.tag}</a> : r.tag}</h2>
