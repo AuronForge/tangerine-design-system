@@ -53,7 +53,7 @@ O tema padrão já é testado. O seu só é testado quando você testar.
 
 O trecho abaixo calcula a razão de contraste entre duas cores em hexadecimal de seis dígitos, conforme a fórmula do WCAG:
 
-<Code code={`${contraste.replace(/^\/\/ Cálculo[^\n]*\n\/\/ [^\n]*\n/, '').replace(/^export /gm, '')}\nrazao('#121619', '#ffffff') >= 4.5; // texto sobre fundo claro: true\n`} lang="js" />
+<Code code={`${contraste.replace(/^\/\/[^\n]*\n/gm, '').replace(/^export /gm, '')}\nrazao('#121619', '#ffffff') >= 4.5; // texto sobre fundo claro: true\n`} lang="js" />
 
 ## Cores para o modo escuro
 

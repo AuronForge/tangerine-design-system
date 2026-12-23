@@ -1,0 +1,51 @@
+---
+title: Colores
+description: Variables de color semánticas del tema predeterminado de Tangerine, en modo claro y oscuro.
+---
+import TabelaDeCores from '../../../../components/TabelaDeCores.astro';
+
+Los colores de Tangerine son variables CSS `--tg-color-*`. Usa siempre las semánticas (texto, superficie, acción); las primitivas existen solo para componer el tema.
+
+Cada fila muestra el mismo token en los dos modos, lado a lado, sobre la superficie de cada modo. Las muestras son fijas y no cambian con el selector de tema de la página. La razón de contraste se calcula a partir de los valores generados de `tokens.json`; el texto necesita al menos 4,5:1, y los bordes y el foco, 3:1.
+
+## Texto
+
+Colores para textos y etiquetas. Usa el principal para el contenido, el secundario para el texto de apoyo y el deshabilitado solo en controles no disponibles.
+
+<TabelaDeCores grupo="texto" prefixos={['text']} />
+
+## Superficie
+
+Colores de fondo de páginas, tarjetas y áreas elevadas. Usa el predeterminado como base y los demás para separar áreas. El contraste mostrado es el del texto principal sobre la superficie.
+
+<TabelaDeCores grupo="superficie" prefixos={['surface']} />
+
+## Acción
+
+Colores de botones y enlaces que el usuario activa. Usa el primario para la acción principal y el secundario para las alternativas.
+
+<TabelaDeCores grupo="acao" prefixos={['action', 'link']} />
+
+## Borde
+
+Colores de contornos y divisores, como campos y separadores. No los uses para texto.
+
+<TabelaDeCores grupo="borda" prefixos={['border']} />
+
+## Foco
+
+Color del anillo que muestra el elemento con foco de teclado. Debe estar siempre visible; no quites ni reduzcas el anillo.
+
+<TabelaDeCores grupo="foco" prefixos={['focus']} />
+
+## Marca
+
+Color de la identidad de Tangerine. Úsalo en destacados e ilustraciones. Para texto y acciones, prefiere los colores de texto y de acción, que ya cumplen el contraste exigido. En modo claro, el color de marca (`--tg-color-brand`) tiene 2,45:1 sobre blanco: úsalo solo en elementos decorativos o ilustraciones, nunca como color de texto, de foco o de indicador de estado.
+
+<TabelaDeCores grupo="marca" prefixos={['brand']} />
+
+## Retroalimentación
+
+Colores para mensajes de éxito, alerta, error e información. Úsalos junto con texto o un ícono, nunca como única forma de indicar el estado.
+
+<TabelaDeCores grupo="feedback" prefixos={['feedback']} />

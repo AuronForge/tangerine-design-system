@@ -1,7 +1,9 @@
 ---
-// Rodapé do Starlight com o link para a página Licenças em todas as páginas (HIST-27, CA5).
+// Rodapé do Starlight com o link para a página Licenças em todas as páginas, no idioma da página (HIST-27, CA5; HIST-15).
 import Padrao from '@astrojs/starlight/components/Footer.astro';
+import { idiomaDaPagina, textos } from '../i18n/textos';
+const t = textos[idiomaDaPagina(Astro.url)];
 ---
 
 <Padrao><slot /></Padrao>
-<p class="tg-rodape-licencas"><a href="/licencas/">Licenças</a></p>
+<p class="tg-rodape-licencas"><a href={t.rotaLicencas}>{t.rodapeLicencas}</a></p>

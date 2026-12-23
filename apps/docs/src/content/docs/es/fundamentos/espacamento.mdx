@@ -1,0 +1,19 @@
+---
+title: Espaciado
+description: La escala de espaciado de Tangerine, en pasos de una cuadrícula de 4 px.
+---
+import TabelaDeEspacamento from '../../../../components/TabelaDeEspacamento.astro';
+
+La escala es una cuadrícula de 4 px, y puede ampliarse. La tabla siguiente se lee directamente de los tokens `--tg-space-*`, sin valores copiados.
+
+## Cuándo usar
+
+Usa los pasos de la escala para márgenes, relleno y distancias entre elementos. Empieza por el paso 4 (16 px) para separar bloques de contenido, y usa pasos menores cuando los elementos estén relacionados, como una etiqueta y su campo.
+
+## Evitar
+
+No uses valores de píxeles fuera de la escala, porque rompen el ritmo visual y la consistencia entre productos. No uses solo el espacio para agrupar elementos: en formularios y listas, combínalo con etiquetas o divisores.
+
+## Escala
+
+<TabelaDeEspacamento />
