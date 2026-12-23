@@ -95,3 +95,25 @@ test('CT-22.10: a limitação de formulário está documentada (name/value fora 
 test('T6: a página não tem changelog escrito à mão', () => {
   assert.doesNotMatch(pagina, /<h2[^>]*>Changelog<\/h2>/);
 });
+
+test('a figura da anatomia existe no site e tem texto alternativo (aprovada pela Product Designer)', async () => {
+  assert.match(pagina, /<img[^>]*src="\/componentes\/button\/anatomia\.png"[^>]*alt="Anatomia do botão: 1, rótulo; 2, borda do container;/);
+  await ler('../dist/componentes/button/anatomia.png');
+});
+
+test('CT-22.04: o catálogo en/es cobre toda propriedade, slot, part e variável CSS do manifesto', async () => {
+  const { DESCRICOES } = await import('../src/api-textos.ts');
+  const itens = [...botao.attributes.map((a) => a.fieldName), 'slot', ...botao.cssParts.map((p) => `part:${p.name}`), ...botao.cssProperties.map((c) => c.name)];
+  for (const idioma of ['en', 'es']) {
+    assert.deepEqual(Object.keys(DESCRICOES['tg-button'][idioma]).sort(), [...itens].sort(), `catálogo ${idioma} fora do manifesto`);
+  }
+});
+
+test('CT-22.04: o link e as tabelas da API ficam no idioma da página (rótulos pt, en, es)', async () => {
+  const { ROTULOS, ROTULOS_DO_LINK } = await import('../src/api-textos.ts');
+  for (const idioma of ['pt', 'en', 'es']) {
+    assert.deepEqual(Object.keys(ROTULOS[idioma]).sort(), Object.keys(ROTULOS.pt).sort());
+    assert.ok(ROTULOS_DO_LINK[idioma].nome.length > 0);
+  }
+  assert.equal(ROTULOS.es.slots, 'Ranuras');
+});
