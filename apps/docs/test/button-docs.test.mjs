@@ -19,9 +19,8 @@ test('CT-22.01: a página pt-BR tem as seções do formato Material', () => {
   for (const secao of SECOES) assert.match(pagina, new RegExp(`<h2 id="[^"]*"[^>]*>${secao}</h2>`), `faltou a seção ${secao}`);
 });
 
-// Depende da HIST-15 (rotas /en/ e /es/): sem as árvores, a paridade não tem como passar. Remover `todo` quando ela entrar.
 for (const idioma of ['en', 'es']) {
-  test(`CT-22.01: a página existe em /${idioma}/`, { todo: 'depende da HIST-15 (rotas /en/ e /es/)' }, async () => {
+  test(`CT-22.01: a página existe em /${idioma}/`, async () => {
     await ler(`../dist/${idioma}/componentes/button/index.html`);
   });
 }

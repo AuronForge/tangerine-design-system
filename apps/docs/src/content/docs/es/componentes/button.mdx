@@ -1,0 +1,73 @@
+---
+title: Button
+description: Botón que activa una acción en la pantalla. Madurez experimental.
+---
+
+import ApiDoComponente from '../../../../components/ApiDoComponente.astro';
+import ExemploEmAbas from '../../../../components/ExemploEmAbas.astro';
+
+**Madurez:** Experimental
+
+## Descripción general
+
+El botón activa una acción en la pantalla, como guardar, enviar o cancelar. Para llevar al usuario a otra página, usa un enlace.
+
+## Anatomía
+
+![Anatomía del botón: 1, etiqueta; 2, área rellena del contenedor; 3, relleno interno horizontal; 4, anillo de foco fuera del borde.](/componentes/button/anatomia.png)
+
+1. **Etiqueta:** el texto de la acción, tomado de la propiedad `label` o del contenido del botón. Si se dan ambos, gana el contenido.
+2. **Contenedor:** el área rellena del botón, con el color de la variante.
+3. **Relleno interno (padding):** el espacio horizontal entre el borde y la etiqueta. Cambia según el tamaño: sm 12 px, md 16 px, lg 24 px. La figura muestra md.
+4. **Anillo de foco:** el borde exterior, que solo aparece con foco.
+
+También existen, como opciones, el **nombre accesible** (`accessibleLabel`) y la **descripción accesible** (`accessibleDescription`).
+
+## Uso
+
+Usa el botón para acciones que ocurren en la pantalla o en el formulario. Elige la variante según el peso de la acción: la primaria para la acción principal del área, la secundaria para alternativas y la terciaria para acciones de menor énfasis.
+
+- **Primario (`primary`):** acción principal del área. Usa una por área.
+- **Secundario (`secondary`):** alternativa a la acción principal.
+- **Terciario (`tertiary`):** acción discreta, de baja énfasis.
+
+Tamaños: pequeño (`sm`), mediano (`md`, predeterminado) y grande (`lg`). Elige según el espacio y el contexto, y usa el mismo tamaño en botones contiguos.
+
+### Hacer y evitar
+
+**Hacer**
+
+- Escribe una etiqueta corta que empiece con un verbo: "Guardar cambios", "Enviar registro".
+- Deja una sola acción primaria por área.
+- Mantén la etiqueta visible. Usa `accessibleLabel` solo para complementarla.
+
+**Evitar**
+
+- Etiquetas genéricas, como "Haz clic aquí" o "OK".
+- Botón sin texto visible: el Button necesita una etiqueta en pantalla.
+- Dos acciones primarias una al lado de la otra.
+- Repetir el texto visible en `accessibleLabel`.
+- Navegación. Para eso, usa un enlace.
+
+## Especificaciones
+
+- Objetivo mínimo: 24 px (WCAG). El tamaño sm tiene 32 px.
+- Radio: 8 px por defecto, 12 px en el Tema B.
+- Deshabilitado: solo la variante secundaria muestra un borde punteado. En las demás, el estado se muestra con el color.
+
+## Accesibilidad
+
+- El botón usa el elemento `button` nativo, así que funciona con el teclado y con lectores de pantalla.
+- Activarlo con Enter o Espacio hace lo mismo que un botón común.
+- Un botón deshabilitado no recibe foco ni activa una acción. Explica cerca por qué no está disponible.
+- No pongas `aria-label` ni `aria-describedby` en el elemento. Usa `accessibleLabel` y `accessibleDescription`.
+
+## API de código
+
+<ApiDoComponente tag="tg-button" lang="es-419" />
+
+## Ejemplos
+
+<ExemploEmAbas story="components-button--playground" lang="es-419" />
+
+**Limitación de formulario:** el Button no envía `name` ni `value` en el envío, y `event.submitter` no se completa. Los tipos `submit` y `reset` funcionan llamando a `form.requestSubmit()` y `form.reset()`.

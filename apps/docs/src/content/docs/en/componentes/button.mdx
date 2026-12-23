@@ -1,0 +1,73 @@
+---
+title: Button
+description: Button that triggers an action on the screen. Experimental maturity.
+---
+
+import ApiDoComponente from '../../../../components/ApiDoComponente.astro';
+import ExemploEmAbas from '../../../../components/ExemploEmAbas.astro';
+
+**Maturity:** Experimental
+
+## Overview
+
+The button triggers an action on the screen, such as saving, sending, or canceling. To take the user to another page, use a link.
+
+## Anatomy
+
+![Button anatomy: 1, label; 2, filled container area; 3, horizontal inner padding; 4, focus ring outside the border.](/componentes/button/anatomia.png)
+
+1. **Label:** the action text, from the `label` property or the button content. If both are provided, the content wins.
+2. **Container:** the filled area of the button, in the variant color.
+3. **Inner padding:** the horizontal space between the border and the label. It changes by size: sm 12 px, md 16 px, lg 24 px. The figure shows md.
+4. **Focus ring:** the outer border, which appears only on focus.
+
+There are also, as options, the **accessible name** (`accessibleLabel`) and the **accessible description** (`accessibleDescription`).
+
+## Usage
+
+Use the button for actions that happen on the screen or in a form. Choose the variant by the weight of the action: primary for the main action of the area, secondary for alternatives, and tertiary for actions with less emphasis.
+
+- **Primary (`primary`):** main action of the area. Use one per area.
+- **Secondary (`secondary`):** alternative to the main action.
+- **Tertiary (`tertiary`):** low-emphasis, discreet action.
+
+Sizes: small (`sm`), medium (`md`, default), and large (`lg`). Choose by the space and context, and use the same size for neighboring buttons.
+
+### Do and don't
+
+**Do**
+
+- Write a short label that starts with a verb: "Save changes", "Send registration".
+- Keep a single primary action per area.
+- Keep the label visible. Use `accessibleLabel` only to add to it.
+
+**Don't**
+
+- Generic labels, such as "Click here" or "OK".
+- A button with no visible text: the Button needs a label on screen.
+- Two primary actions side by side.
+- Repeating the visible text in `accessibleLabel`.
+- Navigation. Use a link for that.
+
+## Specifications
+
+- Minimum target: 24 px (WCAG). The sm size is 32 px.
+- Radius: 8 px by default, 12 px in Theme B.
+- Disabled: only the secondary variant shows a dashed border. The others show the state through color.
+
+## Accessibility
+
+- The button uses the native `button` element, so it works with the keyboard and screen readers.
+- Pressing Enter or Space does the same as a regular button.
+- A disabled button does not receive focus or trigger an action. Explain nearby why it is unavailable.
+- Do not put `aria-label` or `aria-describedby` on the element. Use `accessibleLabel` and `accessibleDescription`.
+
+## Code API
+
+<ApiDoComponente tag="tg-button" lang="en" />
+
+## Examples
+
+<ExemploEmAbas story="components-button--playground" lang="en" />
+
+**Form limitation:** the Button does not send `name` or `value` on submit, and `event.submitter` is not set. The `submit` and `reset` types work by calling `form.requestSubmit()` and `form.reset()`.
