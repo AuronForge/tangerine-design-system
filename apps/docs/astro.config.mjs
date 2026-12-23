@@ -16,9 +16,10 @@ export default defineConfig({
       title: 'Tangerine',
       defaultLocale: 'root',
       locales: { root: { label: 'Português', lang: 'pt-BR' } },
+      expressiveCode: { defaultProps: { wrap: true } },
       customCss: ['@auronforge/tangerine-tokens/tangerine.css', './src/styles/docs.css'],
       head: [{ tag: 'script', content: sincronizarModo }],
-      sidebar: [{ label: 'Fundamentos', items: [{ slug: 'fundamentos/cores' }, { slug: 'fundamentos/tipografia' }, { slug: 'fundamentos/espacamento' }] }],
+      sidebar: [{ label: 'Fundamentos', items: [{ slug: 'fundamentos/cores' }, { slug: 'fundamentos/tipografia' }, { slug: 'fundamentos/espacamento' }] }, { label: 'Guias', items: [{ slug: 'guias/tema-a-mao' }] }],
     }),
   ],
 });
