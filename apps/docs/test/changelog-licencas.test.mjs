@@ -126,3 +126,10 @@ test('Arquiteto: HTML cru no corpo da release é escapado, não interpretado', (
   assert.ok(!/<script|<img|<div/.test(html), html);
   assert.match(html, /&lt;script&gt;/);
 });
+
+test('CT-27.sec: links com esquema perigoso e imagens do corpo da release não viram HTML ativo', () => {
+  const html = renderizarCorpo('[ruim](javascript:alert(1)) [bom](https://exemplo.com) ![rastro](https://atacante.example/x.png)\n');
+  assert.ok(!/javascript:/i.test(html), html);
+  assert.ok(html.includes('<a href="https://exemplo.com">bom</a>'), html);
+  assert.ok(!html.includes('<img'), html);
+});

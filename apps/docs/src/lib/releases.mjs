@@ -26,7 +26,12 @@ async function lerPaginaDaApi(pagina, buscar, comToken = true) {
   // Um token inválido não pode derrubar a leitura de um repositório público: tenta de novo sem ele.
   if (resposta.status === 401 && comToken && process.env.GITHUB_TOKEN) return lerPaginaDaApi(pagina, buscar, false);
   if (!resposta.ok) throw new ErroDeReleases(`A API de releases respondeu ${resposta.status} em ${url}. O changelog não pode ser gerado sem ela.`);
-  const dados = await resposta.json();
+  let dados;
+  try {
+    dados = await resposta.json();
+  } catch {
+    throw new ErroDeReleases(`A API de releases devolveu um corpo que não é JSON em ${url}. O changelog não pode ser gerado sem ela.`);
+  }
   if (!Array.isArray(dados)) throw new ErroDeReleases(`Resposta inesperada da API de releases em ${url}.`);
   return dados;
 }
@@ -72,6 +77,17 @@ export function renderizarCorpo(corpo) {
     renderer: {
       // HTML cru do corpo (escrito por quem publica a release) é mostrado como texto, nunca interpretado.
       html({ text }) {
+        return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      },
+      // Só links http, https, mailto e relativos: `javascript:` e afins viram texto, sem href.
+      link({ href, title, tokens }) {
+        const texto = this.parser.parseInline(tokens);
+        if (!/^(https?:|mailto:|[/#.?]|[^:]*$)/i.test(String(href).trim())) return texto;
+        const t = title ? ` title="${String(title).replace(/"/g, '&quot;')}"` : '';
+        return `<a href="${String(href).replace(/"/g, '&quot;')}"${t}>${texto}</a>`;
+      },
+      // Imagens do corpo não são buscadas pelo navegador do leitor (evita rastreio por URL externa): fica o texto alternativo.
+      image({ text }) {
         return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       },
       heading({ tokens, depth }) {
