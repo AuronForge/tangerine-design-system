@@ -15,12 +15,12 @@ export default defineConfig({
     starlight({
       title: 'Tangerine',
       defaultLocale: 'root',
-      locales: { root: { label: 'Português', lang: 'pt-BR' }, en: { label: 'English', lang: 'en' }, es: { label: 'Español', lang: 'es' } },
+      locales: { root: { label: 'Português', lang: 'pt-BR' }, en: { label: 'English', lang: 'en' }, es: { label: 'Español', lang: 'es-419' } },
       expressiveCode: { defaultProps: { wrap: true } },
       components: { Footer: './src/components/Footer.astro' },
       customCss: ['@auronforge/tangerine-tokens/tangerine.css', './src/styles/docs.css'],
       head: [{ tag: 'script', content: sincronizarModo }],
-      sidebar: [{ label: 'Fundamentos', translations: { en: 'Fundamentals', es: 'Fundamentos' }, items: [{ slug: 'fundamentos/cores' }, { slug: 'fundamentos/tipografia' }, { slug: 'fundamentos/espacamento' }] }, { label: 'Guias', translations: { en: 'Guides', es: 'Guías' }, items: [{ slug: 'guias/tema-a-mao' }] }, { slug: 'changelog' }, { slug: 'contribuicao' }, { slug: 'licencas' }],
+      sidebar: [{ label: 'Fundamentos', translations: { en: 'Fundamentals', 'es-419': 'Fundamentos' }, items: [{ slug: 'fundamentos/cores' }, { slug: 'fundamentos/tipografia' }, { slug: 'fundamentos/espacamento' }] }, { label: 'Guias', translations: { en: 'Guides', 'es-419': 'Guías' }, items: [{ slug: 'guias/tema-a-mao' }] }, { slug: 'changelog' }, { slug: 'contribuicao' }, { slug: 'licencas' }],
     }),
   ],
 });

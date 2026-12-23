@@ -118,10 +118,10 @@ test('CT-27.15: toda página tem o link Licenças no rodapé e a navegação lis
 });
 
 test('PM/Mantenedor: a Contribuição diz, nos três idiomas, que por ora só há relatos e sugestões e que código depende de acordo escrito em preparação', async () => {
-  const esperado = { '': 'só relatos e sugestões', 'en/': 'only bug reports and suggestions', 'es/': 'solo acepta reportes y sugerencias' };
-  for (const [prefixo, trecho] of Object.entries(esperado)) {
+  const esperado = { '': ['só relatos e sugestões', 'acordo de contribuição escrito'], 'en/': ['only bug reports and suggestions', 'written contribution agreement'], 'es/': ['solo acepta reportes y sugerencias', 'acuerdo de contribución por escrito'] };
+  for (const [prefixo, trechos] of Object.entries(esperado)) {
     const html = await dist(`${prefixo}contribuicao`);
-    assert.ok(html.includes(trecho), `${prefixo}contribuicao`);
+    for (const trecho of trechos) assert.ok(html.includes(trecho), `${prefixo}contribuicao: ${trecho}`);
     assert.ok(html.includes('6.3'), `${prefixo}contribuicao: cláusula 6.3`);
   }
 });

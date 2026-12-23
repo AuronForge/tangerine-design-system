@@ -36,7 +36,7 @@ test('CT-15.06: toda página real da documentação existe em pt-BR, en e es', a
 });
 
 test('CT-15.01/05: o build gera a raiz pt-BR, /en/ e /es/ nos mesmos caminhos, cada um com o seu lang', async () => {
-  for (const [prefixo, lang] of [['', 'pt-BR'], ['en/', 'en'], ['es/', 'es']]) {
+  for (const [prefixo, lang] of [['', 'pt-BR'], ['en/', 'en'], ['es/', 'es-419']]) {
     for (const rota of ['fundamentos/cores', 'fundamentos/tipografia', 'fundamentos/espacamento', 'guias/tema-a-mao']) {
       const html = await dist(`${prefixo}${rota}`);
       assert.match(html, new RegExp(`<html lang="${lang}"`), `${prefixo}${rota}`);
