@@ -24,11 +24,15 @@ Um tema parcial é uma folha de estilo com só as variáveis que você quer muda
 }
 ```
 
+Uma variável definida só no bloco claro (`:root, [data-tg-mode="light"]`) também vale no modo escuro, porque o modo escuro só redefine as cores e as sombras. Os blocos escuros do Tangerine têm a mesma especificidade que o seu `:root`. Como a sua folha vem depois de `tangerine.css`, o seu valor vence. Se a cor trocada não tiver contraste sobre o fundo escuro, defina também o valor do escuro, como na seção a seguir.
+
 A ordem importa: se a sua folha vier antes de `tangerine.css`, o padrão Tangerine vence e o seu tema não aparece.
 
 ## Variáveis que podem ser sobrescritas
 
 Use o `theme-template.css` como lista de referência: ele traz todas as variáveis que podem ser trocadas, com comentários. Descomente a variável que quer mudar e troque o valor. Só as variáveis desta lista fazem parte do contrato do tema. O arquivo é gerado no build do pacote `@auronforge/tangerine-tokens` (`@auronforge/tangerine-tokens/theme-template.css`).
+
+A tabela mostra as variáveis e os valores do modo claro. No modo escuro, só as cores e as sombras são redefinidas. Veja os blocos escuros do `theme-template.css`.
 
 <ListaDeVariaveis />
 
@@ -50,6 +54,24 @@ O tema padrão já é testado. O seu só é testado quando você testar.
 O trecho abaixo calcula a razão de contraste entre duas cores em hexadecimal de seis dígitos, conforme a fórmula do WCAG:
 
 <Code code={`${contraste.replace(/^\/\/ Cálculo[^\n]*\n\/\/ [^\n]*\n/, '').replace(/^export /gm, '')}\nrazao('#121619', '#ffffff') >= 4.5; // texto sobre fundo claro: true\n`} lang="js" />
+
+## Cores para o modo escuro
+
+Para ter um valor próprio no escuro, repita a variável nos dois blocos escuros, com os mesmos seletores do Tangerine:
+
+```css
+[data-tg-mode="dark"] {
+  --tg-color-action-primary: #5fa27f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-tg-mode="light"])) {
+    --tg-color-action-primary: #5fa27f;
+  }
+}
+```
+
+Não use `:root` puro dentro da media query (`@media (prefers-color-scheme: dark) { :root { ... } }`). Ele faz o modo escuro do sistema valer mesmo quando a pessoa escolheu o modo claro em `data-tg-mode`.
 
 ## Exemplo: o tema B
 

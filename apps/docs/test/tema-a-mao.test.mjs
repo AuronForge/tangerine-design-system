@@ -61,3 +61,16 @@ test('CT-26.01/03: o código da página é o mesmo do módulo testado, e a ordem
   assert.ok(/depois d[oe] <code>tangerine\.css<\/code>|depois do tangerine\.css/.test(pagina));
   assert.ok(pagina.includes('theme-template.css'));
 });
+
+test('Arquiteto (doc 07): a página explica a herança entre modos e a estrutura dos três blocos do escuro', () => {
+  assert.ok(pagina.includes('também vale no modo escuro'), 'aviso de herança ausente');
+  assert.ok(pagina.includes(':root:where(:not([data-tg-mode="light"]))') || pagina.includes(':root:where(:not([data-tg-mode=&quot;light&quot;]))') || /:root:where\(:not\(\[data-tg-mode[^<]*light/.test(pagina), 'bloco da media query ausente');
+  assert.ok(pagina.includes('Cores para o modo escuro'));
+  assert.ok(pagina.includes('Não use'), 'aviso sobre :root puro ausente');
+});
+
+test('CT-26.15: nenhum bloco de código exige rolagem horizontal (quebra de linha ligada)', () => {
+  const blocos = pagina.match(/<pre [^>]*>/g) ?? [];
+  assert.ok(blocos.length >= 3);
+  for (const b of blocos) assert.ok(/class="wrap"/.test(b), `bloco sem quebra de linha: ${b}`);
+});
