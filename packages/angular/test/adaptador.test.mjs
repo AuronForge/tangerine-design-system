@@ -1,0 +1,57 @@
+// CT-20.01, CT-20.02 e CT-20.04: adaptador Angular no formato menor (DA-39) e fumaça AOT com Angular 21.
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { test } from 'node:test';
+import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { ELEMENTOS_TANGERINE, TANGERINE_SCHEMAS } from '../dist/index.js';
+
+const pasta = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const pacote = JSON.parse(await readFile(path.join(pasta, 'package.json'), 'utf8'));
+
+const raizRepo = path.resolve(pasta, '../..');
+const gerador = path.join(raizRepo, 'tools/gerar-adaptadores.mjs');
+const manifesto = JSON.parse(await readFile(new URL(import.meta.resolve('@auronforge/tangerine-components/custom-elements.json')), 'utf8'));
+const classe = manifesto.modules.flatMap((m) => m.declarations).find((d) => d.customElement);
+const esperadas = classe.members.filter((m) => m.kind === 'field' && m.privacy === 'public' && !m.static && m.attribute);
+/** Roda o gerador em modo de verificação; `manifestoAlternativo` simula um manifesto diferente. */
+const verificar = (manifestoAlternativo) =>
+  spawnSync('node', [gerador, '--verificar'], { encoding: 'utf8', env: { ...process.env, ...(manifestoAlternativo ? { TG_MANIFESTO: manifestoAlternativo } : {}) } });
+
+test('CT-20.01: os arquivos gerados estão em dia com o manifesto', async () => {
+  const r = verificar();
+  assert.equal(r.status, 0, `${r.stdout}${r.stderr}`);
+});
+
+test('CT-20.02: a API do adaptador bate com o manifesto', () => {
+  const [meta] = ELEMENTOS_TANGERINE;
+  assert.equal(meta.tag, 'tg-button');
+  assert.deepEqual([...meta.propriedades], esperadas.map((p) => p.name));
+  assert.deepEqual([...meta.partes], classe.cssParts.map((x) => x.name));
+});
+
+test('CT-20.04: formato menor da DA-39: schemas, peer só @angular/core, sem ng-packagr nem forms', () => {
+  assert.deepEqual(TANGERINE_SCHEMAS, [CUSTOM_ELEMENTS_SCHEMA]);
+  assert.deepEqual(Object.keys(pacote.peerDependencies), ['@angular/core']);
+  assert.equal(pacote.peerDependencies['@angular/core'], '>=21 <23');
+  const todas = JSON.stringify({ ...pacote.dependencies, ...pacote.devDependencies, ...pacote.peerDependencies });
+  assert.doesNotMatch(todas, /ng-packagr|@angular\/forms/);
+});
+
+function ngc(tsconfig) {
+  const bin = path.resolve(pasta, '../../node_modules/.bin/ngc');
+  return spawnSync(bin, ['-p', path.join(pasta, 'test/fixture-aot', tsconfig)], { encoding: 'utf8' });
+}
+
+test('CT-20.04: app Angular 21 em AOT compila <tg-button> com CUSTOM_ELEMENTS_SCHEMA e o registro do pacote', () => {
+  const r = ngc('tsconfig.json');
+  assert.equal(r.status, 0, `${r.stdout}${r.stderr}`);
+});
+
+test('CT-20.04: controle negativo: sem os esquemas o AOT falha', () => {
+  const r = ngc('tsconfig.sem-schema.json');
+  assert.notEqual(r.status, 0);
+  assert.match(`${r.stdout}${r.stderr}`, /tg-button/);
+});
