@@ -106,7 +106,8 @@ export const estilos = css`
     button {
       border-color: ButtonText;
     }
-    :host(:disabled) button {
+    :host(:disabled) button,
+    :host([variant='secondary']:disabled) button {
       border-color: GrayText;
     }
   }

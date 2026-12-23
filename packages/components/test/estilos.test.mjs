@@ -36,3 +36,7 @@ test('CT-19.15/16: transição de 100 ms, 0 ms com movimento reduzido, e nenhuma
   assert.match(css, /prefers-reduced-motion: reduce[\s\S]*?transition-duration: 0ms/);
   assert.doesNotMatch(padrao, /--tg-(motion|duration|easing|transition)/);
 });
+
+test('forced-colors: o secondary desabilitado também usa GrayText na borda (especificidade)', () => {
+  assert.match(css, /forced-colors: active[\s\S]*?variant='secondary'\]:disabled\) button[\s\S]*?border-color: GrayText/);
+});

@@ -36,7 +36,10 @@
       "options": {
         "command": "node --test",
         "cwd": "{projectRoot}"
-      }
+      },
+      "dependsOn": [
+        "build"
+      ]
     }
   },
   "implicitDependencies": [
