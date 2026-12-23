@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { GLOBAIS, LANG_POR_LOCALE, NOMES_DE_IDIOMA } from '../src/globais.ts';
+import { GLOBAIS, LANG_POR_LOCALE, NOMES_DE_IDIOMA, NOMES_DE_MODO, NOMES_DE_TEMA } from '../src/globais.ts';
 
 const dist = new URL('../dist/', import.meta.url);
 const lerDist = (arquivo) => readFileSync(new URL(arquivo, dist), 'utf8');
@@ -26,10 +26,14 @@ test('CT-16.02: cada idioma do seletor define o lang da story', () => {
   assert.deepEqual(LANG_POR_LOCALE, { pt: 'pt-BR', en: 'en', es: 'es' });
 });
 
-test('CT-16.01/05: o preview construído declara os três globais no seletor', () => {
+test('CT-16.01/05: o preview declara os três seletores na barra, com os itens derivados do contrato', () => {
   const preview = readFileSync(new URL('../.storybook/preview.ts', import.meta.url), 'utf8');
-  for (const nome of ['theme', 'mode', 'locale']) assert.match(preview, new RegExp(`\\b${nome}:\\s*\\{\\s*\\n?\\s*description`));
   assert.match(preview, /initialGlobals/);
+  for (const nome of ['theme', 'mode', 'locale']) {
+    assert.match(preview, new RegExp(`\\b${nome}:\\s*\\{[^}]*toolbar:\\s*\\{[^}]*items: GLOBAIS\\.${nome}\\.valores\\.map`), `seletor ${nome} sem toolbar derivada do contrato`);
+  }
+  assert.deepEqual(NOMES_DE_TEMA, { a: 'Theme A (default)', b: 'Theme B' });
+  assert.deepEqual(NOMES_DE_MODO, { light: 'Light', dark: 'Dark' });
 });
 
 test('CT-16.03: nomes de stories e interface em inglês, sem tradução da ferramenta', () => {
@@ -63,11 +67,13 @@ test('CT-16.02: trocar o idioma no seletor muda o lang e o texto da story já ab
     }
   });
   await new Promise((ok) => servidor.listen(0, '127.0.0.1', ok));
-  const navegador = await chromium.launch(process.env.TG_CHROMIUM ? { executablePath: process.env.TG_CHROMIUM, args: ['--no-sandbox'] } : {});
+  // O servidor fecha mesmo que o navegador não abra: sem isso, uma falha de lançamento deixaria o processo pendurado.
+  let navegador;
   t.after(async () => {
-    await navegador.close();
+    await navegador?.close();
     servidor.close();
   });
+  navegador = await chromium.launch(process.env.TG_CHROMIUM ? { executablePath: process.env.TG_CHROMIUM, args: ['--no-sandbox'] } : {});
   const pagina = await navegador.newPage();
   const { port } = servidor.address();
   await pagina.goto(`http://127.0.0.1:${port}/index.html?path=/story/foundations-language-selector--internal-texts`);
@@ -93,4 +99,12 @@ test('CT-16.02: trocar o idioma no seletor muda o lang e o texto da story já ab
   await pagina.getByText('English', { exact: true }).click();
   await quadro.getByText('Show password').waitFor();
   assert.match(await textoDaStory(), /Show password/);
+
+  // Os outros dois seletores também funcionam pela barra: modo escuro e tema B chegam à story.
+  await pagina.getByRole('button', { name: 'Color mode Light', exact: true }).click();
+  await pagina.getByText('Dark', { exact: true }).click();
+  await pagina.waitForFunction(() => document.querySelector('#storybook-preview-iframe')?.contentDocument?.documentElement.dataset.tgMode === 'dark');
+  await pagina.getByRole('button', { name: 'Theme Theme A (default)', exact: true }).click();
+  await pagina.getByText('Theme B', { exact: true }).click();
+  await pagina.waitForFunction(() => !!document.querySelector('#storybook-preview-iframe')?.contentDocument?.getElementById('tg-storybook-tema-b'));
 });

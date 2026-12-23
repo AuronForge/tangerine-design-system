@@ -15,5 +15,9 @@ export type Locale = (typeof GLOBAIS.locale.valores)[number];
 /** Nome próprio de cada idioma, na barra (critério 1). A interface do Storybook fica em inglês (DA-33). */
 export const NOMES_DE_IDIOMA: Readonly<Record<Locale, string>> = { pt: 'Português', en: 'English', es: 'Español' };
 
+/** Títulos do seletor de tema e de modo (interface em inglês, DA-33). */
+export const NOMES_DE_TEMA: Readonly<Record<Tema, string>> = { a: 'Theme A (default)', b: 'Theme B' };
+export const NOMES_DE_MODO: Readonly<Record<Modo, string>> = { light: 'Light', dark: 'Dark' };
+
 /** Valor do atributo `lang` da story para cada idioma do seletor. */
 export const LANG_POR_LOCALE: Readonly<Record<Locale, string>> = { pt: 'pt-BR', en: 'en', es: 'es' };
