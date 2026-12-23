@@ -138,3 +138,11 @@ test('CT-27.sec: links com esquema perigoso e imagens do corpo da release não v
   assert.ok(html.includes('<a href="https://exemplo.com">bom</a>'), html);
   assert.ok(!html.includes('<img'), html);
 });
+
+test('WCAG 3.1.2: o corpo das releases, escrito em português, declara lang="pt-BR" nas páginas en e es', async () => {
+  const releases = await lerReleases();
+  assert.ok(releases.some((r) => r.corpo.trim()), 'a fixture precisa ter ao menos uma release com corpo');
+  for (const rota of ['changelog', 'en/changelog', 'es/changelog']) {
+    assert.match(await dist(rota), /<div class="tg-release__corpo" lang="pt-BR">/, rota);
+  }
+});
