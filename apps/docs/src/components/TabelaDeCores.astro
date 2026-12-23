@@ -1,4 +1,6 @@
 ---
+import { idiomaDaPagina, textos } from '../i18n/textos';
+const t = textos[idiomaDaPagina(Astro.url)];
 // Lê tokens.json do pacote de tokens (leitura direta, sem lista escrita à mão).
 // Mostra, por grupo, duas amostras fixas (claro e escuro) lado a lado, independentes do seletor de tema da página.
 import tokens from '@auronforge/tangerine-tokens/tokens.json';
@@ -23,8 +25,8 @@ const claro = achatar(tokens.modes.light.color as Record<string, unknown>);
 // O escuro redefine só parte dos tokens; o resto vale o valor do claro.
 const escuro = new Map([...claro, ...achatar(tokens.modes.dark.color as Record<string, unknown>)]);
 const modos = [
-  { id: 'light', nome: 'Claro', cores: claro },
-  { id: 'dark', nome: 'Escuro', cores: escuro },
+  { id: 'light', nome: t.claro, cores: claro },
+  { id: 'dark', nome: t.escuro, cores: escuro },
 ] as const;
 
 function luminancia(hex: string) {
@@ -43,19 +45,19 @@ type Par = { frente: string; fundo: string; legenda: string; semTexto?: boolean 
 function par(nome: string, cores: Map<string, string>): Par {
   const c = (n: string) => cores.get(n)!;
   // O divisor é só uma linha: sem "Aa" e sem razão de texto, e a legenda avisa que não serve para texto (BUG-01).
-  if (nome === 'border-divider') return { frente: c('text-primary'), fundo: c(nome), legenda: 'divisor: não use para texto', semTexto: true };
+  if (nome === 'border-divider') return { frente: c('text-primary'), fundo: c(nome), legenda: t.legendas.divisor, semTexto: true };
   // A marca é cor de identidade, não de texto: mostra, sobre ela, o texto principal ou a superfície, o que der mais contraste em cada modo (BUG-01).
   if (nome === 'brand') {
     const frente = razao(c('text-primary'), c(nome)) >= razao(c('surface'), c(nome)) ? c('text-primary') : c('surface');
-    return { frente, fundo: c(nome), legenda: 'texto sobre esta cor:' };
+    return { frente, fundo: c(nome), legenda: t.legendas.marca };
   }
-  if (nome.startsWith('surface')) return { frente: c('text-primary'), fundo: c(nome), legenda: 'texto principal sobre esta cor:' };
-  if (nome === 'text-on-action') return { frente: c(nome), fundo: c('action-primary'), legenda: 'sobre a ação primária:' };
-  if (nome === 'action-secondary-background-hover') return { frente: c('action-secondary-text'), fundo: c(nome), legenda: 'texto secundário sobre esta cor:' };
-  if (nome === 'action-secondary-background-pressed') return { frente: c('action-secondary-text-pressed'), fundo: c(nome), legenda: 'texto sobre esta cor:' };
-  if (nome === 'action-disabled-background') return { frente: c('action-disabled-text'), fundo: c(nome), legenda: 'texto desabilitado sobre esta cor:' };
-  if (nome.startsWith('action-primary')) return { frente: c('text-on-action'), fundo: c(nome), legenda: 'texto sobre esta cor:' };
-  return { frente: c(nome), fundo: c('surface'), legenda: 'sobre a superfície:' };
+  if (nome.startsWith('surface')) return { frente: c('text-primary'), fundo: c(nome), legenda: t.legendas.superficie };
+  if (nome === 'text-on-action') return { frente: c(nome), fundo: c('action-primary'), legenda: t.legendas.sobreAcao };
+  if (nome === 'action-secondary-background-hover') return { frente: c('action-secondary-text'), fundo: c(nome), legenda: t.legendas.secundarioHover };
+  if (nome === 'action-secondary-background-pressed') return { frente: c('action-secondary-text-pressed'), fundo: c(nome), legenda: t.legendas.secundarioPressionado };
+  if (nome === 'action-disabled-background') return { frente: c('action-disabled-text'), fundo: c(nome), legenda: t.legendas.desabilitado };
+  if (nome.startsWith('action-primary')) return { frente: c('text-on-action'), fundo: c(nome), legenda: t.legendas.acaoPrimaria };
+  return { frente: c(nome), fundo: c('surface'), legenda: t.legendas.sobreSuperficie };
 }
 
 const nomes = [...claro.keys()].filter((n) => prefixos.some((p) => n === p || n.startsWith(`${p}-`)));
@@ -70,7 +72,7 @@ const linhas = nomes.map((nome) => ({
 ---
 <table>
   <thead>
-    <tr><th>Variável</th><th>Claro</th><th>Escuro</th></tr>
+    <tr><th>{t.variavel}</th><th>{t.claro}</th><th>{t.escuro}</th></tr>
   </thead>
   <tbody>
     {linhas.map((linha) => (
@@ -83,7 +85,7 @@ const linhas = nomes.map((nome) => ({
               {!m.semTexto && <span class="tg-amostra__aa" style={`background: ${m.fundo}; color: ${m.frente}`} aria-hidden="true">Aa</span>}
               <span class="tg-amostra__texto" style={`color: ${m.cores.get('text-primary')}`}>
                 <code style={`color: inherit`}>{m.valor}</code><br />
-                <small>{m.legenda}{!m.semTexto && ` ${m.razao.toFixed(2).replace('.', ',')}:1`}</small>
+                <small>{m.legenda}{!m.semTexto && ` ${m.razao.toFixed(2).replace('.', t.separadorDecimal)}:1`}</small>
               </span>
             </div>
           </td>
