@@ -1,4 +1,5 @@
 import type { ReactiveController, ReactiveControllerHost } from 'lit';
+import { formatarData, formatarNumero } from './formatacao.js';
 import { resolverIdioma, type Idioma } from './idioma.js';
 
 /**
@@ -16,6 +17,16 @@ export class ControladorDeIdioma implements ReactiveController {
 
   get idioma(): Idioma {
     return resolverIdioma(this.#host);
+  }
+
+  /** Número no formato do idioma ativo (HIST-15). */
+  numero(valor: number, opcoes?: Intl.NumberFormatOptions): string {
+    return formatarNumero(this.idioma, valor, opcoes);
+  }
+
+  /** Data no formato do idioma ativo (HIST-15). */
+  data(valor: Date | number, opcoes?: Intl.DateTimeFormatOptions): string {
+    return formatarData(this.idioma, valor, opcoes);
   }
 
   hostConnected(): void {
