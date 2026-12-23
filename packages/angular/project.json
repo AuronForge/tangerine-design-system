@@ -22,14 +22,25 @@
       "options": {
         "command": "tsc -p tsconfig.json --noEmit",
         "cwd": "{projectRoot}"
-      }
+      },
+      "dependsOn": [
+        "^build"
+      ]
     },
     "test": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "node --test",
+        "command": "node --test test/adaptador.test.mjs",
         "cwd": "{projectRoot}"
-      }
+      },
+      "dependsOn": [
+        "build"
+      ],
+      "inputs": [
+        "default",
+        "^default",
+        "{workspaceRoot}/tools/gerar-adaptadores.mjs"
+      ]
     }
   }
 }
