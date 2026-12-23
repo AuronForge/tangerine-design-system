@@ -21,9 +21,10 @@ export default [
             // DA-37: components lê tokens só em build (devDependency); o dist nunca importa tangerine-tokens (conferido em tools/verificar-pacotes.mjs).
             { sourceTag: 'type:components', onlyDependOnLibsWithTags: ['type:icons', 'type:tokens'] },
             { sourceTag: 'type:adapter', onlyDependOnLibsWithTags: ['type:components'] },
+            { sourceTag: 'type:contract', onlyDependOnLibsWithTags: [] },
             {
               sourceTag: 'type:app',
-              onlyDependOnLibsWithTags: ['type:tokens', 'type:icons', 'type:components', 'type:adapter'],
+              onlyDependOnLibsWithTags: ['type:tokens', 'type:icons', 'type:components', 'type:adapter', 'type:contract'],
             },
           ],
         },
@@ -32,10 +33,10 @@ export default [
   },
   {
     // Dependência fantasma (hoisting do npm): todo import externo precisa estar no package.json do projeto (ADR-0002, risco T3).
-    files: ['packages/**/*.ts', 'apps/**/*.ts'],
+    files: ['packages/**/*.ts', 'apps/**/*.ts', 'tools/contrato-playground/**/*.ts'],
     plugins: { 'import-x': importX },
     // Imports `./x.js` apontam para `./x.ts` (ESM com extensão): o resolvedor lê o tsconfig do projeto.
-    settings: { 'import-x/resolver-next': [createTypeScriptImportResolver({ project: ['packages/*/tsconfig.json', 'apps/*/tsconfig.json'] })] },
+    settings: { 'import-x/resolver-next': [createTypeScriptImportResolver({ project: ['packages/*/tsconfig.json', 'apps/*/tsconfig.json', 'tools/*/tsconfig.json'] })] },
     rules: {
       'import-x/no-unresolved': ['error', { ignore: ['^astro:', '\\?inline$', '^@auronforge/tangerine-components(/|$)', '^@auronforge/tangerine-tokens/.+\\.css$'] }],
       'import-x/no-extraneous-dependencies': ['error', { devDependencies: false, includeInternal: true }],

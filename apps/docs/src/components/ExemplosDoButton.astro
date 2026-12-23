@@ -1,0 +1,57 @@
+---
+// Exemplos ao vivo do Button com o componente real (HIST-22, Product Designer): variantes lado a lado, tamanhos com o
+// mesmo rótulo e o par "fazer e evitar". O bundle é carregado por ExemploEmAbas na mesma página.
+import { idiomaDaPagina, textos } from '../i18n/textos';
+
+interface Props {
+  tipo: 'variantes' | 'cores' | 'matriz' | 'tamanhos' | 'par';
+}
+const { tipo } = Astro.props;
+const t = textos[idiomaDaPagina(Astro.url)];
+const e = t.exemplosDoButton;
+---
+
+{tipo === 'variantes' && (
+  <div class="tg-exemplo-vivo tg-exemplo-fileira" role="group" aria-label={e.variantes}>
+    <tg-button variant="filled" label={t.salvar}></tg-button>
+    <tg-button variant="outlined" label={t.salvar}></tg-button>
+    <tg-button variant="text" label={t.salvar}></tg-button>
+  </div>
+)}
+{tipo === 'cores' && (
+  <div class="tg-exemplo-vivo tg-exemplo-fileira" role="group" aria-label={e.cores}>
+    <tg-button color="primary" label={t.salvar}></tg-button>
+    <tg-button color="secondary" label={t.salvar}></tg-button>
+    <tg-button color="tertiary" label={t.salvar}></tg-button>
+  </div>
+)}
+{tipo === 'matriz' && (
+  <div class="tg-exemplo-vivo" role="group" aria-label={e.matriz}>
+    {['primary', 'secondary', 'tertiary'].map((cor) => (
+      <div class="tg-exemplo-fileira">
+        <tg-button color={cor} variant="filled" label={t.salvar}></tg-button>
+        <tg-button color={cor} variant="outlined" label={t.salvar}></tg-button>
+        <tg-button color={cor} variant="text" label={t.salvar}></tg-button>
+      </div>
+    ))}
+  </div>
+)}
+{tipo === 'tamanhos' && (
+  <div class="tg-exemplo-vivo tg-exemplo-fileira" role="group" aria-label={e.tamanhos}>
+    <tg-button size="sm" label={t.salvar}></tg-button>
+    <tg-button size="md" label={t.salvar}></tg-button>
+    <tg-button size="lg" label={t.salvar}></tg-button>
+  </div>
+)}
+{tipo === 'par' && (
+  <div class="tg-par-fazer-evitar">
+    <figure class="tg-exemplo-vivo">
+      <figcaption><strong>{e.fazer}</strong></figcaption>
+      <tg-button color="primary" variant="filled" label={e.rotuloBom}></tg-button>
+    </figure>
+    <figure class="tg-exemplo-vivo">
+      <figcaption><strong>{e.evitar}</strong></figcaption>
+      <tg-button color="primary" variant="filled" label={e.rotuloRuim}></tg-button>
+    </figure>
+  </div>
+)}

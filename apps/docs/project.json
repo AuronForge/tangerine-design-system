@@ -38,8 +38,7 @@
         "cwd": "{projectRoot}"
       },
       "dependsOn": [
-        "build",
-        "storybook:build"
+        "build"
       ]
     }
   },

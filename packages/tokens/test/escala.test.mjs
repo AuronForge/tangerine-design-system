@@ -16,6 +16,8 @@ test('CT-08.01: existem as variáveis de escala com valor, conforme o contrato',
     ...['sm', 'md', 'lg'].map((n) => `--tg-size-control-${n}`),
     ...['none', 'sm', 'md', 'lg', 'full'].map((n) => `--tg-radius-${n}`),
     ...['thin', 'thick'].map((n) => `--tg-border-width-${n}`),
+    '--tg-focus-ring-width',
+    '--tg-focus-ring-offset',
     ...['sm', 'md', 'lg'].map((n) => `--tg-shadow-${n}`),
     ...['body', 'heading', 'control'].map((n) => `--tg-font-line-height-${n}`),
   ];

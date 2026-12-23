@@ -30,7 +30,7 @@ jobs:
         run: npm ci --ignore-scripts
       - name: nx release version --dry-run (não publica, não cria tag nem commit)
         run: npx nx release version --dry-run
-      - name: apps referenciam pacotes internos por file:../../packages/ (guarda)
+      - name: apps referenciam pacotes internos por file:../../packages/ ou file:../../tools/ (guarda)
         run: |
           node -e '
             const fs = require("fs");
@@ -41,14 +41,14 @@ jobs:
               const manifesto = JSON.parse(fs.readFileSync(caminho, "utf8"));
               for (const secao of ["dependencies", "devDependencies", "peerDependencies", "optionalDependencies"]) {
                 for (const [nome, versao] of Object.entries(manifesto[secao] ?? {})) {
-                  if (nome.startsWith("@auronforge/") && !versao.startsWith("file:../../packages/")) {
+                  if (nome.startsWith("@auronforge/") && !/^file:\.\.\/\.\.\/(packages|tools)\//.test(versao)) {
                     erros.push(`${caminho} (${secao}): ${nome}@${versao}`);
                   }
                 }
               }
             }
             if (erros.length) {
-              console.error("Pacotes internos dos apps devem usar \"file:../../packages/<pacote>\":\n" + erros.join("\n"));
+              console.error("Pacotes internos dos apps devem usar \"file:../../packages/<pacote>\" (ou file:../../tools/<pacote>, o contrato do playground):\n" + erros.join("\n"));
               process.exit(1);
             }
             console.log("Dependências internas dos apps conferidas.");

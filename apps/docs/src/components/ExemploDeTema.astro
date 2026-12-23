@@ -16,6 +16,7 @@ const sobrescrita = folha
 if (!sobrescrita.includes('.exemplo-tema-b[data-tg-mode="light"]') || !sobrescrita.includes('.exemplo-tema-b[data-tg-mode="dark"]')) {
   throw new Error('A folha do tema B mudou de formato; ajuste o ExemploDeTema.');
 }
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const modos = [{ id: 'light', nome: t.claro }, { id: 'dark', nome: t.escuro }] as const;
 ---
 
@@ -25,8 +26,9 @@ const modos = [{ id: 'light', nome: t.claro }, { id: 'dark', nome: t.escuro }] a
     <figure class="exemplo-tema-b tg-exemplo-tema" data-tg-mode={m.id}>
       <figcaption>{t.temaB(m.nome.toLowerCase())}</figcaption>
       <p>{t.textoDoTemaB} <a href="#exemplo-o-tema-b">{t.umLink}</a>.</p>
-      <span class="tg-exemplo-botao">{t.salvar}</span>
-      <span class="tg-exemplo-botao tg-exemplo-botao--secundario">{t.cancelar}</span>
+      <tg-button color="primary" variant="filled" label={t.salvar}></tg-button>
+      <tg-button color="primary" variant="outlined" label={t.cancelar}></tg-button>
     </figure>
   ))}
 </div>
+<script is:inline type="module" src={`${base}/exemplos/tangerine.js`}></script>

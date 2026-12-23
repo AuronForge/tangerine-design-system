@@ -1,13 +1,12 @@
 // Contrato do link "Abrir no playground" com o Storybook (HIST-16/HIST-22, ADR-0018, DA-35).
-// Os nomes dos globais e os valores são os de `apps/storybook/src/globais.ts`; o teste da docs confere que são os mesmos.
+// Os nomes dos globais e os valores vêm do pacote compartilhado com o Storybook (DA-44): nenhum app importa o outro (DA-34).
+import { GLOBAIS, type Locale, type Modo, type Tema } from '@auronforge/tangerine-contrato-playground';
 
-export const LOCALES = ['pt', 'en', 'es'] as const;
-export const TEMAS = ['a', 'b'] as const;
-export const MODOS = ['light', 'dark'] as const;
+export const LOCALES = GLOBAIS.locale.valores;
+export const TEMAS = GLOBAIS.theme.valores;
+export const MODOS = GLOBAIS.mode.valores;
 
-export type Locale = (typeof LOCALES)[number];
-export type Tema = (typeof TEMAS)[number];
-export type Modo = (typeof MODOS)[number];
+export type { Locale, Modo, Tema };
 
 /** Idioma do Storybook (`pt`, `en`, `es`) para o `lang` da página (`pt-BR`, `en`, `es`). */
 export function localeDaPagina(lang: string): Locale {

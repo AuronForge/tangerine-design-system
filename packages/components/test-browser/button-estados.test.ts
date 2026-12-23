@@ -8,7 +8,8 @@ import type { TgButton } from '../src/button.js';
 
 // Trecho do Tema B (tools/fixtures/tema-b.css): raio da escala em 12 px (desenho aprovado, HIST-10).
 const temaB = ':root { --tg-radius-md: 12px; --tg-radius-lg: 16px; }';
-const VARIANTES = ['primary', 'secondary', 'tertiary'] as const;
+const CORES = ['primary', 'secondary', 'tertiary'] as const;
+const VARIANTES = ['filled', 'outlined', 'text'] as const;
 const TAMANHOS = { sm: 32, md: 40, lg: 48 } as const;
 const MODOS = ['light', 'dark'] as const;
 
@@ -51,8 +52,8 @@ afterEach(() => {
   raiz.removeAttribute('data-tg-mode');
 });
 
-async function botao(variant: string, size = 'md', extra = ''): Promise<TgButton> {
-  const el = montar(`<tg-button variant="${variant}" size="${size}" label="Ok" ${extra}></tg-button>`).firstElementChild as TgButton;
+async function botao(color: string, variant: string, size = 'md', extra = ''): Promise<TgButton> {
+  const el = montar(`<tg-button color="${color}" variant="${variant}" size="${size}" label="Ok" ${extra}></tg-button>`).firstElementChild as TgButton;
   await el.updateComplete;
   return el;
 }
@@ -68,50 +69,64 @@ async function pressionar(el: Element): Promise<() => Promise<void>> {
   };
 }
 
-describe('CT-19.01 matriz variante × tamanho × modo', () => {
+describe('CT-19.01 matriz cor × variante × tamanho × modo', () => {
   for (const modo of MODOS) {
-    it(`renderiza as nove combinações com a altura do tamanho (${modo})`, async () => {
+    it(`renderiza as nove combinações de cor e variante com a altura do tamanho (${modo})`, async () => {
       raiz.setAttribute('data-tg-mode', modo);
-      for (const v of VARIANTES) {
-        for (const [t, altura] of Object.entries(TAMANHOS)) {
-          const el = await botao(v, t);
-          expect(interno(el).getBoundingClientRect().height, `${v}/${t}`).toBe(altura);
+      for (const c of CORES) {
+        for (const v of VARIANTES) {
+          for (const [t, altura] of Object.entries(TAMANHOS)) {
+            const el = await botao(c, v, t);
+            expect(interno(el).getBoundingClientRect().height, `${c}/${v}/${t}`).toBe(altura);
+          }
         }
       }
     });
   }
 });
 
-describe('cores por variante, estado e modo (semânticos)', () => {
-  const ESPERADO = {
-    primary: { bg: 'action-primary', fg: 'text-on-action', hover: 'action-primary-hover', pressed: 'action-primary-pressed', fgHover: 'text-on-action', fgPressed: 'text-on-action' },
-    secondary: { bg: 'surface', fg: 'action-secondary-text', hover: 'action-secondary-background-hover', pressed: 'action-secondary-background-pressed', fgHover: 'action-secondary-text', fgPressed: 'action-secondary-text-pressed' },
-    tertiary: { bg: null, fg: 'action-secondary-text', hover: 'action-secondary-background-hover', pressed: 'action-secondary-background-pressed', fgHover: 'action-secondary-text', fgPressed: 'action-secondary-text-pressed' },
-  } as const;
+describe('cores por cor, variante, estado e modo (semânticos)', () => {
+  /** Tokens esperados de cada combinação (contrato HIST-36): `null` em bg é transparente. */
+  function esperado(c: string, v: string) {
+    const a = `action-${c}`;
+    if (v === 'filled') return { bg: a, fg: `text-on-${a}`, hover: `${a}-hover`, pressed: `${a}-pressed`, fgHover: `text-on-${a}`, fgPressed: `text-on-${a}` };
+    return { bg: v === 'outlined' ? 'surface' : null, fg: `${a}-text`, hover: `${a}-background-hover`, pressed: `${a}-background-pressed`, fgHover: `${a}-text`, fgPressed: `${a}-text-pressed` };
+  }
 
   for (const modo of MODOS) {
-    for (const v of VARIANTES) {
-      it(`${v} em ${modo}: default, hover e pressed`, async () => {
-        raiz.setAttribute('data-tg-mode', modo);
-        const e = ESPERADO[v];
-        const el = await botao(v);
-        const s = estilo(el);
-        expect(s.backgroundColor).toBe(e.bg ? token(`--tg-color-${e.bg}`) : 'rgba(0, 0, 0, 0)');
-        expect(s.color).toBe(token(`--tg-color-${e.fg}`));
+    for (const c of CORES) {
+      for (const v of VARIANTES) {
+        it(`${c} ${v} em ${modo}: default, hover e pressed`, async () => {
+          raiz.setAttribute('data-tg-mode', modo);
+          const e = esperado(c, v);
+          const el = await botao(c, v);
+          const s = estilo(el);
+          expect(s.backgroundColor).toBe(e.bg ? token(`--tg-color-${e.bg}`) : 'rgba(0, 0, 0, 0)');
+          expect(s.color).toBe(token(`--tg-color-${e.fg}`));
 
-        await userEvent.hover(interno(el));
-        await new Promise((r) => setTimeout(r, 150));
-        expect(estilo(el).backgroundColor).toBe(token(`--tg-color-${e.hover}`));
-        expect(estilo(el).color).toBe(token(`--tg-color-${e.fgHover}`));
+          await userEvent.hover(interno(el));
+          await new Promise((r) => setTimeout(r, 150));
+          expect(estilo(el).backgroundColor).toBe(token(`--tg-color-${e.hover}`));
+          expect(estilo(el).color).toBe(token(`--tg-color-${e.fgHover}`));
 
-        const soltar = await pressionar(el);
-        await new Promise((r) => setTimeout(r, 150));
-        expect(estilo(el).backgroundColor).toBe(token(`--tg-color-${e.pressed}`));
-        expect(estilo(el).color).toBe(token(`--tg-color-${e.fgPressed}`));
-        await soltar();
-      });
+          const soltar = await pressionar(el);
+          await new Promise((r) => setTimeout(r, 150));
+          expect(estilo(el).backgroundColor).toBe(token(`--tg-color-${e.pressed}`));
+          expect(estilo(el).color).toBe(token(`--tg-color-${e.fgPressed}`));
+          await soltar();
+        });
+      }
     }
   }
+
+  it('as três cores são distintas no preenchido, em cada modo', async () => {
+    for (const modo of MODOS) {
+      raiz.setAttribute('data-tg-mode', modo);
+      const fundos = new Set<string>();
+      for (const c of CORES) fundos.add(estilo(await botao(c, 'filled')).backgroundColor);
+      expect(fundos.size, modo).toBe(3);
+    }
+  });
 
   it('CT-19.09: pressed escurece no claro e clareia no escuro (primary)', async () => {
     const luz = (c: string) => c.match(/\d+/g)!.slice(0, 3).map(Number).reduce((a, b) => a + b, 0);
@@ -124,25 +139,28 @@ describe('cores por variante, estado e modo (semânticos)', () => {
 
 describe('CT-19.14 disabled (atributo e fieldset)', () => {
   for (const modo of MODOS) {
-    it(`cores e bordas por variante em ${modo}`, async () => {
+    it(`cores e bordas por variante em ${modo}, iguais nas três cores (o desabilitado não tem cor)`, async () => {
       raiz.setAttribute('data-tg-mode', modo);
-      for (const v of VARIANTES) {
-        const el = await botao(v, 'md', 'disabled');
-        const s = estilo(el);
-        expect(s.color, v).toBe(token('--tg-color-action-disabled-text'));
-        expect(s.backgroundColor, v).toBe(v === 'tertiary' ? 'rgba(0, 0, 0, 0)' : token('--tg-color-action-disabled-background'));
-        if (v === 'secondary') {
-          expect(s.borderTopStyle).toBe('dashed');
-          expect(s.borderTopWidth).toBe('1px');
-          expect(s.borderTopColor).toBe(token('--tg-color-action-disabled-text'));
-        } else {
-          expect(s.borderTopColor, v).toBe('rgba(0, 0, 0, 0)');
+      for (const c of CORES) {
+        for (const v of VARIANTES) {
+          const el = await botao(c, v, 'md', 'disabled');
+          const s = estilo(el);
+          const nome = `${c}/${v}`;
+          expect(s.color, nome).toBe(token('--tg-color-action-disabled-text'));
+          expect(s.backgroundColor, nome).toBe(v === 'text' ? 'rgba(0, 0, 0, 0)' : token('--tg-color-action-disabled-background'));
+          if (v === 'outlined') {
+            expect(s.borderTopStyle, nome).toBe('dashed');
+            expect(s.borderTopWidth, nome).toBe('1px');
+            expect(s.borderTopColor, nome).toBe(token('--tg-color-action-disabled-text'));
+          } else {
+            expect(s.borderTopColor, nome).toBe('rgba(0, 0, 0, 0)');
+          }
         }
       }
     });
   }
   it('dentro de <fieldset disabled> o visual é o de desabilitado, sem o atributo', async () => {
-    const c = montar('<fieldset disabled><tg-button variant="primary" label="Ok"></tg-button></fieldset>');
+    const c = montar('<fieldset disabled><tg-button color="primary" variant="filled" label="Ok"></tg-button></fieldset>');
     const el = c.querySelector('tg-button') as TgButton;
     await el.updateComplete;
     expect(el.hasAttribute('disabled')).toBe(false);
@@ -150,7 +168,7 @@ describe('CT-19.14 disabled (atributo e fieldset)', () => {
     expect(estilo(el).color).toBe(token('--tg-color-action-disabled-text'));
   });
   it('desabilitado ignora hover', async () => {
-    const el = await botao('primary', 'md', 'disabled');
+    const el = await botao('primary', 'filled', 'md', 'disabled');
     await userEvent.hover(interno(el));
     await new Promise((r) => setTimeout(r, 150));
     expect(estilo(el).backgroundColor).toBe(token('--tg-color-action-disabled-background'));
@@ -158,40 +176,47 @@ describe('CT-19.14 disabled (atributo e fieldset)', () => {
 });
 
 describe('CT-19.04 foco', () => {
-  it('anel de foco com a cor --tg-color-focus-ring, em cada variante e em hover', async () => {
-    for (const v of VARIANTES) {
-      const el = await botao(v);
-      await userEvent.tab();
-      expect(el.shadowRoot!.activeElement).toBe(interno(el));
-      const s = estilo(el);
-      expect(s.outlineStyle, v).toBe('solid');
-      expect(s.outlineWidth, v).toBe('2px');
-      expect(s.outlineColor, v).toBe(token('--tg-color-focus-ring'));
-      expect(s.outlineOffset, v).toBe('2px');
-      await userEvent.hover(interno(el));
-      expect(estilo(el).outlineStyle).toBe('solid');
-      interno(el).blur();
-      await userEvent.unhover(interno(el));
+  it('anel de foco por token (cor, largura e recuo), em cada cor e variante e em hover', async () => {
+    const largura = getComputedStyle(raiz).getPropertyValue('--tg-focus-ring-width').trim();
+    const recuo = getComputedStyle(raiz).getPropertyValue('--tg-focus-ring-offset').trim();
+    expect([largura, recuo]).toEqual(['2px', '2px']);
+    for (const c of CORES) {
+      for (const v of VARIANTES) {
+        const el = await botao(c, v);
+        await userEvent.tab();
+        expect(el.shadowRoot!.activeElement).toBe(interno(el));
+        const s = estilo(el);
+        const nome = `${c}/${v}`;
+        expect(s.outlineStyle, nome).toBe('solid');
+        expect(s.outlineWidth, nome).toBe(largura);
+        expect(s.outlineColor, nome).toBe(token('--tg-color-focus-ring'));
+        // O recuo é o que separa o anel do preenchimento colorido (Acessibilidade, HIST-36).
+        expect(s.outlineOffset, nome).toBe(recuo);
+        await userEvent.hover(interno(el));
+        expect(estilo(el).outlineStyle).toBe('solid');
+        interno(el).blur();
+        await userEvent.unhover(interno(el));
+      }
     }
   });
 });
 
 describe('CT-19.10/11 raio e peso por token de componente', () => {
   it('8 px no tema padrão; 12 px com o Tema B, sem valor de raio no componente', async () => {
-    const el = await botao('primary');
+    const el = await botao('primary', 'filled');
     expect(estilo(el).borderTopLeftRadius).toBe('8px');
     injetar(temaB);
     expect(estilo(el).borderTopLeftRadius).toBe('12px');
   });
   it('sobrescrever só --tg-button-radius muda só o botão', async () => {
-    const el = await botao('primary');
+    const el = await botao('primary', 'filled');
     const campo = montar('<div id="campo" style="border-radius: var(--tg-radius-md)"></div>').firstElementChild!;
     injetar(':root { --tg-button-radius: 2px; }');
     expect(estilo(el).borderTopLeftRadius).toBe('2px');
     expect(getComputedStyle(campo).borderTopLeftRadius).toBe('8px');
   });
   it('--tg-button-font-weight tem padrão medium (500) e pode ser sobrescrito', async () => {
-    const el = await botao('primary');
+    const el = await botao('primary', 'filled');
     expect(estilo(el).fontWeight).toBe('500');
     injetar(':root { --tg-button-font-weight: 700; }');
     expect(estilo(el).fontWeight).toBe('700');
@@ -200,7 +225,7 @@ describe('CT-19.10/11 raio e peso por token de componente', () => {
 
 describe('CT-19.15 movimento', () => {
   it('transiciona só cor de fundo, de texto e borda, em 100 ms', async () => {
-    const el = await botao('primary');
+    const el = await botao('primary', 'filled');
     const s = estilo(el);
     expect(s.transitionProperty).toBe('background-color, color, border-color');
     expect(s.transitionDuration).toBe('0.1s, 0.1s, 0.1s');

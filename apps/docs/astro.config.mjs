@@ -17,7 +17,7 @@ export default defineConfig({
       defaultLocale: 'root',
       locales: { root: { label: 'Português', lang: 'pt-BR' }, en: { label: 'English', lang: 'en' }, es: { label: 'Español', lang: 'es-419' } },
       expressiveCode: { defaultProps: { wrap: true } },
-      components: { Footer: './src/components/Footer.astro' },
+      components: { Footer: './src/components/Footer.astro', Search: './src/components/Search.astro' },
       customCss: ['@auronforge/tangerine-tokens/tangerine.css', './src/styles/docs.css'],
       head: [{ tag: 'script', content: sincronizarModo }],
       sidebar: [{ label: 'Fundamentos', translations: { en: 'Fundamentals', 'es-419': 'Fundamentos' }, items: [{ slug: 'fundamentos/cores' }, { slug: 'fundamentos/tipografia' }, { slug: 'fundamentos/espacamento' }] }, { label: 'Componentes', translations: { en: 'Components', 'es-419': 'Componentes' }, items: [{ slug: 'componentes/button' }] }, { label: 'Guias', translations: { en: 'Guides', 'es-419': 'Guías' }, items: [{ slug: 'guias/tema-a-mao' }] }, { slug: 'changelog' }, { slug: 'contribuicao' }, { slug: 'licencas' }],

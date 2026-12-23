@@ -2,6 +2,8 @@
  * Tema B: folha de exemplo de produto, só para provar a sobrescrita (HIST-10).
  * Não faz parte dos `exports` do pacote: seria API. Material de teste e de playground.
  * Primária #315E48 no claro e #5FA27F no escuro; raio e tipografia distintos do padrão.
+ * Secundária (violeta) igual à do tema padrão. Terciária em grafite, exceção intencional: o teal do padrão ficaria
+ * perto do verde primário (HIST-36).
  */
 
 :root,
@@ -9,11 +11,20 @@
   --tg-color-action-primary: #315e48;
   --tg-color-action-primary-hover: #254838;
   --tg-color-action-primary-pressed: #1a3427;
-  --tg-color-action-secondary-text: #315e48;
-  --tg-color-action-secondary-border: #315e48;
-  --tg-color-action-secondary-background-hover: #eef5f1;
-  --tg-color-action-secondary-background-pressed: #dcebe3;
-  --tg-color-action-secondary-text-pressed: #254838;
+  --tg-color-action-primary-text: #315e48;
+  --tg-color-action-primary-border: #315e48;
+  --tg-color-action-primary-background-hover: #eef5f1;
+  --tg-color-action-primary-background-pressed: #dcebe3;
+  --tg-color-action-primary-text-pressed: #254838;
+  --tg-color-action-tertiary: #4a5057;
+  --tg-color-action-tertiary-hover: #343a40;
+  --tg-color-action-tertiary-pressed: #22272c;
+  --tg-color-action-tertiary-text: #4a5057;
+  --tg-color-action-tertiary-text-pressed: #22272c;
+  --tg-color-action-tertiary-border: #4a5057;
+  --tg-color-action-tertiary-background-hover: #f1f1f2;
+  --tg-color-action-tertiary-background-pressed: #e2e3e4;
+  --tg-color-text-on-action-tertiary: #ffffff;
   --tg-color-link: #315e48;
   --tg-color-link-hover: #254838;
   --tg-color-focus-ring: #1b3428;
@@ -26,11 +37,20 @@
   --tg-color-action-primary: #5fa27f;
   --tg-color-action-primary-hover: #6fb08e;
   --tg-color-action-primary-pressed: #8ec7a9;
-  --tg-color-action-secondary-text: #8ec7a9;
-  --tg-color-action-secondary-border: #8ec7a9;
-  --tg-color-action-secondary-background-hover: #14221b;
-  --tg-color-action-secondary-background-pressed: #1b2f24;
-  --tg-color-action-secondary-text-pressed: #8ec7a9;
+  --tg-color-action-primary-text: #8ec7a9;
+  --tg-color-action-primary-border: #8ec7a9;
+  --tg-color-action-primary-background-hover: #14221b;
+  --tg-color-action-primary-background-pressed: #1b2f24;
+  --tg-color-action-primary-text-pressed: #8ec7a9;
+  --tg-color-action-tertiary: #aeb4ba;
+  --tg-color-action-tertiary-hover: #c4cacf;
+  --tg-color-action-tertiary-pressed: #9aa1a9;
+  --tg-color-action-tertiary-text: #aeb4ba;
+  --tg-color-action-tertiary-text-pressed: #9aa1a9;
+  --tg-color-action-tertiary-border: #aeb4ba;
+  --tg-color-action-tertiary-background-hover: #1e2326;
+  --tg-color-action-tertiary-background-pressed: #2b2f33;
+  --tg-color-text-on-action-tertiary: #121619;
   --tg-color-link: #8ec7a9;
   --tg-color-link-hover: #b3dcc6;
   --tg-color-focus-ring: #a7d9be;
@@ -41,11 +61,20 @@
     --tg-color-action-primary: #5fa27f;
     --tg-color-action-primary-hover: #6fb08e;
     --tg-color-action-primary-pressed: #8ec7a9;
-    --tg-color-action-secondary-text: #8ec7a9;
-    --tg-color-action-secondary-border: #8ec7a9;
-    --tg-color-action-secondary-background-hover: #14221b;
-    --tg-color-action-secondary-background-pressed: #1b2f24;
-    --tg-color-action-secondary-text-pressed: #8ec7a9;
+    --tg-color-action-primary-text: #8ec7a9;
+    --tg-color-action-primary-border: #8ec7a9;
+    --tg-color-action-primary-background-hover: #14221b;
+    --tg-color-action-primary-background-pressed: #1b2f24;
+    --tg-color-action-primary-text-pressed: #8ec7a9;
+    --tg-color-action-tertiary: #aeb4ba;
+    --tg-color-action-tertiary-hover: #c4cacf;
+    --tg-color-action-tertiary-pressed: #9aa1a9;
+    --tg-color-action-tertiary-text: #aeb4ba;
+    --tg-color-action-tertiary-text-pressed: #9aa1a9;
+    --tg-color-action-tertiary-border: #aeb4ba;
+    --tg-color-action-tertiary-background-hover: #1e2326;
+    --tg-color-action-tertiary-background-pressed: #2b2f33;
+    --tg-color-text-on-action-tertiary: #121619;
     --tg-color-link: #8ec7a9;
     --tg-color-link-hover: #b3dcc6;
     --tg-color-focus-ring: #a7d9be;

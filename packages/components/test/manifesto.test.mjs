@@ -8,7 +8,8 @@ const botao = manifesto.modules.flatMap((m) => m.declarations ?? []).find((d) =>
 
 // Tabela de `arquitetura/contratos/e04-button-contrato.md`.
 const CONTRATO = [
-  { propriedade: 'variant', atributo: 'variant', tipo: "TgButtonVariant", padrao: "'primary'" },
+  { propriedade: 'color', atributo: 'color', tipo: 'TgButtonColor', padrao: "'primary'" },
+  { propriedade: 'variant', atributo: 'variant', tipo: 'TgButtonVariant', padrao: "'filled'" },
   { propriedade: 'size', atributo: 'size', tipo: 'TgButtonSize', padrao: "'md'" },
   { propriedade: 'type', atributo: 'type', tipo: 'TgButtonType', padrao: "'button'" },
   { propriedade: 'disabled', atributo: 'disabled', tipo: 'boolean', padrao: 'false' },

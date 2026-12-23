@@ -2,14 +2,16 @@
 // Link "Abrir no playground": abre o Storybook em nova aba, com idioma da página e tema/modo do momento do clique.
 // Sem iframe (ADR-0018, DA-35). A URL do Storybook vem de PUBLIC_STORYBOOK_URL (prévia por PR e produção).
 import { ROTULOS_DO_LINK } from '../api-textos';
+import { idDaStory, type ChaveDeStory } from '@auronforge/tangerine-contrato-playground';
 import { localeDaPagina, type Locale } from '../playground';
 
 interface Props {
-  /** Id da story no Storybook, como em `components-button--playground`. */
-  story: string;
+  /** Chave da story no contrato com o Storybook, como em `button-playground`. */
+  story: ChaveDeStory;
   lang: string;
 }
-const { story, lang } = Astro.props;
+const { story: chave, lang } = Astro.props;
+const story = idDaStory(chave);
 const locale: Locale = localeDaPagina(lang);
 const base = import.meta.env.PUBLIC_STORYBOOK_URL ?? 'https://tangerine-storybook.pages.dev';
 

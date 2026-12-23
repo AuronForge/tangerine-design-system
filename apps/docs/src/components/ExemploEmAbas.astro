@@ -5,11 +5,12 @@ import { Code, TabItem, Tabs } from '@astrojs/starlight/components';
 import html from '../exemplos/button/primario.html?raw';
 import react from '../exemplos/button/primario.react.txt?raw';
 import angular from '../exemplos/button/primario.angular.txt?raw';
+import type { ChaveDeStory } from '@auronforge/tangerine-contrato-playground';
 import PlaygroundLink from './PlaygroundLink.astro';
 
 interface Props {
-  /** Id da story do Storybook que corresponde ao exemplo. */
-  story: string;
+  /** Chave da story do Storybook que corresponde ao exemplo (contrato `@auronforge/tangerine-contrato-playground`). */
+  story: ChaveDeStory;
   lang: string;
 }
 const { story, lang } = Astro.props;

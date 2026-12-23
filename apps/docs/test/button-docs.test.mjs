@@ -1,5 +1,6 @@
 // HIST-22: página do Button (API gerada do manifesto, exemplos em abas, link do playground, idiomas).
-// Depende do `build` do docs e do `build` do Storybook (confere o id da story no index.json).
+// Depende do `build` do docs.
+import { GLOBAIS, idDaStory } from '@auronforge/tangerine-contrato-playground';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
@@ -52,7 +53,7 @@ test('CT-22.06: os exemplos têm as abas HTML, React e Angular com o código de 
 });
 
 test('CT-22.06: o exemplo renderizado é o componente real, com o mesmo markup do trecho HTML', () => {
-  assert.match(pagina, /<div class="tg-exemplo-vivo"[^>]*><tg-button variant="primary" label="Salvar"><\/tg-button>\s*<\/div>/);
+  assert.match(pagina, /<div class="tg-exemplo-vivo"[^>]*><tg-button color="primary" variant="filled" label="Salvar"><\/tg-button>\s*<\/div>/);
   assert.match(pagina, /<script type="module" src="\/exemplos\/tangerine\.js">/);
 });
 
@@ -70,19 +71,15 @@ test('CT-22.03/08/11: o link do playground abre em nova aba, tem nome acessível
   assert.doesNotMatch(pagina, /<iframe/);
 });
 
-test('contrato do playground: nomes e valores dos globais são os do Storybook (HIST-16)', async () => {
-  const globais = await ler('../../storybook/src/globais.ts');
-  const lista = (nome) => [...globais.match(new RegExp(`${nome}: \\{[^}]*valores: \\[([^\\]]*)\\]`))[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+test('contrato do playground: a docs usa os globais do pacote compartilhado com o Storybook (DA-44)', async () => {
   const { LOCALES, MODOS, TEMAS } = await import('../src/playground.ts');
-  assert.deepEqual([...LOCALES], lista('locale'));
-  assert.deepEqual([...TEMAS], lista('theme'));
-  assert.deepEqual([...MODOS], lista('mode'));
+  assert.deepEqual([...LOCALES], [...GLOBAIS.locale.valores]);
+  assert.deepEqual([...TEMAS], [...GLOBAIS.theme.valores]);
+  assert.deepEqual([...MODOS], [...GLOBAIS.mode.valores]);
 });
 
-test('a story do link existe no index.json do Storybook gerado (renomear a story quebraria o link)', async () => {
-  const indice = JSON.parse(await ler('../../storybook/dist/index.json'));
-  const id = pagina.match(/data-story="([^"]+)"/)[1];
-  assert.ok(indice.entries[id], `story ${id} não existe no Storybook`);
+test('o link do playground usa o id da story do contrato (o Storybook confere que ele existe no index.json)', async () => {
+  assert.equal(pagina.match(/data-story="([^"]+)"/)[1], idDaStory('button-playground'));
 });
 
 test('CT-22.10: a limitação de formulário está documentada (name/value fora do FormData, sem event.submitter)', () => {
@@ -120,4 +117,55 @@ test('CT-22.04: o link e as tabelas da API ficam no idioma da página (rótulos 
 test('o texto alternativo da figura na página é o do catálogo (pt)', async () => {
   const { ALT_ANATOMIA_BUTTON } = await import('../src/api-textos.ts');
   assert.ok(pagina.includes(`alt="${ALT_ANATOMIA_BUTTON.pt}"`));
+});
+
+// Ajustes dos gates do PR #46 (HIST-22): Product Designer, Acessibilidade e QA.
+const IDIOMAS = [
+  ['pt', 'componentes/button', 'abre em nova aba'],
+  ['en', 'en/componentes/button', 'opens in a new tab'],
+  ['es', 'es/componentes/button', 'se abre en una pestaña nueva'],
+];
+for (const [idioma, caminho, aviso] of IDIOMAS) {
+  test(`PD/A11y (${idioma}): exemplos ao vivo, grades de estados, aviso de nova aba, tabelas focáveis e padrão APG`, async () => {
+    const html = await ler(`../dist/${caminho}/index.html`);
+    const contagem = (re) => (html.match(re) ?? []).length;
+    // Variantes lado a lado, tamanhos com o mesmo rótulo e o par fazer/evitar renderizados com o componente.
+    assert.equal(contagem(/<tg-button (?:color="[a-z]+" )?variant="(filled|outlined|text)" label="[^"]+"/g), 15, 'tipos (3), matriz de cor e tipo (9), par fazer/evitar (2) e o exemplo das abas (1)');
+    assert.equal(contagem(/<tg-button color="(primary|secondary|tertiary)" label="[^"]+"/g), 3, 'as três cores');
+    // As nove combinações de cor e tipo aparecem, cada uma uma vez, na matriz (HIST-36).
+    for (const cor of ['primary', 'secondary', 'tertiary']) {
+      for (const tipo of ['filled', 'outlined', 'text']) {
+        assert.ok(contagem(new RegExp(`<tg-button color="${cor}" variant="${tipo}"`, 'g')) >= 1, `falta ${cor} ${tipo} na página`);
+      }
+    }
+    assert.equal(contagem(/<tg-button size="(sm|md|lg)" label="[^"]+"/g), 3, 'tamanhos');
+    assert.match(html, /<div class="tg-exemplo-vivo tg-exemplo-fileira" role="group" aria-label="[^"]+"/);
+    // Grades de estados com texto alternativo.
+    for (const arquivo of ['grade-primaria-claro', 'grade-primaria-escuro', 'grade-secundaria-claro', 'grade-secundaria-escuro', 'grade-terciaria-claro', 'grade-terciaria-escuro', 'grade-tema-b-primaria-claro', 'grade-tema-b-primaria-escuro', 'grade-tema-b-secundaria-claro', 'grade-tema-b-secundaria-escuro', 'grade-tema-b-terciaria-claro', 'grade-tema-b-terciaria-escuro']) {
+      assert.match(html, new RegExp(`<img[^>]*src="/componentes/button/${arquivo}\\.png"[^>]*alt="[^"]{40,}"`));
+    }
+    // O aviso de nova aba está no texto visível do link.
+    assert.match(html, new RegExp(`<a class="tg-playground-link"[^>]*>[^<]*\\(${aviso}\\)</a>`));
+    // As quatro tabelas da API rolam em um contêiner focável e com nome (axe scrollable-region-focusable).
+    const tabelas = [...html.matchAll(/<div class="tg-rolagem" role="region" tabindex="0" aria-label="([^"]+)">\s*<table[^>]*data-api="([^"]+)"/g)];
+    assert.deepEqual(tabelas.map((m) => m[2]), ['atributos', 'slots', 'partes', 'css']);
+    for (const [, nome] of tabelas) assert.ok(nome.length > 0);
+    // As grades de estados também rolam (celular), com nome.
+    assert.equal(contagem(/<div class="tg-rolagem" role="region" tabindex="0" aria-label="[^"]+">\s*<img src="\/componentes\/button\/grade-/g), 12);
+    // Acessibilidade: padrão APG de botão e a tecla Tab.
+    assert.match(html, /href="https:\/\/www\.w3\.org\/WAI\/ARIA\/apg\/patterns\/button\/"/);
+    assert.match(texto(html), /Tab/);
+  });
+}
+
+test('PD: as grades de estados existem em public e a página tem a mesma figura nos três idiomas', async () => {
+  for (const arquivo of ['grade-primaria-claro', 'grade-primaria-escuro', 'grade-secundaria-claro', 'grade-secundaria-escuro', 'grade-terciaria-claro', 'grade-terciaria-escuro', 'grade-tema-b-primaria-claro', 'grade-tema-b-primaria-escuro', 'grade-tema-b-secundaria-claro', 'grade-tema-b-secundaria-escuro', 'grade-tema-b-terciaria-claro', 'grade-tema-b-terciaria-escuro']) await ler(`../dist/componentes/button/${arquivo}.png`);
+});
+
+test('a figura da anatomia em inglês usa a versão com "Label" e as outras mantêm "Rótulo" (Product Designer)', async () => {
+  const en = await ler('../dist/en/componentes/button/index.html');
+  assert.match(en, /<img[^>]*src="\/componentes\/button\/anatomia-en\.png"/);
+  const es = await ler('../dist/es/componentes/button/index.html');
+  assert.match(es, /<img[^>]*src="\/componentes\/button\/anatomia\.png"/);
+  await ler('../dist/componentes/button/anatomia-en.png');
 });
