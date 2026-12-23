@@ -39,3 +39,11 @@ for (const [rota, nome, tecla, plataforma] of [
     assert.deepEqual(r.violacoes, []);
   });
 }
+
+// Condição 1 da Acessibilidade: sem JavaScript o botão nasce desabilitado (o Starlight 0.43.3 só o habilita no script) e o atalho
+// nasce oculto, então o atalho no nome, que também vem de script, não deixa uma violação ativa para quem não tem JS.
+test('BUG-02: o HTML entregue tem o botão Pesquisar desabilitado e o atalho oculto até o script rodar', async () => {
+  const html = await readFile(dist('/en/'), 'utf8');
+  assert.match(html, /<button data-open-modal disabled /);
+  assert.match(html, /<kbd class="[^"]*" style="display: none"/);
+});
