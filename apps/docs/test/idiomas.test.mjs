@@ -50,6 +50,7 @@ test('os textos fixos dos componentes seguem o idioma da página, sem vazar pt n
   assert.match(en, /on the surface:/);
   assert.match(en, /\d\.\d\d:1/, 'razão com ponto decimal em en');
   assert.ok(!/sobre a superfície|Variável/.test(en));
+  assert.match(await dist('es/fundamentos/cores'), /\d\.\d\d:1/, 'razão com ponto decimal em es-419');
   const es = await dist('es/fundamentos/espacamento');
   assert.match(es, /<th>Medida<\/th>/);
   assert.match(es, /aria-label="Tabla de la escala de espaciado"/);

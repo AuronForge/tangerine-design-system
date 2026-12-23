@@ -51,6 +51,6 @@ export const textos = {
       sobreAcao: 'sobre la acción primaria:', secundarioHover: 'texto secundario sobre este color:', secundarioPressionado: 'texto sobre este color:',
       desabilitado: 'texto deshabilitado sobre este color:', acaoPrimaria: 'texto sobre este color:', sobreSuperficie: 'sobre la superficie:',
     },
-    separadorDecimal: ',',
+    separadorDecimal: '.',
   },
 } as const;

@@ -33,7 +33,7 @@ describe('CT-15.03 formatação com Intl no idioma ativo', () => {
   it.each([
     ['pt', '1.234,5'],
     ['en', '1,234.5'],
-    ['es', '1234,5'],
+    ['es', '1,234.5'],
   ] as const)('número em %s', (idioma, esperado) => {
     expect(formatarNumero(idioma, 1234.5)).toBe(esperado);
   });
@@ -57,7 +57,7 @@ describe('CT-15.03 formatação com Intl no idioma ativo', () => {
 
   it('o lang do próprio componente vale sobre o do <html>', async () => {
     document.documentElement.setAttribute('lang', 'en');
-    expect(lido(await montar('es'), 'n')).toBe('1234,5');
+    expect(lido(await montar('es'), 'n')).toBe('1,234.5');
     expect(lido(await montar('pt-BR'), 'd')).toMatch(/dez/);
   });
 });
