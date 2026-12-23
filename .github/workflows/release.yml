@@ -43,7 +43,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     # Só roda em branch protegida: um disparo em branch qualquer nunca chega à publicação.
-    if: github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/release' || github.ref == 'refs/heads/main'
+    # TEMPORÁRIO (#41): ensaio manual em qualquer branch, sem publicar. Remover antes do merge.
+    if: github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/release' || github.ref == 'refs/heads/main' || (github.event_name == 'workflow_dispatch' && github.event.inputs.acao == 'ensaio')
     permissions:
       contents: read
     outputs:
