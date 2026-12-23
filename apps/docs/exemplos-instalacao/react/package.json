@@ -6,8 +6,8 @@
     "build": "vite build"
   },
   "dependencies": {
-    "@auronforge/tangerine-react": "*",
-    "@auronforge/tangerine-tokens": "*",
+    "@auronforge/tangerine-react": "file:../../../../packages/react",
+    "@auronforge/tangerine-tokens": "file:../../../../packages/tokens",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

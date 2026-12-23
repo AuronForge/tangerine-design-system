@@ -5,6 +5,6 @@ import '@auronforge/tangerine-angular';
   selector: 'app-root',
   standalone: true,
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  template: `<tg-button variant="primary" label="Salvar"></tg-button>`,
+  template: `<tg-button color="primary" variant="filled" label="Salvar"></tg-button>`,
 })
 export class AppComponent {}
