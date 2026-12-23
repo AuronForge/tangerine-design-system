@@ -190,8 +190,14 @@ jobs:
       - name: instalar Chromium do Playwright
         run: npx playwright install --with-deps chromium
       - name: lint, tipos e testes
+        env:
+          # o teste da documentação lê o dist e a API de releases (HIST-27)
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npx nx run-many -t lint,typecheck,test
       - name: build e conferência dos pacotes
+        env:
+          # leitura da API do GitHub pelo build da documentação (changelog da HIST-27)
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           npx nx run-many -t build
           npm run verificar:pacotes
@@ -223,8 +229,8 @@ jobs:
         env:
           VERSAO: ${{ needs.versao.outputs.versao }}
         run: npx nx release version "$VERSAO"
-      - name: build
-        run: npx nx run-many -t build
+      - name: build dos pacotes (sem documentação e Storybook, para não depender da rede deles)
+        run: npx nx run-many -t build --projects=tangerine-tokens,tangerine-icons,tangerine-components,tangerine-react,tangerine-angular
       - name: conferir o que será publicado
         run: npm run verificar:pacotes
       - name: publicar (ensaio, sem publicar nada)
