@@ -7,7 +7,7 @@ import { lerBlocosCss, luminancia, modosEfetivos, razao, validarPares } from './
 const ler = (caminho) => readFile(fileURLToPath(new URL(caminho, import.meta.url)), 'utf8');
 const { pares } = JSON.parse(await ler('./pares-de-contraste.json'));
 const padrao = lerBlocosCss(await ler('../generated/tangerine.css'));
-const temaB = lerBlocosCss(await ler('./fixtures/tema-b.css'));
+const temaB = lerBlocosCss(await ler('../../../tools/fixtures/tema-b.css'));
 
 function falhasDoTema(produto) {
   const modos = modosEfetivos(padrao, produto);
