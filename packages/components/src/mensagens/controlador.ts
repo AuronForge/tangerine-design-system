@@ -28,6 +28,8 @@ export class ControladorDeMensagens implements ReactiveController {
 
   hostConnected(): void {
     this.#cancelar = aoMudarMensagens(() => this.#host.requestUpdate());
+    // Pode ter havido mudança enquanto o componente estava desconectado.
+    this.#host.requestUpdate();
   }
 
   hostDisconnected(): void {

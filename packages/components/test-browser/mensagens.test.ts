@@ -77,6 +77,39 @@ describe('CT-13.04 textos com variáveis', () => {
   });
 });
 
+describe('segurança de setTangerineMessages', () => {
+  it('uma chave __proto__ no objeto não altera o protótipo de nenhum objeto', () => {
+    setTangerineMessages('pt', JSON.parse('{"__proto__":{"poluido":"sim"},"passwordField":{"__proto__":{"poluido":"sim"},"show":"Ver"}}'));
+    expect(({} as Record<string, unknown>)['poluido']).toBeUndefined();
+    expect(obterMensagem('pt', 'passwordField.show')).toBe('Ver');
+  });
+
+  it('chaves herdadas do Object.prototype não são lidas como texto', () => {
+    expect(obterMensagem('pt', 'passwordField.constructor' as never)).toBe('passwordField.constructor');
+  });
+});
+
+describe('propriedade messages não vira atributo HTML', () => {
+  it('definir messages não cria atributo e o Lit não observa um atributo messages', async () => {
+    const el = await montar('pt');
+    el.messages = { passwordField: { show: 'Ver' } };
+    await el.updateComplete;
+    expect(el.hasAttribute('messages')).toBe(false);
+    expect(ElementoDeMensagens.observedAttributes).not.toContain('messages');
+  });
+});
+
+describe('reconexão', () => {
+  it('um componente reinserido depois de uma mudança mostra o texto atual', async () => {
+    const el = await montar('pt');
+    el.remove();
+    setTangerineMessages('pt', { passwordField: { show: 'Novo' } });
+    document.body.append(el);
+    await el.updateComplete;
+    expect(texto(el, 'mostrar')).toBe('Novo');
+  });
+});
+
 describe('CT-13.07 mesclagem de chamadas repetidas', () => {
   it('chaves diferentes se somam e a última vence na chave repetida', () => {
     setTangerineMessages('pt', { passwordField: { show: 'A' } });

@@ -24,11 +24,14 @@ const ouvintes = new Set<() => void>();
 
 const ehObjeto = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null;
 
+// Chaves que nunca viram texto e que poderiam alterar o protótipo dos objetos se fossem mescladas.
+const PERIGOSAS: ReadonlySet<string> = new Set(['__proto__', 'constructor', 'prototype']);
+
 function mesclar(destino: Record<string, unknown>, origem: Record<string, unknown>): void {
   for (const [chave, valor] of Object.entries(origem)) {
-    if (valor === undefined) continue;
+    if (valor === undefined || PERIGOSAS.has(chave)) continue;
     if (ehObjeto(valor)) {
-      const atual = destino[chave];
+      const atual = Object.hasOwn(destino, chave) ? destino[chave] : undefined;
       const filho = ehObjeto(atual) ? atual : {};
       destino[chave] = filho;
       mesclar(filho, valor);
@@ -56,7 +59,7 @@ export function aoMudarMensagens(ouvinte: () => void): () => void {
 function ler(no: unknown, caminho: string[]): Valor | undefined {
   let atual = no;
   for (const parte of caminho) {
-    if (!ehObjeto(atual)) return undefined;
+    if (!ehObjeto(atual) || PERIGOSAS.has(parte) || !Object.hasOwn(atual, parte)) return undefined;
     atual = atual[parte];
   }
   return typeof atual === 'string' || typeof atual === 'function' ? (atual as Valor) : undefined;
