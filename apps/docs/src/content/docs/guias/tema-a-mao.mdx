@@ -1,0 +1,58 @@
+---
+title: Escrever o tema à mão
+description: Como mudar as cores, o raio e a tipografia do Tangerine com uma folha de estilo sua, e como conferir o contraste.
+---
+import { Code } from '@astrojs/starlight/components';
+import ListaDeVariaveis from '../../../components/ListaDeVariaveis.astro';
+import ExemploDeTema from '../../../components/ExemploDeTema.astro';
+import contraste from '../../../exemplos/contraste.mjs?raw';
+
+## O que é um tema parcial
+
+Um tema parcial é uma folha de estilo com só as variáveis que você quer mudar. Carregue essa folha depois de `tangerine.css`. O que você não define continua com o padrão Tangerine, então um tema com uma única cor já funciona.
+
+```html
+<link rel="stylesheet" href="tangerine.css" />
+<link rel="stylesheet" href="meu-tema.css" /> <!-- depois do tangerine.css -->
+```
+
+```css
+/* meu-tema.css: muda só a cor de ação */
+:root,
+[data-tg-mode="light"] {
+  --tg-color-action-primary: #315e48;
+}
+```
+
+A ordem importa: se a sua folha vier antes de `tangerine.css`, o padrão Tangerine vence e o seu tema não aparece.
+
+## Variáveis que podem ser sobrescritas
+
+Use o `theme-template.css` como lista de referência: ele traz todas as variáveis que podem ser trocadas, com comentários. Descomente a variável que quer mudar e troque o valor. Só as variáveis desta lista fazem parte do contrato do tema. O arquivo é gerado no build do pacote `@auronforge/tangerine-tokens` (`@auronforge/tangerine-tokens/theme-template.css`).
+
+<ListaDeVariaveis />
+
+## Como conferir o contraste
+
+Ao trocar uma cor, confira o contraste. O texto sobre o fundo precisa de pelo menos 4,5:1. O foco, as bordas e os componentes de interface precisam de pelo menos 3:1.
+
+Confira cada par nos dois modos (claro e escuro) e em cada estado do componente:
+
+- **Padrão:** texto e fundo, com 4,5:1; borda e fundo, com 3:1.
+- **Hover e pressionado:** os mesmos pares, com as cores que o seu tema define para esses estados. Eles mudam a cor, então precisam ser medidos de novo.
+- **Foco:** o anel de foco contra o fundo ao redor, com 3:1.
+- **Desabilitado:** o texto desabilitado do tema padrão tem pelo menos 4,5:1 nos dois modos. Em um tema seu, mantenha o mesmo mínimo no desabilitado: o WCAG isenta controles indisponíveis, mas o Tangerine não depende dessa exceção.
+
+O tema padrão já é testado. O seu só é testado quando você testar.
+
+### Exemplo de teste
+
+O trecho abaixo calcula a razão de contraste entre duas cores em hexadecimal de seis dígitos, conforme a fórmula do WCAG:
+
+<Code code={`${contraste.replace(/^\/\/ Cálculo[^\n]*\n\/\/ [^\n]*\n/, '').replace(/^export /gm, '')}\nrazao('#121619', '#ffffff') >= 4.5; // texto sobre fundo claro: true\n`} lang="js" />
+
+## Exemplo: o tema B
+
+Tema B: o mesmo componente com a cor primária, o raio e a tipografia do tema de exemplo. O restante continua com o padrão Tangerine.
+
+<ExemploDeTema />
