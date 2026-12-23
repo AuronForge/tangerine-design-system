@@ -18,7 +18,7 @@ El botón activa una acción en la pantalla, como guardar, enviar o cancelar. Pa
 ![Anatomía del botón: 1, etiqueta; 2, área rellena del contenedor; 3, relleno interno horizontal; 4, anillo de foco fuera del borde.](/componentes/button/anatomia.png)
 
 1. **Etiqueta:** el texto de la acción, tomado de la propiedad `label` o del contenido del botón. Si se dan ambos, gana el contenido.
-2. **Contenedor:** el área rellena del botón, con el color elegido.
+2. **Contenedor:** el área del botón. En el tipo relleno tiene el fondo del color elegido; en el tipo contorno, el borde; en el tipo texto, ni borde ni fondo.
 3. **Relleno interno (padding):** el espacio horizontal entre el borde y la etiqueta. Cambia según el tamaño: sm 12 px, md 16 px, lg 24 px. La figura muestra md.
 4. **Anillo de foco:** el borde exterior, que solo aparece con foco.
 
@@ -36,7 +36,7 @@ Usa el botón para acciones que ocurren en la pantalla o en el formulario. Elige
 
 <ExemplosDoButton tipo="cores" />
 
-### Tipo (`variant`)
+### Tipo visual (`variant`)
 
 - **Relleno (`filled`):** el predeterminado. Fondo de color sólido, para la acción de mayor peso.
 - **Contorno (`outlined`):** borde con fondo transparente, para una acción visible sin el peso del botón relleno.
@@ -82,16 +82,44 @@ Tamaños: pequeño (`sm`), mediano (`md`, predeterminado) y grande (`lg`). Elige
 
 - Tamaño mínimo del objetivo: 24 px (WCAG 2.5.8). El tamaño sm mide 32 px.
 - Radio: 8 px predeterminado, 12 px en el tema B.
-- Deshabilitado: el estado no tiene color, así que es igual en los tres colores. Solo el tipo con contorno (`outlined`) muestra un borde punteado. En los demás, el estado se muestra con el color.
+- Deshabilitado: los tres colores usan el mismo aspecto deshabilitado, así que son iguales en este estado. Solo el tipo contorno (`outlined`) muestra un borde punteado.
 
-Las cuadrículas muestran los estados predeterminado, hover, presionado, foco y deshabilitado, en los tres tamaños y los tres tipos, en el color primario.
+Las cuadrículas muestran los estados predeterminado, hover, presionado, foco y deshabilitado, en los tres tamaños y los tres tipos, para cada color.
 
-<div class="tg-rolagem" role="region" tabindex="0" aria-label="Cuadrícula de estados, Tema A, modo claro">
-  <img src="/componentes/button/grade-tema-a-claro.png" alt="Cuadrícula de estados del botón en el Tema A, modo claro: filas por tamaño (sm, md, lg) y columnas por estado (predeterminado, hover, presionado, foco, deshabilitado), en los tipos relleno, contorno y texto, en el color primario." />
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="Cuadrícula de estados, color primario, Tema A, modo claro">
+  <img src="/componentes/button/grade-primaria-claro.png" alt="Cuadrícula de estados del botón en el color primario, Tema A, modo claro: filas por tamaño (sm, md, lg) y columnas por estado (predeterminado, hover, presionado, foco, deshabilitado), en los tipos relleno, contorno y texto." />
 </div>
 
-<div class="tg-rolagem" role="region" tabindex="0" aria-label="Cuadrícula de estados, Tema B, modo oscuro">
-  <img src="/componentes/button/grade-tema-b-escuro.png" alt="Cuadrícula de estados del botón en el Tema B, modo oscuro: filas por tamaño (sm, md, lg) y columnas por estado (predeterminado, hover, presionado, foco, deshabilitado), en los tipos relleno, contorno y texto, en el color primario." />
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="Cuadrícula de estados, color primario, Tema A, modo oscuro">
+  <img src="/componentes/button/grade-primaria-escuro.png" alt="Cuadrícula de estados del botón en el color primario, Tema A, modo oscuro: filas por tamaño (sm, md, lg) y columnas por estado (predeterminado, hover, presionado, foco, deshabilitado), en los tipos relleno, contorno y texto." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="Cuadrícula de estados, color secundario, Tema A, modo claro">
+  <img src="/componentes/button/grade-secundaria-claro.png" alt="Cuadrícula de estados del botón en el color secundario, Tema A, modo claro: filas por tamaño (sm, md, lg) y columnas por estado (predeterminado, hover, presionado, foco, deshabilitado), en los tipos relleno, contorno y texto." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="Cuadrícula de estados, color secundario, Tema A, modo oscuro">
+  <img src="/componentes/button/grade-secundaria-escuro.png" alt="Cuadrícula de estados del botón en el color secundario, Tema A, modo oscuro: filas por tamaño (sm, md, lg) y columnas por estado (predeterminado, hover, presionado, foco, deshabilitado), en los tipos relleno, contorno y texto." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="Cuadrícula de estados, color terciario, Tema A, modo claro">
+  <img src="/componentes/button/grade-terciaria-claro.png" alt="Cuadrícula de estados del botón en el color terciario, Tema A, modo claro: filas por tamaño (sm, md, lg) y columnas por estado (predeterminado, hover, presionado, foco, deshabilitado), en los tipos relleno, contorno y texto." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="Cuadrícula de estados, color terciario, Tema A, modo oscuro">
+  <img src="/componentes/button/grade-terciaria-escuro.png" alt="Cuadrícula de estados del botón en el color terciario, Tema A, modo oscuro: filas por tamaño (sm, md, lg) y columnas por estado (predeterminado, hover, presionado, foco, deshabilitado), en los tipos relleno, contorno y texto." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="Cuadrícula de estados, color primario, Tema B, modo oscuro">
+  <img src="/componentes/button/grade-tema-b-primaria-escuro.png" alt="Cuadrícula de estados del botón en el color primario, Tema B, modo oscuro: filas por tamaño (sm, md, lg) y columnas por estado (predeterminado, hover, presionado, foco, deshabilitado), en los tipos relleno, contorno y texto." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="Cuadrícula de estados, color secundario, Tema B, modo oscuro">
+  <img src="/componentes/button/grade-tema-b-secundaria-escuro.png" alt="Cuadrícula de estados del botón en el color secundario, Tema B, modo oscuro: filas por tamaño (sm, md, lg) y columnas por estado (predeterminado, hover, presionado, foco, deshabilitado), en los tipos relleno, contorno y texto." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="Cuadrícula de estados, color terciario, Tema B, modo oscuro">
+  <img src="/componentes/button/grade-tema-b-terciaria-escuro.png" alt="Cuadrícula de estados del botón en el color terciario, Tema B, modo oscuro: filas por tamaño (sm, md, lg) y columnas por estado (predeterminado, hover, presionado, foco, deshabilitado), en los tipos relleno, contorno y texto." />
 </div>
 
 ## Accesibilidad

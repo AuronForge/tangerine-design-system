@@ -20,7 +20,7 @@ export const textos = {
     exemplosDoButton: { variantes: 'Tipos do botão', cores: 'Cores do botão', matriz: 'Cores e tipos do botão', tamanhos: 'Tamanhos do botão', fazer: 'Fazer', evitar: 'Evitar', rotuloBom: 'Salvar alteração', rotuloRuim: 'Clique aqui' },
     legendas: {
       divisor: 'divisor: não use para texto', marca: 'texto sobre esta cor:', superficie: 'texto principal sobre esta cor:',
-      sobreAcao: 'sobre a ação primária:', sobreAcaoSecundaria: 'sobre a ação secundária:', sobreAcaoTerciaria: 'sobre a ação terciária:', secundarioHover: 'texto secundário sobre esta cor:', secundarioPressionado: 'texto sobre esta cor:',
+      sobreAcao: 'sobre a ação primária:', sobreAcaoSecundaria: 'sobre a ação secundária:', sobreAcaoTerciaria: 'sobre a ação terciária:', secundarioHover: 'texto sobre esta cor:', secundarioPressionado: 'texto sobre esta cor:',
       desabilitado: 'texto desabilitado sobre esta cor:', acaoPrimaria: 'texto sobre esta cor:', sobreSuperficie: 'sobre a superfície:',
     },
     separadorDecimal: ',',
@@ -37,7 +37,7 @@ export const textos = {
     exemplosDoButton: { variantes: 'Button variants', cores: 'Button colors', matriz: 'Button colors and variants', tamanhos: 'Button sizes', fazer: 'Do', evitar: "Don't", rotuloBom: 'Save changes', rotuloRuim: 'Click here' },
     legendas: {
       divisor: 'divider: do not use for text', marca: 'text on this color:', superficie: 'primary text on this color:',
-      sobreAcao: 'on the primary action:', sobreAcaoSecundaria: 'on the secondary action:', sobreAcaoTerciaria: 'on the tertiary action:', secundarioHover: 'secondary text on this color:', secundarioPressionado: 'text on this color:',
+      sobreAcao: 'on the primary action:', sobreAcaoSecundaria: 'on the secondary action:', sobreAcaoTerciaria: 'on the tertiary action:', secundarioHover: 'text on this color:', secundarioPressionado: 'text on this color:',
       desabilitado: 'disabled text on this color:', acaoPrimaria: 'text on this color:', sobreSuperficie: 'on the surface:',
     },
     separadorDecimal: '.',
@@ -54,7 +54,7 @@ export const textos = {
     exemplosDoButton: { variantes: 'Tipos del botón', cores: 'Colores del botón', matriz: 'Colores y tipos del botón', tamanhos: 'Tamaños del botón', fazer: 'Hacer', evitar: 'Evitar', rotuloBom: 'Guardar cambios', rotuloRuim: 'Haz clic aquí' },
     legendas: {
       divisor: 'divisor: no lo uses para texto', marca: 'texto sobre este color:', superficie: 'texto principal sobre este color:',
-      sobreAcao: 'sobre la acción primaria:', sobreAcaoSecundaria: 'sobre la acción secundaria:', sobreAcaoTerciaria: 'sobre la acción terciaria:', secundarioHover: 'texto secundario sobre este color:', secundarioPressionado: 'texto sobre este color:',
+      sobreAcao: 'sobre la acción primaria:', sobreAcaoSecundaria: 'sobre la acción secundaria:', sobreAcaoTerciaria: 'sobre la acción terciaria:', secundarioHover: 'texto sobre este color:', secundarioPressionado: 'texto sobre este color:',
       desabilitado: 'texto deshabilitado sobre este color:', acaoPrimaria: 'texto sobre este color:', sobreSuperficie: 'sobre la superficie:',
     },
     separadorDecimal: '.',

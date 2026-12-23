@@ -18,7 +18,7 @@ The button triggers an action on the screen, such as saving, sending, or canceli
 ![Button anatomy: 1, label; 2, filled container area; 3, horizontal inner padding; 4, focus ring outside the border.](/componentes/button/anatomia-en.png)
 
 1. **Label:** the action text, from the `label` property or the button content. If both are provided, the content wins.
-2. **Container:** the filled area of the button, in the chosen color.
+2. **Container:** the button area. In the filled variant, it has the background of the chosen color; in the outlined variant, the border; in the text variant, neither border nor background.
 3. **Inner padding:** the horizontal space between the border and the label. It changes by size: sm 12 px, md 16 px, lg 24 px. The figure shows md.
 4. **Focus ring:** the outer border, which appears only on focus.
 
@@ -36,7 +36,7 @@ Use the button for actions that happen on the screen or in a form. Choose the co
 
 <ExemplosDoButton tipo="cores" />
 
-### Variant (`variant`)
+### Visual type (`variant`)
 
 - **Filled (`filled`):** the default. A solid background color, for the action with the most weight.
 - **Outlined (`outlined`):** a border with a transparent background, for a visible action without the weight of a filled button.
@@ -82,16 +82,44 @@ Sizes: small (`sm`), medium (`md`, default), and large (`lg`). Choose based on s
 
 - Minimum target size: 24 px (WCAG 2.5.8). The sm size is 32 px.
 - Radius: 8 px by default, 12 px in Theme B.
-- Disabled: the state has no color, so it is the same in the three colors. Only the outlined variant (`outlined`) shows a dashed border. The others show the state through color.
+- Disabled: all three colors use the same disabled look, so they match in this state. Only the outlined variant (`outlined`) shows a dashed border.
 
-The grids show the default, hover, pressed, focus, and disabled states, in the three sizes and the three variants, in the primary color.
+The grids show the default, hover, pressed, focus, and disabled states, in the three sizes and the three variants, for each color.
 
-<div class="tg-rolagem" role="region" tabindex="0" aria-label="State grid, Theme A, light mode">
-  <img src="/componentes/button/grade-tema-a-claro.png" alt="Button state grid in Theme A, light mode: rows by size (sm, md, lg) and columns by state (default, hover, pressed, focus, disabled), for the filled, outlined, and text variants, in the primary color." />
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="State grid, primary color, Theme A, light mode">
+  <img src="/componentes/button/grade-primaria-claro.png" alt="Button state grid in the primary color, Theme A, light mode: rows by size (sm, md, lg) and columns by state (default, hover, pressed, focus, disabled), for the filled, outlined, and text variants." />
 </div>
 
-<div class="tg-rolagem" role="region" tabindex="0" aria-label="State grid, Theme B, dark mode">
-  <img src="/componentes/button/grade-tema-b-escuro.png" alt="Button state grid in Theme B, dark mode: rows by size (sm, md, lg) and columns by state (default, hover, pressed, focus, disabled), for the filled, outlined, and text variants, in the primary color." />
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="State grid, primary color, Theme A, dark mode">
+  <img src="/componentes/button/grade-primaria-escuro.png" alt="Button state grid in the primary color, Theme A, dark mode: rows by size (sm, md, lg) and columns by state (default, hover, pressed, focus, disabled), for the filled, outlined, and text variants." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="State grid, secondary color, Theme A, light mode">
+  <img src="/componentes/button/grade-secundaria-claro.png" alt="Button state grid in the secondary color, Theme A, light mode: rows by size (sm, md, lg) and columns by state (default, hover, pressed, focus, disabled), for the filled, outlined, and text variants." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="State grid, secondary color, Theme A, dark mode">
+  <img src="/componentes/button/grade-secundaria-escuro.png" alt="Button state grid in the secondary color, Theme A, dark mode: rows by size (sm, md, lg) and columns by state (default, hover, pressed, focus, disabled), for the filled, outlined, and text variants." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="State grid, tertiary color, Theme A, light mode">
+  <img src="/componentes/button/grade-terciaria-claro.png" alt="Button state grid in the tertiary color, Theme A, light mode: rows by size (sm, md, lg) and columns by state (default, hover, pressed, focus, disabled), for the filled, outlined, and text variants." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="State grid, tertiary color, Theme A, dark mode">
+  <img src="/componentes/button/grade-terciaria-escuro.png" alt="Button state grid in the tertiary color, Theme A, dark mode: rows by size (sm, md, lg) and columns by state (default, hover, pressed, focus, disabled), for the filled, outlined, and text variants." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="State grid, primary color, Theme B, dark mode">
+  <img src="/componentes/button/grade-tema-b-primaria-escuro.png" alt="Button state grid in the primary color, Theme B, dark mode: rows by size (sm, md, lg) and columns by state (default, hover, pressed, focus, disabled), for the filled, outlined, and text variants." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="State grid, secondary color, Theme B, dark mode">
+  <img src="/componentes/button/grade-tema-b-secundaria-escuro.png" alt="Button state grid in the secondary color, Theme B, dark mode: rows by size (sm, md, lg) and columns by state (default, hover, pressed, focus, disabled), for the filled, outlined, and text variants." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="State grid, tertiary color, Theme B, dark mode">
+  <img src="/componentes/button/grade-tema-b-terciaria-escuro.png" alt="Button state grid in the tertiary color, Theme B, dark mode: rows by size (sm, md, lg) and columns by state (default, hover, pressed, focus, disabled), for the filled, outlined, and text variants." />
 </div>
 
 ## Accessibility
