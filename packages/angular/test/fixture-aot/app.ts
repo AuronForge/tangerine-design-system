@@ -1,8 +1,7 @@
 import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import '@auronforge/tangerine-angular';
 
-// O AOT só aceita `schemas` como lista literal; uma constante importada (TANGERINE_SCHEMAS) não é analisável
-// a partir de um pacote compilado só com tsc (NG1010). Por isso o uso documentado é o literal abaixo.
+// Uso oficial (DA-39a): o AOT só aceita `schemas` como lista literal; o import registra os elementos.
 @Component({
   selector: 'app-exemplo',
   standalone: true,

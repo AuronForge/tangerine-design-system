@@ -5,8 +5,9 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
-import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
-import { ELEMENTOS_TANGERINE, TANGERINE_SCHEMAS } from '../dist/index.js';
+import * as pacoteAngular from '../dist/index.js';
+
+const { ELEMENTOS_TANGERINE } = pacoteAngular;
 
 const pasta = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pacote = JSON.parse(await readFile(path.join(pasta, 'package.json'), 'utf8'));
@@ -32,8 +33,8 @@ test('CT-20.02: a API do adaptador bate com o manifesto', () => {
   assert.deepEqual([...meta.partes], classe.cssParts.map((x) => x.name));
 });
 
-test('CT-20.04: formato menor da DA-39: schemas, peer só @angular/core, sem ng-packagr nem forms', () => {
-  assert.deepEqual(TANGERINE_SCHEMAS, [CUSTOM_ELEMENTS_SCHEMA]);
+test('CT-20.04: formato menor (DA-39/39a): sem constante de schemas, peer só @angular/core, sem ng-packagr nem forms', () => {
+  assert.deepEqual(Object.keys(pacoteAngular).sort(), ['ELEMENTOS_TANGERINE'], 'a TANGERINE_SCHEMAS foi removida: o AOT não a aceita (DA-39a)');
   assert.deepEqual(Object.keys(pacote.peerDependencies), ['@angular/core']);
   assert.equal(pacote.peerDependencies['@angular/core'], '>=21 <23');
   const todas = JSON.stringify({ ...pacote.dependencies, ...pacote.devDependencies, ...pacote.peerDependencies });
