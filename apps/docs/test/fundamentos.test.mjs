@@ -56,3 +56,12 @@ test('A11y: toda tabela dos Fundamentos é focável pelo teclado e tem nome aces
     }
   }
 });
+
+test('BUG-01: toda amostra "Aa" da página de Cores tem contraste de pelo menos 3:1, e o divisor não tem amostra de texto', async () => {
+  const { razao } = await import('../src/exemplos/contraste.mjs');
+  const html = await pagina('cores');
+  const amostras = [...html.matchAll(/tg-amostra__aa" style="background: (#[0-9a-f]{6}); color: (#[0-9a-f]{6})"/g)];
+  assert.ok(amostras.length > 20, 'amostras de texto ausentes');
+  for (const [, fundo, frente] of amostras) assert.ok(razao(frente, fundo) >= 3, `Aa ${frente} sobre ${fundo} abaixo de 3:1`);
+  assert.ok(html.includes('divisor: não use para texto'));
+});
