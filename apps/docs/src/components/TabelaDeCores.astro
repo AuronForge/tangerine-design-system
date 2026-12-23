@@ -53,10 +53,14 @@ function par(nome: string, cores: Map<string, string>): Par {
   }
   if (nome.startsWith('surface')) return { frente: c('text-primary'), fundo: c(nome), legenda: t.legendas.superficie };
   if (nome === 'text-on-action') return { frente: c(nome), fundo: c('action-primary'), legenda: t.legendas.sobreAcao };
-  if (nome === 'action-secondary-background-hover') return { frente: c('action-secondary-text'), fundo: c(nome), legenda: t.legendas.secundarioHover };
-  if (nome === 'action-secondary-background-pressed') return { frente: c('action-secondary-text-pressed'), fundo: c(nome), legenda: t.legendas.secundarioPressionado };
+  // As três cores de ação (primary, secondary, tertiary) seguem a mesma regra (HIST-36). Os papéis `-text`, `-text-pressed` e `-border`
+  // caem no caso geral (cor sobre a superfície).
+  const cor = nome.match(/^(?:text-on-action|action)-(primary|secondary|tertiary)/)?.[1];
+  if (cor && nome === `text-on-action-${cor}`) return { frente: c(nome), fundo: c(`action-${cor}`), legenda: t.legendas.sobreAcao };
+  if (cor && nome === `action-${cor}-background-hover`) return { frente: c(`action-${cor}-text`), fundo: c(nome), legenda: t.legendas.secundarioHover };
+  if (cor && nome === `action-${cor}-background-pressed`) return { frente: c(`action-${cor}-text-pressed`), fundo: c(nome), legenda: t.legendas.secundarioPressionado };
+  if (cor && new RegExp(`^action-${cor}(-hover|-pressed)?$`).test(nome)) return { frente: c(`text-on-action-${cor}`), fundo: c(nome), legenda: t.legendas.acaoPrimaria };
   if (nome === 'action-disabled-background') return { frente: c('action-disabled-text'), fundo: c(nome), legenda: t.legendas.desabilitado };
-  if (nome.startsWith('action-primary')) return { frente: c('text-on-action'), fundo: c(nome), legenda: t.legendas.acaoPrimaria };
   return { frente: c(nome), fundo: c('surface'), legenda: t.legendas.sobreSuperficie };
 }
 
