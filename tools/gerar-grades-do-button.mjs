@@ -49,12 +49,15 @@ h2{font-size:20px;margin:24px 0 8px}.g{display:grid;grid-template-columns:48px r
 ${blocos}</html>`;
 }
 
+// As páginas ficam em memória, indexadas por número: nada vindo da URL entra no HTML (evita XSS refletido).
+const paginas = [];
 const servidor = createServer(async (req, res) => {
   const url = req.url.split('?')[0];
   try {
-    const corpo = url.startsWith('/pagina/') ? decodeURIComponent(url.slice(8)) : await readFile(path.join(raiz, ARQUIVOS[url] ?? '__ausente__'));
+    const indice = /^\/pagina\/(\d+)$/.exec(url)?.[1];
+    const corpo = indice !== undefined ? pagina(paginas[Number(indice)]) : await readFile(path.join(raiz, ARQUIVOS[url] ?? '__ausente__'));
     res.setHeader('content-type', TIPO_DO_ARQUIVO[path.extname(url)] ?? 'text/html;charset=utf-8');
-    res.end(url.startsWith('/pagina/') ? pagina(JSON.parse(corpo)) : corpo);
+    res.end(corpo);
   } catch {
     res.statusCode = 404;
     res.end('não encontrado');
@@ -70,8 +73,9 @@ const trabalhos = [
   ...CORES.flatMap((cor) => Object.keys(MODOS).map((modo) => ({ cor, modo, tema: 'b', arquivo: `grade-tema-b-${cor.arquivo}-${modo === 'light' ? 'claro' : 'escuro'}.png` }))),
 ];
 for (const trabalho of trabalhos) {
+  const numero = paginas.push(trabalho) - 1;
   const pag = await navegador.newPage({ viewport: { width: 920, height: 900 }, deviceScaleFactor: 2 });
-  await pag.goto(`${base}/pagina/${encodeURIComponent(JSON.stringify(trabalho))}`);
+  await pag.goto(`${base}/pagina/${numero}`);
   await pag.evaluate(() => Promise.all([customElements.whenDefined('tg-button'), document.fonts.load('500 16px Geist')]));
   await pag.evaluate(() => Promise.all([...document.querySelectorAll('tg-button')].map((b) => b.updateComplete)));
   await pag.evaluate(() => document.fonts.ready);
