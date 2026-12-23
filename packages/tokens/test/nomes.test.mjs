@@ -13,6 +13,7 @@ const PALAVRAS = {
   ],
   space: ['0', '1', '2', '3', '4', '5', '6', '8', '10', '12', '16'],
   size: ['control', 'sm', 'md', 'lg'],
+  focus: ['ring', 'width', 'offset'],
   radius: ['none', 'sm', 'md', 'lg', 'full'],
   border: ['width', 'thin', 'thick'],
   shadow: ['sm', 'md', 'lg'],

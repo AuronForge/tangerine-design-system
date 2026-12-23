@@ -96,6 +96,8 @@
   /* --tg-font-size-3xl: 32px; */
   /* --tg-font-size-4xl: 40px; */
   /* --tg-font-size-5xl: 52px; */
+  /* --tg-focus-ring-width: 2px; */
+  /* --tg-focus-ring-offset: 2px; */
 }
 /* Tokens de componente (opcionais): mudam só o componente, sem mexer na escala. */
 :root {
