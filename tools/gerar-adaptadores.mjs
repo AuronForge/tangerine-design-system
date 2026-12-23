@@ -51,7 +51,7 @@ export function gerarArquivos(elementos) {
   arquivos['packages/react/src/generated/elementos.ts'] = manifestoTs;
   arquivos['packages/angular/src/generated/elementos.ts'] = manifestoTs;
   arquivos['packages/react/src/generated/index.ts'] =
-    `${CABECALHO}${elementos.map((e) => `export { ${e.classe} } from './${arquivoDe(e.tag)}.js';\n`).join('')}export { ELEMENTOS_TANGERINE } from './elementos.js';\n`;
+    `${CABECALHO}${elementos.map((e) => `export { ${e.classe} } from './${arquivoDe(e.tag)}.js';\n`).join('')}`;
   return arquivos;
 }
 

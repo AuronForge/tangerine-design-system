@@ -9,7 +9,8 @@ import { test } from 'node:test';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { TgButton as ElementoTgButton } from '@auronforge/tangerine-components';
-import { TgButton, ELEMENTOS_TANGERINE } from '../dist/index.js';
+import { TgButton } from '../dist/index.js';
+import { ELEMENTOS_TANGERINE } from '../dist/generated/elementos.js';
 
 
 const raizRepo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');

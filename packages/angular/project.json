@@ -22,7 +22,10 @@
       "options": {
         "command": "tsc -p tsconfig.json --noEmit",
         "cwd": "{projectRoot}"
-      }
+      },
+      "dependsOn": [
+        "^build"
+      ]
     },
     "test": {
       "executor": "nx:run-commands",
