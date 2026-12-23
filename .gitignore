@@ -6,3 +6,4 @@ graph.json
 .DS_Store
 .astro/
 .vitest/
+apps/docs/public/exemplos/tangerine.js
