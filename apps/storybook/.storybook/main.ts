@@ -4,7 +4,7 @@ import type { StorybookConfig } from '@storybook/web-components-vite';
 
 // Folha do tema B (HIST-10): material de teste do pacote de tokens, usada aqui só como exemplo de playground.
 // Lida no build e injetada por `define`, sem importar arquivo de outro projeto (fronteiras do Nx).
-const temaB = readFileSync(fileURLToPath(new URL('../../../packages/tokens/test/fixtures/tema-b.css', import.meta.url)), 'utf8');
+const temaB = readFileSync(fileURLToPath(new URL('../../../tools/fixtures/tema-b.css', import.meta.url)), 'utf8');
 
 const config: StorybookConfig = {
   framework: '@storybook/web-components-vite',

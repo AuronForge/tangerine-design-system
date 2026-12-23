@@ -1,0 +1,84 @@
+---
+title: Writing the theme by hand
+description: How to change Tangerine's colors, radius, and typography with your own stylesheet, and how to check the contrast.
+---
+import { Code } from '@astrojs/starlight/components';
+import ListaDeVariaveis from '../../../../components/ListaDeVariaveis.astro';
+import ExemploDeTema from '../../../../components/ExemploDeTema.astro';
+import contraste from '../../../../exemplos/contraste.mjs?raw';
+
+## What a partial theme is
+
+A partial theme is a stylesheet with only the variables you want to change. Load this sheet after `tangerine.css`. Whatever you do not define keeps the Tangerine default, so a theme with a single color already works.
+
+```html
+<link rel="stylesheet" href="tangerine.css" />
+<link rel="stylesheet" href="my-theme.css" /> <!-- after tangerine.css -->
+```
+
+```css
+/* my-theme.css: changes only the action color */
+:root,
+[data-tg-mode="light"] {
+  --tg-color-action-primary: #315e48;
+}
+```
+
+A variable defined only in the light block (`:root, [data-tg-mode="light"]`) also applies in dark mode, because dark mode only redefines colors and shadows. The Tangerine dark blocks have the same specificity as your `:root`. Since your sheet comes after `tangerine.css`, your value wins. If the changed color does not have enough contrast on the dark background, also define the dark value, as in the next section.
+
+Order matters: if your sheet comes before `tangerine.css`, the Tangerine default wins and your theme does not appear.
+
+## Variables you can override
+
+Use `theme-template.css` as a reference list: it includes every variable that can be changed, with comments. Uncomment the variable you want to change and replace the value. Only the variables in this list are part of the theme contract. The file is generated when the `@auronforge/tangerine-tokens` package is built (`@auronforge/tangerine-tokens/theme-template.css`).
+
+The table shows the variables and the light-mode values. In dark mode, only colors and shadows are redefined. See the dark blocks in `theme-template.css`.
+
+<ListaDeVariaveis />
+
+## Migration of the action tokens (HIST-36)
+
+The `--tg-color-action-secondary-*` tokens that the theme used for the outlined button are renamed to `--tg-color-action-primary-*`. The name `--tg-color-action-secondary-*` exists again, but now it is the new secondary color. If your theme overrides the old tokens, rename them to `--tg-color-action-primary-*` and check the secondary color. The `--tg-color-text-on-action` token was also renamed: it is now `--tg-color-text-on-action-primary`. If your theme overrides the old name, rename it to the new one. This is a breaking change in the tokens package, allowed in 0.x and recorded in the changelog.
+
+## How to check the contrast
+
+When you change a color, check the contrast. Text on its background needs at least 4.5:1. Focus, borders, and interface components need at least 3:1.
+
+Check each pair in both modes (light and dark) and in every state of the component:
+
+- **Default:** text and background, at 4.5:1; border and background, at 3:1.
+- **Hover and pressed:** the same pairs, with the colors your theme defines for those states. They change the color, so they must be measured again.
+- **Focus:** the focus ring against the surrounding background, at 3:1.
+- **Disabled:** the disabled text of the default theme has at least 4.5:1 in both modes. In your own theme, keep the same minimum for disabled text: WCAG exempts unavailable controls, but Tangerine does not rely on that exception.
+
+The default theme is already tested. Yours is only tested when you test it.
+
+### Test example
+
+The snippet below calculates the contrast ratio between two six-digit hexadecimal colors, following the WCAG formula:
+
+<Code code={`${contraste.replace(/^\/\/[^\n]*\n/gm, '').replace(/^export /gm, '')}\nrazao('#121619', '#ffffff') >= 4.5; // text on a light background: true\n`} lang="js" />
+
+## Colors for dark mode
+
+To have your own value in dark mode, repeat the variable in the two dark blocks, using the same selectors as Tangerine:
+
+```css
+[data-tg-mode="dark"] {
+  --tg-color-action-primary: #5fa27f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-tg-mode="light"])) {
+    --tg-color-action-primary: #5fa27f;
+  }
+}
+```
+
+Do not use a bare `:root` inside the media query (`@media (prefers-color-scheme: dark) { :root { ... } }`). It makes the system's dark mode apply even when the person chose light mode in `data-tg-mode`.
+
+## Example: theme B
+
+Theme B: the same component with the primary color, radius, and typography of the example theme. The rest keeps the Tangerine default.
+
+<ExemploDeTema />

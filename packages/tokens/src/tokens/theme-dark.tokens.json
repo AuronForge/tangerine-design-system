@@ -27,7 +27,15 @@
         "$type": "color",
         "$value": "{color.graphite.350}"
       },
-      "on-action": {
+      "on-action-primary": {
+        "$type": "color",
+        "$value": "{color.graphite.950}"
+      },
+      "on-action-secondary": {
+        "$type": "color",
+        "$value": "{color.graphite.950}"
+      },
+      "on-action-tertiary": {
         "$type": "color",
         "$value": "{color.graphite.950}"
       }
@@ -49,9 +57,7 @@
         "pressed": {
           "$type": "color",
           "$value": "{color.tangerine.300}"
-        }
-      },
-      "secondary": {
+        },
         "text": {
           "$type": "color",
           "$value": "{color.tangerine.300}"
@@ -73,6 +79,40 @@
           "$value": "{color.tangerine.300}"
         }
       },
+      "secondary": {
+        "$root": {
+          "$type": "color",
+          "$value": "{color.violet.300}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{color.violet.200}"
+        },
+        "pressed": {
+          "$type": "color",
+          "$value": "{color.violet.150}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.violet.300}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.violet.300}"
+        },
+        "background-hover": {
+          "$type": "color",
+          "$value": "{color.violet-night.100}"
+        },
+        "background-pressed": {
+          "$type": "color",
+          "$value": "{color.violet-night.200}"
+        },
+        "text-pressed": {
+          "$type": "color",
+          "$value": "{color.violet.150}"
+        }
+      },
       "disabled": {
         "background": {
           "$type": "color",
@@ -81,6 +121,40 @@
         "text": {
           "$type": "color",
           "$value": "{color.graphite.350}"
+        }
+      },
+      "tertiary": {
+        "$root": {
+          "$type": "color",
+          "$value": "{color.teal.300}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{color.teal.200}"
+        },
+        "pressed": {
+          "$type": "color",
+          "$value": "{color.teal.150}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.teal.300}"
+        },
+        "text-pressed": {
+          "$type": "color",
+          "$value": "{color.teal.150}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.teal.300}"
+        },
+        "background-hover": {
+          "$type": "color",
+          "$value": "{color.teal-night.100}"
+        },
+        "background-pressed": {
+          "$type": "color",
+          "$value": "{color.teal-night.200}"
         }
       }
     },

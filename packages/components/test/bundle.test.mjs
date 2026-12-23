@@ -18,6 +18,22 @@ test('CT-21.01: dist/tangerine.js existe, é ESM e traz Lit e o Button', async (
   assert.match(js, /export\s*\{/);
 });
 
+test('o bundle traz o aviso de copyright do Lit (BSD-3-Clause, cláusula 2), que a minificação não pode descartar', async () => {
+  const js = await readFile(path.join(pasta, 'dist/tangerine.js'), 'utf8');
+  assert.match(js, /@license/);
+  assert.match(js, /Copyright 2017 Google LLC/);
+  assert.match(js, /SPDX-License-Identifier: BSD-3-Clause/);
+});
+
+test('o THIRD-PARTY-NOTICES.md do pacote lista o Lit com a licença e o copyright', async () => {
+  const aviso = await readFile(path.join(pasta, 'THIRD-PARTY-NOTICES.md'), 'utf8');
+  assert.match(aviso, /Lit/);
+  assert.match(aviso, /BSD-3-Clause/);
+  assert.match(aviso, /Copyright 2017 Google LLC/);
+  assert.match(aviso, /Redistributions in binary form must reproduce/);
+  assert.doesNotMatch(aviso, /não inclui nenhum material de terceiros/);
+});
+
 test('CT-21.01: o bundle não fixa NODE_ENV: os avisos de desenvolvimento seguem ligados (DA-22b)', async () => {
   const js = await readFile(path.join(pasta, 'dist/tangerine.js'), 'utf8');
   assert.match(js, /process\.env\.NODE_ENV/);

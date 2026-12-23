@@ -9,18 +9,18 @@ aplicar();
 new MutationObserver(aplicar).observe(raiz, { attributes: true, attributeFilter: ['data-theme'] });
 `;
 
-// Só pt-BR na raiz até a HIST-15, que acrescenta /en/ e /es/ (decisão X2).
+// pt-BR na raiz, mais /en/ e /es/ com o mesmo caminho relativo (DA-06, HIST-15).
 export default defineConfig({
   integrations: [
     starlight({
       title: 'Tangerine',
       defaultLocale: 'root',
-      locales: { root: { label: 'Português', lang: 'pt-BR' } },
+      locales: { root: { label: 'Português', lang: 'pt-BR' }, en: { label: 'English', lang: 'en' }, es: { label: 'Español', lang: 'es-419' } },
       expressiveCode: { defaultProps: { wrap: true } },
-      components: { Footer: './src/components/Footer.astro' },
+      components: { Footer: './src/components/Footer.astro', Search: './src/components/Search.astro' },
       customCss: ['@auronforge/tangerine-tokens/tangerine.css', './src/styles/docs.css'],
       head: [{ tag: 'script', content: sincronizarModo }],
-      sidebar: [{ label: 'Fundamentos', items: [{ slug: 'fundamentos/cores' }, { slug: 'fundamentos/tipografia' }, { slug: 'fundamentos/espacamento' }] }, { label: 'Componentes', items: [{ slug: 'componentes/button' }] }, { label: 'Guias', items: [{ slug: 'guias/tema-a-mao' }] }, { slug: 'changelog' }, { slug: 'contribuicao' }, { slug: 'licencas' }],
+      sidebar: [{ label: 'Fundamentos', translations: { en: 'Fundamentals', 'es-419': 'Fundamentos' }, items: [{ slug: 'fundamentos/cores' }, { slug: 'fundamentos/tipografia' }, { slug: 'fundamentos/espacamento' }] }, { label: 'Componentes', translations: { en: 'Components', 'es-419': 'Componentes' }, items: [{ slug: 'componentes/button' }] }, { label: 'Guias', translations: { en: 'Guides', 'es-419': 'Guías' }, items: [{ slug: 'guias/tema-a-mao' }] }, { slug: 'changelog' }, { slug: 'contribuicao' }, { slug: 'licencas' }],
     }),
   ],
 });

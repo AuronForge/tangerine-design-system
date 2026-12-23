@@ -1,0 +1,154 @@
+---
+title: Button
+description: "Button that triggers an action on the screen. Maturity: experimental."
+---
+
+import ApiDoComponente from '../../../../components/ApiDoComponente.astro';
+import ExemploEmAbas from '../../../../components/ExemploEmAbas.astro';
+import ExemplosDoButton from '../../../../components/ExemplosDoButton.astro';
+
+**Maturity:** Experimental
+
+## Overview
+
+The button triggers an action on the screen, such as saving, sending, or canceling. To take the user to another page, use a link.
+
+## Anatomy
+
+![Button anatomy: 1, label; 2, filled container area; 3, horizontal inner padding; 4, focus ring outside the border.](/componentes/button/anatomia-en.png)
+
+1. **Label:** the action text, from the `label` property or the button content. If both are provided, the content wins.
+2. **Container:** the button area. In the filled variant, it has the background of the chosen color; in the outlined variant, the border; in the text variant, neither border nor background.
+3. **Inner padding:** the horizontal space between the border and the label. It changes by size: sm 12 px, md 16 px, lg 24 px. The figure shows md.
+4. **Focus ring:** the outer border, which appears only on focus.
+
+There are also two optional properties: the **accessible name** (`accessibleLabel`) and the **accessible description** (`accessibleDescription`).
+
+## Usage
+
+Use the button for actions that happen on the screen or in a form. Choose the color by the weight of the action and the variant by the visual emphasis.
+
+### Color (`color`)
+
+- **Primary (`primary`):** the main action of the area. Use one per area.
+- **Secondary (`secondary`):** a supporting action, an alternative to the main one, that needs emphasis but not the same weight.
+- **Tertiary (`tertiary`):** a discreet, low-emphasis action that should not compete with the primary one.
+
+<ExemplosDoButton tipo="cores" />
+
+### Visual type (`variant`)
+
+- **Filled (`filled`):** the default. A solid background color, for the action with the most weight.
+- **Outlined (`outlined`):** a border with a transparent background, for a visible action without the weight of a filled button.
+- **Text (`text`):** text only, with no border or background, for low-emphasis actions, such as in toolbars and lists.
+
+<ExemplosDoButton tipo="variantes" />
+
+### Color and variant together
+
+Color and variant are independent: any color can use any variant. The default is the primary color with the filled variant.
+
+<ExemplosDoButton tipo="matriz" />
+
+| Property | Values | Default | Description |
+| --- | --- | --- | --- |
+| `color` | `primary`, `secondary`, `tertiary` | `primary` | Action color. |
+| `variant` | `filled`, `outlined`, `text` | `filled` | Button appearance. |
+| `type` (HTML attribute) | `button`, `submit`, `reset` | `button` | Native button type. It does not set the appearance. |
+
+Sizes: small (`sm`), medium (`md`, default), and large (`lg`). Choose based on space and context, and use the same size for neighboring buttons.
+
+<ExemplosDoButton tipo="tamanhos" />
+
+### Do and don't
+
+**Do**
+
+- Write a short label that starts with a verb: "Save changes", "Send registration".
+- Keep a single primary action per area.
+- Keep the label visible. Use `accessibleLabel` only to add to it.
+
+**Don't**
+
+- Generic labels, such as "Click here" or "OK".
+- A button with no visible text: the Button needs a label on screen.
+- Two primary actions side by side.
+- Repeating the visible text in `accessibleLabel`.
+- Navigation. Use a link for that.
+
+<ExemplosDoButton tipo="par" />
+
+## Specifications
+
+- Minimum target size: 24 px (WCAG 2.5.8). The sm size is 32 px.
+- Radius: 8 px by default, 12 px in Theme B.
+- Disabled: all three colors use the same disabled look, so they match in this state. Only the outlined variant (`outlined`) shows a dashed border.
+
+The grids show the default, hover, pressed, focus, and disabled states, in the three sizes and the three variants, for each color.
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="State grid, primary color, Theme A, light mode">
+  <img src="/componentes/button/grade-primaria-claro.png" alt="Button state grid in the primary color, Theme A, light mode: rows by size (sm, md, lg) and columns by state (default, hover, pressed, focus, disabled), for the filled, outlined, and text variants." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="State grid, primary color, Theme A, dark mode">
+  <img src="/componentes/button/grade-primaria-escuro.png" alt="Button state grid in the primary color, Theme A, dark mode: rows by size (sm, md, lg) and columns by state (default, hover, pressed, focus, disabled), for the filled, outlined, and text variants." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="State grid, secondary color, Theme A, light mode">
+  <img src="/componentes/button/grade-secundaria-claro.png" alt="Button state grid in the secondary color, Theme A, light mode: rows by size (sm, md, lg) and columns by state (default, hover, pressed, focus, disabled), for the filled, outlined, and text variants." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="State grid, secondary color, Theme A, dark mode">
+  <img src="/componentes/button/grade-secundaria-escuro.png" alt="Button state grid in the secondary color, Theme A, dark mode: rows by size (sm, md, lg) and columns by state (default, hover, pressed, focus, disabled), for the filled, outlined, and text variants." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="State grid, tertiary color, Theme A, light mode">
+  <img src="/componentes/button/grade-terciaria-claro.png" alt="Button state grid in the tertiary color, Theme A, light mode: rows by size (sm, md, lg) and columns by state (default, hover, pressed, focus, disabled), for the filled, outlined, and text variants." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="State grid, tertiary color, Theme A, dark mode">
+  <img src="/componentes/button/grade-terciaria-escuro.png" alt="Button state grid in the tertiary color, Theme A, dark mode: rows by size (sm, md, lg) and columns by state (default, hover, pressed, focus, disabled), for the filled, outlined, and text variants." />
+</div>
+
+The Theme B grids use a serif font (Georgia, with a fallback font). Theme B also changes the typography, to show that a theme can do this.
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="State grid, primary color, Theme B, light mode">
+  <img src="/componentes/button/grade-tema-b-primaria-claro.png" alt="Button state grid in the primary color, Theme B, light mode: rows by size (sm, md, lg) and columns by state (default, hover, pressed, focus, disabled), for the filled, outlined, and text variants. The sample uses a serif font (Georgia, with a fallback font)." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="State grid, primary color, Theme B, dark mode">
+  <img src="/componentes/button/grade-tema-b-primaria-escuro.png" alt="Button state grid in the primary color, Theme B, dark mode: rows by size (sm, md, lg) and columns by state (default, hover, pressed, focus, disabled), for the filled, outlined, and text variants. The sample uses a serif font (Georgia, with a fallback font)." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="State grid, secondary color, Theme B, light mode">
+  <img src="/componentes/button/grade-tema-b-secundaria-claro.png" alt="Button state grid in the secondary color, Theme B, light mode: rows by size (sm, md, lg) and columns by state (default, hover, pressed, focus, disabled), for the filled, outlined, and text variants. The sample uses a serif font (Georgia, with a fallback font)." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="State grid, secondary color, Theme B, dark mode">
+  <img src="/componentes/button/grade-tema-b-secundaria-escuro.png" alt="Button state grid in the secondary color, Theme B, dark mode: rows by size (sm, md, lg) and columns by state (default, hover, pressed, focus, disabled), for the filled, outlined, and text variants. The sample uses a serif font (Georgia, with a fallback font)." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="State grid, tertiary color, Theme B, light mode">
+  <img src="/componentes/button/grade-tema-b-terciaria-claro.png" alt="Button state grid in the tertiary color, Theme B, light mode: rows by size (sm, md, lg) and columns by state (default, hover, pressed, focus, disabled), for the filled, outlined, and text variants. The sample uses a serif font (Georgia, with a fallback font)." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="State grid, tertiary color, Theme B, dark mode">
+  <img src="/componentes/button/grade-tema-b-terciaria-escuro.png" alt="Button state grid in the tertiary color, Theme B, dark mode: rows by size (sm, md, lg) and columns by state (default, hover, pressed, focus, disabled), for the filled, outlined, and text variants. The sample uses a serif font (Georgia, with a fallback font)." />
+</div>
+
+## Accessibility
+
+- The button uses the native `button` element, so it works with the keyboard and screen readers.
+- It follows the [APG](https://www.w3.org/WAI/ARIA/apg/patterns/button/) button pattern (WAI-ARIA Authoring Practices). Tab moves focus to the button. Enter and Space activate it, as with a regular button.
+- A disabled button does not receive focus or trigger an action. Explain nearby why it is unavailable.
+- Do not put `aria-label` or `aria-describedby` on the element. Use `accessibleLabel` and `accessibleDescription`.
+
+## Code API
+
+<ApiDoComponente tag="tg-button" lang="en" />
+
+## Examples
+
+<ExemploEmAbas story="button-playground" lang="en" />
+
+**Form limitation:** the Button does not send `name` or `value` on submit, and `event.submitter` is not set. The `submit` and `reset` types work by calling `form.requestSubmit()` and `form.reset()`.

@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import '../src/button.js';
 import { TgButton } from '../src/button.js';
-import type { TgButtonSize, TgButtonType, TgButtonVariant } from '../src/button.js';
+import type { TgButtonColor, TgButtonSize, TgButtonType, TgButtonVariant } from '../src/button.js';
 import { TgButton as TgButtonDoAgregado } from '../src/index.js';
-import type { TgButtonSize as SizeDoAgregado, TgButtonType as TypeDoAgregado, TgButtonVariant as VariantDoAgregado } from '../src/index.js';
+import type { TgButtonColor as ColorDoAgregado, TgButtonSize as SizeDoAgregado, TgButtonType as TypeDoAgregado, TgButtonVariant as VariantDoAgregado } from '../src/index.js';
 
 const criados: HTMLElement[] = [];
 function criar(html: string): TgButton {
@@ -40,7 +40,8 @@ describe('CT-17.02 propriedades, padrões e reflexão', () => {
   it('padrões do contrato', async () => {
     const botao = criar('<tg-button></tg-button>');
     await botao.updateComplete;
-    expect(botao.variant).toBe('primary');
+    expect(botao.color).toBe('primary');
+    expect(botao.variant).toBe('filled');
     expect(botao.size).toBe('md');
     expect(botao.type).toBe('button');
     expect(botao.disabled).toBe(false);
@@ -52,7 +53,8 @@ describe('CT-17.02 propriedades, padrões e reflexão', () => {
 
   it('todas as propriedades são refletidas em atributo', async () => {
     const botao = criar('<tg-button></tg-button>');
-    botao.variant = 'tertiary';
+    botao.color = 'tertiary';
+    botao.variant = 'text';
     botao.size = 'lg';
     botao.type = 'submit';
     botao.disabled = true;
@@ -60,7 +62,8 @@ describe('CT-17.02 propriedades, padrões e reflexão', () => {
     botao.accessibleLabel = 'Salvar cadastro';
     botao.accessibleDescription = 'Grava as alterações';
     await botao.updateComplete;
-    expect(botao.getAttribute('variant')).toBe('tertiary');
+    expect(botao.getAttribute('color')).toBe('tertiary');
+    expect(botao.getAttribute('variant')).toBe('text');
     expect(botao.getAttribute('size')).toBe('lg');
     expect(botao.getAttribute('type')).toBe('submit');
     expect(botao.hasAttribute('disabled')).toBe(true);
@@ -70,19 +73,19 @@ describe('CT-17.02 propriedades, padrões e reflexão', () => {
   });
 
   it('os atributos do HTML chegam às propriedades', async () => {
-    const botao = criar('<tg-button variant="secondary" size="sm" type="reset" disabled accessible-label="x"></tg-button>');
+    const botao = criar('<tg-button color="secondary" variant="outlined" size="sm" type="reset" disabled accessible-label="x"></tg-button>');
     await botao.updateComplete;
-    expect([botao.variant, botao.size, botao.type, botao.disabled, botao.accessibleLabel]).toEqual(['secondary', 'sm', 'reset', true, 'x']);
+    expect([botao.color, botao.variant, botao.size, botao.type, botao.disabled, botao.accessibleLabel]).toEqual(['secondary', 'outlined', 'sm', 'reset', true, 'x']);
   });
 });
 
 describe('CT-17.03 valor inválido', () => {
   it('atributo inválido cai no padrão e avisa', async () => {
     const aviso = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
-    const botao = criar('<tg-button variant="gigante" size="xl" type="enviar" label="Ok"></tg-button>');
+    const botao = criar('<tg-button color="rosa" variant="gigante" size="xl" type="enviar" label="Ok"></tg-button>');
     await botao.updateComplete;
-    expect([botao.variant, botao.size, botao.type]).toEqual(['primary', 'md', 'button']);
-    expect(aviso).toHaveBeenCalledTimes(3);
+    expect([botao.color, botao.variant, botao.size, botao.type]).toEqual(['primary', 'filled', 'md', 'button']);
+    expect(aviso).toHaveBeenCalledTimes(4);
     expect(aviso.mock.calls.every(([m]) => String(m).startsWith('[tangerine]'))).toBe(true);
   });
 
@@ -90,10 +93,12 @@ describe('CT-17.03 valor inválido', () => {
     const aviso = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     const botao = criar('<tg-button></tg-button>');
     await botao.updateComplete;
-    (botao as unknown as { variant: string }).variant = 'outro';
+    (botao as unknown as { variant: string; color: string }).variant = 'outro';
+    (botao as unknown as { variant: string; color: string }).color = 'rosa';
     await botao.updateComplete;
-    expect(botao.variant).toBe('primary');
-    expect(botao.getAttribute('variant')).toBe('primary');
+    expect(botao.variant).toBe('filled');
+    expect(botao.getAttribute('variant')).toBe('filled');
+    expect(botao.color).toBe('primary');
     expect(aviso).toHaveBeenCalled();
   });
 });
@@ -187,11 +192,12 @@ describe('CT-17.13 exportações', () => {
     expect(TgButton).toBe(TgButtonDoAgregado);
   });
 
-  it('os tipos TgButtonVariant, TgButtonSize e TgButtonType existem nos dois caminhos', () => {
+  it('os tipos TgButtonColor, TgButtonVariant, TgButtonSize e TgButtonType existem nos dois caminhos', () => {
     // Conferido na compilação (nx typecheck): um valor fora da união não compila.
-    const variante: TgButtonVariant & VariantDoAgregado = 'tertiary';
+    const cor: TgButtonColor & ColorDoAgregado = 'tertiary';
+    const variante: TgButtonVariant & VariantDoAgregado = 'text';
     const tamanho: TgButtonSize & SizeDoAgregado = 'lg';
     const tipo: TgButtonType & TypeDoAgregado = 'reset';
-    expect([variante, tamanho, tipo]).toEqual(['tertiary', 'lg', 'reset']);
+    expect([cor, variante, tamanho, tipo]).toEqual(['tertiary', 'text', 'lg', 'reset']);
   });
 });

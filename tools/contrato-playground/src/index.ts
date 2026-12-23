@@ -21,3 +21,19 @@ export const NOMES_DE_MODO: Readonly<Record<Modo, string>> = { light: 'Light', d
 
 /** Valor do atributo `lang` da story para cada idioma do seletor. */
 export const LANG_POR_LOCALE: Readonly<Record<Locale, string>> = { pt: 'pt-BR', en: 'en', es: 'es' };
+
+// Stories do Storybook que a documentação liga pelo "Abrir no playground" (HIST-22, DA-44).
+// O Storybook declara `id` no meta e o nome da exportação; a documentação monta o endereço com o mesmo mapa.
+// Renomear uma entrada daqui é quebrar o link: o teste do Storybook confere que cada id existe no index.json.
+
+export const STORIES_DA_DOCUMENTACAO = {
+  'button-playground': { meta: 'components-button', story: 'playground' },
+} as const;
+
+export type ChaveDeStory = keyof typeof STORIES_DA_DOCUMENTACAO;
+
+/** Id da story no Storybook, como em `components-button--playground`. */
+export function idDaStory(chave: ChaveDeStory): string {
+  const { meta, story } = STORIES_DA_DOCUMENTACAO[chave];
+  return `${meta}--${story}`;
+}

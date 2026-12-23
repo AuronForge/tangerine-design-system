@@ -1,0 +1,62 @@
+// Textos fixos dos componentes da documentação, nos três idiomas (HIST-15). Os textos das páginas ficam nos .mdx.
+export type Idioma = 'pt' | 'en' | 'es';
+
+/** Idioma da página pelo caminho: `/en/...` e `/es/...`; qualquer outro é a raiz pt-BR. */
+export function idiomaDaPagina(url: URL): Idioma {
+  const primeiro = url.pathname.split('/').filter(Boolean)[0];
+  return primeiro === 'en' || primeiro === 'es' ? primeiro : 'pt';
+}
+
+export const textos = {
+  pt: {
+    semReleases: 'Ainda não há releases publicadas.', licenca: 'Licença', avisos: 'Avisos de componentes de terceiros', rodapeLicencas: 'Licenças', rotaLicencas: '/licencas/',
+    variavel: 'Variável', claro: 'Claro', escuro: 'Escuro', amostra: 'Amostra', token: 'Token', valor: 'Valor', medida: 'Medida',
+    padraoClaro: 'Padrão (claro)',
+    listaDeVariaveis: 'Variáveis que podem ser sobrescritas no tema, com o valor padrão do modo claro',
+    tabelaDeEspacamento: 'Tabela da escala de espaçamento',
+    tabelaDeTipografia: { family: 'Tabela de famílias de fonte', size: 'Tabela de tamanhos de fonte', weight: 'Tabela de pesos de fonte' },
+    exemploFamilia: 'Interfaces claras, código preciso.', exemploTexto: 'Interfaces claras com o Tangerine.',
+    temaB: (modo: string) => `Tema B, modo ${modo}`, textoDoTemaB: 'Texto do tema B com', umLink: 'um link', salvar: 'Salvar', cancelar: 'Cancelar',
+    exemplosDoButton: { variantes: 'Tipos do botão', cores: 'Cores do botão', matriz: 'Cores e tipos do botão', tamanhos: 'Tamanhos do botão', fazer: 'Fazer', evitar: 'Evitar', rotuloBom: 'Salvar alteração', rotuloRuim: 'Clique aqui' },
+    legendas: {
+      divisor: 'divisor: não use para texto', marca: 'texto sobre esta cor:', superficie: 'texto principal sobre esta cor:',
+      sobreAcao: 'sobre a ação primária:', sobreAcaoSecundaria: 'sobre a ação secundária:', sobreAcaoTerciaria: 'sobre a ação terciária:', secundarioHover: 'texto sobre esta cor:', secundarioPressionado: 'texto sobre esta cor:',
+      desabilitado: 'texto desabilitado sobre esta cor:', acaoPrimaria: 'texto sobre esta cor:', sobreSuperficie: 'sobre a superfície:',
+    },
+    separadorDecimal: ',',
+  },
+  en: {
+    semReleases: 'There are no published releases yet.', licenca: 'License', avisos: 'Notices for third-party components', rodapeLicencas: 'Licenses', rotaLicencas: '/en/licencas/',
+    variavel: 'Variable', claro: 'Light', escuro: 'Dark', amostra: 'Sample', token: 'Token', valor: 'Value', medida: 'Size',
+    padraoClaro: 'Default (light)',
+    listaDeVariaveis: 'Variables that can be overridden in the theme, with the default value of light mode',
+    tabelaDeEspacamento: 'Spacing scale table',
+    tabelaDeTipografia: { family: 'Font family table', size: 'Font size table', weight: 'Font weight table' },
+    exemploFamilia: 'Clear interfaces, precise code.', exemploTexto: 'Clear interfaces with Tangerine.',
+    temaB: (modo: string) => `Theme B, ${modo} mode`, textoDoTemaB: 'Theme B text with', umLink: 'a link', salvar: 'Save', cancelar: 'Cancel',
+    exemplosDoButton: { variantes: 'Button variants', cores: 'Button colors', matriz: 'Button colors and variants', tamanhos: 'Button sizes', fazer: 'Do', evitar: "Don't", rotuloBom: 'Save changes', rotuloRuim: 'Click here' },
+    legendas: {
+      divisor: 'divider: do not use for text', marca: 'text on this color:', superficie: 'primary text on this color:',
+      sobreAcao: 'on the primary action:', sobreAcaoSecundaria: 'on the secondary action:', sobreAcaoTerciaria: 'on the tertiary action:', secundarioHover: 'text on this color:', secundarioPressionado: 'text on this color:',
+      desabilitado: 'disabled text on this color:', acaoPrimaria: 'text on this color:', sobreSuperficie: 'on the surface:',
+    },
+    separadorDecimal: '.',
+  },
+  es: {
+    semReleases: 'Aún no hay versiones publicadas.', licenca: 'Licencia', avisos: 'Avisos de componentes de terceros', rodapeLicencas: 'Licencias', rotaLicencas: '/es/licencas/',
+    variavel: 'Variable', claro: 'Claro', escuro: 'Oscuro', amostra: 'Muestra', token: 'Token', valor: 'Valor', medida: 'Medida',
+    padraoClaro: 'Predeterminado (claro)',
+    listaDeVariaveis: 'Variables que se pueden sobrescribir en el tema, con el valor predeterminado del modo claro',
+    tabelaDeEspacamento: 'Tabla de la escala de espaciado',
+    tabelaDeTipografia: { family: 'Tabla de familias de fuente', size: 'Tabla de tamaños de fuente', weight: 'Tabla de pesos de fuente' },
+    exemploFamilia: 'Interfaces claras, código preciso.', exemploTexto: 'Interfaces claras con Tangerine.',
+    temaB: (modo: string) => `Tema B, modo ${modo}`, textoDoTemaB: 'Texto del tema B con', umLink: 'un enlace', salvar: 'Guardar', cancelar: 'Cancelar',
+    exemplosDoButton: { variantes: 'Tipos del botón', cores: 'Colores del botón', matriz: 'Colores y tipos del botón', tamanhos: 'Tamaños del botón', fazer: 'Hacer', evitar: 'Evitar', rotuloBom: 'Guardar cambios', rotuloRuim: 'Haz clic aquí' },
+    legendas: {
+      divisor: 'divisor: no lo uses para texto', marca: 'texto sobre este color:', superficie: 'texto principal sobre este color:',
+      sobreAcao: 'sobre la acción primaria:', sobreAcaoSecundaria: 'sobre la acción secundaria:', sobreAcaoTerciaria: 'sobre la acción terciaria:', secundarioHover: 'texto sobre este color:', secundarioPressionado: 'texto sobre este color:',
+      desabilitado: 'texto deshabilitado sobre este color:', acaoPrimaria: 'texto sobre este color:', sobreSuperficie: 'sobre la superficie:',
+    },
+    separadorDecimal: '.',
+  },
+} as const;

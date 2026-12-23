@@ -37,21 +37,6 @@
       "minimo": 4.5
     },
     {
-      "frente": "color-text-on-action",
-      "fundo": "color-action-primary",
-      "minimo": 4.5
-    },
-    {
-      "frente": "color-text-on-action",
-      "fundo": "color-action-primary-hover",
-      "minimo": 4.5
-    },
-    {
-      "frente": "color-text-on-action",
-      "fundo": "color-action-primary-pressed",
-      "minimo": 4.5
-    },
-    {
       "frente": "color-action-secondary-text",
       "fundo": "color-surface",
       "minimo": 4.5
@@ -139,6 +124,106 @@
     {
       "frente": "color-focus-ring",
       "fundo": "color-surface-subtle",
+      "minimo": 3
+    },
+    {
+      "frente": "color-text-on-action-primary",
+      "fundo": "color-action-primary",
+      "minimo": 4.5
+    },
+    {
+      "frente": "color-text-on-action-primary",
+      "fundo": "color-action-primary-hover",
+      "minimo": 4.5
+    },
+    {
+      "frente": "color-text-on-action-primary",
+      "fundo": "color-action-primary-pressed",
+      "minimo": 4.5
+    },
+    {
+      "frente": "color-action-primary-text",
+      "fundo": "color-surface",
+      "minimo": 4.5
+    },
+    {
+      "frente": "color-action-primary-text-pressed",
+      "fundo": "color-surface",
+      "minimo": 4.5
+    },
+    {
+      "frente": "color-action-primary-text",
+      "fundo": "color-action-primary-background-hover",
+      "minimo": 4.5
+    },
+    {
+      "frente": "color-action-primary-text-pressed",
+      "fundo": "color-action-primary-background-pressed",
+      "minimo": 4.5
+    },
+    {
+      "frente": "color-action-primary-border",
+      "fundo": "color-surface",
+      "minimo": 3
+    },
+    {
+      "frente": "color-text-on-action-secondary",
+      "fundo": "color-action-secondary",
+      "minimo": 4.5
+    },
+    {
+      "frente": "color-text-on-action-secondary",
+      "fundo": "color-action-secondary-hover",
+      "minimo": 4.5
+    },
+    {
+      "frente": "color-text-on-action-secondary",
+      "fundo": "color-action-secondary-pressed",
+      "minimo": 4.5
+    },
+    {
+      "frente": "color-action-secondary-text-pressed",
+      "fundo": "color-surface",
+      "minimo": 4.5
+    },
+    {
+      "frente": "color-text-on-action-tertiary",
+      "fundo": "color-action-tertiary",
+      "minimo": 4.5
+    },
+    {
+      "frente": "color-text-on-action-tertiary",
+      "fundo": "color-action-tertiary-hover",
+      "minimo": 4.5
+    },
+    {
+      "frente": "color-text-on-action-tertiary",
+      "fundo": "color-action-tertiary-pressed",
+      "minimo": 4.5
+    },
+    {
+      "frente": "color-action-tertiary-text",
+      "fundo": "color-surface",
+      "minimo": 4.5
+    },
+    {
+      "frente": "color-action-tertiary-text-pressed",
+      "fundo": "color-surface",
+      "minimo": 4.5
+    },
+    {
+      "frente": "color-action-tertiary-text",
+      "fundo": "color-action-tertiary-background-hover",
+      "minimo": 4.5
+    },
+    {
+      "frente": "color-action-tertiary-text-pressed",
+      "fundo": "color-action-tertiary-background-pressed",
+      "minimo": 4.5
+    },
+    {
+      "frente": "color-action-tertiary-border",
+      "fundo": "color-surface",
       "minimo": 3
     }
   ]

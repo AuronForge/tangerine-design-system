@@ -6,7 +6,7 @@ import '@auronforge/tangerine-angular';
   selector: 'app-exemplo',
   standalone: true,
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  template: `<tg-button variant="secondary" size="lg" type="submit" label="Salvar" accessible-label="Salvar tudo" (click)="clicou()">Salvar</tg-button>`,
+  template: `<tg-button color="secondary" variant="outlined" size="lg" type="submit" label="Salvar" accessible-label="Salvar tudo" (click)="clicou()">Salvar</tg-button>`,
 })
 export class Exemplo {
   clicou(): void {}

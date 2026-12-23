@@ -7,7 +7,8 @@ type Textos = Record<string, string>;
 export const DESCRICOES: Record<'tg-button', Record<Exclude<Locale, 'pt'>, Textos>> = {
   'tg-button': {
     en: {
-      variant: 'Visual style of the button.',
+      color: 'Action color.',
+      variant: 'Button appearance.',
       size: 'Size of the button.',
       type: 'Button type. The default is `button`, so it does not submit a form by accident.',
       disabled: 'Disables the button.',
@@ -22,7 +23,8 @@ export const DESCRICOES: Record<'tg-button', Record<Exclude<Locale, 'pt'>, Texto
       '--tg-button-font-weight': 'Font weight of the label.',
     },
     es: {
-      variant: 'Estilo visual del botón.',
+      color: 'Color de la acción.',
+      variant: 'Apariencia del botón.',
       size: 'Tamaño del botón.',
       type: 'Tipo del botón. El valor predeterminado es `button`, para no enviar el formulario por accidente.',
       disabled: 'Deshabilita el botón.',
@@ -46,9 +48,9 @@ export const ROTULOS: Record<Locale, Record<string, string>> = {
 };
 
 export const ROTULOS_DO_LINK: Record<Locale, { texto: string; nome: string }> = {
-  pt: { texto: 'Abrir no playground', nome: 'Abrir no playground (abre em nova aba)' },
-  en: { texto: 'Open in playground', nome: 'Open in playground (opens in a new tab)' },
-  es: { texto: 'Abrir en el playground', nome: 'Abrir en el playground (se abre en una pestaña nueva)' },
+  pt: { texto: 'Abrir no playground (abre em nova aba)', nome: 'Abrir no playground (abre em nova aba)' },
+  en: { texto: 'Open in playground (opens in a new tab)', nome: 'Open in playground (opens in a new tab)' },
+  es: { texto: 'Abrir en el playground (se abre en una pestaña nueva)', nome: 'Abrir en el playground (se abre en una pestaña nueva)' },
 };
 
 /** Texto alternativo da figura de anatomia (UX Writer); as páginas en e es usam o mesmo PNG. */

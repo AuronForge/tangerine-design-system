@@ -1,4 +1,6 @@
 ---
+import { idiomaDaPagina, textos } from '../i18n/textos';
+const t = textos[idiomaDaPagina(Astro.url)];
 // Lista as variáveis do theme-template.css gerado pelo build: a lista oficial do que se pode sobrescrever (HIST-10).
 // Nada é escrito à mão: cada nome e valor padrão vem do arquivo do pacote de tokens.
 import modelo from '@auronforge/tangerine-tokens/theme-template.css?raw';
@@ -7,8 +9,8 @@ const [bloco] = modelo.split('[data-tg-mode="dark"]');
 const variaveis = [...(bloco ?? '').matchAll(/\/\* (--tg-[a-z0-9-]+): ([^;]+); \*\//g)].map((m) => ({ nome: m[1], padrao: m[2] }));
 ---
 
-<table class="tg-tabela" tabindex="0" aria-label="Variáveis que podem ser sobrescritas no tema, com o valor padrão do modo claro">
-  <thead><tr><th>Variável</th><th>Padrão (claro)</th></tr></thead>
+<table class="tg-tabela" tabindex="0" aria-label={t.listaDeVariaveis}>
+  <thead><tr><th>{t.variavel}</th><th>{t.padraoClaro}</th></tr></thead>
   <tbody>
     {variaveis.map((v) => <tr><td><code>{v.nome}</code></td><td>{v.padrao}</td></tr>)}
   </tbody>

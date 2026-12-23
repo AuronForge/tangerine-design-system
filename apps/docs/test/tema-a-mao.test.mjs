@@ -7,7 +7,7 @@ import { luminancia, razao } from '../src/exemplos/contraste.mjs';
 const ler = (caminho) => readFile(new URL(caminho, import.meta.url), 'utf8');
 const pagina = await ler('../dist/guias/tema-a-mao/index.html');
 const modelo = await ler('../../../packages/tokens/generated/theme-template.css');
-const temaB = await ler('../../../packages/tokens/test/fixtures/tema-b.css');
+const temaB = await ler('../../../tools/fixtures/tema-b.css');
 
 const nomes = (css) => [...css.matchAll(/(--tg-[a-z0-9-]+):/g)].map((m) => m[1]);
 const blocoClaro = modelo.split('[data-tg-mode="dark"]')[0];
@@ -23,7 +23,11 @@ test('CT-26.04/05: a lista de variáveis da página é a do theme-template.css (
 test('CT-26.06: toda variável citada na página existe no theme-template.css', () => {
   const todas = new Set(nomes(modelo));
   const citadas = new Set([...pagina.matchAll(/--tg-[a-z0-9-]+/g)].map((m) => m[0]).filter((n) => !/^--tg-(?:exemplo)/.test(n)));
-  const desconhecidas = [...citadas].filter((n) => !todas.has(n));
+  // Um prefixo com asterisco (`--tg-color-action-secondary-*`, como na nota de migração da HIST-36) vale se algum token começa por ele.
+  const ehPrefixoValido = (n) => n.endsWith('-') && [...todas].some((v) => v.startsWith(n));
+  // Nomes que deixaram de existir e só aparecem na nota de migração da HIST-36, como o nome antigo da renomeação.
+  const renomeados = new Set(['--tg-color-text-on-action']);
+  const desconhecidas = [...citadas].filter((n) => !todas.has(n) && !ehPrefixoValido(n) && !renomeados.has(n));
   assert.deepEqual(desconhecidas, []);
 });
 

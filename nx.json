@@ -11,6 +11,7 @@
       "{workspaceRoot}/eslint.config.mjs",
       "{workspaceRoot}/package-lock.json",
       "{workspaceRoot}/.nvmrc",
+      "{workspaceRoot}/tools/fixtures/**/*",
       "{workspaceRoot}/.github/workflows/**/*"
     ]
   },
@@ -53,6 +54,27 @@
         "default",
         "^default"
       ]
+    },
+    "test-node": {
+      "cache": true,
+      "inputs": [
+        "default",
+        "^default"
+      ]
+    },
+    "test-navegador": {
+      "cache": true,
+      "inputs": [
+        "default",
+        "^default",
+        "{workspaceRoot}/apps/docs/public/componentes/button/grade-*.png",
+        {
+          "env": "TG_MOTOR"
+        },
+        {
+          "env": "TG_VISUAL"
+        }
+      ]
     }
   },
   "neverConnectToCloud": true,
@@ -94,7 +116,7 @@
         "fix": {
           "semverBump": "patch",
           "changelog": {
-            "title": "Corre\u00e7\u00f5es"
+            "title": "Correções"
           }
         },
         "perf": {

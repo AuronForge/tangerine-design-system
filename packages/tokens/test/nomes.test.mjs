@@ -8,11 +8,12 @@ import { raiz } from './auxiliar.mjs';
 // Vocabulário fechado (contrato do Arquiteto, 12/12). Uma palavra fora dele reprova o nome.
 const PALAVRAS = {
   color: [
-    'surface', 'subtle', 'raised', 'text', 'primary', 'secondary', 'disabled', 'on', 'action', 'brand', 'link', 'focus', 'ring',
+    'surface', 'subtle', 'raised', 'text', 'primary', 'secondary', 'tertiary', 'disabled', 'on', 'action', 'brand', 'link', 'focus', 'ring',
     'border', 'field', 'divider', 'feedback', 'success', 'warning', 'error', 'info', 'background', 'hover', 'pressed',
   ],
   space: ['0', '1', '2', '3', '4', '5', '6', '8', '10', '12', '16'],
   size: ['control', 'sm', 'md', 'lg'],
+  focus: ['ring', 'width', 'offset'],
   radius: ['none', 'sm', 'md', 'lg', 'full'],
   border: ['width', 'thin', 'thick'],
   shadow: ['sm', 'md', 'lg'],

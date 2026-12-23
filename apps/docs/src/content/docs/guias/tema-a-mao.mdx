@@ -36,6 +36,10 @@ A tabela mostra as variáveis e os valores do modo claro. No modo escuro, só as
 
 <ListaDeVariaveis />
 
+## Migração dos tokens de ação (HIST-36)
+
+Os tokens `--tg-color-action-secondary-*` que o tema usava para o botão de contorno passam a se chamar `--tg-color-action-primary-*`. O nome `--tg-color-action-secondary-*` volta a existir, mas agora é a cor secundária nova. Se o seu tema sobrescreve os tokens anteriores, troque-os por `--tg-color-action-primary-*` e confira a cor secundária. O token `--tg-color-text-on-action` também mudou de nome: agora é `--tg-color-text-on-action-primary`. Se o seu tema sobrescreve o nome antigo, troque-o pelo novo. É uma quebra no pacote de tokens, aceita na versão 0.x e registrada no changelog.
+
 ## Como conferir o contraste
 
 Ao trocar uma cor, confira o contraste. O texto sobre o fundo precisa de pelo menos 4,5:1. O foco, as bordas e os componentes de interface precisam de pelo menos 3:1.
@@ -53,7 +57,7 @@ O tema padrão já é testado. O seu só é testado quando você testar.
 
 O trecho abaixo calcula a razão de contraste entre duas cores em hexadecimal de seis dígitos, conforme a fórmula do WCAG:
 
-<Code code={`${contraste.replace(/^\/\/ Cálculo[^\n]*\n\/\/ [^\n]*\n/, '').replace(/^export /gm, '')}\nrazao('#121619', '#ffffff') >= 4.5; // texto sobre fundo claro: true\n`} lang="js" />
+<Code code={`${contraste.replace(/^\/\/[^\n]*\n/gm, '').replace(/^export /gm, '')}\nrazao('#121619', '#ffffff') >= 4.5; // texto sobre fundo claro: true\n`} lang="js" />
 
 ## Cores para o modo escuro
 

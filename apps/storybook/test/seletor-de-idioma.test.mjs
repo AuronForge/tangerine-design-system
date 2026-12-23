@@ -3,7 +3,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { GLOBAIS, LANG_POR_LOCALE, NOMES_DE_IDIOMA, NOMES_DE_MODO, NOMES_DE_TEMA } from '../src/globais.ts';
+import { STORIES_DA_DOCUMENTACAO, idDaStory } from '@auronforge/tangerine-contrato-playground';
+import { GLOBAIS, LANG_POR_LOCALE, NOMES_DE_IDIOMA, NOMES_DE_MODO, NOMES_DE_TEMA } from '@auronforge/tangerine-contrato-playground';
 
 const dist = new URL('../dist/', import.meta.url);
 const lerDist = (arquivo) => readFileSync(new URL(arquivo, dist), 'utf8');
@@ -107,4 +108,11 @@ test('CT-16.02: trocar o idioma no seletor muda o lang e o texto da story já ab
   await pagina.getByRole('button', { name: 'Theme Theme A (default)', exact: true }).click();
   await pagina.getByText('Theme B', { exact: true }).click();
   await pagina.waitForFunction(() => !!document.querySelector('#storybook-preview-iframe')?.contentDocument?.getElementById('tg-storybook-tema-b'));
+});
+
+test('as stories que a documentação liga existem no index.json (renomear uma story quebraria o link do playground)', () => {
+  const indice = JSON.parse(lerDist('index.json'));
+  for (const chave of Object.keys(STORIES_DA_DOCUMENTACAO)) {
+    assert.ok(indice.entries[idDaStory(chave)], `story ${idDaStory(chave)} não existe no Storybook`);
+  }
 });
