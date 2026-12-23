@@ -37,6 +37,14 @@ test('CT-17.07: slot padrão, parts base e label, sem eventos e sem métodos pr�
   assert.deepEqual(botao.members.filter((m) => m.kind === 'method' && m.privacy !== 'private' && m.privacy !== 'protected' && !m.static), []);
 });
 
+test('CT-22.02: as duas propriedades CSS do contrato estão no manifesto, com o padrão', () => {
+  const props = botao.cssProperties.map((p) => ({ nome: p.name, padrao: p.default }));
+  assert.deepEqual(props, [
+    { nome: '--tg-button-radius', padrao: 'var(--tg-radius-md)' },
+    { nome: '--tg-button-font-weight', padrao: 'var(--tg-font-weight-medium)' },
+  ]);
+});
+
 test('CT-17.07: nada fora do escopo da E04 (loading, prefix, suffix, href, name, value)', () => {
   const nomes = JSON.stringify(botao);
   for (const proibido of ['loading', 'prefix', 'suffix', 'href']) assert.equal(nomes.includes(`"name":"${proibido}"`), false, proibido);

@@ -1,0 +1,59 @@
+---
+// API do componente gerada do custom-elements.json do pacote (ADR-0006, HIST-22 CA2): sem lista escrita à mão.
+import manifesto from '@auronforge/tangerine-components/custom-elements.json';
+import { localeDaPagina, type Locale } from '../playground';
+
+interface Props {
+  tag: string;
+  lang: string;
+}
+const { tag, lang } = Astro.props;
+const locale: Locale = localeDaPagina(lang);
+
+interface Item { name?: string; fieldName?: string; type?: { text: string }; default?: string; description?: string; privacy?: string; kind?: string }
+const declaracao = (manifesto.modules as { declarations?: { tagName?: string; attributes?: Item[]; members?: Item[]; slots?: Item[]; cssParts?: Item[]; cssProperties?: Item[] }[] }[])
+  .flatMap((m) => m.declarations ?? [])
+  .find((d) => d.tagName === tag);
+if (!declaracao) throw new Error(`Componente ${tag} não está no custom-elements.json`);
+
+// Só membros públicos: o manifesto traz privados (`#nome`) e estáticos.
+const atributos = declaracao.attributes ?? [];
+const slots = declaracao.slots ?? [];
+const partes = declaracao.cssParts ?? [];
+const propriedadesCss = declaracao.cssProperties ?? [];
+
+// Rótulos das colunas e dos títulos (revisão do UX Writer no PR). As descrições vêm do JSDoc do componente.
+const T = {
+  pt: { propriedades: 'Propriedades e atributos', nome: 'Nome', atributo: 'Atributo', tipo: 'Tipo', padrao: 'Padrão', descricao: 'Descrição', slots: 'Slots', partes: 'Parts (CSS)', css: 'Propriedades CSS', padraoSlot: '(padrão)' },
+  en: { propriedades: 'Properties and attributes', nome: 'Name', atributo: 'Attribute', tipo: 'Type', padrao: 'Default', descricao: 'Description', slots: 'Slots', partes: 'Parts (CSS)', css: 'CSS properties', padraoSlot: '(default)' },
+  es: { propriedades: 'Propiedades y atributos', nome: 'Nombre', atributo: 'Atributo', tipo: 'Tipo', padrao: 'Predeterminado', descricao: 'Descripción', slots: 'Slots', partes: 'Parts (CSS)', css: 'Propiedades CSS', padraoSlot: '(predeterminado)' },
+}[locale];
+---
+
+<h3>{T.propriedades}</h3>
+<table class="tg-api" data-api="atributos">
+  <thead><tr><th>{T.nome}</th><th>{T.atributo}</th><th>{T.tipo}</th><th>{T.padrao}</th><th>{T.descricao}</th></tr></thead>
+  <tbody>
+    {atributos.map((a) => (
+      <tr><td><code>{a.fieldName}</code></td><td><code>{a.name}</code></td><td><code>{a.type?.text}</code></td><td><code>{a.default}</code></td><td>{a.description}</td></tr>
+    ))}
+  </tbody>
+</table>
+
+<h3>{T.slots}</h3>
+<table class="tg-api" data-api="slots">
+  <thead><tr><th>{T.nome}</th><th>{T.descricao}</th></tr></thead>
+  <tbody>{slots.map((s) => <tr><td>{s.name ? <code>{s.name}</code> : T.padraoSlot}</td><td>{s.description}</td></tr>)}</tbody>
+</table>
+
+<h3>{T.partes}</h3>
+<table class="tg-api" data-api="partes">
+  <thead><tr><th>{T.nome}</th><th>{T.descricao}</th></tr></thead>
+  <tbody>{partes.map((p) => <tr><td><code>{p.name}</code></td><td>{p.description}</td></tr>)}</tbody>
+</table>
+
+<h3>{T.css}</h3>
+<table class="tg-api" data-api="css">
+  <thead><tr><th>{T.nome}</th><th>{T.padrao}</th><th>{T.descricao}</th></tr></thead>
+  <tbody>{propriedadesCss.map((c) => <tr><td><code>{c.name}</code></td><td><code>{c.default}</code></td><td>{c.description}</td></tr>)}</tbody>
+</table>

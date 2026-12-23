@@ -19,7 +19,7 @@ export default defineConfig({
       expressiveCode: { defaultProps: { wrap: true } },
       customCss: ['@auronforge/tangerine-tokens/tangerine.css', './src/styles/docs.css'],
       head: [{ tag: 'script', content: sincronizarModo }],
-      sidebar: [{ label: 'Fundamentos', items: [{ slug: 'fundamentos/cores' }, { slug: 'fundamentos/tipografia' }, { slug: 'fundamentos/espacamento' }] }, { label: 'Guias', items: [{ slug: 'guias/tema-a-mao' }] }],
+      sidebar: [{ label: 'Fundamentos', items: [{ slug: 'fundamentos/cores' }, { slug: 'fundamentos/tipografia' }, { slug: 'fundamentos/espacamento' }] }, { label: 'Componentes', items: [{ slug: 'componentes/button' }] }, { label: 'Guias', items: [{ slug: 'guias/tema-a-mao' }] }],
     }),
   ],
 });

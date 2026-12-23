@@ -1,0 +1,43 @@
+---
+// Link "Abrir no playground": abre o Storybook em nova aba, com idioma da página e tema/modo do momento do clique.
+// Sem iframe (ADR-0018, DA-35). A URL do Storybook vem de PUBLIC_STORYBOOK_URL (prévia por PR e produção).
+import { localeDaPagina, type Locale } from '../playground';
+
+interface Props {
+  /** Id da story no Storybook, como em `components-button--playground`. */
+  story: string;
+  lang: string;
+}
+const { story, lang } = Astro.props;
+const locale: Locale = localeDaPagina(lang);
+const base = import.meta.env.PUBLIC_STORYBOOK_URL ?? 'https://tangerine-storybook.pages.dev';
+
+// Rótulos do link (revisão do UX Writer no PR). O nome acessível anuncia a nova aba.
+const ROTULOS: Record<Locale, { texto: string; nome: string }> = {
+  pt: { texto: 'Abrir no playground', nome: 'Abrir no playground (abre em nova aba)' },
+  en: { texto: 'Open in playground', nome: 'Open in playground (opens in a new tab)' },
+  es: { texto: 'Abrir en el playground', nome: 'Abrir en el playground (se abre en una pestaña nueva)' },
+};
+const { texto, nome } = ROTULOS[locale];
+---
+
+<a class="tg-playground-link" href={`${base}/?path=${encodeURIComponent(`/story/${story}`)}&globals=locale:${locale};theme:a;mode:light`} target="_blank" rel="noopener" aria-label={nome} data-story={story} data-locale={locale} data-base={base}>{texto}</a>
+
+<script>
+  import { urlDoPlayground, TEMAS, MODOS, type Locale } from '../playground';
+
+  // No clique, o tema e o modo vêm do documento naquele momento.
+  document.querySelectorAll<HTMLAnchorElement>('a.tg-playground-link').forEach((a) => {
+    a.addEventListener('click', () => {
+      const tema = document.documentElement.dataset['tgTheme'] ?? 'a';
+      const modo = document.documentElement.dataset['tgMode'] ?? 'light';
+      a.href = urlDoPlayground(
+        a.dataset['base'] ?? '',
+        a.dataset['story'] ?? '',
+        (a.dataset['locale'] ?? 'pt') as Locale,
+        (TEMAS as readonly string[]).includes(tema) ? (tema as 'a' | 'b') : 'a',
+        (MODOS as readonly string[]).includes(modo) ? (modo as 'light' | 'dark') : 'light',
+      );
+    });
+  });
+</script>

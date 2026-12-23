@@ -1,0 +1,97 @@
+// HIST-22: página do Button (API gerada do manifesto, exemplos em abas, link do playground, idiomas).
+// Depende do `build` do docs e do `build` do Storybook (confere o id da story no index.json).
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { test } from 'node:test';
+
+const ler = (caminho) => readFile(new URL(caminho, import.meta.url), 'utf8');
+const pagina = await ler('../dist/componentes/button/index.html');
+const manifesto = JSON.parse(await ler('../../../packages/components/dist/custom-elements.json'));
+const botao = manifesto.modules.flatMap((m) => m.declarations ?? []).find((d) => d.tagName === 'tg-button');
+// O Expressive Code parte o código em vários <span>: o texto contínuo vem de tirar as marcas sem trocar por espaço.
+const texto = (html) => html.replace(/<[^>]+>/g, '').replace(/&#x3C;/g, '<').replace(/&#x26;/g, '&').replace(/&#39;/g, "'").replace(/&#x22;|&quot;/g, '"');
+const tabela = (id) => pagina.slice(pagina.indexOf(`data-api="${id}"`), pagina.indexOf('</table>', pagina.indexOf(`data-api="${id}"`)));
+const codigos = (html) => [...html.matchAll(/<code[^>]*>([^<]*)<\/code>/g)].map((m) => m[1]);
+
+const SECOES = ['Visão geral', 'Anatomia', 'Uso', 'Especificações', 'Acessibilidade', 'API de código', 'Exemplos'];
+
+test('CT-22.01: a página pt-BR tem as seções do formato Material', () => {
+  for (const secao of SECOES) assert.match(pagina, new RegExp(`<h2 id="[^"]*"[^>]*>${secao}</h2>`), `faltou a seção ${secao}`);
+});
+
+// Depende da HIST-15 (rotas /en/ e /es/): sem as árvores, a paridade não tem como passar. Remover `todo` quando ela entrar.
+for (const idioma of ['en', 'es']) {
+  test(`CT-22.01: a página existe em /${idioma}/`, { todo: 'depende da HIST-15 (rotas /en/ e /es/)' }, async () => {
+    await ler(`../dist/${idioma}/componentes/button/index.html`);
+  });
+}
+
+test('CT-22.13: o lang do html da página pt-BR é pt-BR', () => {
+  assert.match(pagina, /<html lang="pt-BR"/);
+});
+
+test('CT-22.02: a API é a do custom-elements.json, sem lista à mão', () => {
+  const atributos = codigos(tabela('atributos'));
+  const esperados = botao.attributes.flatMap((a) => [a.fieldName, a.name, a.type.text, a.default].map((v) => v.replace(/'/g, '&#39;')));
+  assert.deepEqual(atributos.map((v) => v.replace(/'/g, '&#39;')), esperados);
+  assert.deepEqual(codigos(tabela('partes')), botao.cssParts.map((p) => p.name));
+  assert.deepEqual(codigos(tabela('css')), botao.cssProperties.flatMap((c) => [c.name, c.default]));
+  assert.equal(botao.slots.length, 1);
+  assert.match(tabela('slots'), /\(padrão\)/);
+});
+
+test('CT-22.02: a tabela não mostra membro privado nem interno', () => {
+  assert.doesNotMatch(tabela('atributos'), /#[a-zA-Z]|formAssociated/);
+});
+
+test('CT-22.06: os exemplos têm as abas HTML, React e Angular com o código de cada uma', () => {
+  assert.deepEqual([...pagina.matchAll(/role="tab" href="#tab-panel-\d+-\d+"[^>]*>(HTML|React|Angular)/g)].map((m) => m[1]), ['HTML', 'React', 'Angular']);
+  const t = texto(pagina);
+  assert.match(t, /<script type="module" src="https:\/\/cdn\.jsdelivr\.net\/npm\/@auronforge\/tangerine-components/);
+  assert.match(t, /from '@auronforge\/tangerine-react'/);
+  assert.match(t, /@Component\(/);
+});
+
+test('CT-22.06: o exemplo renderizado é o componente real, com o mesmo markup do trecho HTML', () => {
+  assert.match(pagina, /<div class="tg-exemplo-vivo"[^>]*><tg-button variant="primary" label="Salvar"><\/tg-button>\s*<\/div>/);
+  assert.match(pagina, /<script type="module" src="\/exemplos\/tangerine\.js">/);
+});
+
+test('CT-22.09: o exemplo Angular usa CUSTOM_ELEMENTS_SCHEMA e não cita ControlValueAccessor', () => {
+  assert.match(pagina, /CUSTOM_ELEMENTS_SCHEMA/);
+  assert.doesNotMatch(pagina, /ControlValueAccessor/);
+});
+
+test('CT-22.03/08/11: o link do playground abre em nova aba, tem nome acessível e não há iframe', () => {
+  const link = pagina.match(/<a class="tg-playground-link"[^>]*>/)?.[0] ?? '';
+  assert.match(link, /target="_blank"/);
+  assert.match(link, /rel="noopener"/);
+  assert.match(link, /aria-label="Abrir no playground \(abre em nova aba\)"/);
+  assert.match(link, /globals=locale:pt;theme:a;mode:light/);
+  assert.doesNotMatch(pagina, /<iframe/);
+});
+
+test('contrato do playground: nomes e valores dos globais são os do Storybook (HIST-16)', async () => {
+  const globais = await ler('../../storybook/src/globais.ts');
+  const lista = (nome) => [...globais.match(new RegExp(`${nome}: \\{[^}]*valores: \\[([^\\]]*)\\]`))[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+  const { LOCALES, MODOS, TEMAS } = await import('../src/playground.ts');
+  assert.deepEqual([...LOCALES], lista('locale'));
+  assert.deepEqual([...TEMAS], lista('theme'));
+  assert.deepEqual([...MODOS], lista('mode'));
+});
+
+test('a story do link existe no index.json do Storybook gerado (renomear a story quebraria o link)', async () => {
+  const indice = JSON.parse(await ler('../../storybook/dist/index.json'));
+  const id = pagina.match(/data-story="([^"]+)"/)[1];
+  assert.ok(indice.entries[id], `story ${id} não existe no Storybook`);
+});
+
+test('CT-22.10: a limitação de formulário está documentada (name/value fora do FormData, sem event.submitter)', () => {
+  const t = texto(pagina);
+  assert.match(t, /não envia `?name`? nem `?value`?|não envia\s+name\s+nem\s+value/);
+  assert.match(t, /event\.submitter/);
+});
+
+test('T6: a página não tem changelog escrito à mão', () => {
+  assert.doesNotMatch(pagina, /<h2[^>]*>Changelog<\/h2>/);
+});

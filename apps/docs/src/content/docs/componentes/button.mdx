@@ -1,0 +1,71 @@
+---
+title: Button
+description: Botão que dispara uma ação na tela. Maturidade experimental.
+---
+
+import ApiDoComponente from '../../../components/ApiDoComponente.astro';
+import ExemploEmAbas from '../../../components/ExemploEmAbas.astro';
+
+**Maturidade:** Experimental
+
+## Visão geral
+
+O botão dispara uma ação na tela, como salvar, enviar ou cancelar. Para levar o usuário a outra página, use um link.
+
+## Anatomia
+
+1. **Rótulo:** o texto da ação, vindo da propriedade `label` ou do conteúdo do botão. Se houver os dois, o conteúdo vence.
+2. **Container:** a área preenchida do botão, com a cor da variante.
+3. **Espaçamento interno (padding):** o espaço horizontal entre a borda e o rótulo. Muda por tamanho: sm 12 px, md 16 px, lg 24 px.
+4. **Anel de foco:** a borda externa, que só aparece com foco.
+
+Também existem, como opções: o **nome acessível** (`accessibleLabel`) e a **descrição acessível** (`accessibleDescription`).
+
+## Uso
+
+Use o botão para ações que acontecem na tela ou no formulário. Escolha a variante pelo peso da ação: a primária para a ação principal da área, a secundária para alternativas e a terciária para ações de menor destaque.
+
+- **Primário (`primary`):** ação principal da área. Use uma por área.
+- **Secundário (`secondary`):** alternativa à ação principal.
+- **Terciário (`tertiary`):** ação discreta, de baixa ênfase.
+
+Tamanhos: pequeno (`sm`), médio (`md`, padrão) e grande (`lg`). Escolha pelo espaço e pelo contexto, e use o mesmo tamanho em botões vizinhos.
+
+### Fazer e evitar
+
+**Fazer**
+
+- Escreva um rótulo curto, começando por um verbo: "Salvar alteração", "Enviar cadastro".
+- Deixe uma única ação primária por área.
+- Mantenha o rótulo visível. Use `accessibleLabel` só para complementar.
+
+**Evitar**
+
+- Rótulos genéricos, como "Clique aqui" ou "OK".
+- Botão sem texto visível: o Button precisa de um rótulo na tela.
+- Duas ações primárias lado a lado.
+- Repetir o texto visível em `accessibleLabel`.
+- Navegação. Para isso, use um link.
+
+## Especificações
+
+- Alvo mínimo: 24 px (WCAG). O tamanho sm tem 32 px.
+- Raio: 8 px no padrão, 12 px no Tema B.
+- Desabilitado: só a variante secundária mostra borda tracejada. Nas outras, o estado aparece pela cor.
+
+## Acessibilidade
+
+- O botão usa o elemento `button` nativo, então funciona com teclado e com leitor de tela.
+- Ativar com Enter ou Espaço faz a mesma coisa que um botão comum.
+- Um botão desabilitado não recebe foco nem dispara ação. Explique por perto por que ele está indisponível.
+- Não coloque `aria-label` ou `aria-describedby` no elemento. Use `accessibleLabel` e `accessibleDescription`.
+
+## API de código
+
+<ApiDoComponente tag="tg-button" lang="pt-BR" />
+
+## Exemplos
+
+<ExemploEmAbas story="components-button--playground" lang="pt-BR" />
+
+**Limitação de formulário:** o Button não envia `name` nem `value` no envio, e `event.submitter` não é preenchido. Os tipos `submit` e `reset` funcionam chamando `form.requestSubmit()` e `form.reset()`.

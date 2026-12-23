@@ -30,6 +30,8 @@ function converter<T extends string>(nome: string, validos: readonly T[], padrao
  * @slot - Rótulo do botão (texto ou marcação inline). Vence a propriedade `label`.
  * @csspart base - O `<button>` nativo interno.
  * @csspart label - O `<span>` que envolve o rótulo.
+ * @cssprop [--tg-button-radius=var(--tg-radius-md)] - Raio da borda do botão.
+ * @cssprop [--tg-button-font-weight=var(--tg-font-weight-medium)] - Peso da fonte do rótulo.
  */
 export class TgButton extends LitElement {
   /** @internal */
