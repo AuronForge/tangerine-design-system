@@ -37,21 +37,6 @@
       "minimo": 4.5
     },
     {
-      "frente": "color-text-on-action",
-      "fundo": "color-action-primary",
-      "minimo": 4.5
-    },
-    {
-      "frente": "color-text-on-action",
-      "fundo": "color-action-primary-hover",
-      "minimo": 4.5
-    },
-    {
-      "frente": "color-text-on-action",
-      "fundo": "color-action-primary-pressed",
-      "minimo": 4.5
-    },
-    {
       "frente": "color-action-secondary-text",
       "fundo": "color-surface",
       "minimo": 4.5

@@ -36,6 +36,10 @@ La tabla muestra las variables y los valores del modo claro. En el modo oscuro, 
 
 <ListaDeVariaveis />
 
+## Migración de los tokens de acción (HIST-36)
+
+Los tokens `--tg-color-action-secondary-*` que el tema usaba para el botón de contorno pasan a llamarse `--tg-color-action-primary-*`. El nombre `--tg-color-action-secondary-*` vuelve a existir, pero ahora es el color secundario nuevo. Si tu tema sobrescribe los tokens anteriores, cámbialos a `--tg-color-action-primary-*` y revisa el color secundario. Es un cambio incompatible en el paquete de tokens, permitido en 0.x y registrado en el changelog.
+
 ## Cómo comprobar el contraste
 
 Al cambiar un color, comprueba el contraste. El texto sobre su fondo necesita al menos 4,5:1. El foco, los bordes y los componentes de interfaz necesitan al menos 3:1.

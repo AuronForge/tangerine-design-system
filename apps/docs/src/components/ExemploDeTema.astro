@@ -26,8 +26,8 @@ const modos = [{ id: 'light', nome: t.claro }, { id: 'dark', nome: t.escuro }] a
     <figure class="exemplo-tema-b tg-exemplo-tema" data-tg-mode={m.id}>
       <figcaption>{t.temaB(m.nome.toLowerCase())}</figcaption>
       <p>{t.textoDoTemaB} <a href="#exemplo-o-tema-b">{t.umLink}</a>.</p>
-      <tg-button variant="primary" label={t.salvar}></tg-button>
-      <tg-button variant="secondary" label={t.cancelar}></tg-button>
+      <tg-button color="primary" variant="filled" label={t.salvar}></tg-button>
+      <tg-button color="primary" variant="outlined" label={t.cancelar}></tg-button>
     </figure>
   ))}
 </div>

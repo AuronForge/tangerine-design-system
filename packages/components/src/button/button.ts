@@ -3,11 +3,13 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 import { avisar, emDesenvolvimento, registrar } from '../registro.js';
 import { estilos } from './button.styles.js';
 
-export type TgButtonVariant = 'primary' | 'secondary' | 'tertiary';
+export type TgButtonColor = 'primary' | 'secondary' | 'tertiary';
+export type TgButtonVariant = 'filled' | 'outlined' | 'text';
 export type TgButtonSize = 'sm' | 'md' | 'lg';
 export type TgButtonType = 'button' | 'submit' | 'reset';
 
-const VARIANTES: readonly TgButtonVariant[] = ['primary', 'secondary', 'tertiary'];
+const CORES: readonly TgButtonColor[] = ['primary', 'secondary', 'tertiary'];
+const VARIANTES: readonly TgButtonVariant[] = ['filled', 'outlined', 'text'];
 const TAMANHOS: readonly TgButtonSize[] = ['sm', 'md', 'lg'];
 const TIPOS: readonly TgButtonType[] = ['button', 'submit', 'reset'];
 
@@ -51,7 +53,8 @@ export class TgButton extends LitElement {
   }
 
   static override properties = {
-    variant: { reflect: true, converter: converter('variant', VARIANTES, 'primary') },
+    color: { reflect: true, converter: converter('color', CORES, 'primary') },
+    variant: { reflect: true, converter: converter('variant', VARIANTES, 'filled') },
     size: { reflect: true, converter: converter('size', TAMANHOS, 'md') },
     type: { reflect: true, converter: converter('type', TIPOS, 'button') },
     disabled: { type: Boolean, reflect: true },
@@ -60,7 +63,9 @@ export class TgButton extends LitElement {
     accessibleDescription: { attribute: 'accessible-description', reflect: true },
   };
 
-  /** Estilo visual do botão. */
+  /** Cor da ação. */
+  declare color: TgButtonColor;
+  /** Aparência do botão. */
   declare variant: TgButtonVariant;
   /** Tamanho do botão. */
   declare size: TgButtonSize;
@@ -106,7 +111,8 @@ export class TgButton extends LitElement {
         else if (form && this.type === 'reset') HTMLFormElement.prototype.reset.call(form);
       }, 0);
     });
-    this.variant = 'primary';
+    this.color = 'primary';
+    this.variant = 'filled';
     this.size = 'md';
     this.type = 'button';
     this.disabled = false;
@@ -117,9 +123,13 @@ export class TgButton extends LitElement {
 
   /** Valor atribuído por propriedade também passa pela validação do contrato. */
   override willUpdate(): void {
+    if (!CORES.includes(this.color)) {
+      avisar(`<tg-button> color="${String(this.color)}" é inválido; usando "primary".`);
+      this.color = 'primary';
+    }
     if (!VARIANTES.includes(this.variant)) {
-      avisar(`<tg-button> variant="${String(this.variant)}" é inválido; usando "primary".`);
-      this.variant = 'primary';
+      avisar(`<tg-button> variant="${String(this.variant)}" é inválido; usando "filled".`);
+      this.variant = 'filled';
     }
     if (!TAMANHOS.includes(this.size)) {
       avisar(`<tg-button> size="${String(this.size)}" é inválido; usando "md".`);

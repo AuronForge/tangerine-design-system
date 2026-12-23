@@ -24,9 +24,9 @@ async function montar(elemento: React.ReactElement): Promise<HTMLElement> {
 describe('CT-20.02 adaptador React no navegador', () => {
   it('repassa as propriedades do manifesto ao elemento', async () => {
     const botao = (await montar(
-      <TgButton variant="secondary" size="lg" type="submit" disabled label="Salvar" accessibleLabel="Salvar tudo" accessibleDescription="Envia" />,
+      <TgButton color="secondary" variant="outlined" size="lg" type="submit" disabled label="Salvar" accessibleLabel="Salvar tudo" accessibleDescription="Envia" />,
     )) as any;
-    expect(botao.variant).toBe('secondary');
+    expect([botao.color, botao.variant]).toEqual(['secondary', 'outlined']);
     expect(botao.size).toBe('lg');
     expect(botao.type).toBe('submit');
     expect(botao.disabled).toBe(true);
@@ -35,9 +35,9 @@ describe('CT-20.02 adaptador React no navegador', () => {
     expect(botao.accessibleDescription).toBe('Envia');
   });
   it('atualiza as propriedades quando o React re-renderiza', async () => {
-    const botao = (await montar(<TgButton variant="primary" label="A" />)) as any;
-    raiz!.render(<TgButton variant="tertiary" label="B" />);
-    await vi.waitFor(() => expect(botao.variant).toBe('tertiary'));
+    const botao = (await montar(<TgButton color="primary" label="A" />)) as any;
+    raiz!.render(<TgButton color="tertiary" label="B" />);
+    await vi.waitFor(() => expect(botao.color).toBe('tertiary'));
     expect(botao.label).toBe('B');
   });
   it('o click é o nativo: onClick do React recebe o evento click, sem evento customizado', async () => {

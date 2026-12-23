@@ -52,7 +52,6 @@ function par(nome: string, cores: Map<string, string>): Par {
     return { frente, fundo: c(nome), legenda: t.legendas.marca };
   }
   if (nome.startsWith('surface')) return { frente: c('text-primary'), fundo: c(nome), legenda: t.legendas.superficie };
-  if (nome === 'text-on-action') return { frente: c(nome), fundo: c('action-primary'), legenda: t.legendas.sobreAcao };
   // As três cores de ação (primary, secondary, tertiary) seguem a mesma regra (HIST-36). Os papéis `-text`, `-text-pressed` e `-border`
   // caem no caso geral (cor sobre a superfície).
   const cor = nome.match(/^(?:text-on-action|action)-(primary|secondary|tertiary)/)?.[1];

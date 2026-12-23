@@ -18,7 +18,7 @@ The button triggers an action on the screen, such as saving, sending, or canceli
 ![Button anatomy: 1, label; 2, filled container area; 3, horizontal inner padding; 4, focus ring outside the border.](/componentes/button/anatomia-en.png)
 
 1. **Label:** the action text, from the `label` property or the button content. If both are provided, the content wins.
-2. **Container:** the filled area of the button, in the variant color.
+2. **Container:** the filled area of the button, in the chosen color.
 3. **Inner padding:** the horizontal space between the border and the label. It changes by size: sm 12 px, md 16 px, lg 24 px. The figure shows md.
 4. **Focus ring:** the outer border, which appears only on focus.
 
@@ -26,13 +26,35 @@ There are also two optional properties: the **accessible name** (`accessibleLabe
 
 ## Usage
 
-Use the button for actions that happen on the screen or in a form. Choose the variant by the weight of the action: primary for the main action of the area, secondary for alternatives, and tertiary for actions with less emphasis.
+Use the button for actions that happen on the screen or in a form. Choose the color by the weight of the action and the variant by the visual emphasis.
 
-- **Primary (`primary`):** main action of the area. Use one per area.
-- **Secondary (`secondary`):** alternative to the main action.
-- **Tertiary (`tertiary`):** low-emphasis, discreet action.
+### Color (`color`)
+
+- **Primary (`primary`):** the main action of the area. Use one per area.
+- **Secondary (`secondary`):** a supporting action, an alternative to the main one, that needs emphasis but not the same weight.
+- **Tertiary (`tertiary`):** a discreet, low-emphasis action that should not compete with the primary one.
+
+<ExemplosDoButton tipo="cores" />
+
+### Variant (`variant`)
+
+- **Filled (`filled`):** the default. A solid background color, for the action with the most weight.
+- **Outlined (`outlined`):** a border with a transparent background, for a visible action without the weight of a filled button.
+- **Text (`text`):** text only, with no border or background, for low-emphasis actions, such as in toolbars and lists.
 
 <ExemplosDoButton tipo="variantes" />
+
+### Color and variant together
+
+Color and variant are independent: any color can use any variant. The default is the primary color with the filled variant.
+
+<ExemplosDoButton tipo="matriz" />
+
+| Property | Values | Default | Description |
+| --- | --- | --- | --- |
+| `color` | `primary`, `secondary`, `tertiary` | `primary` | Action color. |
+| `variant` | `filled`, `outlined`, `text` | `filled` | Button appearance. |
+| `type` (HTML attribute) | `button`, `submit`, `reset` | `button` | Native button type. It does not set the appearance. |
 
 Sizes: small (`sm`), medium (`md`, default), and large (`lg`). Choose based on space and context, and use the same size for neighboring buttons.
 
@@ -60,16 +82,16 @@ Sizes: small (`sm`), medium (`md`, default), and large (`lg`). Choose based on s
 
 - Minimum target size: 24 px (WCAG 2.5.8). The sm size is 32 px.
 - Radius: 8 px by default, 12 px in Theme B.
-- Disabled: only the secondary variant shows a dashed border. The others show the state through color.
+- Disabled: the state has no color, so it is the same in the three colors. Only the outlined variant (`outlined`) shows a dashed border. The others show the state through color.
 
-The grids show the default, hover, pressed, focus, and disabled states, in the three sizes and the three variants.
+The grids show the default, hover, pressed, focus, and disabled states, in the three sizes and the three variants, in the primary color.
 
 <div class="tg-rolagem" role="region" tabindex="0" aria-label="State grid, Theme A, light mode">
-  <img src="/componentes/button/grade-tema-a-claro.png" alt="Button state grid in Theme A, light mode: rows by size (sm, md, lg) and columns by state (default, hover, pressed, focus, disabled), for the primary, secondary, and tertiary variants." />
+  <img src="/componentes/button/grade-tema-a-claro.png" alt="Button state grid in Theme A, light mode: rows by size (sm, md, lg) and columns by state (default, hover, pressed, focus, disabled), for the filled, outlined, and text variants, in the primary color." />
 </div>
 
 <div class="tg-rolagem" role="region" tabindex="0" aria-label="State grid, Theme B, dark mode">
-  <img src="/componentes/button/grade-tema-b-escuro.png" alt="Button state grid in Theme B, dark mode: rows by size (sm, md, lg) and columns by state (default, hover, pressed, focus, disabled), for the primary, secondary, and tertiary variants." />
+  <img src="/componentes/button/grade-tema-b-escuro.png" alt="Button state grid in Theme B, dark mode: rows by size (sm, md, lg) and columns by state (default, hover, pressed, focus, disabled), for the filled, outlined, and text variants, in the primary color." />
 </div>
 
 ## Accessibility

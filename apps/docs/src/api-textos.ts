@@ -7,7 +7,8 @@ type Textos = Record<string, string>;
 export const DESCRICOES: Record<'tg-button', Record<Exclude<Locale, 'pt'>, Textos>> = {
   'tg-button': {
     en: {
-      variant: 'Visual style of the button.',
+      color: 'Action color.',
+      variant: 'Button appearance.',
       size: 'Size of the button.',
       type: 'Button type. The default is `button`, so it does not submit a form by accident.',
       disabled: 'Disables the button.',
@@ -22,7 +23,8 @@ export const DESCRICOES: Record<'tg-button', Record<Exclude<Locale, 'pt'>, Texto
       '--tg-button-font-weight': 'Font weight of the label.',
     },
     es: {
-      variant: 'Estilo visual del botón.',
+      color: 'Color de la acción.',
+      variant: 'Apariencia del botón.',
       size: 'Tamaño del botón.',
       type: 'Tipo del botón. El valor predeterminado es `button`, para no enviar el formulario por accidente.',
       disabled: 'Deshabilita el botón.',
