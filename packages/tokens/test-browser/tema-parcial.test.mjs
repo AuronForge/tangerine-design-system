@@ -38,17 +38,20 @@ describe('CT-10.01: tema parcial', () => {
 describe('CT-10.03: tema B', () => {
   it('troca a primária, o raio e a tipografia, nos dois modos', () => {
     const padrao = { raio: variavel('--tg-radius-md'), fonte: variavel('--tg-font-family-text') };
-    const RAIO_B = '4px';
+    const RAIO_B = '12px';
     const FONTE_B = 'Georgia, "Times New Roman", serif';
     const produto = injetar(temaB);
     try {
       raiz.setAttribute('data-tg-mode', 'light');
       expect(variavel('--tg-color-action-primary')).toBe('#315e48');
+      expect(variavel('--tg-color-focus-ring')).toBe('#1b3428');
+      expect(variavel('--tg-radius-lg')).toBe('16px');
       expect(variavel('--tg-radius-md')).toBe(RAIO_B);
       expect(variavel('--tg-font-family-text')).toBe(FONTE_B);
       expect([RAIO_B, FONTE_B]).not.toEqual([padrao.raio, padrao.fonte]);
       raiz.setAttribute('data-tg-mode', 'dark');
       expect(variavel('--tg-color-action-primary')).toBe('#5fa27f');
+      expect(variavel('--tg-color-focus-ring')).toBe('#a7d9be');
       // Raio e tipografia valem nos dois modos (declarados só no bloco claro, que não depende do modo).
       expect(variavel('--tg-radius-md')).toBe(RAIO_B);
       expect(variavel('--tg-font-family-text')).toBe(FONTE_B);
