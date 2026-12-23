@@ -2,6 +2,7 @@
 /// <reference types="vite/client" />
 import { afterEach, describe, expect, it } from 'vitest';
 import tokensCss from '@auronforge/tangerine-tokens/tangerine.css?inline';
+import fontsCss from '@auronforge/tangerine-tokens/fonts.css?inline';
 import temaB from 'tangerine-fixtures/tema-b.css?inline';
 import '../src/button.js';
 
@@ -34,12 +35,13 @@ describe.skipIf(!ligado)('CT-23.03 regressão visual do Button', () => {
   for (const [tema, css] of Object.entries(TEMAS)) {
     for (const modo of MODOS) {
       it(`tema ${tema.toUpperCase()}, modo ${modo === 'light' ? 'claro' : 'escuro'}: variantes, tamanhos e desabilitado`, async () => {
+        injetar(fontsCss);
         injetar(tokensCss);
         if (css) injetar(css);
         document.documentElement.setAttribute('data-tg-mode', modo);
         document.body.style.background = 'var(--tg-color-surface)';
         const quadro = document.createElement('main');
-        quadro.style.cssText = 'display:grid;gap:16px;padding:24px;width:360px;background:var(--tg-color-surface)';
+        quadro.style.cssText = 'display:grid;gap:16px;padding:24px;width:440px;background:var(--tg-color-surface)';
         quadro.innerHTML = VARIANTES.map(
           (v) =>
             `<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">${TAMANHOS.map((t) => `<tg-button variant="${v}" size="${t}" label="Salvar"></tg-button>`).join('')}<tg-button variant="${v}" label="Salvar" disabled></tg-button></div>`,
@@ -47,7 +49,11 @@ describe.skipIf(!ligado)('CT-23.03 regressão visual do Button', () => {
         document.body.append(quadro);
         criados.push(quadro);
         await Promise.all([...quadro.querySelectorAll('tg-button')].map((b) => (b as HTMLElement & { updateComplete: Promise<boolean> }).updateComplete));
+        // A Geist precisa estar carregada de verdade: `document.fonts.check` devolve true quando a família não existe, então
+        // confere a face carregada. Sem ela as referências sairiam em fonte de fallback e não mostrariam o componente real.
+        await document.fonts.load('500 16px Geist');
         await document.fonts.ready;
+        expect([...document.fonts].some((f) => f.family.replace(/"/g, '') === 'Geist' && f.status === 'loaded'), 'a fonte Geist não carregou').toBe(true);
         await expect(quadro).toMatchScreenshot(`button-tema-${tema}-${modo}`);
       });
     }
