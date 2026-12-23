@@ -165,15 +165,13 @@ export class TgButton extends LitElement {
     if (!emDesenvolvimento) return;
     const slot = this.shadowRoot?.querySelector('slot');
     const nos = slot?.assignedNodes({ flatten: true }) ?? [];
+    // Texto e rótulos alcançáveis pela árvore de acessibilidade: subárvores com aria-hidden="true" são ignoradas.
     const comNome = (no: Node): boolean => {
       if (no.nodeType === Node.TEXT_NODE) return (no.textContent ?? '').trim() !== '';
       if (!(no instanceof Element)) return false;
-      // Conteúdo fora da árvore de acessibilidade (aria-hidden) não dá nome ao botão.
       if (no.closest('[aria-hidden="true"]')) return false;
       if ((no.getAttribute('aria-label') ?? no.getAttribute('alt') ?? '').trim() !== '') return true;
-      const visivel = (e: Element) => !e.closest('[aria-hidden="true"]');
-      if ((no.textContent ?? '').trim() !== '') return true;
-      return [...no.querySelectorAll('[aria-label],[alt]')].some((e) => visivel(e) && (e.getAttribute('aria-label') ?? e.getAttribute('alt') ?? '').trim() !== '');
+      return [...no.childNodes].some((filho) => (filho instanceof Element && filho.getAttribute('aria-hidden') === 'true' ? false : comNome(filho)));
     };
     const temNome = (this.accessibleLabel ?? '').trim() !== '' || (nos.length > 0 ? nos.some(comNome) : (this.label ?? '').trim() !== '');
     if (temNome) {
