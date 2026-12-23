@@ -67,6 +67,7 @@
       "inputs": [
         "default",
         "^default",
+        "{workspaceRoot}/apps/docs/public/componentes/button/grade-*.png",
         {
           "env": "TG_MOTOR"
         },
