@@ -18,7 +18,7 @@ O botão dispara uma ação na tela, como salvar, enviar ou cancelar. Para levar
 ![Anatomia do botão: 1, rótulo; 2, área preenchida do container; 3, espaçamento interno horizontal; 4, anel de foco, por fora da borda.](/componentes/button/anatomia.png)
 
 1. **Rótulo:** o texto da ação, vindo da propriedade `label` ou do conteúdo do botão. Se houver os dois, o conteúdo vence.
-2. **Container:** a área preenchida do botão, com a cor da variante.
+2. **Container:** a área do botão. No tipo preenchido, tem a cor de fundo escolhida; no tipo contorno, tem a borda; no tipo texto, não tem borda nem fundo.
 3. **Espaçamento interno (padding):** o espaço horizontal entre a borda e o rótulo. Muda por tamanho: sm 12 px, md 16 px, lg 24 px. A figura mostra o md.
 4. **Anel de foco:** a borda externa, que só aparece com foco.
 
@@ -26,13 +26,35 @@ Também existem, como opções: o **nome acessível** (`accessibleLabel`) e a **
 
 ## Uso
 
-Use o botão para ações que acontecem na tela ou no formulário. Escolha a variante pelo peso da ação: a primária para a ação principal da área, a secundária para alternativas e a terciária para ações de menor destaque.
+Use o botão para ações que acontecem na tela ou no formulário. Escolha a cor pelo peso da ação e o tipo pela ênfase visual.
 
-- **Primário (`primary`):** ação principal da área. Use uma por área.
-- **Secundário (`secondary`):** alternativa à ação principal.
-- **Terciário (`tertiary`):** ação discreta, de baixa ênfase.
+### Cor (`color`)
+
+- **Primária (`primary`):** a ação principal da área. Use uma por área.
+- **Secundária (`secondary`):** uma ação de apoio, alternativa à principal, que precisa de destaque mas não do mesmo peso.
+- **Terciária (`tertiary`):** uma ação discreta, de baixa ênfase, que não deve competir com a principal.
+
+<ExemplosDoButton tipo="cores" />
+
+### Tipo visual (`variant`)
+
+- **Preenchido (`filled`):** o tipo padrão. Fundo de cor sólida, para a ação de maior peso.
+- **Contorno (`outlined`):** borda com fundo transparente, para uma ação visível sem o peso do botão preenchido.
+- **Texto (`text`):** só texto, sem borda nem fundo, para ações de menor destaque, como em barras de ferramentas e listas.
 
 <ExemplosDoButton tipo="variantes" />
+
+### Cor e tipo juntos
+
+Cor e tipo são independentes: qualquer cor pode usar qualquer tipo. O padrão é a cor primária com o tipo preenchido.
+
+<ExemplosDoButton tipo="matriz" />
+
+| Propriedade | Valores | Padrão | Descrição |
+| --- | --- | --- | --- |
+| `color` | `primary`, `secondary`, `tertiary` | `primary` | Cor da ação. |
+| `variant` | `filled`, `outlined`, `text` | `filled` | Aparência do botão. |
+| `type` (atributo HTML) | `button`, `submit`, `reset` | `button` | Tipo nativo do botão. Não define a aparência. |
 
 Tamanhos: pequeno (`sm`), médio (`md`, padrão) e grande (`lg`). Escolha pelo espaço e pelo contexto, e use o mesmo tamanho em botões vizinhos.
 
@@ -60,16 +82,58 @@ Tamanhos: pequeno (`sm`), médio (`md`, padrão) e grande (`lg`). Escolha pelo e
 
 - Tamanho mínimo do alvo: 24 px (WCAG 2.5.8). O tamanho sm tem 32 px.
 - Raio: 8 px no padrão, 12 px no Tema B.
-- Desabilitado: só a variante secundária mostra borda tracejada. Nas outras, o estado aparece pela cor.
+- Desabilitado: as três cores usam o mesmo visual de desabilitado, por isso ficam iguais nesse estado. Só o tipo contorno (`outlined`) mostra borda tracejada.
 
-As grades mostram os estados padrão, hover, pressionado, foco e desabilitado, nos três tamanhos e nas três variantes.
+As grades mostram os estados padrão, hover, pressionado, foco e desabilitado, nos três tamanhos e nos três tipos, para cada cor.
 
-<div class="tg-rolagem" role="region" tabindex="0" aria-label="Grade de estados, Tema A, modo claro">
-  <img src="/componentes/button/grade-tema-a-claro.png" alt="Grade de estados do botão no Tema A, modo claro: linhas por tamanho (sm, md, lg) e colunas por estado (padrão, hover, pressionado, foco, desabilitado), nas variantes primária, secundária e terciária." />
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="Grade de estados, cor primária, Tema A, modo claro">
+  <img src="/componentes/button/grade-primaria-claro.png" alt="Grade de estados do botão na cor primária, Tema A, modo claro: linhas por tamanho (sm, md, lg) e colunas por estado (padrão, hover, pressionado, foco, desabilitado), nos tipos preenchido, contorno e texto." />
 </div>
 
-<div class="tg-rolagem" role="region" tabindex="0" aria-label="Grade de estados, Tema B, modo escuro">
-  <img src="/componentes/button/grade-tema-b-escuro.png" alt="Grade de estados do botão no Tema B, modo escuro: linhas por tamanho (sm, md, lg) e colunas por estado (padrão, hover, pressionado, foco, desabilitado), nas variantes primária, secundária e terciária." />
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="Grade de estados, cor primária, Tema A, modo escuro">
+  <img src="/componentes/button/grade-primaria-escuro.png" alt="Grade de estados do botão na cor primária, Tema A, modo escuro: linhas por tamanho (sm, md, lg) e colunas por estado (padrão, hover, pressionado, foco, desabilitado), nos tipos preenchido, contorno e texto." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="Grade de estados, cor secundária, Tema A, modo claro">
+  <img src="/componentes/button/grade-secundaria-claro.png" alt="Grade de estados do botão na cor secundária, Tema A, modo claro: linhas por tamanho (sm, md, lg) e colunas por estado (padrão, hover, pressionado, foco, desabilitado), nos tipos preenchido, contorno e texto." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="Grade de estados, cor secundária, Tema A, modo escuro">
+  <img src="/componentes/button/grade-secundaria-escuro.png" alt="Grade de estados do botão na cor secundária, Tema A, modo escuro: linhas por tamanho (sm, md, lg) e colunas por estado (padrão, hover, pressionado, foco, desabilitado), nos tipos preenchido, contorno e texto." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="Grade de estados, cor terciária, Tema A, modo claro">
+  <img src="/componentes/button/grade-terciaria-claro.png" alt="Grade de estados do botão na cor terciária, Tema A, modo claro: linhas por tamanho (sm, md, lg) e colunas por estado (padrão, hover, pressionado, foco, desabilitado), nos tipos preenchido, contorno e texto." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="Grade de estados, cor terciária, Tema A, modo escuro">
+  <img src="/componentes/button/grade-terciaria-escuro.png" alt="Grade de estados do botão na cor terciária, Tema A, modo escuro: linhas por tamanho (sm, md, lg) e colunas por estado (padrão, hover, pressionado, foco, desabilitado), nos tipos preenchido, contorno e texto." />
+</div>
+
+As grades do Tema B usam fonte com serifa (Georgia, com fonte alternativa). O Tema B troca também a tipografia, para mostrar que um tema pode fazer isso.
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="Grade de estados, cor primária, Tema B, modo claro">
+  <img src="/componentes/button/grade-tema-b-primaria-claro.png" alt="Grade de estados do botão na cor primária, Tema B, modo claro: linhas por tamanho (sm, md, lg) e colunas por estado (padrão, hover, pressionado, foco, desabilitado), nos tipos preenchido, contorno e texto. A amostra usa fonte com serifa (Georgia, com fonte alternativa)." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="Grade de estados, cor primária, Tema B, modo escuro">
+  <img src="/componentes/button/grade-tema-b-primaria-escuro.png" alt="Grade de estados do botão na cor primária, Tema B, modo escuro: linhas por tamanho (sm, md, lg) e colunas por estado (padrão, hover, pressionado, foco, desabilitado), nos tipos preenchido, contorno e texto. A amostra usa fonte com serifa (Georgia, com fonte alternativa)." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="Grade de estados, cor secundária, Tema B, modo claro">
+  <img src="/componentes/button/grade-tema-b-secundaria-claro.png" alt="Grade de estados do botão na cor secundária, Tema B, modo claro: linhas por tamanho (sm, md, lg) e colunas por estado (padrão, hover, pressionado, foco, desabilitado), nos tipos preenchido, contorno e texto. A amostra usa fonte com serifa (Georgia, com fonte alternativa)." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="Grade de estados, cor secundária, Tema B, modo escuro">
+  <img src="/componentes/button/grade-tema-b-secundaria-escuro.png" alt="Grade de estados do botão na cor secundária, Tema B, modo escuro: linhas por tamanho (sm, md, lg) e colunas por estado (padrão, hover, pressionado, foco, desabilitado), nos tipos preenchido, contorno e texto. A amostra usa fonte com serifa (Georgia, com fonte alternativa)." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="Grade de estados, cor terciária, Tema B, modo claro">
+  <img src="/componentes/button/grade-tema-b-terciaria-claro.png" alt="Grade de estados do botão na cor terciária, Tema B, modo claro: linhas por tamanho (sm, md, lg) e colunas por estado (padrão, hover, pressionado, foco, desabilitado), nos tipos preenchido, contorno e texto. A amostra usa fonte com serifa (Georgia, com fonte alternativa)." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="Grade de estados, cor terciária, Tema B, modo escuro">
+  <img src="/componentes/button/grade-tema-b-terciaria-escuro.png" alt="Grade de estados do botão na cor terciária, Tema B, modo escuro: linhas por tamanho (sm, md, lg) e colunas por estado (padrão, hover, pressionado, foco, desabilitado), nos tipos preenchido, contorno e texto. A amostra usa fonte com serifa (Georgia, com fonte alternativa)." />
 </div>
 
 ## Acessibilidade

@@ -53,7 +53,7 @@ test('CT-22.06: os exemplos têm as abas HTML, React e Angular com o código de 
 });
 
 test('CT-22.06: o exemplo renderizado é o componente real, com o mesmo markup do trecho HTML', () => {
-  assert.match(pagina, /<div class="tg-exemplo-vivo"[^>]*><tg-button variant="primary" label="Salvar"><\/tg-button>\s*<\/div>/);
+  assert.match(pagina, /<div class="tg-exemplo-vivo"[^>]*><tg-button color="primary" variant="filled" label="Salvar"><\/tg-button>\s*<\/div>/);
   assert.match(pagina, /<script type="module" src="\/exemplos\/tangerine\.js">/);
 });
 
@@ -130,11 +130,18 @@ for (const [idioma, caminho, aviso] of IDIOMAS) {
     const html = await ler(`../dist/${caminho}/index.html`);
     const contagem = (re) => (html.match(re) ?? []).length;
     // Variantes lado a lado, tamanhos com o mesmo rótulo e o par fazer/evitar renderizados com o componente.
-    assert.equal(contagem(/<tg-button variant="(primary|secondary|tertiary)" label="[^"]+"/g), 6, 'variantes (3), par fazer/evitar (2) e o exemplo das abas (1)');
+    assert.equal(contagem(/<tg-button (?:color="[a-z]+" )?variant="(filled|outlined|text)" label="[^"]+"/g), 15, 'tipos (3), matriz de cor e tipo (9), par fazer/evitar (2) e o exemplo das abas (1)');
+    assert.equal(contagem(/<tg-button color="(primary|secondary|tertiary)" label="[^"]+"/g), 3, 'as três cores');
+    // As nove combinações de cor e tipo aparecem, cada uma uma vez, na matriz (HIST-36).
+    for (const cor of ['primary', 'secondary', 'tertiary']) {
+      for (const tipo of ['filled', 'outlined', 'text']) {
+        assert.ok(contagem(new RegExp(`<tg-button color="${cor}" variant="${tipo}"`, 'g')) >= 1, `falta ${cor} ${tipo} na página`);
+      }
+    }
     assert.equal(contagem(/<tg-button size="(sm|md|lg)" label="[^"]+"/g), 3, 'tamanhos');
     assert.match(html, /<div class="tg-exemplo-vivo tg-exemplo-fileira" role="group" aria-label="[^"]+"/);
     // Grades de estados com texto alternativo.
-    for (const arquivo of ['grade-tema-a-claro', 'grade-tema-b-escuro']) {
+    for (const arquivo of ['grade-primaria-claro', 'grade-primaria-escuro', 'grade-secundaria-claro', 'grade-secundaria-escuro', 'grade-terciaria-claro', 'grade-terciaria-escuro', 'grade-tema-b-primaria-claro', 'grade-tema-b-primaria-escuro', 'grade-tema-b-secundaria-claro', 'grade-tema-b-secundaria-escuro', 'grade-tema-b-terciaria-claro', 'grade-tema-b-terciaria-escuro']) {
       assert.match(html, new RegExp(`<img[^>]*src="/componentes/button/${arquivo}\\.png"[^>]*alt="[^"]{40,}"`));
     }
     // O aviso de nova aba está no texto visível do link.
@@ -144,7 +151,7 @@ for (const [idioma, caminho, aviso] of IDIOMAS) {
     assert.deepEqual(tabelas.map((m) => m[2]), ['atributos', 'slots', 'partes', 'css']);
     for (const [, nome] of tabelas) assert.ok(nome.length > 0);
     // As grades de estados também rolam (celular), com nome.
-    assert.equal(contagem(/<div class="tg-rolagem" role="region" tabindex="0" aria-label="[^"]+">\s*<img src="\/componentes\/button\/grade-/g), 2);
+    assert.equal(contagem(/<div class="tg-rolagem" role="region" tabindex="0" aria-label="[^"]+">\s*<img src="\/componentes\/button\/grade-/g), 12);
     // Acessibilidade: padrão APG de botão e a tecla Tab.
     assert.match(html, /href="https:\/\/www\.w3\.org\/WAI\/ARIA\/apg\/patterns\/button\/"/);
     assert.match(texto(html), /Tab/);
@@ -152,7 +159,7 @@ for (const [idioma, caminho, aviso] of IDIOMAS) {
 }
 
 test('PD: as grades de estados existem em public e a página tem a mesma figura nos três idiomas', async () => {
-  for (const arquivo of ['grade-tema-a-claro', 'grade-tema-b-escuro']) await ler(`../dist/componentes/button/${arquivo}.png`);
+  for (const arquivo of ['grade-primaria-claro', 'grade-primaria-escuro', 'grade-secundaria-claro', 'grade-secundaria-escuro', 'grade-terciaria-claro', 'grade-terciaria-escuro', 'grade-tema-b-primaria-claro', 'grade-tema-b-primaria-escuro', 'grade-tema-b-secundaria-claro', 'grade-tema-b-secundaria-escuro', 'grade-tema-b-terciaria-claro', 'grade-tema-b-terciaria-escuro']) await ler(`../dist/componentes/button/${arquivo}.png`);
 });
 
 test('a figura da anatomia em inglês usa a versão com "Label" e as outras mantêm "Rótulo" (Product Designer)', async () => {

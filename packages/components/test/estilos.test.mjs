@@ -25,12 +25,24 @@ test('CT-19.07: não existe estado loading no Button', () => {
   assert.doesNotMatch(css, /loading/i);
 });
 
-test('CT-19.12 (HIST-36, PR A): os tokens action-tertiary-* existem, mas o CSS do Button ainda não os usa', () => {
-  // Os tokens entram no PR A; o Button passa a usá-los no PR B (color + variant). Até lá, o tertiary usa os do secondary.
+test('CT-19.12 (HIST-36): cada cor usa os seus nove tokens de ação, sem reaproveitar os da secundária na terciária', () => {
   assert.match(padrao, /--tg-color-action-tertiary: /);
-  assert.match(tokens + tema, /action-tertiary/);
-  assert.doesNotMatch(css, /action-tertiary/);
-  assert.match(css, /variant='tertiary'[\s\S]*?action-secondary-text/);
+  for (const cor of ['primary', 'secondary', 'tertiary']) {
+    for (const papel of ['', '-hover', '-pressed', '-text', '-text-pressed', '-border', '-background-hover', '-background-pressed']) {
+      assert.match(css, new RegExp(`--tg-color-action-${cor}${papel}\\)`), `falta action-${cor}${papel} no CSS do Button`);
+    }
+    assert.match(css, new RegExp(`--tg-color-text-on-action-${cor}\\)`));
+  }
+  // A terciária tem tokens próprios: o bloco dela não aponta para os da secundária.
+  const terciaria = css.match(/color='tertiary'\]\) \{[\s\S]*?\n  \}/)?.[0] ?? '';
+  assert.ok(terciaria, 'bloco da cor terciária ausente');
+  assert.doesNotMatch(terciaria, /action-secondary/);
+  assert.doesNotMatch(css, /--tg-color-text-on-action\)/, 'o token antigo text-on-action não existe mais');
+});
+
+test('HIST-36: o anel de foco usa os tokens de largura e de recuo', () => {
+  assert.match(css, /outline: var\(--tg-focus-ring-width, 2px\) solid var\(--tg-color-focus-ring\)/);
+  assert.match(css, /outline-offset: var\(--tg-focus-ring-offset, 2px\)/);
 });
 
 test('CT-19.15/16: transição de 100 ms, 0 ms com movimento reduzido, e nenhuma variável de movimento no gerado', () => {
@@ -39,6 +51,6 @@ test('CT-19.15/16: transição de 100 ms, 0 ms com movimento reduzido, e nenhuma
   assert.doesNotMatch(padrao, /--tg-(motion|duration|easing|transition)/);
 });
 
-test('forced-colors: o secondary desabilitado também usa GrayText na borda (especificidade)', () => {
-  assert.match(css, /forced-colors: active[\s\S]*?variant='secondary'\]:disabled\) button[\s\S]*?border-color: GrayText/);
+test('forced-colors: o outlined desabilitado também usa GrayText na borda (especificidade)', () => {
+  assert.match(css, /forced-colors: active[\s\S]*?variant='outlined'\]:disabled\) button[\s\S]*?border-color: GrayText/);
 });

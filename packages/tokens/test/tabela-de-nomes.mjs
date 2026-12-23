@@ -1,5 +1,6 @@
 // Tabela de renomeação pt para en, na ordem do contrato do Arquiteto (arquitetura/contratos/e01-e03-contratos-hist-05-a-16.md).
-// Cada linha: caminho antigo em marca/tokens, variável CSS nova.
+// Cada linha: caminho antigo em marca/tokens, variável CSS nova. Os cinco papéis do contorno e o texto sobre a ação foram
+// renomeados para action-primary-* e text-on-action-primary na HIST-36 (mesmo valor); os nomes antigos passaram à cor secundária.
 export const SEMANTICOS = [
   ['cor.fundo.padrao', '--tg-color-surface'],
   ['cor.fundo.sutil', '--tg-color-surface-subtle'],
@@ -7,16 +8,16 @@ export const SEMANTICOS = [
   ['cor.texto.principal', '--tg-color-text-primary'],
   ['cor.texto.secundario', '--tg-color-text-secondary'],
   ['cor.texto.desabilitado', '--tg-color-text-disabled'],
-  ['cor.texto.sobre-acao', '--tg-color-text-on-action'],
+  ['cor.texto.sobre-acao', '--tg-color-text-on-action-primary'],
   ['cor.marca.padrao', '--tg-color-brand'],
   ['cor.acao.primaria.padrao', '--tg-color-action-primary'],
   ['cor.acao.primaria.hover', '--tg-color-action-primary-hover'],
   ['cor.acao.primaria.pressionado', '--tg-color-action-primary-pressed'],
-  ['cor.acao.secundaria.texto', '--tg-color-action-secondary-text'],
-  ['cor.acao.secundaria.borda', '--tg-color-action-secondary-border'],
-  ['cor.acao.secundaria.fundo-hover', '--tg-color-action-secondary-background-hover'],
-  ['cor.acao.secundaria.fundo-pressionado', '--tg-color-action-secondary-background-pressed'],
-  ['cor.acao.secundaria.texto-pressionado', '--tg-color-action-secondary-text-pressed'],
+  ['cor.acao.secundaria.texto', '--tg-color-action-primary-text'],
+  ['cor.acao.secundaria.borda', '--tg-color-action-primary-border'],
+  ['cor.acao.secundaria.fundo-hover', '--tg-color-action-primary-background-hover'],
+  ['cor.acao.secundaria.fundo-pressionado', '--tg-color-action-primary-background-pressed'],
+  ['cor.acao.secundaria.texto-pressionado', '--tg-color-action-primary-text-pressed'],
   ['cor.acao.desabilitada.fundo', '--tg-color-action-disabled-background'],
   ['cor.acao.desabilitada.texto', '--tg-color-action-disabled-text'],
   ['cor.link.padrao', '--tg-color-link'],
