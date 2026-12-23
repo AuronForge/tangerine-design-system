@@ -4,8 +4,13 @@ name: atualizar referências visuais
 # Manual, só em branch `feature/*` do próprio repositório. Só lê o repositório: quem baixa o artefato faz o commit, para o push
 # disparar o pr.yml (um push com GITHUB_TOKEN não dispara workflows e deixaria o PR sem o check `ci`).
 # A QA aprova as referências no PR, registrando o SHA e a lista de arquivos.
+# O workflow_dispatch só aparece depois que o arquivo existe na branch padrão (develop). Até lá, um push que altera este
+# arquivo em feature/* também o executa; assim as referências saem antes do primeiro PR.
 on:
   workflow_dispatch:
+  push:
+    branches: ['feature/**']
+    paths: ['.github/workflows/atualizar-referencias-visuais.yml']
 
 permissions:
   contents: read
