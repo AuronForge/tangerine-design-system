@@ -44,7 +44,9 @@ function comoCss(valor) {
 test('CT-07.01: cada primitivo mantém o valor, só o nome muda para inglês', () => {
   const velhos = folhas(antigos.primitivos);
   const atuais = new Map(folhas(novos.primitivos).map(([c, t]) => [c.join('.'), t]));
-  assert.equal(atuais.size, velhos.length, 'o número de primitivos mudou');
+  // Primitivos acrescentados depois da renomeação (HIST-36: paletas violeta e teal das cores secundária e terciária).
+  const acrescentados = [...atuais.keys()].filter((c) => /^color\.(violet|teal)(-night)?\./.test(c));
+  assert.equal(atuais.size - acrescentados.length, velhos.length, 'o número de primitivos mudou');
   for (const [caminho, token] of velhos) {
     const par = atuais.get(renomearPrimitivo(caminho).join('.'));
     assert.ok(par, `primitivo sem correspondente: ${caminho.join('.')}`);

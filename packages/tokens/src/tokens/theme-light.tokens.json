@@ -30,6 +30,18 @@
       "on-action": {
         "$type": "color",
         "$value": "{color.graphite.0}"
+      },
+      "on-action-primary": {
+        "$type": "color",
+        "$value": "{color.graphite.0}"
+      },
+      "on-action-secondary": {
+        "$type": "color",
+        "$value": "{color.graphite.0}"
+      },
+      "on-action-tertiary": {
+        "$type": "color",
+        "$value": "{color.graphite.0}"
       }
     },
     "brand": {
@@ -49,9 +61,41 @@
         "pressed": {
           "$type": "color",
           "$value": "{color.tangerine.900}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.tangerine.700}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.tangerine.700}"
+        },
+        "background-hover": {
+          "$type": "color",
+          "$value": "{color.tangerine.50}"
+        },
+        "background-pressed": {
+          "$type": "color",
+          "$value": "{color.tangerine.100}"
+        },
+        "text-pressed": {
+          "$type": "color",
+          "$value": "{color.tangerine.800}"
         }
       },
       "secondary": {
+        "$root": {
+          "$type": "color",
+          "$value": "{color.violet.600}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{color.violet.700}"
+        },
+        "pressed": {
+          "$type": "color",
+          "$value": "{color.violet.800}"
+        },
         "text": {
           "$type": "color",
           "$value": "{color.tangerine.700}"
@@ -81,6 +125,40 @@
         "text": {
           "$type": "color",
           "$value": "{color.graphite.500}"
+        }
+      },
+      "tertiary": {
+        "$root": {
+          "$type": "color",
+          "$value": "{color.teal.700}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{color.teal.800}"
+        },
+        "pressed": {
+          "$type": "color",
+          "$value": "{color.teal.900}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.teal.700}"
+        },
+        "text-pressed": {
+          "$type": "color",
+          "$value": "{color.teal.900}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.teal.700}"
+        },
+        "background-hover": {
+          "$type": "color",
+          "$value": "{color.teal.50}"
+        },
+        "background-pressed": {
+          "$type": "color",
+          "$value": "{color.teal.100}"
         }
       }
     },
