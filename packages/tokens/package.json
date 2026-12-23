@@ -32,6 +32,7 @@
     "./tangerine.css": "./dist/tangerine.css",
     "./theme-template.css": "./dist/theme-template.css",
     "./tokens.json": "./dist/tokens.json",
+    "./fonts.css": "./dist/fonts.css",
     "./package.json": "./package.json"
   },
   "files": [

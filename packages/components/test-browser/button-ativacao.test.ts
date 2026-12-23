@@ -231,6 +231,41 @@ describe('CT-18.06 roteiro de teclado: Tab e Shift+Tab (K1, K4)', () => {
   });
 });
 
+describe('nome acessível: aria-hidden e mudanças no conteúdo do slot', () => {
+  it('texto dentro de aria-hidden não dá nome e avisa', async () => {
+    const espiao = aviso();
+    const botao = montar('<tg-button><span aria-hidden="true">Salvar</span></tg-button>').firstElementChild as TgButton;
+    await botao.updateComplete;
+    expect(espiao).toHaveBeenCalledWith(expect.stringMatching(/sem nome acessível/));
+  });
+  it('filho aria-hidden dentro de um wrapper não dá nome (caso ★)', async () => {
+    const espiao = aviso();
+    const botao = montar('<tg-button><span><span aria-hidden="true">★</span></span></tg-button>').firstElementChild as TgButton;
+    await botao.updateComplete;
+    expect(espiao).toHaveBeenCalledWith(expect.stringMatching(/sem nome acessível/));
+  });
+  it('wrapper com texto visível e filho aria-hidden continua com nome', async () => {
+    const espiao = aviso();
+    const botao = montar('<tg-button><span>Favoritar <span aria-hidden="true">★</span></span></tg-button>').firstElementChild as TgButton;
+    await botao.updateComplete;
+    expect(espiao).not.toHaveBeenCalledWith(expect.stringMatching(/sem nome acessível/));
+  });
+  it('esvaziar o texto depois do primeiro render avisa; devolver o texto rearma o aviso', async () => {
+    const espiao = aviso();
+    const botao = montar('<tg-button>Salvar</tg-button>').firstElementChild as TgButton;
+    await botao.updateComplete;
+    expect(espiao).not.toHaveBeenCalled();
+    botao.firstChild!.textContent = '';
+    await esperarMutacao();
+    expect(espiao).toHaveBeenCalledTimes(1);
+    botao.firstChild!.textContent = 'Salvar';
+    await esperarMutacao();
+    botao.firstChild!.textContent = '';
+    await esperarMutacao();
+    expect(espiao).toHaveBeenCalledTimes(2);
+  });
+});
+
 describe('CT-18.12/16 aviso de nome acessível vazio', () => {
   it('só ícone: avisa; com accessibleLabel: não', async () => {
     const espiao = aviso();

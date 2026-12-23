@@ -5,7 +5,7 @@ Este arquivo lista os componentes de terceiros incluídos no Tangerine Design Sy
 | Componente | Uso no Tangerine | Licença | Copyright |
 | --- | --- | --- | --- |
 | Lit | Base dos componentes Web Components (pacote `components`, entra no bundle) | BSD-3-Clause | Copyright 2017 Google LLC |
-| Geist e Geist Mono | Fonte padrão da marca | SIL Open Font License 1.1 | Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font) |
+| Geist e Geist Mono | Fonte padrão da marca | SIL Open Font License 1.1 | Copyright (c) 2023 Vercel, in collaboration with basement.studio (https://github.com/vercel/geist-font) |
 | Font Awesome Free | Ícones de terceiros, quando usados | CC BY 4.0 (ícones), SIL OFL 1.1 (fontes) e MIT (código) | Copyright Fonticons, Inc. (https://fontawesome.com) |
 
 ## Lit — BSD-3-Clause
@@ -20,7 +20,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 
 ## Geist — SIL Open Font License 1.1
 
-O texto integral da SIL Open Font License 1.1 acompanha a fonte no seu pacote original e deve ser incluído junto com a fonte quando ela for distribuída.
+O texto integral da SIL Open Font License 1.1 acompanha as fontes em `packages/tokens/fonts/OFL.txt` e no `dist/fonts` do pacote `@auronforge/tangerine-tokens`.
 
 ## Font Awesome Free — CC BY 4.0, SIL OFL 1.1 e MIT
 

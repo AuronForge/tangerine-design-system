@@ -1,0 +1,22 @@
+/*
+ * Tangerine — fontes Geist e Geist Mono (opcional).
+ * Subconjunto latino em fonte variável (pesos 400 a 700 usados pelo tema).
+ * Sem este arquivo o tema continua funcionando com a pilha de fallback de
+ * --tg-font-family-text e --tg-font-family-mono.
+ * Licença: SIL Open Font License 1.1 (fonts/OFL.txt).
+ */
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./fonts/Geist-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./fonts/GeistMono-latin.woff2") format("woff2");
+}
