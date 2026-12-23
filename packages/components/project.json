@@ -13,12 +13,13 @@
         "{projectRoot}/dist"
       ],
       "options": {
-        "command": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json && cem analyze --config custom-elements-manifest.config.mjs",
+        "command": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json && cem analyze --config custom-elements-manifest.config.mjs && vite build --config vite.config.mjs",
         "cwd": "{projectRoot}"
       },
       "inputs": [
         "default",
-        "{projectRoot}/custom-elements-manifest.config.mjs"
+        "{projectRoot}/custom-elements-manifest.config.mjs",
+        "{projectRoot}/vite.config.mjs"
       ]
     },
     "typecheck": {
