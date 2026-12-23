@@ -1,0 +1,138 @@
+{
+  "cor": {
+    "fundo": {
+      "padrao": {
+        "$type": "color",
+        "$value": "{cor.grafite.950}"
+      },
+      "sutil": {
+        "$type": "color",
+        "$value": "{cor.grafite.900}"
+      },
+      "elevado": {
+        "$type": "color",
+        "$value": "{cor.grafite.800}"
+      }
+    },
+    "texto": {
+      "principal": {
+        "$type": "color",
+        "$value": "{cor.grafite.50}"
+      },
+      "secundario": {
+        "$type": "color",
+        "$value": "{cor.grafite.300}"
+      },
+      "desabilitado": {
+        "$type": "color",
+        "$value": "{cor.grafite.350}"
+      },
+      "sobre-acao": {
+        "$type": "color",
+        "$value": "{cor.grafite.950}"
+      }
+    },
+    "marca": {
+      "padrao": {
+        "$type": "color",
+        "$value": "{cor.tangerine.500}"
+      }
+    },
+    "acao": {
+      "primaria": {
+        "padrao": {
+          "$type": "color",
+          "$value": "{cor.tangerine.500}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{cor.tangerine.400}"
+        },
+        "pressionado": {
+          "$type": "color",
+          "$value": "{cor.tangerine.300}"
+        }
+      },
+      "secundaria": {
+        "texto": {
+          "$type": "color",
+          "$value": "{cor.tangerine.300}"
+        },
+        "borda": {
+          "$type": "color",
+          "$value": "{cor.tangerine.300}"
+        },
+        "fundo-hover": {
+          "$type": "color",
+          "$value": "{cor.tangerine-noite.100}"
+        },
+        "fundo-pressionado": {
+          "$type": "color",
+          "$value": "{cor.tangerine-noite.200}"
+        },
+        "texto-pressionado": {
+          "$type": "color",
+          "$value": "{cor.tangerine.300}"
+        }
+      },
+      "desabilitada": {
+        "fundo": {
+          "$type": "color",
+          "$value": "{cor.grafite.800}"
+        },
+        "texto": {
+          "$type": "color",
+          "$value": "{cor.grafite.350}"
+        }
+      }
+    },
+    "link": {
+      "padrao": {
+        "$type": "color",
+        "$value": "{cor.tangerine.300}"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{cor.tangerine.200}"
+      }
+    },
+    "foco": {
+      "anel": {
+        "$type": "color",
+        "$value": "{cor.tangerine.400}"
+      }
+    },
+    "borda": {
+      "campo": {
+        "$type": "color",
+        "$value": "{cor.grafite.500}"
+      },
+      "campo-hover": {
+        "$type": "color",
+        "$value": "{cor.grafite.400}"
+      },
+      "divisor": {
+        "$type": "color",
+        "$value": "{cor.grafite.700}"
+      }
+    },
+    "feedback": {
+      "sucesso": {
+        "$type": "color",
+        "$value": "{cor.sucesso.400}"
+      },
+      "alerta": {
+        "$type": "color",
+        "$value": "{cor.alerta.400}"
+      },
+      "erro": {
+        "$type": "color",
+        "$value": "{cor.erro.400}"
+      },
+      "informacao": {
+        "$type": "color",
+        "$value": "{cor.informacao.400}"
+      }
+    }
+  }
+}

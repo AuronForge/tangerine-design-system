@@ -38,10 +38,28 @@ for (const pasta of readdirSync('packages')) {
   for (const obrigatorio of ['LICENSE.md', 'THIRD-PARTY-NOTICES.md', 'README.md', 'dist/index.js', 'dist/index.d.ts']) {
     if (!arquivos.includes(obrigatorio)) falha(nome, `tarball sem ${obrigatorio}`);
   }
+  for (const [subcaminho, destino] of Object.entries(pkg.exports ?? {})) {
+    const alvos = typeof destino === 'string' ? [destino] : Object.values(destino);
+    for (const alvo of alvos) {
+      const arquivo = String(alvo).replace(/^\.\//, '');
+      if (!arquivos.includes(arquivo)) falha(nome, `exports "${subcaminho}" aponta para ${alvo}, que não está no tarball`);
+    }
+  }
+  // DA-37: o dist dos componentes não pode importar tangerine-tokens (valores de movimento e z-index entram embutidos no build).
+  if (nome === '@auronforge/tangerine-components') {
+    for (const arquivo of arquivos.filter((f) => /^dist\/.*\.(m?js|d\.ts)$/.test(f))) {
+      if (/tangerine-tokens/.test(readFileSync(join(dir, arquivo), 'utf8'))) falha(nome, `${arquivo} importa tangerine-tokens`);
+    }
+  }
   const indevidos = arquivos.filter((f) => f.startsWith('src/') || f.endsWith('.map') || f.includes('tsbuildinfo'));
   if (indevidos.length) falha(nome, `tarball com arquivos indevidos: ${indevidos.join(', ')}`);
 
-  for (const [ferramenta, ...args] of [['publint', publint], ['attw', attw, '--pack', '.', '--profile', 'esm-only']]) {
+  // O attw só entende JavaScript e tipos: subcaminhos de CSS e JSON (ex.: tangerine.css) ficam de fora dele.
+  const naoJs = Object.entries(pkg.exports ?? {})
+    .filter(([, destino]) => typeof destino === 'string' && !/\.(m?js|d\.ts)$/.test(destino))
+    .map(([subcaminho]) => subcaminho);
+  const excluir = naoJs.length ? ['--exclude-entrypoints', ...naoJs] : [];
+  for (const [ferramenta, ...args] of [['publint', publint], ['attw', attw, '--pack', '.', '--profile', 'esm-only', ...excluir]]) {
     try {
       execFileSync(process.execPath, args, { cwd: join(raizRepo, dir), stdio: 'pipe' });
     } catch (e) {

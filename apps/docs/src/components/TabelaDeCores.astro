@@ -1,0 +1,103 @@
+---
+import { idiomaDaPagina, textos } from '../i18n/textos';
+const t = textos[idiomaDaPagina(Astro.url)];
+// Lê tokens.json do pacote de tokens (leitura direta, sem lista escrita à mão).
+// Mostra, por grupo, duas amostras fixas (claro e escuro) lado a lado, independentes do seletor de tema da página.
+import tokens from '@auronforge/tangerine-tokens/tokens.json';
+
+interface Props { grupo: string; prefixos: string[] }
+const { prefixos } = Astro.props;
+
+type Token = { $value: string };
+const ehToken = (no: unknown): no is Token => typeof no === 'object' && no !== null && '$value' in no;
+
+function achatar(no: Record<string, unknown>, caminho: string[] = [], saida = new Map<string, string>()) {
+  for (const [chave, valor] of Object.entries(no)) {
+    // `$root` é o próprio token do grupo (ex.: action.primary), não um filho.
+    const novo = chave === '$root' ? caminho : [...caminho, chave];
+    if (ehToken(valor)) saida.set(novo.join('-'), valor.$value.toLowerCase());
+    else if (typeof valor === 'object' && valor) achatar(valor as Record<string, unknown>, novo, saida);
+  }
+  return saida;
+}
+
+const claro = achatar(tokens.modes.light.color as Record<string, unknown>);
+// O escuro redefine só parte dos tokens; o resto vale o valor do claro.
+const escuro = new Map([...claro, ...achatar(tokens.modes.dark.color as Record<string, unknown>)]);
+const modos = [
+  { id: 'light', nome: t.claro, cores: claro },
+  { id: 'dark', nome: t.escuro, cores: escuro },
+] as const;
+
+function luminancia(hex: string) {
+  const [r, g, b] = [1, 3, 5]
+    .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+const razao = (a: string, b: string) => {
+  const [alto, baixo] = [luminancia(a), luminancia(b)].sort((x, y) => y - x);
+  return (alto + 0.05) / (baixo + 0.05);
+};
+
+// Com o que cada token forma par para o contraste: [frente, fundo] e o que a legenda diz sobre o par.
+type Par = { frente: string; fundo: string; legenda: string; semTexto?: boolean };
+function par(nome: string, cores: Map<string, string>): Par {
+  const c = (n: string) => cores.get(n)!;
+  // O divisor é só uma linha: sem "Aa" e sem razão de texto, e a legenda avisa que não serve para texto (BUG-01).
+  if (nome === 'border-divider') return { frente: c('text-primary'), fundo: c(nome), legenda: t.legendas.divisor, semTexto: true };
+  // A marca é cor de identidade, não de texto: mostra, sobre ela, o texto principal ou a superfície, o que der mais contraste em cada modo (BUG-01).
+  if (nome === 'brand') {
+    const frente = razao(c('text-primary'), c(nome)) >= razao(c('surface'), c(nome)) ? c('text-primary') : c('surface');
+    return { frente, fundo: c(nome), legenda: t.legendas.marca };
+  }
+  if (nome.startsWith('surface')) return { frente: c('text-primary'), fundo: c(nome), legenda: t.legendas.superficie };
+  // As três cores de ação (primary, secondary, tertiary) seguem a mesma regra (HIST-36). Os papéis `-text`, `-text-pressed` e `-border`
+  // caem no caso geral (cor sobre a superfície).
+  const cor = nome.match(/^(?:text-on-action|action)-(primary|secondary|tertiary)/)?.[1];
+  if (cor && nome === `text-on-action-${cor}`) {
+    // A legenda diz a cor da ação em cada linha (primária, secundária ou terciária).
+    const legenda = { primary: t.legendas.sobreAcao, secondary: t.legendas.sobreAcaoSecundaria, tertiary: t.legendas.sobreAcaoTerciaria }[cor as 'primary' | 'secondary' | 'tertiary'];
+    return { frente: c(nome), fundo: c(`action-${cor}`), legenda };
+  }
+  if (cor && nome === `action-${cor}-background-hover`) return { frente: c(`action-${cor}-text`), fundo: c(nome), legenda: t.legendas.secundarioHover };
+  if (cor && nome === `action-${cor}-background-pressed`) return { frente: c(`action-${cor}-text-pressed`), fundo: c(nome), legenda: t.legendas.secundarioPressionado };
+  if (cor && new RegExp(`^action-${cor}(-hover|-pressed)?$`).test(nome)) return { frente: c(`text-on-action-${cor}`), fundo: c(nome), legenda: t.legendas.acaoPrimaria };
+  if (nome === 'action-disabled-background') return { frente: c('action-disabled-text'), fundo: c(nome), legenda: t.legendas.desabilitado };
+  return { frente: c(nome), fundo: c('surface'), legenda: t.legendas.sobreSuperficie };
+}
+
+const nomes = [...claro.keys()].filter((n) => prefixos.some((p) => n === p || n.startsWith(`${p}-`)));
+const linhas = nomes.map((nome) => ({
+  nome,
+  modos: modos.map((m) => {
+    // A amostra "Aa" e a razão descrevem o mesmo par; a legenda diz qual é.
+    const { frente, fundo, legenda, semTexto } = par(nome, m.cores);
+    return { ...m, valor: m.cores.get(nome)!, frente, fundo, legenda, semTexto, razao: razao(frente, fundo), superficie: m.cores.get('surface')! };
+  }),
+}));
+---
+<table>
+  <thead>
+    <tr><th>{t.variavel}</th><th>{t.claro}</th><th>{t.escuro}</th></tr>
+  </thead>
+  <tbody>
+    {linhas.map((linha) => (
+      <tr>
+        <td><code>--tg-color-{linha.nome}</code></td>
+        {linha.modos.map((m) => (
+          <td>
+            <div class="tg-amostra" data-modo={m.id} style={`background: ${m.superficie}`}>
+              <span class="tg-amostra__cor" style={`background: ${m.valor}`}></span>
+              {!m.semTexto && <span class="tg-amostra__aa" style={`background: ${m.fundo}; color: ${m.frente}`} aria-hidden="true">Aa</span>}
+              <span class="tg-amostra__texto" style={`color: ${m.cores.get('text-primary')}`}>
+                <code style={`color: inherit`}>{m.valor}</code><br />
+                <small>{m.legenda}{!m.semTexto && ` ${m.razao.toFixed(2).replace('.', t.separadorDecimal)}:1`}</small>
+              </span>
+            </div>
+          </td>
+        ))}
+      </tr>
+    ))}
+  </tbody>
+</table>

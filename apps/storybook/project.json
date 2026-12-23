@@ -9,20 +9,26 @@
   "targets": {
     "build": {
       "executor": "nx:run-commands",
+      "dependsOn": [
+        "^build"
+      ],
       "outputs": [
         "{projectRoot}/dist"
       ],
       "options": {
-        "command": "node tools/gerar-pagina-em-construcao.mjs apps/storybook \"Storybook\"",
-        "cwd": "{workspaceRoot}"
+        "command": "storybook build --output-dir dist --quiet",
+        "cwd": "{projectRoot}"
       },
       "inputs": [
         "default",
-        "{workspaceRoot}/tools/gerar-pagina-em-construcao.mjs"
+        "^default"
       ]
     },
     "typecheck": {
       "executor": "nx:run-commands",
+      "dependsOn": [
+        "^build"
+      ],
       "options": {
         "command": "tsc -p tsconfig.json --noEmit",
         "cwd": "{projectRoot}"
@@ -30,6 +36,9 @@
     },
     "test": {
       "executor": "nx:run-commands",
+      "dependsOn": [
+        "build"
+      ],
       "options": {
         "command": "node --test",
         "cwd": "{projectRoot}"

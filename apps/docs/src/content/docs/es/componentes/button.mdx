@@ -1,0 +1,154 @@
+---
+title: Button
+description: "Botón que activa una acción en la pantalla. Madurez: experimental."
+---
+
+import ApiDoComponente from '../../../../components/ApiDoComponente.astro';
+import ExemploEmAbas from '../../../../components/ExemploEmAbas.astro';
+import ExemplosDoButton from '../../../../components/ExemplosDoButton.astro';
+
+**Madurez:** experimental
+
+## Descripción general
+
+El botón activa una acción en la pantalla, como guardar, enviar o cancelar. Para llevar al usuario a otra página, usa un enlace.
+
+## Anatomía
+
+![Anatomía del botón: 1, etiqueta; 2, área rellena del contenedor; 3, relleno interno horizontal; 4, anillo de foco fuera del borde.](/componentes/button/anatomia.png)
+
+1. **Etiqueta:** el texto de la acción, tomado de la propiedad `label` o del contenido del botón. Si se dan ambos, gana el contenido.
+2. **Contenedor:** el área del botón. En el tipo relleno tiene el fondo del color elegido; en el tipo contorno, el borde; en el tipo texto, ni borde ni fondo.
+3. **Relleno interno (padding):** el espacio horizontal entre el borde y la etiqueta. Cambia según el tamaño: sm 12 px, md 16 px, lg 24 px. La figura muestra md.
+4. **Anillo de foco:** el borde exterior, que solo aparece con foco.
+
+También existen, como opciones, el **nombre accesible** (`accessibleLabel`) y la **descripción accesible** (`accessibleDescription`).
+
+## Uso
+
+Usa el botón para acciones que ocurren en la pantalla o en el formulario. Elige el color según el peso de la acción y el tipo según el énfasis visual.
+
+### Color (`color`)
+
+- **Primario (`primary`):** la acción principal del área. Usa una por área.
+- **Secundario (`secondary`):** una acción de apoyo, alternativa a la principal, que necesita destacar pero no con el mismo peso.
+- **Terciario (`tertiary`):** una acción discreta, de baja énfasis, que no debe competir con la principal.
+
+<ExemplosDoButton tipo="cores" />
+
+### Tipo visual (`variant`)
+
+- **Relleno (`filled`):** el predeterminado. Fondo de color sólido, para la acción de mayor peso.
+- **Contorno (`outlined`):** borde con fondo transparente, para una acción visible sin el peso del botón relleno.
+- **Texto (`text`):** solo texto, sin borde ni fondo, para acciones de menor énfasis, como en barras de herramientas y listas.
+
+<ExemplosDoButton tipo="variantes" />
+
+### Color y tipo juntos
+
+El color y el tipo son independientes: cualquier color puede usar cualquier tipo. El predeterminado es el color primario con el tipo relleno.
+
+<ExemplosDoButton tipo="matriz" />
+
+| Propiedad | Valores | Predeterminado | Descripción |
+| --- | --- | --- | --- |
+| `color` | `primary`, `secondary`, `tertiary` | `primary` | Color de la acción. |
+| `variant` | `filled`, `outlined`, `text` | `filled` | Apariencia del botón. |
+| `type` (atributo HTML) | `button`, `submit`, `reset` | `button` | Tipo nativo del botón. No define la apariencia. |
+
+Tamaños: pequeño (`sm`), mediano (`md`, predeterminado) y grande (`lg`). Elige según el espacio y el contexto, y usa el mismo tamaño en botones contiguos.
+
+<ExemplosDoButton tipo="tamanhos" />
+
+### Hacer y evitar
+
+**Hacer**
+
+- Escribe una etiqueta corta que empiece con un verbo: "Guardar cambios", "Enviar registro".
+- Deja una sola acción primaria por área.
+- Mantén la etiqueta visible. Usa `accessibleLabel` solo para complementarla.
+
+**Evitar**
+
+- Etiquetas genéricas, como "Haz clic aquí" o "OK".
+- Botón sin texto visible: el Button necesita una etiqueta en pantalla.
+- Dos acciones primarias una al lado de la otra.
+- Repetir el texto visible en `accessibleLabel`.
+- Navegación. Para eso, usa un enlace.
+
+<ExemplosDoButton tipo="par" />
+
+## Especificaciones
+
+- Tamaño mínimo del objetivo: 24 px (WCAG 2.5.8). El tamaño sm mide 32 px.
+- Radio: 8 px predeterminado, 12 px en el tema B.
+- Deshabilitado: los tres colores usan el mismo aspecto deshabilitado, así que son iguales en este estado. Solo el tipo contorno (`outlined`) muestra un borde punteado.
+
+Las cuadrículas muestran los estados predeterminado, hover, presionado, foco y deshabilitado, en los tres tamaños y los tres tipos, para cada color.
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="Cuadrícula de estados, color primario, Tema A, modo claro">
+  <img src="/componentes/button/grade-primaria-claro.png" alt="Cuadrícula de estados del botón en el color primario, Tema A, modo claro: filas por tamaño (sm, md, lg) y columnas por estado (predeterminado, hover, presionado, foco, deshabilitado), en los tipos relleno, contorno y texto." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="Cuadrícula de estados, color primario, Tema A, modo oscuro">
+  <img src="/componentes/button/grade-primaria-escuro.png" alt="Cuadrícula de estados del botón en el color primario, Tema A, modo oscuro: filas por tamaño (sm, md, lg) y columnas por estado (predeterminado, hover, presionado, foco, deshabilitado), en los tipos relleno, contorno y texto." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="Cuadrícula de estados, color secundario, Tema A, modo claro">
+  <img src="/componentes/button/grade-secundaria-claro.png" alt="Cuadrícula de estados del botón en el color secundario, Tema A, modo claro: filas por tamaño (sm, md, lg) y columnas por estado (predeterminado, hover, presionado, foco, deshabilitado), en los tipos relleno, contorno y texto." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="Cuadrícula de estados, color secundario, Tema A, modo oscuro">
+  <img src="/componentes/button/grade-secundaria-escuro.png" alt="Cuadrícula de estados del botón en el color secundario, Tema A, modo oscuro: filas por tamaño (sm, md, lg) y columnas por estado (predeterminado, hover, presionado, foco, deshabilitado), en los tipos relleno, contorno y texto." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="Cuadrícula de estados, color terciario, Tema A, modo claro">
+  <img src="/componentes/button/grade-terciaria-claro.png" alt="Cuadrícula de estados del botón en el color terciario, Tema A, modo claro: filas por tamaño (sm, md, lg) y columnas por estado (predeterminado, hover, presionado, foco, deshabilitado), en los tipos relleno, contorno y texto." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="Cuadrícula de estados, color terciario, Tema A, modo oscuro">
+  <img src="/componentes/button/grade-terciaria-escuro.png" alt="Cuadrícula de estados del botón en el color terciario, Tema A, modo oscuro: filas por tamaño (sm, md, lg) y columnas por estado (predeterminado, hover, presionado, foco, deshabilitado), en los tipos relleno, contorno y texto." />
+</div>
+
+Las cuadrículas del Tema B usan una fuente con serifa (Georgia, con fuente alternativa). El Tema B también cambia la tipografía, para mostrar que un tema puede hacerlo.
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="Cuadrícula de estados, color primario, Tema B, modo claro">
+  <img src="/componentes/button/grade-tema-b-primaria-claro.png" alt="Cuadrícula de estados del botón en el color primario, Tema B, modo claro: filas por tamaño (sm, md, lg) y columnas por estado (predeterminado, hover, presionado, foco, deshabilitado), en los tipos relleno, contorno y texto. La muestra usa una fuente con serifa (Georgia, con fuente alternativa)." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="Cuadrícula de estados, color primario, Tema B, modo oscuro">
+  <img src="/componentes/button/grade-tema-b-primaria-escuro.png" alt="Cuadrícula de estados del botón en el color primario, Tema B, modo oscuro: filas por tamaño (sm, md, lg) y columnas por estado (predeterminado, hover, presionado, foco, deshabilitado), en los tipos relleno, contorno y texto. La muestra usa una fuente con serifa (Georgia, con fuente alternativa)." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="Cuadrícula de estados, color secundario, Tema B, modo claro">
+  <img src="/componentes/button/grade-tema-b-secundaria-claro.png" alt="Cuadrícula de estados del botón en el color secundario, Tema B, modo claro: filas por tamaño (sm, md, lg) y columnas por estado (predeterminado, hover, presionado, foco, deshabilitado), en los tipos relleno, contorno y texto. La muestra usa una fuente con serifa (Georgia, con fuente alternativa)." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="Cuadrícula de estados, color secundario, Tema B, modo oscuro">
+  <img src="/componentes/button/grade-tema-b-secundaria-escuro.png" alt="Cuadrícula de estados del botón en el color secundario, Tema B, modo oscuro: filas por tamaño (sm, md, lg) y columnas por estado (predeterminado, hover, presionado, foco, deshabilitado), en los tipos relleno, contorno y texto. La muestra usa una fuente con serifa (Georgia, con fuente alternativa)." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="Cuadrícula de estados, color terciario, Tema B, modo claro">
+  <img src="/componentes/button/grade-tema-b-terciaria-claro.png" alt="Cuadrícula de estados del botón en el color terciario, Tema B, modo claro: filas por tamaño (sm, md, lg) y columnas por estado (predeterminado, hover, presionado, foco, deshabilitado), en los tipos relleno, contorno y texto. La muestra usa una fuente con serifa (Georgia, con fuente alternativa)." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="Cuadrícula de estados, color terciario, Tema B, modo oscuro">
+  <img src="/componentes/button/grade-tema-b-terciaria-escuro.png" alt="Cuadrícula de estados del botón en el color terciario, Tema B, modo oscuro: filas por tamaño (sm, md, lg) y columnas por estado (predeterminado, hover, presionado, foco, deshabilitado), en los tipos relleno, contorno y texto. La muestra usa una fuente con serifa (Georgia, con fuente alternativa)." />
+</div>
+
+## Accesibilidad
+
+- El botón usa el elemento `button` nativo, así que funciona con el teclado y con lectores de pantalla.
+- Sigue el patrón de botón de [APG](https://www.w3.org/WAI/ARIA/apg/patterns/button/) (WAI-ARIA Authoring Practices). Tab lleva el foco hasta el botón. Enter y Espacio lo activan, como en un botón común.
+- Un botón deshabilitado no recibe foco ni activa una acción. Explica cerca por qué no está disponible.
+- No pongas `aria-label` ni `aria-describedby` en el elemento. Usa `accessibleLabel` y `accessibleDescription`.
+
+## API de código
+
+<ApiDoComponente tag="tg-button" lang="es-419" />
+
+## Ejemplos
+
+<ExemploEmAbas story="button-playground" lang="es-419" />
+
+**Limitación de formulario:** el botón no envía `name` ni `value` al enviar, y `event.submitter` no se asigna. Los tipos `submit` y `reset` funcionan llamando a `form.requestSubmit()` y `form.reset()`.

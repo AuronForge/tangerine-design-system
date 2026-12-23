@@ -1,0 +1,19 @@
+---
+title: Espaçamento
+description: A escala de espaçamento do Tangerine, em passos de uma grade de 4 px.
+---
+import TabelaDeEspacamento from '../../../components/TabelaDeEspacamento.astro';
+
+A escala é uma grade de 4 px, e pode ser estendida. A tabela abaixo é lida diretamente dos tokens `--tg-space-*`, sem valores copiados.
+
+## Quando usar
+
+Use os passos da escala para margens, preenchimentos e distâncias entre elementos. Comece pelo passo 4 (16 px) para separar blocos de conteúdo e use passos menores quando os elementos forem relacionados, como um rótulo e o seu campo.
+
+## Evitar
+
+Não use valores de pixel fora da escala, porque quebram o ritmo visual e a consistência entre produtos. Não use só o espaço para agrupar elementos: em formulários e listas, combine o espaço com rótulos ou divisores.
+
+## Escala
+
+<TabelaDeEspacamento />

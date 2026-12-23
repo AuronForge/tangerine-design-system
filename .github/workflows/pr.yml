@@ -12,8 +12,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  ci:
-    name: ci
+  verificacoes:
+    name: verificacoes
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -43,9 +43,25 @@ jobs:
         run: npx nx affected -t lint
       - name: tipos
         run: npx nx affected -t typecheck
+      - name: navegador para os testes (Chromium)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - name: instalar Chromium do Playwright
+        run: npx playwright install --with-deps chromium
       - name: testes
-        run: npx nx affected -t test
+        # A docs lê as releases na API do GitHub no build (HIST-27); o token só eleva o limite de requisições.
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        # Os testes de navegador do Button rodam nos três motores no job `testes-navegador`; aqui ficam os Node dele e os demais projetos.
+        run: |
+          npx nx affected -t test --exclude=tangerine-components
+          npx nx affected -t test-node
       - name: build
+        # A docs lê as releases na API do GitHub no build (HIST-27); o token só eleva o limite de requisições.
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npx nx affected -t build
       - name: conferir pacotes (licença, dist, tarball, publint, attw)
         run: |
@@ -54,6 +70,75 @@ jobs:
       - name: auditoria de dependências (informativa)
         continue-on-error: true
         run: npm audit --omit=dev --audit-level=high
+
+  # Um job por motor, em paralelo (HIST-23, CA1). O motor vem de TG_MOTOR; só o Chromium mede cobertura e roda a regressão visual.
+  testes-navegador:
+    name: testes-navegador (${{ matrix.motor }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        motor: [chromium, firefox, webkit]
+    env:
+      NX_BASE: origin/${{ github.base_ref }}
+      NX_HEAD: HEAD
+      TG_MOTOR: ${{ matrix.motor }}
+      TG_VISUAL: ${{ matrix.motor == 'chromium' && '1' || '' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: instalar dependências
+        run: npm ci --ignore-scripts
+      - name: cache do Nx (local)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            .nx/cache
+            .nx/workspace-data
+          key: nx-navegador-${{ matrix.motor }}-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ github.sha }}
+          restore-keys: |
+            nx-navegador-${{ matrix.motor }}-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
+      - name: navegador (cache do Playwright por motor)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ matrix.motor }}-${{ hashFiles('package-lock.json') }}
+      - name: instalar o motor do Playwright
+        run: npx playwright install --with-deps ${{ matrix.motor }}
+      - name: testes de componente (${{ matrix.motor }})
+        run: npx nx affected -t test-navegador
+      - name: cobertura para o Sonar (só Chromium)
+        if: matrix.motor == 'chromium'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cobertura-componentes
+          path: packages/components/coverage/lcov.info
+          if-no-files-found: ignore
+
+  # Agregador: é o check `ci` que o ruleset exige. Passa só se `verificacoes` e os três motores terminarem em `success`.
+  # `if: always()` e a conferência explícita evitam o caso em que `needs` deixa o job "skipped", que o GitHub trata como aprovado.
+  ci:
+    name: ci
+    needs: [verificacoes, testes-navegador]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: conferir o resultado dos jobs
+        env:
+          RESULTADOS: ${{ toJSON(needs) }}
+        run: |
+          echo "$RESULTADOS"
+          if [ "${{ needs.verificacoes.result }}" != "success" ] || [ "${{ needs.testes-navegador.result }}" != "success" ]; then
+            echo "::error::verificacoes=${{ needs.verificacoes.result }}, testes-navegador=${{ needs.testes-navegador.result }}. O PR só passa com os dois em success (cancelled e skipped também reprovam)."
+            exit 1
+          fi
 
   titulo-pr:
     name: titulo-pr

@@ -1,0 +1,131 @@
+name: atualizar referências visuais
+
+# Gera as referências da regressão visual do Button (HIST-23, CT-23.03/07) na imagem fixa do CI e as publica como artefato.
+# Manual (referências regeneradas após HIST-36 e o fix dos tokens escuros), só em branch `feature/*` do próprio repositório. Só lê o repositório: quem baixa o artefato faz o commit, para o push
+# disparar o pr.yml (um push com GITHUB_TOKEN não dispara workflows e deixaria o PR sem o check `ci`).
+# A QA aprova as referências no PR, registrando o SHA e a lista de arquivos. O teste carrega a Geist (fonts.css) e falha se ela não carregar.
+# O workflow_dispatch só aparece depois que o arquivo existe na branch padrão (develop). Até lá, um push que altera este
+# arquivo em feature/* também o executa; assim as referências saem antes do primeiro PR.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['feature/**']
+    paths: ['.github/workflows/atualizar-referencias-visuais.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: referencias-visuais-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    name: atualizar
+    if: github.repository == 'AuronForge/tangerine-design-system' && startsWith(github.ref, 'refs/heads/feature/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TG_VISUAL: '1'
+      TG_MOTOR: chromium
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: instalar dependências
+        run: npm ci --ignore-scripts
+      - name: instalar Chromium do Playwright
+        run: npx playwright install --with-deps chromium
+      - name: build do pacote de componentes
+        run: npx nx run tangerine-components:build
+      - name: gerar as referências
+        working-directory: packages/components
+        run: |
+          rm -rf test-browser/__screenshots__
+          # No CI o Vitest não cria referência sozinho (só com --update); a segunda execução, sem ele, confere que são estáveis.
+          TG_SEM_COBERTURA=1 npx vitest run --update --config vitest.config.mjs test-browser/button-visual.test.ts
+          TG_SEM_COBERTURA=1 npx vitest run --config vitest.config.mjs test-browser/button-visual.test.ts
+      - name: lista das referências geradas
+        run: |
+          find packages/components/test-browser/__screenshots__ -type f | sort | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: imprimir as referências em base64 (para quem não alcança o artefato)
+        run: |
+          for f in $(find packages/components/test-browser/__screenshots__ -type f | sort); do
+            echo "::group::$f"
+            echo "BEGIN-REF $f"
+            base64 -w0 "$f"; echo
+            echo "END-REF $f"
+            echo "::endgroup::"
+          done
+      - name: publicar as referências
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: referencias-visuais
+          path: packages/components/test-browser/__screenshots__
+          if-no-files-found: error
+
+  # Grava as imagens num ramo auxiliar órfão para quem tem acesso ao repositório trazê-las por git (sem baixar o artefato à mão).
+  # Nunca escreve na feature/* nem na develop: um push com GITHUB_TOKEN não dispararia o pr.yml. A feature recebe as imagens por
+  # um commit normal de uma pessoa. Este job não faz checkout nem roda código do repositório; o token só aparece no push.
+  # Revisado pelo Arquiteto (processo/tecnico/proposta-referencias-visuais-ramo-auxiliar.md). Apagar o ramo auxiliar depois do merge.
+  publicar-ramo-auxiliar:
+    name: publicar-ramo-auxiliar
+    needs: atualizar
+    if: github.repository == 'AuronForge/tangerine-design-system' && startsWith(github.ref, 'refs/heads/feature/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: referencias-visuais
+          path: referencias
+      - name: validar o conteúdo do artefato (só .png regulares)
+        run: |
+          set -euo pipefail
+          cd referencias
+          test -n "$(find . -type f | head -n 1)" || { echo "::error::Artefato vazio."; exit 1; }
+          # Qualquer coisa que não seja diretório ou arquivo .png regular reprova (links, scripts, outros formatos).
+          if find . -mindepth 1 \( -type l -o \( -type f ! -name '*.png' \) -o \( ! -type f ! -type d \) \) | grep -q .; then
+            echo "::error::O artefato deve ter somente arquivos .png."
+            find . -mindepth 1 \( -type l -o \( -type f ! -name '*.png' \) -o \( ! -type f ! -type d \) \)
+            exit 1
+          fi
+          if find . -name '*..*' -o -path '*/.*' | grep -q .; then
+            echo "::error::Nome de arquivo ou pasta inesperado no artefato."
+            exit 1
+          fi
+          find . -type f | sort
+      - name: publicar no ramo auxiliar referencias-visuais/<ramo>
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RAMO: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          # feature/HIST-23 vira referencias-visuais/feature-HIST-23.
+          aux="referencias-visuais/$(printf '%s' "$RAMO" | sed -E 's#[^A-Za-z0-9._-]+#-#g')"
+          destino="packages/components/test-browser/__screenshots__"
+          mkdir -p "publicar/$destino"
+          cp -R referencias/. "publicar/$destino/"
+          cd publicar
+          git init -q
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan "$aux"
+          git add -A
+          git commit -q -m "Referências visuais geradas em $SHA ($RAMO)" -m "Ramo auxiliar: contém só as imagens. Não abrir PR a partir dele."
+          url="https://github.com/${REPO}.git"
+          cabecalho="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          atual=$(git -c "http.https://github.com/.extraheader=$cabecalho" ls-remote "$url" "refs/heads/$aux" | cut -f1)
+          # Atual vazio: o ramo ainda não existe (o lease exige que continue inexistente); com valor: só sobrescreve esse SHA.
+          git -c "http.https://github.com/.extraheader=$cabecalho" push "$url" "HEAD:refs/heads/$aux" --force-with-lease="refs/heads/$aux:${atual}"
+          echo "Referências publicadas em $aux" >> "$GITHUB_STEP_SUMMARY"
+          git ls-files | tee -a "$GITHUB_STEP_SUMMARY"

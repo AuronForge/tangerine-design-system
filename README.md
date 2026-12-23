@@ -58,7 +58,7 @@ Problemas e sugestões vão como issue neste repositório do GitHub.
 
 ## Licença
 
-Licença proprietária, titular Auronforge Consultoria e Serviços Ltda., conforme o [LICENSE.md](LICENSE.md).
+Licença proprietária, titular Auronforge Consultoria e Serviços Ltda., conforme o [LICENSE.md](LICENSE.md). O texto de cada pacote (`packages/<pacote>/LICENSE.md` e `THIRD-PARTY-NOTICES.md`) também está na página Licenças da documentação.
 
 ## Autor
 

@@ -1,0 +1,283 @@
+{
+  "color": {
+    "surface": {
+      "$root": {
+        "$type": "color",
+        "$value": "{color.graphite.950}"
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{color.graphite.900}"
+      },
+      "raised": {
+        "$type": "color",
+        "$value": "{color.graphite.800}"
+      }
+    },
+    "text": {
+      "primary": {
+        "$type": "color",
+        "$value": "{color.graphite.50}"
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{color.graphite.300}"
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{color.graphite.350}"
+      },
+      "on-action-primary": {
+        "$type": "color",
+        "$value": "{color.graphite.950}"
+      },
+      "on-action-secondary": {
+        "$type": "color",
+        "$value": "{color.graphite.950}"
+      },
+      "on-action-tertiary": {
+        "$type": "color",
+        "$value": "{color.graphite.950}"
+      }
+    },
+    "brand": {
+      "$type": "color",
+      "$value": "{color.tangerine.500}"
+    },
+    "action": {
+      "primary": {
+        "$root": {
+          "$type": "color",
+          "$value": "{color.tangerine.500}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{color.tangerine.400}"
+        },
+        "pressed": {
+          "$type": "color",
+          "$value": "{color.tangerine.300}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.tangerine.300}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.tangerine.300}"
+        },
+        "background-hover": {
+          "$type": "color",
+          "$value": "{color.tangerine-night.100}"
+        },
+        "background-pressed": {
+          "$type": "color",
+          "$value": "{color.tangerine-night.200}"
+        },
+        "text-pressed": {
+          "$type": "color",
+          "$value": "{color.tangerine.300}"
+        }
+      },
+      "secondary": {
+        "$root": {
+          "$type": "color",
+          "$value": "{color.violet.300}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{color.violet.200}"
+        },
+        "pressed": {
+          "$type": "color",
+          "$value": "{color.violet.150}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.violet.300}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.violet.300}"
+        },
+        "background-hover": {
+          "$type": "color",
+          "$value": "{color.violet-night.100}"
+        },
+        "background-pressed": {
+          "$type": "color",
+          "$value": "{color.violet-night.200}"
+        },
+        "text-pressed": {
+          "$type": "color",
+          "$value": "{color.violet.150}"
+        }
+      },
+      "disabled": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.graphite.800}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.graphite.350}"
+        }
+      },
+      "tertiary": {
+        "$root": {
+          "$type": "color",
+          "$value": "{color.teal.300}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{color.teal.200}"
+        },
+        "pressed": {
+          "$type": "color",
+          "$value": "{color.teal.150}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.teal.300}"
+        },
+        "text-pressed": {
+          "$type": "color",
+          "$value": "{color.teal.150}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.teal.300}"
+        },
+        "background-hover": {
+          "$type": "color",
+          "$value": "{color.teal-night.100}"
+        },
+        "background-pressed": {
+          "$type": "color",
+          "$value": "{color.teal-night.200}"
+        }
+      }
+    },
+    "link": {
+      "$root": {
+        "$type": "color",
+        "$value": "{color.tangerine.300}"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{color.tangerine.200}"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$type": "color",
+        "$value": "{color.tangerine.400}"
+      }
+    },
+    "border": {
+      "field": {
+        "$root": {
+          "$type": "color",
+          "$value": "{color.graphite.500}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{color.graphite.400}"
+        }
+      },
+      "divider": {
+        "$type": "color",
+        "$value": "{color.graphite.700}"
+      }
+    },
+    "feedback": {
+      "success": {
+        "$type": "color",
+        "$value": "{color.success.400}"
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{color.warning.400}"
+      },
+      "error": {
+        "$type": "color",
+        "$value": "{color.error.400}"
+      },
+      "info": {
+        "$type": "color",
+        "$value": "{color.info.400}"
+      }
+    }
+  },
+  "shadow": {
+    "sm": {
+      "$type": "shadow",
+      "$value": {
+        "color": "#00000066",
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 1,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 2,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Sombra no modo escuro. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md); valores do modo escuro propostos pela UI/UX no contrato do Arquiteto (12/12)."
+    },
+    "md": {
+      "$type": "shadow",
+      "$value": {
+        "color": "#00000080",
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 4,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 12,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Sombra no modo escuro. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md); valores do modo escuro propostos pela UI/UX no contrato do Arquiteto (12/12)."
+    },
+    "lg": {
+      "$type": "shadow",
+      "$value": {
+        "color": "#00000099",
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 12,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 32,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Sombra no modo escuro. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md); valores do modo escuro propostos pela UI/UX no contrato do Arquiteto (12/12)."
+    }
+  }
+}

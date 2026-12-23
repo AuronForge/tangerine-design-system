@@ -4,5 +4,16 @@
   "private": true,
   "type": "module",
   "main": "./src/index.ts",
-  "types": "./src/index.ts"
+  "types": "./src/index.ts",
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.3",
+    "@auronforge/tangerine-components": "file:../../packages/components",
+    "@auronforge/tangerine-contrato-playground": "file:../../tools/contrato-playground",
+    "@auronforge/tangerine-tokens": "file:../../packages/tokens",
+    "astro": "^7.5.2",
+    "marked": "^15.0.12"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1"
+  }
 }

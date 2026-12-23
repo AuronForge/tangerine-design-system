@@ -30,6 +30,37 @@ jobs:
         run: npm ci --ignore-scripts
       - name: nx release version --dry-run (não publica, não cria tag nem commit)
         run: npx nx release version --dry-run
+      - name: apps referenciam pacotes internos por file:../../packages/ ou file:../../tools/ (guarda)
+        run: |
+          node -e '
+            const fs = require("fs");
+            const erros = [];
+            for (const dir of fs.readdirSync("apps")) {
+              const caminho = `apps/${dir}/package.json`;
+              if (!fs.existsSync(caminho)) continue;
+              const manifesto = JSON.parse(fs.readFileSync(caminho, "utf8"));
+              for (const secao of ["dependencies", "devDependencies", "peerDependencies", "optionalDependencies"]) {
+                for (const [nome, versao] of Object.entries(manifesto[secao] ?? {})) {
+                  if (nome.startsWith("@auronforge/") && !/^file:\.\.\/\.\.\/(packages|tools)\//.test(versao)) {
+                    erros.push(`${caminho} (${secao}): ${nome}@${versao}`);
+                  }
+                }
+              }
+            }
+            if (erros.length) {
+              console.error("Pacotes internos dos apps devem usar \"file:../../packages/<pacote>\" (ou file:../../tools/<pacote>, o contrato do playground):\n" + erros.join("\n"));
+              process.exit(1);
+            }
+            console.log("Dependências internas dos apps conferidas.");
+          '
+      - name: simulação real do passo de versão (final e RC) e árvore consistente, em cópia descartável (não publica)
+        run: |
+          rm -rf "$RUNNER_TEMP/simulacao"
+          cp -a . "$RUNNER_TEMP/simulacao"
+          cd "$RUNNER_TEMP/simulacao"
+          npx nx release version 9.9.9 --first-release=false
+          npx nx release version 9.9.9-rc.1 --first-release=false
+          npm ls --workspaces --depth=0
       - name: versão que seria publicada (RC e final, sem publicar nada)
         run: |
           {
