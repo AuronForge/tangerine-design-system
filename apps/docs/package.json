@@ -9,6 +9,7 @@
     "@astrojs/starlight": "^0.43.3",
     "@auronforge/tangerine-components": "file:../../packages/components",
     "@auronforge/tangerine-tokens": "file:../../packages/tokens",
-    "astro": "^7.5.2"
+    "astro": "^7.5.2",
+    "marked": "^15.0.12"
   }
 }
