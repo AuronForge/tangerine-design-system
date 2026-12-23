@@ -10,6 +10,8 @@ import '../src/button.js';
 // As referências ficam em test-browser/__screenshots__/ e são geradas pelo workflow manual "atualizar-referencias-visuais",
 // nunca localmente (fonte e renderização mudam por máquina). A QA aprova as referências no PR, com o SHA e a lista de arquivos.
 // Só roda com TG_VISUAL=1 (jobs do CI no Chromium); localmente fica de fora.
+// O tema B troca também a fonte (Georgia, por desenho da fixture, para provar a sobrescrita de tipografia). A Georgia pode não
+// existir no runner do CI: a referência do tema B registra a serifa de fallback que o CI renderiza, não necessariamente a Georgia.
 const TEMAS = { a: '', b: temaB } as const;
 const MODOS = ['light', 'dark'] as const;
 const VARIANTES = ['primary', 'secondary', 'tertiary'] as const;
