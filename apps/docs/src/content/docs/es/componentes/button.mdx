@@ -1,0 +1,90 @@
+---
+title: Button
+description: "Botón que activa una acción en la pantalla. Madurez: experimental."
+---
+
+import ApiDoComponente from '../../../../components/ApiDoComponente.astro';
+import ExemploEmAbas from '../../../../components/ExemploEmAbas.astro';
+import ExemplosDoButton from '../../../../components/ExemplosDoButton.astro';
+
+**Madurez:** experimental
+
+## Descripción general
+
+El botón activa una acción en la pantalla, como guardar, enviar o cancelar. Para llevar al usuario a otra página, usa un enlace.
+
+## Anatomía
+
+![Anatomía del botón: 1, etiqueta; 2, área rellena del contenedor; 3, relleno interno horizontal; 4, anillo de foco fuera del borde.](/componentes/button/anatomia.png)
+
+1. **Etiqueta:** el texto de la acción, tomado de la propiedad `label` o del contenido del botón. Si se dan ambos, gana el contenido.
+2. **Contenedor:** el área rellena del botón, con el color de la variante.
+3. **Relleno interno (padding):** el espacio horizontal entre el borde y la etiqueta. Cambia según el tamaño: sm 12 px, md 16 px, lg 24 px. La figura muestra md.
+4. **Anillo de foco:** el borde exterior, que solo aparece con foco.
+
+También existen, como opciones, el **nombre accesible** (`accessibleLabel`) y la **descripción accesible** (`accessibleDescription`).
+
+## Uso
+
+Usa el botón para acciones que ocurren en la pantalla o en el formulario. Elige la variante según el peso de la acción: la primaria para la acción principal del área, la secundaria para alternativas y la terciaria para acciones de menor énfasis.
+
+- **Primario (`primary`):** acción principal del área. Usa una por área.
+- **Secundario (`secondary`):** alternativa a la acción principal.
+- **Terciario (`tertiary`):** acción discreta, de baja énfasis.
+
+<ExemplosDoButton tipo="variantes" />
+
+Tamaños: pequeño (`sm`), mediano (`md`, predeterminado) y grande (`lg`). Elige según el espacio y el contexto, y usa el mismo tamaño en botones contiguos.
+
+<ExemplosDoButton tipo="tamanhos" />
+
+### Hacer y evitar
+
+**Hacer**
+
+- Escribe una etiqueta corta que empiece con un verbo: "Guardar cambios", "Enviar registro".
+- Deja una sola acción primaria por área.
+- Mantén la etiqueta visible. Usa `accessibleLabel` solo para complementarla.
+
+**Evitar**
+
+- Etiquetas genéricas, como "Haz clic aquí" o "OK".
+- Botón sin texto visible: el Button necesita una etiqueta en pantalla.
+- Dos acciones primarias una al lado de la otra.
+- Repetir el texto visible en `accessibleLabel`.
+- Navegación. Para eso, usa un enlace.
+
+<ExemplosDoButton tipo="par" />
+
+## Especificaciones
+
+- Tamaño mínimo del objetivo: 24 px (WCAG 2.5.8). El tamaño sm mide 32 px.
+- Radio: 8 px predeterminado, 12 px en el tema B.
+- Deshabilitado: solo la variante secundaria muestra un borde punteado. En las demás, el estado se muestra con el color.
+
+Las cuadrículas muestran los estados predeterminado, hover, presionado, foco y deshabilitado, en los tres tamaños y las tres variantes.
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="Cuadrícula de estados, Tema A, modo claro">
+  <img src="/componentes/button/grade-tema-a-claro.png" alt="Cuadrícula de estados del botón en el Tema A, modo claro: filas por tamaño (sm, md, lg) y columnas por estado (predeterminado, hover, presionado, foco, deshabilitado), en las variantes primaria, secundaria y terciaria." />
+</div>
+
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="Cuadrícula de estados, Tema B, modo oscuro">
+  <img src="/componentes/button/grade-tema-b-escuro.png" alt="Cuadrícula de estados del botón en el Tema B, modo oscuro: filas por tamaño (sm, md, lg) y columnas por estado (predeterminado, hover, presionado, foco, deshabilitado), en las variantes primaria, secundaria y terciaria." />
+</div>
+
+## Accesibilidad
+
+- El botón usa el elemento `button` nativo, así que funciona con el teclado y con lectores de pantalla.
+- Sigue el patrón de botón de [APG](https://www.w3.org/WAI/ARIA/apg/patterns/button/) (WAI-ARIA Authoring Practices). Tab lleva el foco hasta el botón. Enter y Espacio lo activan, como en un botón común.
+- Un botón deshabilitado no recibe foco ni activa una acción. Explica cerca por qué no está disponible.
+- No pongas `aria-label` ni `aria-describedby` en el elemento. Usa `accessibleLabel` y `accessibleDescription`.
+
+## API de código
+
+<ApiDoComponente tag="tg-button" lang="es-419" />
+
+## Ejemplos
+
+<ExemploEmAbas story="button-playground" lang="es-419" />
+
+**Limitación de formulario:** el botón no envía `name` ni `value` al enviar, y `event.submitter` no se asigna. Los tipos `submit` y `reset` funcionan llamando a `form.requestSubmit()` y `form.reset()`.

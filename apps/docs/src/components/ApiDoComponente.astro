@@ -1,0 +1,66 @@
+---
+// API do componente gerada do custom-elements.json do pacote (ADR-0006, HIST-22 CA2): sem lista escrita à mão.
+import manifesto from '@auronforge/tangerine-components/custom-elements.json';
+import { DESCRICOES, ROTULOS } from '../api-textos';
+import { localeDaPagina, type Locale } from '../playground';
+
+interface Props {
+  tag: string;
+  lang: string;
+}
+const { tag, lang } = Astro.props;
+const locale: Locale = localeDaPagina(lang);
+
+interface Item { name?: string; fieldName?: string; type?: { text: string }; default?: string; description?: string; privacy?: string; kind?: string }
+const declaracao = (manifesto.modules as { declarations?: { tagName?: string; attributes?: Item[]; members?: Item[]; slots?: Item[]; cssParts?: Item[]; cssProperties?: Item[] }[] }[])
+  .flatMap((m) => m.declarations ?? [])
+  .find((d) => d.tagName === tag);
+if (!declaracao) throw new Error(`Componente ${tag} não está no custom-elements.json`);
+
+// Só membros públicos: o manifesto traz privados (`#nome`) e estáticos.
+const atributos = declaracao.attributes ?? [];
+const slots = declaracao.slots ?? [];
+const partes = declaracao.cssParts ?? [];
+const propriedadesCss = declaracao.cssProperties ?? [];
+
+// Rótulos e descrições por idioma (UX Writer). O pt vem do JSDoc do manifesto; en e es, de `api-textos.ts`.
+const T = ROTULOS[locale]!;
+const catalogo = locale === 'pt' ? undefined : DESCRICOES[tag as 'tg-button']?.[locale];
+const descricao = (chave: string, doManifesto?: string) => catalogo?.[chave] ?? doManifesto;
+---
+
+<h3>{T.propriedades}</h3>
+<div class="tg-rolagem" role="region" tabindex="0" aria-label={T.propriedades}>
+<table class="tg-api" data-api="atributos">
+  <thead><tr><th>{T.nome}</th><th>{T.atributo}</th><th>{T.tipo}</th><th>{T.padrao}</th><th>{T.descricao}</th></tr></thead>
+  <tbody>
+    {atributos.map((a) => (
+      <tr><td><code>{a.fieldName}</code></td><td><code>{a.name}</code></td><td><code>{a.type?.text}</code></td><td><code>{a.default}</code></td><td>{descricao(a.fieldName!, a.description)}</td></tr>
+    ))}
+  </tbody>
+</table>
+</div>
+
+<h3>{T.slots}</h3>
+<div class="tg-rolagem" role="region" tabindex="0" aria-label={T.slots}>
+<table class="tg-api" data-api="slots">
+  <thead><tr><th>{T.nome}</th><th>{T.descricao}</th></tr></thead>
+  <tbody>{slots.map((s) => <tr><td>{s.name ? <code>{s.name}</code> : T.padraoSlot}</td><td>{descricao('slot', s.description)}</td></tr>)}</tbody>
+</table>
+</div>
+
+<h3>{T.partes}</h3>
+<div class="tg-rolagem" role="region" tabindex="0" aria-label={T.partes}>
+<table class="tg-api" data-api="partes">
+  <thead><tr><th>{T.nome}</th><th>{T.descricao}</th></tr></thead>
+  <tbody>{partes.map((p) => <tr><td><code>{p.name}</code></td><td>{descricao(`part:${p.name}`, p.description)}</td></tr>)}</tbody>
+</table>
+</div>
+
+<h3>{T.css}</h3>
+<div class="tg-rolagem" role="region" tabindex="0" aria-label={T.css}>
+<table class="tg-api" data-api="css">
+  <thead><tr><th>{T.nome}</th><th>{T.padrao}</th><th>{T.descricao}</th></tr></thead>
+  <tbody>{propriedadesCss.map((c) => <tr><td><code>{c.name}</code></td><td><code>{c.default}</code></td><td>{descricao(c.name!, c.description)}</td></tr>)}</tbody>
+</table>
+</div>

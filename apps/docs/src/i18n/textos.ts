@@ -17,6 +17,7 @@ export const textos = {
     tabelaDeTipografia: { family: 'Tabela de famílias de fonte', size: 'Tabela de tamanhos de fonte', weight: 'Tabela de pesos de fonte' },
     exemploFamilia: 'Interfaces claras, código preciso.', exemploTexto: 'Interfaces claras com o Tangerine.',
     temaB: (modo: string) => `Tema B, modo ${modo}`, textoDoTemaB: 'Texto do tema B com', umLink: 'um link', salvar: 'Salvar', cancelar: 'Cancelar',
+    exemplosDoButton: { variantes: 'Variantes do botão', tamanhos: 'Tamanhos do botão', fazer: 'Fazer', evitar: 'Evitar', rotuloBom: 'Salvar alteração', rotuloRuim: 'Clique aqui' },
     legendas: {
       divisor: 'divisor: não use para texto', marca: 'texto sobre esta cor:', superficie: 'texto principal sobre esta cor:',
       sobreAcao: 'sobre a ação primária:', secundarioHover: 'texto secundário sobre esta cor:', secundarioPressionado: 'texto sobre esta cor:',
@@ -33,6 +34,7 @@ export const textos = {
     tabelaDeTipografia: { family: 'Font family table', size: 'Font size table', weight: 'Font weight table' },
     exemploFamilia: 'Clear interfaces, precise code.', exemploTexto: 'Clear interfaces with Tangerine.',
     temaB: (modo: string) => `Theme B, ${modo} mode`, textoDoTemaB: 'Theme B text with', umLink: 'a link', salvar: 'Save', cancelar: 'Cancel',
+    exemplosDoButton: { variantes: 'Button variants', tamanhos: 'Button sizes', fazer: 'Do', evitar: "Don't", rotuloBom: 'Save changes', rotuloRuim: 'Click here' },
     legendas: {
       divisor: 'divider: do not use for text', marca: 'text on this color:', superficie: 'primary text on this color:',
       sobreAcao: 'on the primary action:', secundarioHover: 'secondary text on this color:', secundarioPressionado: 'text on this color:',
@@ -49,6 +51,7 @@ export const textos = {
     tabelaDeTipografia: { family: 'Tabla de familias de fuente', size: 'Tabla de tamaños de fuente', weight: 'Tabla de pesos de fuente' },
     exemploFamilia: 'Interfaces claras, código preciso.', exemploTexto: 'Interfaces claras con Tangerine.',
     temaB: (modo: string) => `Tema B, modo ${modo}`, textoDoTemaB: 'Texto del tema B con', umLink: 'un enlace', salvar: 'Guardar', cancelar: 'Cancelar',
+    exemplosDoButton: { variantes: 'Variantes del botón', tamanhos: 'Tamaños del botón', fazer: 'Hacer', evitar: 'Evitar', rotuloBom: 'Guardar cambios', rotuloRuim: 'Haz clic aquí' },
     legendas: {
       divisor: 'divisor: no lo uses para texto', marca: 'texto sobre este color:', superficie: 'texto principal sobre este color:',
       sobreAcao: 'sobre la acción primaria:', secundarioHover: 'texto secundario sobre este color:', secundarioPressionado: 'texto sobre este color:',

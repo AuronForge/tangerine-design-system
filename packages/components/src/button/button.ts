@@ -27,9 +27,11 @@ function converter<T extends string>(nome: string, validos: readonly T[], padrao
  * Botão do Tangerine.
  *
  * @tag tg-button
- * @slot - Rótulo do botão (texto ou marcação inline). Vence a propriedade `label`.
+ * @slot - Rótulo do botão (texto ou marcação inline).
  * @csspart base - O `<button>` nativo interno.
  * @csspart label - O `<span>` que envolve o rótulo.
+ * @cssprop [--tg-button-radius=var(--tg-radius-md)] - Raio da borda do botão.
+ * @cssprop [--tg-button-font-weight=var(--tg-font-weight-medium)] - Peso da fonte do rótulo.
  */
 export class TgButton extends LitElement {
   /** @internal */
@@ -62,15 +64,15 @@ export class TgButton extends LitElement {
   declare variant: TgButtonVariant;
   /** Tamanho do botão. */
   declare size: TgButtonSize;
-  /** Tipo do botão. O padrão é `button` (no HTML nativo seria `submit`), para não enviar formulário por acidente. */
+  /** Tipo do botão. O padrão é `button`, para não enviar o formulário por acidente. */
   declare type: TgButtonType;
   /** Desabilita o botão. */
   declare disabled: boolean;
-  /** Texto do rótulo; o conteúdo do slot padrão vence quando existir. */
+  /** Texto do rótulo. O conteúdo do slot padrão tem prioridade. */
   declare label: string;
-  /** Nome acessível do botão interno; quando preenchido, substitui o nome vindo do slot ou do `label`. */
+  /** Nome acessível do botão, para leitores de tela. */
   declare accessibleLabel: string;
-  /** Descrição acessível do botão interno. */
+  /** Descrição acessível do botão, anunciada depois do nome. */
   declare accessibleDescription: string;
 
   readonly #internals: ElementInternals = this.attachInternals();
