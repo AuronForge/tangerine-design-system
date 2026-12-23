@@ -10,8 +10,10 @@ export default defineConfig({
     // Sem sourcemap: o tarball não publica arquivos .map (verificar:pacotes).
     sourcemap: false,
     minify: true,
-    // O minificador apaga os comentários por padrão: os de licença (Lit e Font Awesome, CC BY 4.0) precisam ficar no bundle.
-    rollupOptions: { output: { comments: { legal: true } } },
+    // O Lit (BSD-3-Clause) entra no bundle: a licença exige reproduzir o aviso de copyright na redistribuição binária.
+    // Os ícones do Font Awesome (CC BY 4.0) também: a atribuição está no comentário `/*!` de cada um.
+    // A minificação descarta esses comentários; `legal: true` os mantém.
+    rolldownOptions: { output: { comments: { legal: true } } },
     lib: { entry: 'src/cdn.ts', formats: ['es'], fileName: () => 'tangerine.js' },
   },
 });
