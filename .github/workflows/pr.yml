@@ -121,11 +121,39 @@ jobs:
           path: packages/components/coverage/lcov.info
           if-no-files-found: ignore
 
-  # Agregador: é o check `ci` que o ruleset exige. Passa só se `verificacoes` e os três motores terminarem em `success`.
+  # Instalação limpa dos três guias (HIST-25, CA2): empacota os pacotes, instala o exemplo fora do monorepo, compila e confere que o tg-button renderiza.
+  testes-instalacao:
+    name: testes-instalacao
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NX_BASE: origin/${{ github.base_ref }}
+      NX_HEAD: HEAD
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: instalar dependências
+        run: npm ci --ignore-scripts
+      - name: navegador para o teste (Chromium)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-chromium-${{ hashFiles('package-lock.json') }}
+      - name: instalar Chromium do Playwright
+        run: npx playwright install --with-deps chromium
+      - name: instalação limpa dos guias
+        run: npx nx run docs:test-instalacao
+
+  # Agregador: é o check `ci` que o ruleset exige. Passa só se `verificacoes`, a instalação limpa e os três motores terminarem em `success`.
   # `if: always()` e a conferência explícita evitam o caso em que `needs` deixa o job "skipped", que o GitHub trata como aprovado.
   ci:
     name: ci
-    needs: [verificacoes, testes-navegador]
+    needs: [verificacoes, testes-navegador, testes-instalacao]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -135,8 +163,8 @@ jobs:
           RESULTADOS: ${{ toJSON(needs) }}
         run: |
           echo "$RESULTADOS"
-          if [ "${{ needs.verificacoes.result }}" != "success" ] || [ "${{ needs.testes-navegador.result }}" != "success" ]; then
-            echo "::error::verificacoes=${{ needs.verificacoes.result }}, testes-navegador=${{ needs.testes-navegador.result }}. O PR só passa com os dois em success (cancelled e skipped também reprovam)."
+          if [ "${{ needs.verificacoes.result }}" != "success" ] || [ "${{ needs.testes-navegador.result }}" != "success" ] || [ "${{ needs.testes-instalacao.result }}" != "success" ]; then
+            echo "::error::verificacoes=${{ needs.verificacoes.result }}, testes-navegador=${{ needs.testes-navegador.result }}, testes-instalacao=${{ needs.testes-instalacao.result }}. O PR só passa com os três em success (cancelled e skipped também reprovam)."
             exit 1
           fi
 
