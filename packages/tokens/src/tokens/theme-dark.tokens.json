@@ -90,7 +90,7 @@
         },
         "pressed": {
           "$type": "color",
-          "$value": "{color.violet.400}"
+          "$value": "{color.violet.150}"
         },
         "text": {
           "$type": "color",
@@ -110,7 +110,7 @@
         },
         "text-pressed": {
           "$type": "color",
-          "$value": "{color.violet.400}"
+          "$value": "{color.violet.150}"
         }
       },
       "disabled": {
@@ -134,7 +134,7 @@
         },
         "pressed": {
           "$type": "color",
-          "$value": "{color.teal.400}"
+          "$value": "{color.teal.150}"
         },
         "text": {
           "$type": "color",
@@ -142,7 +142,7 @@
         },
         "text-pressed": {
           "$type": "color",
-          "$value": "{color.teal.400}"
+          "$value": "{color.teal.150}"
         },
         "border": {
           "$type": "color",
