@@ -1,8 +1,10 @@
 ---
+import { idiomaDaPagina, textos } from '../i18n/textos';
+const t = textos[idiomaDaPagina(Astro.url)];
 // Lê a escala --tg-space-* do tokens.json (leitura direta). A barra tem a largura da medida, na mesma escala (1 px = 1 px).
 import tokens from '@auronforge/tangerine-tokens/tokens.json';
 
-const legenda = 'Tabela da escala de espaçamento';
+const legenda = t.tabelaDeEspacamento;
 type Dimensao = { $value: { value: number; unit: string } };
 const escala = tokens.modes.light.space as Record<string, Dimensao>;
 const linhas = Object.entries(escala).map(([passo, token]) => ({
@@ -12,7 +14,7 @@ const linhas = Object.entries(escala).map(([passo, token]) => ({
 ---
 <table class="tg-tabela" tabindex="0" aria-label={legenda}>
   <thead>
-    <tr><th>Token</th><th>Valor</th><th>Medida</th></tr>
+    <tr><th>{t.token}</th><th>{t.valor}</th><th>{t.medida}</th></tr>
   </thead>
   <tbody>
     {linhas.map((linha) => (

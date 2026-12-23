@@ -117,8 +117,13 @@ test('CT-27.15: toda página tem o link Licenças no rodapé e a navegação lis
   for (const href of ['/changelog/', '/contribuicao/', '/licencas/']) assert.ok(html.includes(`href="${href}"`), `navegação: ${href}`);
 });
 
-test('PM: a Contribuição não afirma regra de acordo de contribuição ainda não decidida', async () => {
-  assert.ok(!(await dist('contribuicao')).includes('acordo de contribuição'));
+test('PM/Mantenedor: a Contribuição diz, nos três idiomas, que por ora só há relatos e sugestões e que código depende de acordo escrito em preparação', async () => {
+  const esperado = { '': ['só relatos e sugestões', 'acordo de contribuição escrito'], 'en/': ['only bug reports and suggestions', 'written contribution agreement'], 'es/': ['solo acepta reportes y sugerencias', 'acuerdo de contribución por escrito'] };
+  for (const [prefixo, trechos] of Object.entries(esperado)) {
+    const html = await dist(`${prefixo}contribuicao`);
+    for (const trecho of trechos) assert.ok(html.includes(trecho), `${prefixo}contribuicao: ${trecho}`);
+    assert.ok(html.includes('6.3'), `${prefixo}contribuicao: cláusula 6.3`);
+  }
 });
 
 test('Arquiteto: HTML cru no corpo da release é escapado, não interpretado', () => {
@@ -132,4 +137,12 @@ test('CT-27.sec: links com esquema perigoso e imagens do corpo da release não v
   assert.ok(!/javascript:/i.test(html), html);
   assert.ok(html.includes('<a href="https://exemplo.com">bom</a>'), html);
   assert.ok(!html.includes('<img'), html);
+});
+
+test('WCAG 3.1.2: o corpo das releases, escrito em português, declara lang="pt-BR" nas páginas en e es', async () => {
+  const releases = await lerReleases();
+  assert.ok(releases.some((r) => r.corpo.trim()), 'a fixture precisa ter ao menos uma release com corpo');
+  for (const rota of ['changelog', 'en/changelog', 'es/changelog']) {
+    assert.match(await dist(rota), /<div class="tg-release__corpo" lang="pt-BR">/, rota);
+  }
 });

@@ -1,0 +1,51 @@
+---
+title: Colors
+description: Semantic color variables of the Tangerine default theme, in light and dark modes.
+---
+import TabelaDeCores from '../../../../components/TabelaDeCores.astro';
+
+Tangerine colors are `--tg-color-*` CSS variables. Always use the semantic ones (text, surface, action); the primitives exist only to compose the theme.
+
+Each row shows the same token in both modes, side by side, on the surface of each mode. The samples are fixed and do not change with the page's theme selector. The contrast ratio is calculated from the values generated from `tokens.json`; text needs at least 4.5:1, and borders and focus need 3:1.
+
+## Text
+
+Colors for text and labels. Use the primary one for content, the secondary one for supporting text, and the disabled one only for unavailable controls.
+
+<TabelaDeCores grupo="texto" prefixos={['text']} />
+
+## Surface
+
+Background colors for pages, cards, and raised areas. Use the default one as the base and the others to separate areas. The contrast shown is that of the primary text on the surface.
+
+<TabelaDeCores grupo="superficie" prefixos={['surface']} />
+
+## Action
+
+Colors for buttons and links the user activates. Use the primary one for the main action and the secondary one for alternatives.
+
+<TabelaDeCores grupo="acao" prefixos={['action', 'link']} />
+
+## Border
+
+Colors for outlines and dividers, such as fields and separators. Do not use them for text.
+
+<TabelaDeCores grupo="borda" prefixos={['border']} />
+
+## Focus
+
+Color of the ring that shows the element with keyboard focus. It must always be visible; do not remove or reduce the ring.
+
+<TabelaDeCores grupo="foco" prefixos={['focus']} />
+
+## Brand
+
+The color of the Tangerine identity. Use it for highlights and illustrations. For text and actions, prefer the text and action colors, which already meet the required contrast. In light mode, the brand color (`--tg-color-brand`) is 2.45:1 on white: use it only in decorative elements or illustrations, never as text, focus, or status indicator color.
+
+<TabelaDeCores grupo="marca" prefixos={['brand']} />
+
+## Feedback
+
+Colors for success, warning, error, and information messages. Use them together with text or an icon, never as the only way to show a status.
+
+<TabelaDeCores grupo="feedback" prefixos={['feedback']} />

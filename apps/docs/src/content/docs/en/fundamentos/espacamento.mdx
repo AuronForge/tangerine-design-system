@@ -1,0 +1,19 @@
+---
+title: Spacing
+description: The Tangerine spacing scale, in steps of a 4 px grid.
+---
+import TabelaDeEspacamento from '../../../../components/TabelaDeEspacamento.astro';
+
+The scale is a 4 px grid, and it can be extended. The table below is read directly from the `--tg-space-*` tokens, with no copied values.
+
+## When to use
+
+Use the scale steps for margins, padding, and distances between elements. Start with step 4 (16 px) to separate blocks of content, and use smaller steps when elements are related, such as a label and its field.
+
+## Avoid
+
+Do not use pixel values outside the scale, because they break the visual rhythm and consistency across products. Do not use space alone to group elements: in forms and lists, combine space with labels or dividers.
+
+## Scale
+
+<TabelaDeEspacamento />

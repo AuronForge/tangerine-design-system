@@ -1,0 +1,16 @@
+---
+title: Contribuir
+description: Cómo sugerir un cambio o reportar un error en Tangerine, y el camino de una contribución de código.
+---
+
+Por ahora, Tangerine solo acepta reportes y sugerencias. Las contribuciones de código dependen de un acuerdo de contribución por escrito, que está en preparación y sin fecha definida (cláusula 6.3 de la licencia).
+
+## El flujo, paso a paso
+
+El flujo siguiente aplica a las contribuciones de código cuando el acuerdo escrito esté vigente.
+
+1. **Rama.** Crea la rama a partir de `develop`, con el nombre `feature/HIST-nn` para una historia o `fix/BUG-nn` para un error.
+2. **Pull request.** Abre el PR hacia `develop` como borrador. El título sigue Conventional Commits, como `feat(components): descripción corta`, con el alcance del paquete que cambia.
+3. **Verificaciones.** Las verificaciones automáticas deben pasar: tipos, lint, pruebas y build.
+4. **Puertas de revisión.** El PR pasa, en ese orden, por las revisiones de calidad, de accesibilidad, técnica, de diseño y de alcance. Un cambio que altera lo ya aprobado vuelve a borrador y se rehacen las revisiones.
+5. **Merge.** Con todas las puertas aprobadas, el PR sale de borrador y lo fusiona quien mantiene el repositorio.
