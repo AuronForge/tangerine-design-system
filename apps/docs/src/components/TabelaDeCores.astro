@@ -39,9 +39,16 @@ const razao = (a: string, b: string) => {
 };
 
 // Com o que cada token forma par para o contraste: [frente, fundo] e o que a legenda diz sobre o par.
-type Par = { frente: string; fundo: string; legenda: string };
+type Par = { frente: string; fundo: string; legenda: string; semTexto?: boolean };
 function par(nome: string, cores: Map<string, string>): Par {
   const c = (n: string) => cores.get(n)!;
+  // O divisor é só uma linha: sem "Aa" e sem razão de texto, e a legenda avisa que não serve para texto (BUG-01).
+  if (nome === 'border-divider') return { frente: c('text-primary'), fundo: c(nome), legenda: 'divisor: não use para texto', semTexto: true };
+  // A marca é cor de identidade, não de texto: mostra, sobre ela, o texto principal ou a superfície, o que der mais contraste em cada modo (BUG-01).
+  if (nome === 'brand') {
+    const frente = razao(c('text-primary'), c(nome)) >= razao(c('surface'), c(nome)) ? c('text-primary') : c('surface');
+    return { frente, fundo: c(nome), legenda: 'texto sobre esta cor:' };
+  }
   if (nome.startsWith('surface')) return { frente: c('text-primary'), fundo: c(nome), legenda: 'texto principal sobre esta cor:' };
   if (nome === 'text-on-action') return { frente: c(nome), fundo: c('action-primary'), legenda: 'sobre a ação primária:' };
   if (nome === 'action-secondary-background-hover') return { frente: c('action-secondary-text'), fundo: c(nome), legenda: 'texto secundário sobre esta cor:' };
@@ -56,8 +63,8 @@ const linhas = nomes.map((nome) => ({
   nome,
   modos: modos.map((m) => {
     // A amostra "Aa" e a razão descrevem o mesmo par; a legenda diz qual é.
-    const { frente, fundo, legenda } = par(nome, m.cores);
-    return { ...m, valor: m.cores.get(nome)!, frente, fundo, legenda, razao: razao(frente, fundo), superficie: m.cores.get('surface')! };
+    const { frente, fundo, legenda, semTexto } = par(nome, m.cores);
+    return { ...m, valor: m.cores.get(nome)!, frente, fundo, legenda, semTexto, razao: razao(frente, fundo), superficie: m.cores.get('surface')! };
   }),
 }));
 ---
@@ -73,10 +80,10 @@ const linhas = nomes.map((nome) => ({
           <td>
             <div class="tg-amostra" data-modo={m.id} style={`background: ${m.superficie}`}>
               <span class="tg-amostra__cor" style={`background: ${m.valor}`}></span>
-              <span class="tg-amostra__aa" style={`background: ${m.fundo}; color: ${m.frente}`} aria-hidden="true">Aa</span>
+              {!m.semTexto && <span class="tg-amostra__aa" style={`background: ${m.fundo}; color: ${m.frente}`} aria-hidden="true">Aa</span>}
               <span class="tg-amostra__texto" style={`color: ${m.cores.get('text-primary')}`}>
                 <code style={`color: inherit`}>{m.valor}</code><br />
-                <small>{m.legenda} {m.razao.toFixed(2).replace('.', ',')}:1</small>
+                <small>{m.legenda}{!m.semTexto && ` ${m.razao.toFixed(2).replace('.', ',')}:1`}</small>
               </span>
             </div>
           </td>
