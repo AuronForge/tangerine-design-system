@@ -15,7 +15,7 @@ export const DESCRICOES: Record<'tg-button', Record<Exclude<Locale, 'pt'>, Texto
       accessibleLabel: 'Accessible name of the button, for screen readers.',
       accessibleDescription: 'Accessible description of the button, announced after the name.',
       slot: 'Button label (text or inline markup).',
-      // Rascunho do UI Developer, a confirmar com a UX Writer:
+      // Revisado pela UX Writer.
       'part:base': 'The inner native `<button>`.',
       'part:label': 'The `<span>` that wraps the label.',
       '--tg-button-radius': 'Border radius of the button.',
@@ -30,11 +30,11 @@ export const DESCRICOES: Record<'tg-button', Record<Exclude<Locale, 'pt'>, Texto
       accessibleLabel: 'Nombre accesible del botón, para lectores de pantalla.',
       accessibleDescription: 'Descripción accesible del botón, anunciada después del nombre.',
       slot: 'Etiqueta del botón (texto o marcado en línea).',
-      // Rascunho do UI Developer, a confirmar com a UX Writer:
+      // Revisado pela UX Writer.
       'part:base': 'El `<button>` nativo interno.',
       'part:label': 'El `<span>` que envuelve la etiqueta.',
       '--tg-button-radius': 'Radio del borde del botón.',
-      '--tg-button-font-weight': 'Grosor de la fuente de la etiqueta.',
+      '--tg-button-font-weight': 'Peso de la fuente de la etiqueta.',
     },
   },
 };
@@ -49,4 +49,11 @@ export const ROTULOS_DO_LINK: Record<Locale, { texto: string; nome: string }> = 
   pt: { texto: 'Abrir no playground', nome: 'Abrir no playground (abre em nova aba)' },
   en: { texto: 'Open in playground', nome: 'Open in playground (opens in a new tab)' },
   es: { texto: 'Abrir en el playground', nome: 'Abrir en el playground (se abre en una pestaña nueva)' },
+};
+
+/** Texto alternativo da figura de anatomia (UX Writer); as páginas en e es usam o mesmo PNG. */
+export const ALT_ANATOMIA_BUTTON: Record<Locale, string> = {
+  pt: 'Anatomia do botão: 1, rótulo; 2, área preenchida do container; 3, espaçamento interno horizontal; 4, anel de foco, por fora da borda.',
+  en: 'Button anatomy: 1, label; 2, filled container area; 3, horizontal inner padding; 4, focus ring outside the border.',
+  es: 'Anatomía del botón: 1, etiqueta; 2, área rellena del contenedor; 3, relleno interno horizontal; 4, anillo de foco fuera del borde.',
 };

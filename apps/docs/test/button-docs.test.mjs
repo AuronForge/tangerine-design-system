@@ -97,7 +97,7 @@ test('T6: a página não tem changelog escrito à mão', () => {
 });
 
 test('a figura da anatomia existe no site e tem texto alternativo (aprovada pela Product Designer)', async () => {
-  assert.match(pagina, /<img[^>]*src="\/componentes\/button\/anatomia\.png"[^>]*alt="Anatomia do botão: 1, rótulo; 2, borda do container;/);
+  assert.match(pagina, /<img[^>]*src="\/componentes\/button\/anatomia\.png"[^>]*alt="Anatomia do botão: 1, rótulo; 2, área preenchida do container;/);
   await ler('../dist/componentes/button/anatomia.png');
 });
 
@@ -116,4 +116,9 @@ test('CT-22.04: o link e as tabelas da API ficam no idioma da página (rótulos 
     assert.ok(ROTULOS_DO_LINK[idioma].nome.length > 0);
   }
   assert.equal(ROTULOS.es.slots, 'Slots');
+});
+
+test('o texto alternativo da figura na página é o do catálogo (pt)', async () => {
+  const { ALT_ANATOMIA_BUTTON } = await import('../src/api-textos.ts');
+  assert.ok(pagina.includes(`alt="${ALT_ANATOMIA_BUTTON.pt}"`));
 });
