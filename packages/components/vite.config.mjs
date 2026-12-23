@@ -10,6 +10,9 @@ export default defineConfig({
     // Sem sourcemap: o tarball não publica arquivos .map (verificar:pacotes).
     sourcemap: false,
     minify: true,
+    // O Lit (BSD-3-Clause) entra no bundle: a licença exige reproduzir o aviso de copyright na redistribuição binária.
+    // A minificação descarta os comentários `@license`; `legal: true` os mantém (cerca de 450 bytes).
+    rolldownOptions: { output: { comments: { legal: true } } },
     lib: { entry: 'src/cdn.ts', formats: ['es'], fileName: () => 'tangerine.js' },
   },
 });
