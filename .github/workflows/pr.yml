@@ -12,8 +12,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  ci:
-    name: ci
+  verificacoes:
+    name: verificacoes
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -72,7 +72,6 @@ jobs:
         run: npm audit --omit=dev --audit-level=high
 
   # Um job por motor, em paralelo (HIST-23, CA1). O motor vem de TG_MOTOR; só o Chromium mede cobertura e roda a regressão visual.
-  # Este job ainda não barra o PR: para barrar, o `ci` passa a depender dele (decisão do Mantenedor, fora desta etapa).
   testes-navegador:
     name: testes-navegador (${{ matrix.motor }})
     runs-on: ubuntu-latest
@@ -121,6 +120,25 @@ jobs:
           name: cobertura-componentes
           path: packages/components/coverage/lcov.info
           if-no-files-found: ignore
+
+  # Agregador: é o check `ci` que o ruleset exige. Passa só se `verificacoes` e os três motores terminarem em `success`.
+  # `if: always()` e a conferência explícita evitam o caso em que `needs` deixa o job "skipped", que o GitHub trata como aprovado.
+  ci:
+    name: ci
+    needs: [verificacoes, testes-navegador]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: conferir o resultado dos jobs
+        env:
+          RESULTADOS: ${{ toJSON(needs) }}
+        run: |
+          echo "$RESULTADOS"
+          if [ "${{ needs.verificacoes.result }}" != "success" ] || [ "${{ needs.testes-navegador.result }}" != "success" ]; then
+            echo "::error::verificacoes=${{ needs.verificacoes.result }}, testes-navegador=${{ needs.testes-navegador.result }}. O PR só passa com os dois em success (cancelled e skipped também reprovam)."
+            exit 1
+          fi
 
   titulo-pr:
     name: titulo-pr
