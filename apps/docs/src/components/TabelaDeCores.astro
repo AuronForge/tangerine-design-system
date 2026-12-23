@@ -56,7 +56,11 @@ function par(nome: string, cores: Map<string, string>): Par {
   // As três cores de ação (primary, secondary, tertiary) seguem a mesma regra (HIST-36). Os papéis `-text`, `-text-pressed` e `-border`
   // caem no caso geral (cor sobre a superfície).
   const cor = nome.match(/^(?:text-on-action|action)-(primary|secondary|tertiary)/)?.[1];
-  if (cor && nome === `text-on-action-${cor}`) return { frente: c(nome), fundo: c(`action-${cor}`), legenda: t.legendas.sobreAcao };
+  if (cor && nome === `text-on-action-${cor}`) {
+    // A legenda diz a cor da ação em cada linha (primária, secundária ou terciária).
+    const legenda = { primary: t.legendas.sobreAcao, secondary: t.legendas.sobreAcaoSecundaria, tertiary: t.legendas.sobreAcaoTerciaria }[cor as 'primary' | 'secondary' | 'tertiary'];
+    return { frente: c(nome), fundo: c(`action-${cor}`), legenda };
+  }
   if (cor && nome === `action-${cor}-background-hover`) return { frente: c(`action-${cor}-text`), fundo: c(nome), legenda: t.legendas.secundarioHover };
   if (cor && nome === `action-${cor}-background-pressed`) return { frente: c(`action-${cor}-text-pressed`), fundo: c(nome), legenda: t.legendas.secundarioPressionado };
   if (cor && new RegExp(`^action-${cor}(-hover|-pressed)?$`).test(nome)) return { frente: c(`text-on-action-${cor}`), fundo: c(nome), legenda: t.legendas.acaoPrimaria };

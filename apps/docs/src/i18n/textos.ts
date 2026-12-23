@@ -19,7 +19,7 @@ export const textos = {
     temaB: (modo: string) => `Tema B, modo ${modo}`, textoDoTemaB: 'Texto do tema B com', umLink: 'um link', salvar: 'Salvar', cancelar: 'Cancelar',
     legendas: {
       divisor: 'divisor: não use para texto', marca: 'texto sobre esta cor:', superficie: 'texto principal sobre esta cor:',
-      sobreAcao: 'sobre a ação primária:', secundarioHover: 'texto secundário sobre esta cor:', secundarioPressionado: 'texto sobre esta cor:',
+      sobreAcao: 'sobre a ação primária:', sobreAcaoSecundaria: 'sobre a ação secundária:', sobreAcaoTerciaria: 'sobre a ação terciária:', secundarioHover: 'texto secundário sobre esta cor:', secundarioPressionado: 'texto sobre esta cor:',
       desabilitado: 'texto desabilitado sobre esta cor:', acaoPrimaria: 'texto sobre esta cor:', sobreSuperficie: 'sobre a superfície:',
     },
     separadorDecimal: ',',
@@ -35,7 +35,7 @@ export const textos = {
     temaB: (modo: string) => `Theme B, ${modo} mode`, textoDoTemaB: 'Theme B text with', umLink: 'a link', salvar: 'Save', cancelar: 'Cancel',
     legendas: {
       divisor: 'divider: do not use for text', marca: 'text on this color:', superficie: 'primary text on this color:',
-      sobreAcao: 'on the primary action:', secundarioHover: 'secondary text on this color:', secundarioPressionado: 'text on this color:',
+      sobreAcao: 'on the primary action:', sobreAcaoSecundaria: 'on the secondary action:', sobreAcaoTerciaria: 'on the tertiary action:', secundarioHover: 'secondary text on this color:', secundarioPressionado: 'text on this color:',
       desabilitado: 'disabled text on this color:', acaoPrimaria: 'text on this color:', sobreSuperficie: 'on the surface:',
     },
     separadorDecimal: '.',
@@ -51,7 +51,7 @@ export const textos = {
     temaB: (modo: string) => `Tema B, modo ${modo}`, textoDoTemaB: 'Texto del tema B con', umLink: 'un enlace', salvar: 'Guardar', cancelar: 'Cancelar',
     legendas: {
       divisor: 'divisor: no lo uses para texto', marca: 'texto sobre este color:', superficie: 'texto principal sobre este color:',
-      sobreAcao: 'sobre la acción primaria:', secundarioHover: 'texto secundario sobre este color:', secundarioPressionado: 'texto sobre este color:',
+      sobreAcao: 'sobre la acción primaria:', sobreAcaoSecundaria: 'sobre la acción secundaria:', sobreAcaoTerciaria: 'sobre la acción terciaria:', secundarioHover: 'texto secundario sobre este color:', secundarioPressionado: 'texto sobre este color:',
       desabilitado: 'texto deshabilitado sobre este color:', acaoPrimaria: 'texto sobre este color:', sobreSuperficie: 'sobre la superficie:',
     },
     separadorDecimal: '.',
