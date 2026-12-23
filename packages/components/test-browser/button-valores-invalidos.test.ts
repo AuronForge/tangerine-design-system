@@ -18,7 +18,8 @@ afterEach(() => {
 // HIST-23 (cobertura de ramos): valor inválido atribuído por propriedade passa pela mesma validação do atributo.
 describe('valor inválido por propriedade cai no padrão e avisa', () => {
   const casos = [
-    { propriedade: 'variant', invalido: 'danger', padrao: 'primary' },
+    { propriedade: 'color', invalido: 'danger', padrao: 'primary' },
+    { propriedade: 'variant', invalido: 'danger', padrao: 'filled' },
     { propriedade: 'size', invalido: 'xl', padrao: 'md' },
     { propriedade: 'type', invalido: 'link', padrao: 'button' },
   ] as const;

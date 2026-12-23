@@ -14,7 +14,8 @@ import '../src/button.js';
 // existir no runner do CI: a referência do tema B registra a serifa de fallback que o CI renderiza, não necessariamente a Georgia.
 const TEMAS = { a: '', b: temaB } as const;
 const MODOS = ['light', 'dark'] as const;
-const VARIANTES = ['primary', 'secondary', 'tertiary'] as const;
+const CORES = ['primary', 'secondary', 'tertiary'] as const;
+const VARIANTES = ['filled', 'outlined', 'text'] as const;
 const TAMANHOS = ['sm', 'md', 'lg'] as const;
 
 const criados: HTMLElement[] = [];
@@ -36,7 +37,7 @@ const ligado = import.meta.env['TG_VISUAL'] === '1';
 describe.skipIf(!ligado)('CT-23.03 regressão visual do Button', () => {
   for (const [tema, css] of Object.entries(TEMAS)) {
     for (const modo of MODOS) {
-      it(`tema ${tema.toUpperCase()}, modo ${modo === 'light' ? 'claro' : 'escuro'}: variantes, tamanhos e desabilitado`, async () => {
+      it(`tema ${tema.toUpperCase()}, modo ${modo === 'light' ? 'claro' : 'escuro'}: cores, variantes, tamanhos e desabilitado`, async () => {
         injetar(fontsCss);
         injetar(tokensCss);
         if (css) injetar(css);
@@ -44,9 +45,11 @@ describe.skipIf(!ligado)('CT-23.03 regressão visual do Button', () => {
         document.body.style.background = 'var(--tg-color-surface)';
         const quadro = document.createElement('main');
         quadro.style.cssText = 'display:grid;gap:16px;padding:24px;width:440px;background:var(--tg-color-surface)';
-        quadro.innerHTML = VARIANTES.map(
-          (v) =>
-            `<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">${TAMANHOS.map((t) => `<tg-button variant="${v}" size="${t}" label="Salvar"></tg-button>`).join('')}<tg-button variant="${v}" label="Salvar" disabled></tg-button></div>`,
+        quadro.innerHTML = CORES.flatMap((c) =>
+          VARIANTES.map(
+            (v) =>
+              `<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">${TAMANHOS.map((t) => `<tg-button color="${c}" variant="${v}" size="${t}" label="Salvar"></tg-button>`).join('')}<tg-button color="${c}" variant="${v}" label="Salvar" disabled></tg-button></div>`,
+          ),
         ).join('');
         document.body.append(quadro);
         criados.push(quadro);

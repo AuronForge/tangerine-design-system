@@ -6,11 +6,12 @@ import tokensCss from '@auronforge/tangerine-tokens/tangerine.css?inline';
 import temaB from 'tangerine-fixtures/tema-b.css?inline';
 import '../src/button.js';
 
-// HIST-23, CT-23.02 (CA2): axe sem violações em cada tema (A e B) x modo (claro e escuro), variante e tamanho.
+// HIST-23, CT-23.02 (CA2): axe sem violações em cada tema (A e B) x modo (claro e escuro), cor, variante e tamanho.
 // Matriz gerada, não escrita à mão. Contraste real depende do navegador: roda só no Chromium (decisão com a QA).
 const TEMAS = { a: '', b: temaB } as const;
 const MODOS = ['light', 'dark'] as const;
-const VARIANTES = ['primary', 'secondary', 'tertiary'] as const;
+const CORES = ['primary', 'secondary', 'tertiary'] as const;
+const VARIANTES = ['filled', 'outlined', 'text'] as const;
 const TAMANHOS = ['sm', 'md', 'lg'] as const;
 
 const criados: HTMLElement[] = [];
@@ -26,7 +27,7 @@ function injetar(css: string): void {
   criados.push(estilo);
 }
 
-describe.skipIf(!/chrom/i.test(navigator.userAgent) || /firefox/i.test(navigator.userAgent))('CT-23.02 axe por tema, modo, variante e tamanho', () => {
+describe.skipIf(!/chrom/i.test(navigator.userAgent) || /firefox/i.test(navigator.userAgent))('CT-23.02 axe por tema, modo, cor, variante e tamanho', () => {
   for (const [tema, css] of Object.entries(TEMAS)) {
     for (const modo of MODOS) {
       it(`tema ${tema.toUpperCase()}, modo ${modo === 'light' ? 'claro' : 'escuro'}: zero violações`, async () => {
@@ -35,7 +36,7 @@ describe.skipIf(!/chrom/i.test(navigator.userAgent) || /firefox/i.test(navigator
         document.documentElement.setAttribute('data-tg-mode', modo);
         document.body.style.background = 'var(--tg-color-surface)';
         const pagina = document.createElement('main');
-        pagina.innerHTML = VARIANTES.flatMap((v) => TAMANHOS.flatMap((t) => [`<tg-button variant="${v}" size="${t}" label="Salvar"></tg-button>`, `<tg-button variant="${v}" size="${t}" label="Salvar" disabled></tg-button>`])).join('');
+        pagina.innerHTML = CORES.flatMap((c) => VARIANTES.flatMap((v) => TAMANHOS.flatMap((t) => [`<tg-button color="${c}" variant="${v}" size="${t}" label="Salvar"></tg-button>`, `<tg-button color="${c}" variant="${v}" size="${t}" label="Salvar" disabled></tg-button>`]))).join('');
         document.body.append(pagina);
         criados.push(pagina);
         await Promise.all([...pagina.children].map((b) => (b as HTMLElement & { updateComplete: Promise<boolean> }).updateComplete));
