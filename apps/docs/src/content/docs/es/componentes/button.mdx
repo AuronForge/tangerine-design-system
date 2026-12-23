@@ -1,12 +1,12 @@
 ---
 title: Button
-description: Botón que activa una acción en la pantalla. Madurez experimental.
+description: Botón que activa una acción en la pantalla. Madurez: experimental.
 ---
 
 import ApiDoComponente from '../../../../components/ApiDoComponente.astro';
 import ExemploEmAbas from '../../../../components/ExemploEmAbas.astro';
 
-**Madurez:** Experimental
+**Madurez:** experimental
 
 ## Descripción general
 
@@ -51,8 +51,8 @@ Tamaños: pequeño (`sm`), mediano (`md`, predeterminado) y grande (`lg`). Elige
 
 ## Especificaciones
 
-- Objetivo mínimo: 24 px (WCAG). El tamaño sm tiene 32 px.
-- Radio: 8 px por defecto, 12 px en el Tema B.
+- Tamaño mínimo del objetivo: 24 px (WCAG 2.5.8). El tamaño sm mide 32 px.
+- Radio: 8 px predeterminado, 12 px en el tema B.
 - Deshabilitado: solo la variante secundaria muestra un borde punteado. En las demás, el estado se muestra con el color.
 
 ## Accesibilidad
@@ -70,4 +70,4 @@ Tamaños: pequeño (`sm`), mediano (`md`, predeterminado) y grande (`lg`). Elige
 
 <ExemploEmAbas story="components-button--playground" lang="es-419" />
 
-**Limitación de formulario:** el Button no envía `name` ni `value` en el envío, y `event.submitter` no se completa. Los tipos `submit` y `reset` funcionan llamando a `form.requestSubmit()` y `form.reset()`.
+**Limitación de formulario:** el botón no envía `name` ni `value` al enviar, y `event.submitter` no se asigna. Los tipos `submit` y `reset` funcionan llamando a `form.requestSubmit()` y `form.reset()`.
