@@ -7,7 +7,7 @@ Playground do Tangerine (Storybook 10, Vite e web components; ADR-0014).
 Os globais `theme` (`a`, `b`), `mode` (`light`, `dark`) e `locale` (`pt`, `en`, `es`, padrão `pt`) são o contrato com a
 documentação. O link "Abrir no playground" os envia por URL: `?globals=locale:es;theme:b;mode:dark`. Renomear qualquer um é quebra.
 O decorator em `.storybook/preview.ts` aplica o idioma em `lang` e o modo em `data-tg-mode` do `<html>` da story,
-e o tema B com a folha de exemplo de `packages/tokens/test/fixtures/tema-b.css`.
+e o tema B com a folha de exemplo de `tools/fixtures/tema-b.css`.
 
 A interface do Storybook, os nomes das stories e as descrições ficam em inglês (DA-33).
 

@@ -14,7 +14,7 @@ const ARQUIVOS = {
   '/fonts.css': 'packages/tokens/fonts/fonts.css',
   '/fonts/Geist-latin.woff2': 'packages/tokens/fonts/Geist-latin.woff2',
   '/tangerine.css': 'packages/tokens/generated/tangerine.css',
-  '/tema-b.css': 'packages/tokens/test/fixtures/tema-b.css',
+  '/tema-b.css': 'tools/fixtures/tema-b.css',
   '/tangerine.js': 'apps/docs/public/exemplos/tangerine.js',
 };
 const TIPO_DO_ARQUIVO = { '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.html': 'text/html;charset=utf-8' };

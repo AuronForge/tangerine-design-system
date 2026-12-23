@@ -1,6 +1,6 @@
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import tema from '../generated/tangerine.css?inline';
-import temaB from '../test/fixtures/tema-b.css?inline';
+import temaB from 'tangerine-fixtures/tema-b.css?inline';
 
 const raiz = document.documentElement;
 const injetar = (css) => {
