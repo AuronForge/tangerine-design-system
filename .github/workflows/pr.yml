@@ -51,8 +51,14 @@ jobs:
       - name: instalar Chromium do Playwright
         run: npx playwright install --with-deps chromium
       - name: testes
+        # A docs lê as releases na API do GitHub no build (HIST-27); o token só eleva o limite de requisições.
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npx nx affected -t test
       - name: build
+        # A docs lê as releases na API do GitHub no build (HIST-27); o token só eleva o limite de requisições.
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npx nx affected -t build
       - name: conferir pacotes (licença, dist, tarball, publint, attw)
         run: |
