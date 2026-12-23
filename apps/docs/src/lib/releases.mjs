@@ -70,6 +70,10 @@ export function renderizarCorpo(corpo) {
   const marked = new Marked({ gfm: true });
   marked.use({
     renderer: {
+      // HTML cru do corpo (escrito por quem publica a release) é mostrado como texto, nunca interpretado.
+      html({ text }) {
+        return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      },
       heading({ tokens, depth }) {
         const nivel = Math.min(6, Math.max(3, depth + 1));
         return `<h${nivel}>${this.parser.parseInline(tokens)}</h${nivel}>\n`;

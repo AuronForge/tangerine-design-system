@@ -120,3 +120,9 @@ test('CT-27.15: toda página tem o link Licenças no rodapé e a navegação lis
 test('PM: a Contribuição não afirma regra de acordo de contribuição ainda não decidida', async () => {
   assert.ok(!(await dist('contribuicao')).includes('acordo de contribuição'));
 });
+
+test('Arquiteto: HTML cru no corpo da release é escapado, não interpretado', () => {
+  const html = renderizarCorpo('texto <script>alert(1)</script> e <img src=x onerror=alert(1)>\n\n<div>bloco</div>\n');
+  assert.ok(!/<script|<img|<div/.test(html), html);
+  assert.match(html, /&lt;script&gt;/);
+});
