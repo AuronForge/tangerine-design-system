@@ -18,6 +18,7 @@ afterEach(() => raiz.removeAttribute('data-tg-mode'));
 describe('CT-10.01: tema parcial', () => {
   it('uma folha com uma variável muda só ela; o restante do padrão permanece', () => {
     // O padrão precisa estar de fato carregado: valores conhecidos, não só o que a própria folha devolve.
+    raiz.setAttribute('data-tg-mode', 'light'); // os valores conhecidos abaixo são do modo claro, mesmo com o navegador em modo escuro
     expect(VARIAVEIS.length).toBeGreaterThan(50);
     expect(variavel('--tg-color-surface')).toBe('#ffffff');
     expect(variavel('--tg-color-action-primary')).toBe('#b3560a');
@@ -48,7 +49,8 @@ describe('CT-10.03: tema B', () => {
       expect(variavel('--tg-radius-lg')).toBe('16px');
       expect(variavel('--tg-radius-md')).toBe(RAIO_B);
       expect(variavel('--tg-font-family-text')).toBe(FONTE_B);
-      expect([RAIO_B, FONTE_B]).not.toEqual([padrao.raio, padrao.fonte]);
+      expect(RAIO_B).not.toBe(padrao.raio);
+      expect(FONTE_B).not.toBe(padrao.fonte);
       raiz.setAttribute('data-tg-mode', 'dark');
       expect(variavel('--tg-color-action-primary')).toBe('#5fa27f');
       expect(variavel('--tg-color-focus-ring')).toBe('#a7d9be');
