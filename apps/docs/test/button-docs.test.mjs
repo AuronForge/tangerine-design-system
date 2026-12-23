@@ -139,13 +139,12 @@ for (const [idioma, caminho, aviso] of IDIOMAS) {
     }
     // O aviso de nova aba está no texto visível do link.
     assert.match(html, new RegExp(`<a class="tg-playground-link"[^>]*>[^<]*\\(${aviso}\\)</a>`));
-    // As quatro tabelas da API são focáveis e têm nome acessível (axe scrollable-region-focusable).
-    const tabelas = html.match(/<table[^>]*data-api="[^"]+"[^>]*>/g) ?? [];
-    assert.equal(tabelas.length, 4);
-    for (const t of tabelas) {
-      assert.match(t, /tabindex="0"/);
-      assert.match(t, /aria-label="[^"]+"/);
-    }
+    // As quatro tabelas da API rolam em um contêiner focável e com nome (axe scrollable-region-focusable).
+    const tabelas = [...html.matchAll(/<div class="tg-rolagem" role="region" tabindex="0" aria-label="([^"]+)">\s*<table[^>]*data-api="([^"]+)"/g)];
+    assert.deepEqual(tabelas.map((m) => m[2]), ['atributos', 'slots', 'partes', 'css']);
+    for (const [, nome] of tabelas) assert.ok(nome.length > 0);
+    // As grades de estados também rolam (celular), com nome.
+    assert.equal(contagem(/<div class="tg-rolagem" role="region" tabindex="0" aria-label="[^"]+">\s*<img src="\/componentes\/button\/grade-/g), 2);
     // Acessibilidade: padrão APG de botão e a tecla Tab.
     assert.match(html, /href="https:\/\/www\.w3\.org\/WAI\/ARIA\/apg\/patterns\/button\/"/);
     assert.match(texto(html), /Tab/);
@@ -154,4 +153,12 @@ for (const [idioma, caminho, aviso] of IDIOMAS) {
 
 test('PD: as grades de estados existem em public e a página tem a mesma figura nos três idiomas', async () => {
   for (const arquivo of ['grade-tema-a-claro', 'grade-tema-b-escuro']) await ler(`../dist/componentes/button/${arquivo}.png`);
+});
+
+test('a figura da anatomia em inglês usa a versão com "Label" e as outras mantêm "Rótulo" (Product Designer)', async () => {
+  const en = await ler('../dist/en/componentes/button/index.html');
+  assert.match(en, /<img[^>]*src="\/componentes\/button\/anatomia-en\.png"/);
+  const es = await ler('../dist/es/componentes/button/index.html');
+  assert.match(es, /<img[^>]*src="\/componentes\/button\/anatomia\.png"/);
+  await ler('../dist/componentes/button/anatomia-en.png');
 });

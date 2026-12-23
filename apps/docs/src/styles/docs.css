@@ -20,7 +20,13 @@
 .tg-exemplo-vivo { display: flex; gap: 0.75rem; flex-wrap: wrap; padding: 1.25rem; border: 1px solid var(--tg-color-border, #8886); border-radius: var(--tg-radius-lg, 12px); background: var(--tg-color-surface); }
 .tg-playground-link { display: inline-block; margin-block: 0.5rem 1.5rem; }
 table.tg-api code { white-space: pre-wrap; }
-table.tg-api:focus-visible { outline: 2px solid var(--tg-color-focus-ring); outline-offset: 2px; }
+/* Contêiner que rola na horizontal, focável pelo teclado e com nome (tabelas da API e grades de estados do Button). */
+.tg-rolagem { overflow-x: auto; max-inline-size: 100%; margin-block: 1rem; }
+.tg-rolagem:focus-visible { outline: 2px solid var(--tg-color-focus-ring); outline-offset: 2px; }
+.tg-rolagem table { display: table; margin-block: 0; min-inline-size: 100%; overflow: visible; }
+table.tg-api td:last-child { min-inline-size: 16rem; }
+.tg-rolagem img { display: block; margin: 0; inline-size: 100%; }
+@media (max-width: 50rem) { .tg-rolagem img { min-inline-size: 50rem; } }
 .tg-rodape-licencas { margin-block-start: 1rem; font-size: 0.85rem; }
 
 /* Exemplos ao vivo do Button (HIST-22). */
