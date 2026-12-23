@@ -2,8 +2,9 @@
  * Tema B: folha de exemplo de produto, só para provar a sobrescrita (HIST-10).
  * Não faz parte dos `exports` do pacote: seria API. Material de teste e de playground.
  * Primária #315E48 no claro e #5FA27F no escuro; raio e tipografia distintos do padrão.
- * Secundária (violeta) igual à do tema padrão. Terciária em grafite, exceção intencional: o teal do padrão ficaria
- * perto do verde primário (HIST-36). Os action-secondary-* antigos saem no PR do Button.
+ * Secundária (violeta) igual à do tema padrão (action-secondary, -hover, -pressed). Terciária em grafite, exceção intencional:
+ * o teal do padrão ficaria perto do verde primário (HIST-36). Os cinco action-secondary-{text,text-pressed,border,
+ * background-hover,background-pressed} abaixo continuam verdes (são o contorno primário de hoje) e só viram violeta no PR do Button.
  */
 
 :root,
