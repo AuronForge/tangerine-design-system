@@ -94,21 +94,9 @@ jobs:
             echo "### Deploy de $SITE: pulado ($MOTIVO)" >> "$GITHUB_STEP_SUMMARY"
             echo "Deploy de $SITE pulado: $MOTIVO"
           fi
-      - name: build
-        if: steps.afetado.outputs.afetado == 'true'
+      - name: calcular o ramo do endereço
+        id: ramo
         env:
-          PROJETO_NX: ${{ matrix.projeto_nx }}
-          # O build da docs lê as releases na API do GitHub (HIST-27); o token só eleva o limite de requisições.
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npx nx run "$PROJETO_NX:build"
-      - name: enviar ao Cloudflare Pages
-        if: steps.afetado.outputs.afetado == 'true'
-        id: envio
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          PROJETO_PAGES: ${{ matrix.projeto_pages }}
-          SITE: ${{ matrix.site }}
           EVENTO: ${{ github.event_name }}
           RAMO_PR: ${{ github.head_ref }}
           RAMO_PUSH: ${{ github.ref_name }}
@@ -120,6 +108,34 @@ jobs:
             # sem hífens nas pontas e com no máximo 28 caracteres (feature/HIST-05 vira feature-hist-05).
             ramo=$(printf '%s' "$RAMO_PR" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+//; s/-+$//' | cut -c1-28 | sed -E 's/-+$//')
           fi
+          echo "ramo=$ramo" >> "$GITHUB_OUTPUT"
+      - name: build
+        if: steps.afetado.outputs.afetado == 'true'
+        env:
+          PROJETO_NX: ${{ matrix.projeto_nx }}
+          # O build da docs lê as releases na API do GitHub (HIST-27); o token só eleva o limite de requisições.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SITE: ${{ matrix.site }}
+          RAMO: ${{ steps.ramo.outputs.ramo }}
+        run: |
+          # O link "Abrir no playground" da docs aponta para o Storybook do mesmo ramo, não para o de produção.
+          # Em main o padrão do código (endereço de produção) já é o certo.
+          if [ "$SITE" = "docs" ] && [ "$RAMO" != "main" ]; then
+            export PUBLIC_STORYBOOK_URL="https://$RAMO.tangerine-storybook.pages.dev"
+          fi
+          npx nx run "$PROJETO_NX:build"
+      - name: enviar ao Cloudflare Pages
+        if: steps.afetado.outputs.afetado == 'true'
+        id: envio
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PROJETO_PAGES: ${{ matrix.projeto_pages }}
+          SITE: ${{ matrix.site }}
+          RAMO: ${{ steps.ramo.outputs.ramo }}
+        run: |
+          set -euo pipefail
+          ramo="$RAMO"
           npx wrangler pages deploy "apps/$SITE/dist" \
             --project-name="$PROJETO_PAGES" --branch="$ramo" --commit-dirty=true | tee saida-wrangler.txt
           url=$(grep -Eo 'https://[A-Za-z0-9.-]+\.pages\.dev' saida-wrangler.txt | tail -n 1 || true)
