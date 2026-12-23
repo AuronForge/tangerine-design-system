@@ -7,15 +7,37 @@
     "type:icons"
   ],
   "targets": {
+    "gerar": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": [
+        "{workspaceRoot}/package-lock.json",
+        "{projectRoot}/scripts/gerar-icones.mjs",
+        "{projectRoot}/package.json"
+      ],
+      "outputs": [
+        "{projectRoot}/dist/fa",
+        "{projectRoot}/dist/brands"
+      ],
+      "options": {
+        "command": "node scripts/gerar-icones.mjs",
+        "cwd": "{projectRoot}"
+      }
+    },
     "build": {
       "executor": "nx:run-commands",
       "outputs": [
-        "{projectRoot}/dist"
+        "{projectRoot}/dist/index.js",
+        "{projectRoot}/dist/index.d.ts"
       ],
       "options": {
-        "command": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+        "command": "tsc -p tsconfig.build.json",
         "cwd": "{projectRoot}"
-      }
+      },
+      "dependsOn": [
+        "^build",
+        "gerar"
+      ]
     },
     "typecheck": {
       "executor": "nx:run-commands",
@@ -27,9 +49,12 @@
     "test": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "node --test",
+        "command": "node --test \"test/*.test.mjs\"",
         "cwd": "{projectRoot}"
-      }
+      },
+      "dependsOn": [
+        "build"
+      ]
     }
   }
 }

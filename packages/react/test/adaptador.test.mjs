@@ -39,7 +39,7 @@ test('CT-20.03: o teste de build detecta um wrapper desatualizado (manifesto com
 
 test('CT-20.02: a API do adaptador bate com o manifesto e com a classe do elemento', () => {
   const [meta] = ELEMENTOS_TANGERINE;
-  assert.equal(ELEMENTOS_TANGERINE.length, 1);
+  assert.deepEqual(ELEMENTOS_TANGERINE.map((e) => e.tag), ['tg-button', 'tg-icon']);
   assert.equal(meta.tag, 'tg-button');
   assert.deepEqual([...meta.propriedades], esperadas.map((p) => p.name));
   assert.deepEqual([...meta.atributos], esperadas.map((p) => p.attribute));

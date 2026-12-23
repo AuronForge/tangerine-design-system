@@ -33,6 +33,10 @@
       "types": "./dist/button.d.ts",
       "default": "./dist/button.js"
     },
+    "./icon.js": {
+      "types": "./dist/icon.d.ts",
+      "default": "./dist/icon.js"
+    },
     "./custom-elements.json": "./dist/custom-elements.json",
     "./package.json": "./package.json"
   },
