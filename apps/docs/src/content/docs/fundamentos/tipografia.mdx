@@ -1,0 +1,27 @@
+---
+title: Tipografia
+description: Famílias, tamanhos e pesos de fonte do Tangerine.
+---
+import TabelaDeTipografia from '../../../components/TabelaDeTipografia.astro';
+
+Famílias, pesos e tamanhos são da marca. As tabelas abaixo são lidas diretamente dos tokens, sem valores copiados: cada linha mostra a amostra "Aa" e um texto de exemplo na própria fonte, no próprio tamanho ou no próprio peso, na cor de texto principal do tema.
+
+## Quando usar
+
+Use Geist para textos de interface e Geist Mono para código, valores técnicos e dados alinhados em colunas. Escolha o tamanho pela hierarquia: o maior para o título da página, o médio para o corpo do texto e o menor para apoio, como legendas e textos secundários.
+
+## Evitar
+
+Não crie tamanhos ou pesos fora da escala, mesmo que um valor pareça melhor naquele momento. Não use Geist Mono para texto corrido, porque é mais difícil de ler e ocupa mais espaço. Não use o tamanho `xs` para instruções ou mensagens de erro, que precisam ser lidas com atenção.
+
+## Famílias
+
+<TabelaDeTipografia grupo="family" />
+
+## Tamanhos
+
+<TabelaDeTipografia grupo="size" />
+
+## Pesos
+
+<TabelaDeTipografia grupo="weight" />
