@@ -11,8 +11,11 @@ const esDoStarlight = (await import(pathToFileURL(path.join(distDoStarlight, 'tr
 const es419 = JSON.parse(await readFile(new URL('../src/content/i18n/es-419.json', import.meta.url), 'utf8'));
 const dist = (rota) => readFile(new URL(`../dist${rota}index.html`, import.meta.url), 'utf8');
 
-test('es-419 traz o mesmo dicionário em espanhol do Starlight, sem chave a mais nem a menos', () => {
-  assert.deepEqual(es419, esDoStarlight);
+// Ajustes de redação da UX Writer sobre o dicionário do Starlight. Toda diferença precisa estar aqui.
+const AJUSTES = { 'tableOfContents.overview': 'Resumen' };
+
+test('es-419 traz o dicionário em espanhol do Starlight, sem chave a mais nem a menos, só com os ajustes da UX Writer', () => {
+  assert.deepEqual(es419, { ...esDoStarlight, ...AJUSTES });
 });
 
 test('a interface da /es/ está em espanhol e a da /en/ em inglês, não em português', async () => {
@@ -23,4 +26,14 @@ test('a interface da /es/ está em espanhol e a da /en/ em inglês, não em port
   }
   for (const texto of ['Pesquisar', 'Pular para o conteúdo', 'Nesta página', 'Próximo']) assert.ok(!es.includes(texto) && !en.includes(texto), `português na interface: "${texto}"`);
   for (const texto of ['Search', 'Skip to content', 'On this page']) assert.ok(en.includes(texto), `/en/ sem "${texto}"`);
+});
+
+test('o índice de cada página do Button não repete o título da primeira seção (a entrada do topo é do Starlight)', async () => {
+  for (const rota of ['/componentes/button/', '/en/componentes/button/', '/es/componentes/button/']) {
+    const html = await dist(rota);
+    const topo = html.match(/<a href="#_top"[^>]*>(?:<span[^>]*>)?([^<]+)/)?.[1]?.trim();
+    const primeiraSecao = html.match(/<h2 id="(?!_top)[^"]*"[^>]*>([^<]+)<\/h2>/)?.[1]?.trim();
+    assert.ok(topo && primeiraSecao, `${rota}: entrada do topo ou primeira seção não encontrada`);
+    assert.notEqual(topo, primeiraSecao, `${rota}: "${topo}" aparece duas vezes no índice`);
+  }
 });
