@@ -1,0 +1,25 @@
+---
+// BUG-02 (WCAG 2.5.3): o botão Pesquisar do Starlight tem aria-label sem o atalho visível ("Ctrl K"),
+// então o nome acessível não contém o texto visível. Este componente renderiza o original e, no
+// navegador, acrescenta o atalho ao nome. O texto vem do próprio <kbd>, que o Starlight já traduz e
+// troca por ⌘ no Mac, então o nome acompanha o idioma e a plataforma sem repetir essa lógica.
+import Padrao from '@astrojs/starlight/components/Search.astro';
+---
+
+<Padrao {...Astro.props} />
+
+<script is:inline>
+  (() => {
+    const botao = document.querySelector('button[data-open-modal]');
+    const atalho = botao?.querySelector('kbd');
+    if (!botao || !atalho) return;
+    const nome = botao.getAttribute('aria-label');
+    const teclas = Array.from(atalho.querySelectorAll('kbd'), (tecla) => tecla.textContent.trim());
+    if (!nome || teclas.length === 0) return;
+    // Sem parênteses nem pontuação: a regra do axe compara o texto visível ("Pesquisar Ctrl K")
+    // com o nome, e a pontuação extra o reprova. Os espaços no DOM não mudam o visual (flex).
+    botao.setAttribute('aria-label', `${nome} ${teclas.join(' ')}`);
+    botao.insertBefore(document.createTextNode(' '), atalho);
+    atalho.querySelectorAll('kbd').forEach((tecla, i) => i > 0 && atalho.insertBefore(document.createTextNode(' '), tecla));
+  })();
+</script>
