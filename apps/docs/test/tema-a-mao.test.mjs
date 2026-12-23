@@ -7,7 +7,7 @@ import { luminancia, razao } from '../src/exemplos/contraste.mjs';
 const ler = (caminho) => readFile(new URL(caminho, import.meta.url), 'utf8');
 const pagina = await ler('../dist/guias/tema-a-mao/index.html');
 const modelo = await ler('../../../packages/tokens/generated/theme-template.css');
-const temaB = await ler('../../../packages/tokens/test/fixtures/tema-b.css');
+const temaB = await ler('../../../tools/fixtures/tema-b.css');
 
 const nomes = (css) => [...css.matchAll(/(--tg-[a-z0-9-]+):/g)].map((m) => m[1]);
 const blocoClaro = modelo.split('[data-tg-mode="dark"]')[0];

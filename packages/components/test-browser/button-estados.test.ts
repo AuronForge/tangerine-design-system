@@ -6,7 +6,7 @@ import tokensCss from '@auronforge/tangerine-tokens/tangerine.css?inline';
 import '../src/button.js';
 import type { TgButton } from '../src/button.js';
 
-// Trecho do Tema B (packages/tokens/test/fixtures/tema-b.css): raio da escala em 12 px (desenho aprovado, HIST-10).
+// Trecho do Tema B (tools/fixtures/tema-b.css): raio da escala em 12 px (desenho aprovado, HIST-10).
 const temaB = ':root { --tg-radius-md: 12px; --tg-radius-lg: 16px; }';
 const VARIANTES = ['primary', 'secondary', 'tertiary'] as const;
 const TAMANHOS = { sm: 32, md: 40, lg: 48 } as const;

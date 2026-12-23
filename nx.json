@@ -11,6 +11,7 @@
       "{workspaceRoot}/eslint.config.mjs",
       "{workspaceRoot}/package-lock.json",
       "{workspaceRoot}/.nvmrc",
+      "{workspaceRoot}/tools/fixtures/**/*",
       "{workspaceRoot}/.github/workflows/**/*"
     ]
   },
