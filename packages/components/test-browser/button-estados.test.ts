@@ -12,6 +12,9 @@ const CORES = ['primary', 'secondary', 'tertiary'] as const;
 const VARIANTES = ['filled', 'outlined', 'text'] as const;
 const TAMANHOS = { sm: 32, md: 40, lg: 48 } as const;
 const MODOS = ['light', 'dark'] as const;
+// O estado pressionado é forçado por CDP (`Input.dispatchMouseEvent`), que só existe no Chromium (HIST-23): nos outros motores o teste
+// confere o padrão e o hover, e o pressionado fica coberto no Chromium.
+const temCdp = /chrom/i.test(navigator.userAgent) && !/firefox/i.test(navigator.userAgent);
 
 const criados: HTMLElement[] = [];
 function montar(html: string): HTMLElement {
@@ -109,6 +112,7 @@ describe('cores por cor, variante, estado e modo (semânticos)', () => {
           expect(estilo(el).backgroundColor).toBe(token(`--tg-color-${e.hover}`));
           expect(estilo(el).color).toBe(token(`--tg-color-${e.fgHover}`));
 
+          if (!temCdp) return;
           const soltar = await pressionar(el);
           await new Promise((r) => setTimeout(r, 150));
           expect(estilo(el).backgroundColor).toBe(token(`--tg-color-${e.pressed}`));
@@ -183,6 +187,11 @@ describe('CT-19.04 foco', () => {
     for (const c of CORES) {
       for (const v of VARIANTES) {
         const el = await botao(c, v);
+        // Parte de um campo antes do botão: o WebKit não leva o Tab do corpo da página ao botão (mesmo padrão do teste de ativação).
+        const antes = document.createElement('input');
+        el.parentElement!.before(antes);
+        criados.push(antes);
+        antes.focus();
         await userEvent.tab();
         expect(el.shadowRoot!.activeElement).toBe(interno(el));
         const s = estilo(el);
