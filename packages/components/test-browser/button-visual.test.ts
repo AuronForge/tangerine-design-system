@@ -1,0 +1,55 @@
+/// <reference types="@vitest/browser-playwright" />
+/// <reference types="vite/client" />
+import { afterEach, describe, expect, it } from 'vitest';
+import tokensCss from '@auronforge/tangerine-tokens/tangerine.css?inline';
+import temaB from 'tangerine-fixtures/tema-b.css?inline';
+import '../src/button.js';
+
+// HIST-23, CT-23.03/07/09/10 (CA3): regressão visual do Button por tema e modo, em Chromium e na imagem fixa do CI.
+// As referências ficam em test-browser/__screenshots__/ e são geradas pelo workflow manual "atualizar-referencias-visuais",
+// nunca localmente (fonte e renderização mudam por máquina). A QA aprova as referências no PR, com o SHA e a lista de arquivos.
+// Só roda com TG_VISUAL=1 (jobs do CI no Chromium); localmente fica de fora.
+const TEMAS = { a: '', b: temaB } as const;
+const MODOS = ['light', 'dark'] as const;
+const VARIANTES = ['primary', 'secondary', 'tertiary'] as const;
+const TAMANHOS = ['sm', 'md', 'lg'] as const;
+
+const criados: HTMLElement[] = [];
+afterEach(() => {
+  criados.splice(0).forEach((c) => c.remove());
+  document.documentElement.removeAttribute('data-tg-mode');
+  document.body.style.background = '';
+});
+
+function injetar(css: string): void {
+  const estilo = document.createElement('style');
+  estilo.textContent = css;
+  document.head.append(estilo);
+  criados.push(estilo);
+}
+
+const ligado = import.meta.env['TG_VISUAL'] === '1';
+
+describe.skipIf(!ligado)('CT-23.03 regressão visual do Button', () => {
+  for (const [tema, css] of Object.entries(TEMAS)) {
+    for (const modo of MODOS) {
+      it(`tema ${tema.toUpperCase()}, modo ${modo === 'light' ? 'claro' : 'escuro'}: variantes, tamanhos e desabilitado`, async () => {
+        injetar(tokensCss);
+        if (css) injetar(css);
+        document.documentElement.setAttribute('data-tg-mode', modo);
+        document.body.style.background = 'var(--tg-color-surface)';
+        const quadro = document.createElement('main');
+        quadro.style.cssText = 'display:grid;gap:16px;padding:24px;width:360px;background:var(--tg-color-surface)';
+        quadro.innerHTML = VARIANTES.map(
+          (v) =>
+            `<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">${TAMANHOS.map((t) => `<tg-button variant="${v}" size="${t}" label="Salvar"></tg-button>`).join('')}<tg-button variant="${v}" label="Salvar" disabled></tg-button></div>`,
+        ).join('');
+        document.body.append(quadro);
+        criados.push(quadro);
+        await Promise.all([...quadro.querySelectorAll('tg-button')].map((b) => (b as HTMLElement & { updateComplete: Promise<boolean> }).updateComplete));
+        await document.fonts.ready;
+        await expect(quadro).toMatchScreenshot(`button-tema-${tema}-${modo}`);
+      });
+    }
+  }
+});

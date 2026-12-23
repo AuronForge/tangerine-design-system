@@ -1,0 +1,60 @@
+name: atualizar referências visuais
+
+# Gera as referências da regressão visual do Button (HIST-23, CT-23.03/07) na imagem fixa do CI e as commita na branch.
+# Manual, só em branch `feature/*` do próprio repositório; nunca em código de fork nem em branch protegida.
+# A QA aprova as referências no PR, registrando o SHA e a lista de arquivos.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: referencias-visuais-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    name: atualizar
+    if: github.repository == 'AuronForge/tangerine-design-system' && startsWith(github.ref, 'refs/heads/feature/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      TG_VISUAL: '1'
+      TG_MOTOR: chromium
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: instalar dependências
+        run: npm ci --ignore-scripts
+      - name: instalar Chromium do Playwright
+        run: npx playwright install --with-deps chromium
+      - name: build do pacote de componentes
+        run: npx nx run tangerine-components:build
+      - name: gerar as referências
+        working-directory: packages/components
+        run: |
+          rm -rf test-browser/__screenshots__
+          # A primeira execução cria as referências e falha por desenho; a segunda confere que são estáveis.
+          TG_SEM_COBERTURA=1 npx vitest run --config vitest.config.mjs test-browser/button-visual.test.ts || true
+          TG_SEM_COBERTURA=1 npx vitest run --config vitest.config.mjs test-browser/button-visual.test.ts
+      - name: commitar as referências
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add packages/components/test-browser/__screenshots__
+          if git diff --cached --quiet; then
+            echo "Referências sem mudança."
+          else
+            git commit -m "test(components): atualiza as referências da regressão visual do Button"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+            echo "Referências atualizadas em $(git rev-parse HEAD):" >> "$GITHUB_STEP_SUMMARY"
+            git diff --name-only HEAD~1 HEAD >> "$GITHUB_STEP_SUMMARY"
+          fi

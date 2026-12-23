@@ -13,6 +13,8 @@ const comCobertura = motor === 'chromium' && process.env.TG_SEM_COBERTURA !== '1
 
 export default defineConfig({
   // Folhas de exemplo compartilhadas (tema B) vivem em tools/fixtures, fora do pacote publicado.
+  // O teste roda no navegador, onde `process.env` não existe: a flag da regressão visual chega por `define`.
+  define: { 'import.meta.env.TG_VISUAL': JSON.stringify(process.env.TG_VISUAL ?? '') },
   resolve: { alias: { 'tangerine-fixtures': fileURLToPath(new URL('../../tools/fixtures', import.meta.url)) } },
   server: { fs: { allow: [fileURLToPath(new URL('../..', import.meta.url))] } },
   test: {
