@@ -1,6 +1,6 @@
 import type { Preview } from '@storybook/web-components-vite';
 import '@auronforge/tangerine-tokens/tangerine.css';
-import { GLOBAIS, LANG_POR_LOCALE, NOMES_DE_IDIOMA, type Locale, type Modo, type Tema } from '../src/globais.js';
+import { GLOBAIS, LANG_POR_LOCALE, NOMES_DE_IDIOMA, NOMES_DE_MODO, NOMES_DE_TEMA, type Locale, type Modo, type Tema } from '@auronforge/tangerine-contrato-playground';
 
 // Tema B: folha de exemplo de produto (HIST-10), lida em main.ts e injetada no build; só material de playground.
 declare const __TEMA_B_CSS__: string;
@@ -29,11 +29,11 @@ const preview: Preview = {
   globalTypes: {
     theme: {
       description: 'Theme',
-      toolbar: { title: 'Theme', icon: 'paintbrush', dynamicTitle: true, items: [{ value: 'a', title: 'Theme A (default)' }, { value: 'b', title: 'Theme B' }] },
+      toolbar: { title: 'Theme', icon: 'paintbrush', dynamicTitle: true, items: GLOBAIS.theme.valores.map((valor) => ({ value: valor, title: NOMES_DE_TEMA[valor] })) },
     },
     mode: {
       description: 'Color mode',
-      toolbar: { title: 'Mode', icon: 'circlehollow', dynamicTitle: true, items: [{ value: 'light', title: 'Light' }, { value: 'dark', title: 'Dark' }] },
+      toolbar: { title: 'Mode', icon: 'circlehollow', dynamicTitle: true, items: GLOBAIS.mode.valores.map((valor) => ({ value: valor, title: NOMES_DE_MODO[valor] })) },
     },
     locale: {
       description: 'Language of the component texts',

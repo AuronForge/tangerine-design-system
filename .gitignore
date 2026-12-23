@@ -7,6 +7,4 @@ graph.json
 .astro/
 .vitest/
 apps/docs/public/exemplos/tangerine.js
-
-# Relatório de cobertura gerado pelos testes
 coverage/
