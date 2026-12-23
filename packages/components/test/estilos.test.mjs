@@ -25,8 +25,10 @@ test('CT-19.07: não existe estado loading no Button', () => {
   assert.doesNotMatch(css, /loading/i);
 });
 
-test('CT-19.12: não existe --tg-color-action-tertiary-* e o tertiary usa os do secondary', () => {
-  assert.doesNotMatch(tokens + padrao + tema, /action-tertiary/);
+test('CT-19.12 (HIST-36, PR A): os tokens action-tertiary-* existem, mas o CSS do Button ainda não os usa', () => {
+  // Os tokens entram no PR A; o Button passa a usá-los no PR B (color + variant). Até lá, o tertiary usa os do secondary.
+  assert.match(padrao, /--tg-color-action-tertiary: /);
+  assert.match(tokens + tema, /action-tertiary/);
   assert.doesNotMatch(css, /action-tertiary/);
   assert.match(css, /variant='tertiary'[\s\S]*?action-secondary-text/);
 });
