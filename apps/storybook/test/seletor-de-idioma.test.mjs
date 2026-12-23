@@ -43,3 +43,54 @@ test('o build gera o iframe das stories e a página do Storybook', () => {
   assert.ok(lerDist('iframe.html').includes('<div id="storybook-root"'));
   assert.ok(lerDist('index.html').length > 0);
 });
+
+// CT-16.02 no navegador: troca o idioma com a story já aberta, pelo próprio seletor do Storybook.
+// Usa o Chromium do Playwright (no CI) ou o apontado por TG_CHROMIUM.
+test('CT-16.02: trocar o idioma no seletor muda o lang e o texto da story já aberta', async (t) => {
+  const { createServer } = await import('node:http');
+  const { extname, join } = await import('node:path');
+  const { fileURLToPath } = await import('node:url');
+  const { chromium } = await import('playwright');
+  const tipos = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
+  const raiz = fileURLToPath(dist);
+  const servidor = createServer((req, res) => {
+    const caminho = new URL(req.url, 'http://x').pathname;
+    try {
+      const corpo = readFileSync(join(raiz, caminho === '/' ? 'index.html' : caminho));
+      res.writeHead(200, { 'content-type': tipos[extname(caminho)] ?? 'text/html' }).end(corpo);
+    } catch {
+      res.writeHead(404).end();
+    }
+  });
+  await new Promise((ok) => servidor.listen(0, '127.0.0.1', ok));
+  const navegador = await chromium.launch(process.env.TG_CHROMIUM ? { executablePath: process.env.TG_CHROMIUM, args: ['--no-sandbox'] } : {});
+  t.after(async () => {
+    await navegador.close();
+    servidor.close();
+  });
+  const pagina = await navegador.newPage();
+  const { port } = servidor.address();
+  await pagina.goto(`http://127.0.0.1:${port}/index.html?path=/story/foundations-language-selector--internal-texts`);
+  const quadro = pagina.frameLocator('#storybook-preview-iframe');
+  const textoDaStory = () => quadro.locator('tg-demo-catalogo').evaluate((el) => el.shadowRoot.textContent);
+  await quadro.locator('tg-demo-catalogo').waitFor();
+  assert.match(await textoDaStory(), /Mostrar senha/);
+
+  const abrirSeletor = () => pagina.getByRole('button', { name: /Language of the component texts/ }).click();
+  await abrirSeletor();
+  await pagina.getByText('Español', { exact: true }).click();
+  await pagina.waitForFunction(() => document.querySelector('#storybook-preview-iframe')?.contentDocument?.documentElement.lang === 'es');
+  await quadro.getByText('Mostrar contraseña').waitFor();
+  assert.match(await textoDaStory(), /Mostrar contraseña/);
+
+  // CT-16.03: com o idioma em espanhol, a interface do Storybook continua em inglês (DA-33).
+  const rotulos = await pagina.evaluate(() => [...document.querySelectorAll('button[aria-label]')].map((e) => e.getAttribute('aria-label')));
+  for (const nome of ['Settings', 'Collapse all', 'Reload story', 'Theme Theme A (default)', 'Color mode Light']) {
+    assert.ok(rotulos.includes(nome), `rótulo da interface fora do inglês ou ausente: ${nome}`);
+  }
+
+  await abrirSeletor();
+  await pagina.getByText('English', { exact: true }).click();
+  await quadro.getByText('Show password').waitFor();
+  assert.match(await textoDaStory(), /Show password/);
+});
