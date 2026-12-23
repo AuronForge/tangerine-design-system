@@ -46,9 +46,9 @@ export const ROTULOS: Record<Locale, Record<string, string>> = {
 };
 
 export const ROTULOS_DO_LINK: Record<Locale, { texto: string; nome: string }> = {
-  pt: { texto: 'Abrir no playground', nome: 'Abrir no playground (abre em nova aba)' },
-  en: { texto: 'Open in playground', nome: 'Open in playground (opens in a new tab)' },
-  es: { texto: 'Abrir en el playground', nome: 'Abrir en el playground (se abre en una pestaña nueva)' },
+  pt: { texto: 'Abrir no playground (abre em nova aba)', nome: 'Abrir no playground (abre em nova aba)' },
+  en: { texto: 'Open in playground (opens in a new tab)', nome: 'Open in playground (opens in a new tab)' },
+  es: { texto: 'Abrir en el playground (se abre en una pestaña nueva)', nome: 'Abrir en el playground (se abre en una pestaña nueva)' },
 };
 
 /** Texto alternativo da figura de anatomia (UX Writer); as páginas en e es usam o mesmo PNG. */

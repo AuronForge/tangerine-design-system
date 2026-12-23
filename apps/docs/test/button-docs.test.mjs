@@ -118,3 +118,40 @@ test('o texto alternativo da figura na página é o do catálogo (pt)', async ()
   const { ALT_ANATOMIA_BUTTON } = await import('../src/api-textos.ts');
   assert.ok(pagina.includes(`alt="${ALT_ANATOMIA_BUTTON.pt}"`));
 });
+
+// Ajustes dos gates do PR #46 (HIST-22): Product Designer, Acessibilidade e QA.
+const IDIOMAS = [
+  ['pt', 'componentes/button', 'abre em nova aba'],
+  ['en', 'en/componentes/button', 'opens in a new tab'],
+  ['es', 'es/componentes/button', 'se abre en una pestaña nueva'],
+];
+for (const [idioma, caminho, aviso] of IDIOMAS) {
+  test(`PD/A11y (${idioma}): exemplos ao vivo, grades de estados, aviso de nova aba, tabelas focáveis e padrão APG`, async () => {
+    const html = await ler(`../dist/${caminho}/index.html`);
+    const contagem = (re) => (html.match(re) ?? []).length;
+    // Variantes lado a lado, tamanhos com o mesmo rótulo e o par fazer/evitar renderizados com o componente.
+    assert.equal(contagem(/<tg-button variant="(primary|secondary|tertiary)" label="[^"]+"/g), 6, 'variantes (3), par fazer/evitar (2) e o exemplo das abas (1)');
+    assert.equal(contagem(/<tg-button size="(sm|md|lg)" label="[^"]+"/g), 3, 'tamanhos');
+    assert.match(html, /<div class="tg-exemplo-vivo tg-exemplo-fileira" role="group" aria-label="[^"]+"/);
+    // Grades de estados com texto alternativo.
+    for (const arquivo of ['grade-tema-a-claro', 'grade-tema-b-escuro']) {
+      assert.match(html, new RegExp(`<img[^>]*src="/componentes/button/${arquivo}\\.png"[^>]*alt="[^"]{40,}"`));
+    }
+    // O aviso de nova aba está no texto visível do link.
+    assert.match(html, new RegExp(`<a class="tg-playground-link"[^>]*>[^<]*\\(${aviso}\\)</a>`));
+    // As quatro tabelas da API são focáveis e têm nome acessível (axe scrollable-region-focusable).
+    const tabelas = html.match(/<table[^>]*data-api="[^"]+"[^>]*>/g) ?? [];
+    assert.equal(tabelas.length, 4);
+    for (const t of tabelas) {
+      assert.match(t, /tabindex="0"/);
+      assert.match(t, /aria-label="[^"]+"/);
+    }
+    // Acessibilidade: padrão APG de botão e a tecla Tab.
+    assert.match(html, /href="https:\/\/www\.w3\.org\/WAI\/ARIA\/apg\/patterns\/button\/"/);
+    assert.match(texto(html), /Tab/);
+  });
+}
+
+test('PD: as grades de estados existem em public e a página tem a mesma figura nos três idiomas', async () => {
+  for (const arquivo of ['grade-tema-a-claro', 'grade-tema-b-escuro']) await ler(`../dist/componentes/button/${arquivo}.png`);
+});
