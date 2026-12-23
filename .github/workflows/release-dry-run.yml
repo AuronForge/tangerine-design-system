@@ -30,7 +30,7 @@ jobs:
         run: npm ci --ignore-scripts
       - name: nx release version --dry-run (não publica, não cria tag nem commit)
         run: npx nx release version --dry-run
-      - name: apps com dependência interna fixa em 0.0.0 (quebra o passo de versão)
+      - name: apps referenciam pacotes internos por file:../../packages/ (guarda)
         run: |
           node -e '
             const fs = require("fs");
@@ -39,26 +39,28 @@ jobs:
               const caminho = `apps/${dir}/package.json`;
               if (!fs.existsSync(caminho)) continue;
               const manifesto = JSON.parse(fs.readFileSync(caminho, "utf8"));
-              for (const secao of ["dependencies", "devDependencies", "peerDependencies"]) {
+              for (const secao of ["dependencies", "devDependencies", "peerDependencies", "optionalDependencies"]) {
                 for (const [nome, versao] of Object.entries(manifesto[secao] ?? {})) {
-                  if (nome.startsWith("@auronforge/") && versao !== ">=0.0.0-0") {
+                  if (nome.startsWith("@auronforge/") && !versao.startsWith("file:../../packages/")) {
                     erros.push(`${caminho} (${secao}): ${nome}@${versao}`);
                   }
                 }
               }
             }
             if (erros.length) {
-              console.error("Dependências internas dos apps devem usar \">=0.0.0-0\":\n" + erros.join("\n"));
+              console.error("Pacotes internos dos apps devem usar \"file:../../packages/<pacote>\":\n" + erros.join("\n"));
               process.exit(1);
             }
             console.log("Dependências internas dos apps conferidas.");
           '
-      - name: simulação real do passo de versão, em cópia descartável (não publica)
+      - name: simulação real do passo de versão (final e RC) e árvore consistente, em cópia descartável (não publica)
         run: |
           rm -rf "$RUNNER_TEMP/simulacao"
           cp -a . "$RUNNER_TEMP/simulacao"
           cd "$RUNNER_TEMP/simulacao"
           npx nx release version 9.9.9 --first-release=false
+          npx nx release version 9.9.9-rc.1 --first-release=false
+          npm ls --workspaces --depth=0
       - name: versão que seria publicada (RC e final, sem publicar nada)
         run: |
           {
