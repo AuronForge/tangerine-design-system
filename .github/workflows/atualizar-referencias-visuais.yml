@@ -46,8 +46,8 @@ jobs:
         working-directory: packages/components
         run: |
           rm -rf test-browser/__screenshots__
-          # A primeira execução cria as referências e falha por desenho; a segunda confere que são estáveis.
-          TG_SEM_COBERTURA=1 npx vitest run --config vitest.config.mjs test-browser/button-visual.test.ts || true
+          # No CI o Vitest não cria referência sozinho (só com --update); a segunda execução, sem ele, confere que são estáveis.
+          TG_SEM_COBERTURA=1 npx vitest run --update --config vitest.config.mjs test-browser/button-visual.test.ts
           TG_SEM_COBERTURA=1 npx vitest run --config vitest.config.mjs test-browser/button-visual.test.ts
       - name: lista das referências geradas
         run: |
