@@ -190,6 +190,9 @@ jobs:
       - name: instalar Chromium do Playwright
         run: npx playwright install --with-deps chromium
       - name: lint, tipos e testes
+        env:
+          # o teste da documentação lê o dist e a API de releases (HIST-27)
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npx nx run-many -t lint,typecheck,test
       - name: build e conferência dos pacotes
         env:
