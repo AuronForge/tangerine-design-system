@@ -7,7 +7,7 @@
   "types": "./src/index.ts",
   "dependencies": {
     "@astrojs/starlight": "^0.43.3",
-    "@auronforge/tangerine-tokens": "0.0.0",
+    "@auronforge/tangerine-tokens": ">=0.0.0-0",
     "astro": "^7.5.2"
   }
 }
