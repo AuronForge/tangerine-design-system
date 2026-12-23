@@ -1,5 +1,5 @@
 // Gera as grades de estados do Button da página de documentação (HIST-36), com o componente real e os tokens reais.
-// Uma imagem por cor e modo no tema padrão (A) e por cor no tema B escuro. Linhas: tamanhos; colunas: estados; blocos: tipos.
+// Uma imagem por cor e modo, no tema padrão (A) e no tema B. Linhas: tamanhos; colunas: estados; blocos: tipos.
 // Hover, pressionado e foco são forçados pelo DevTools (CSS.forcePseudoState), sem alterar o componente.
 // Uso: node tools/gerar-grades-do-button.mjs   (precisa de apps/docs/public/exemplos/tangerine.js, gerado pelo build da docs)
 import { createServer } from 'node:http';
@@ -67,7 +67,7 @@ const navegador = await chromium.launch(process.env.TG_CHROMIUM ? { executablePa
 await mkdir(saida, { recursive: true });
 const trabalhos = [
   ...CORES.flatMap((cor) => Object.keys(MODOS).map((modo) => ({ cor, modo, tema: 'a', arquivo: `grade-${cor.arquivo}-${modo === 'light' ? 'claro' : 'escuro'}.png` }))),
-  ...CORES.map((cor) => ({ cor, modo: 'dark', tema: 'b', arquivo: `grade-tema-b-${cor.arquivo}-escuro.png` })),
+  ...CORES.flatMap((cor) => Object.keys(MODOS).map((modo) => ({ cor, modo, tema: 'b', arquivo: `grade-tema-b-${cor.arquivo}-${modo === 'light' ? 'claro' : 'escuro'}.png` }))),
 ];
 for (const trabalho of trabalhos) {
   const pag = await navegador.newPage({ viewport: { width: 920, height: 900 }, deviceScaleFactor: 2 });

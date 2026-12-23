@@ -141,7 +141,7 @@ for (const [idioma, caminho, aviso] of IDIOMAS) {
     assert.equal(contagem(/<tg-button size="(sm|md|lg)" label="[^"]+"/g), 3, 'tamanhos');
     assert.match(html, /<div class="tg-exemplo-vivo tg-exemplo-fileira" role="group" aria-label="[^"]+"/);
     // Grades de estados com texto alternativo.
-    for (const arquivo of ['grade-primaria-claro', 'grade-primaria-escuro', 'grade-secundaria-claro', 'grade-secundaria-escuro', 'grade-terciaria-claro', 'grade-terciaria-escuro', 'grade-tema-b-primaria-escuro', 'grade-tema-b-secundaria-escuro', 'grade-tema-b-terciaria-escuro']) {
+    for (const arquivo of ['grade-primaria-claro', 'grade-primaria-escuro', 'grade-secundaria-claro', 'grade-secundaria-escuro', 'grade-terciaria-claro', 'grade-terciaria-escuro', 'grade-tema-b-primaria-claro', 'grade-tema-b-primaria-escuro', 'grade-tema-b-secundaria-claro', 'grade-tema-b-secundaria-escuro', 'grade-tema-b-terciaria-claro', 'grade-tema-b-terciaria-escuro']) {
       assert.match(html, new RegExp(`<img[^>]*src="/componentes/button/${arquivo}\\.png"[^>]*alt="[^"]{40,}"`));
     }
     // O aviso de nova aba está no texto visível do link.
@@ -151,7 +151,7 @@ for (const [idioma, caminho, aviso] of IDIOMAS) {
     assert.deepEqual(tabelas.map((m) => m[2]), ['atributos', 'slots', 'partes', 'css']);
     for (const [, nome] of tabelas) assert.ok(nome.length > 0);
     // As grades de estados também rolam (celular), com nome.
-    assert.equal(contagem(/<div class="tg-rolagem" role="region" tabindex="0" aria-label="[^"]+">\s*<img src="\/componentes\/button\/grade-/g), 9);
+    assert.equal(contagem(/<div class="tg-rolagem" role="region" tabindex="0" aria-label="[^"]+">\s*<img src="\/componentes\/button\/grade-/g), 12);
     // Acessibilidade: padrão APG de botão e a tecla Tab.
     assert.match(html, /href="https:\/\/www\.w3\.org\/WAI\/ARIA\/apg\/patterns\/button\/"/);
     assert.match(texto(html), /Tab/);
@@ -159,7 +159,7 @@ for (const [idioma, caminho, aviso] of IDIOMAS) {
 }
 
 test('PD: as grades de estados existem em public e a página tem a mesma figura nos três idiomas', async () => {
-  for (const arquivo of ['grade-primaria-claro', 'grade-primaria-escuro', 'grade-secundaria-claro', 'grade-secundaria-escuro', 'grade-terciaria-claro', 'grade-terciaria-escuro', 'grade-tema-b-primaria-escuro', 'grade-tema-b-secundaria-escuro', 'grade-tema-b-terciaria-escuro']) await ler(`../dist/componentes/button/${arquivo}.png`);
+  for (const arquivo of ['grade-primaria-claro', 'grade-primaria-escuro', 'grade-secundaria-claro', 'grade-secundaria-escuro', 'grade-terciaria-claro', 'grade-terciaria-escuro', 'grade-tema-b-primaria-claro', 'grade-tema-b-primaria-escuro', 'grade-tema-b-secundaria-claro', 'grade-tema-b-secundaria-escuro', 'grade-tema-b-terciaria-claro', 'grade-tema-b-terciaria-escuro']) await ler(`../dist/componentes/button/${arquivo}.png`);
 });
 
 test('a figura da anatomia em inglês usa a versão com "Label" e as outras mantêm "Rótulo" (Product Designer)', async () => {
