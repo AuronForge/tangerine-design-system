@@ -10,5 +10,8 @@
     "@auronforge/tangerine-tokens": "file:../../packages/tokens",
     "astro": "^7.5.2",
     "marked": "^15.0.12"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1"
   }
 }
