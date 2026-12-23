@@ -1,0 +1,7 @@
+{
+  "chaves": [
+    "pagination.page",
+    "passwordField.hide",
+    "passwordField.show"
+  ]
+}
