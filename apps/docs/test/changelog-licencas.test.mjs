@@ -107,3 +107,16 @@ test('CT-27.08: a Contribuição não expõe nomes de papéis internos', async (
   for (const papel of papeis) assert.ok(!html.includes(papel), `nome de papel interno na página: ${papel}`);
   assert.ok(!/\bQA\b/.test(html), 'nome de papel interno na página: QA');
 });
+
+test('CT-27.15: toda página tem o link Licenças no rodapé e a navegação lista as três páginas', async () => {
+  for (const rota of ['changelog', 'contribuicao', 'licencas', 'fundamentos/cores', 'guias/tema-a-mao']) {
+    const html = await dist(rota);
+    assert.match(html, /<p class="tg-rodape-licencas[^"]*"[^>]*><a href="\/licencas\/">Licenças<\/a><\/p>/, `rodapé de ${rota}`);
+  }
+  const html = await dist('changelog');
+  for (const href of ['/changelog/', '/contribuicao/', '/licencas/']) assert.ok(html.includes(`href="${href}"`), `navegação: ${href}`);
+});
+
+test('PM: a Contribuição não afirma regra de acordo de contribuição ainda não decidida', async () => {
+  assert.ok(!(await dist('contribuicao')).includes('acordo de contribuição'));
+});

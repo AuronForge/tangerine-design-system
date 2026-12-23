@@ -18,3 +18,4 @@
 .tg-exemplo-tema figcaption { margin-block-end: 0.5rem; font-size: 0.85rem; color: var(--tg-color-text-secondary); }
 .tg-exemplo-botao { display: inline-block; padding: 0.5rem 1rem; margin-inline-end: 0.5rem; border-radius: var(--tg-radius-md); border: 1px solid var(--tg-color-action-primary); background: var(--tg-color-action-primary); color: var(--tg-color-text-on-action); font-weight: var(--tg-font-weight-medium); }
 .tg-exemplo-botao--secundario { background: transparent; color: var(--tg-color-action-secondary-text); border-color: var(--tg-color-action-secondary-border); }
+.tg-rodape-licencas { margin-block-start: 1rem; font-size: 0.85rem; }
