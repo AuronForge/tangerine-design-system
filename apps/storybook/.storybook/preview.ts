@@ -1,6 +1,6 @@
 import type { Preview } from '@storybook/web-components-vite';
 import '@auronforge/tangerine-tokens/tangerine.css';
-import { GLOBAIS, LANG_POR_LOCALE, NOMES_DE_IDIOMA, NOMES_DE_MODO, NOMES_DE_TEMA, type Locale, type Modo, type Tema } from '../src/globais.js';
+import { GLOBAIS, LANG_POR_LOCALE, NOMES_DE_IDIOMA, NOMES_DE_MODO, NOMES_DE_TEMA, type Locale, type Modo, type Tema } from '@auronforge/tangerine-contrato-playground';
 
 // Tema B: folha de exemplo de produto (HIST-10), lida em main.ts e injetada no build; só material de playground.
 declare const __TEMA_B_CSS__: string;

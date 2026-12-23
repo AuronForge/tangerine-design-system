@@ -8,6 +8,7 @@
   "dependencies": {
     "@astrojs/starlight": "^0.43.3",
     "@auronforge/tangerine-components": "file:../../packages/components",
+    "@auronforge/tangerine-contrato-playground": "file:../../tools/contrato-playground",
     "@auronforge/tangerine-tokens": "file:../../packages/tokens",
     "astro": "^7.5.2",
     "marked": "^15.0.12"

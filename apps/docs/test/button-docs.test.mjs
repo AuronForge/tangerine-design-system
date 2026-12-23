@@ -1,5 +1,6 @@
 // HIST-22: página do Button (API gerada do manifesto, exemplos em abas, link do playground, idiomas).
-// Depende do `build` do docs e do `build` do Storybook (confere o id da story no index.json).
+// Depende do `build` do docs.
+import { GLOBAIS, idDaStory } from '@auronforge/tangerine-contrato-playground';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
@@ -70,19 +71,15 @@ test('CT-22.03/08/11: o link do playground abre em nova aba, tem nome acessível
   assert.doesNotMatch(pagina, /<iframe/);
 });
 
-test('contrato do playground: nomes e valores dos globais são os do Storybook (HIST-16)', async () => {
-  const globais = await ler('../../storybook/src/globais.ts');
-  const lista = (nome) => [...globais.match(new RegExp(`${nome}: \\{[^}]*valores: \\[([^\\]]*)\\]`))[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+test('contrato do playground: a docs usa os globais do pacote compartilhado com o Storybook (DA-44)', async () => {
   const { LOCALES, MODOS, TEMAS } = await import('../src/playground.ts');
-  assert.deepEqual([...LOCALES], lista('locale'));
-  assert.deepEqual([...TEMAS], lista('theme'));
-  assert.deepEqual([...MODOS], lista('mode'));
+  assert.deepEqual([...LOCALES], [...GLOBAIS.locale.valores]);
+  assert.deepEqual([...TEMAS], [...GLOBAIS.theme.valores]);
+  assert.deepEqual([...MODOS], [...GLOBAIS.mode.valores]);
 });
 
-test('a story do link existe no index.json do Storybook gerado (renomear a story quebraria o link)', async () => {
-  const indice = JSON.parse(await ler('../../storybook/dist/index.json'));
-  const id = pagina.match(/data-story="([^"]+)"/)[1];
-  assert.ok(indice.entries[id], `story ${id} não existe no Storybook`);
+test('o link do playground usa o id da story do contrato (o Storybook confere que ele existe no index.json)', async () => {
+  assert.equal(pagina.match(/data-story="([^"]+)"/)[1], idDaStory('button-playground'));
 });
 
 test('CT-22.10: a limitação de formulário está documentada (name/value fora do FormData, sem event.submitter)', () => {

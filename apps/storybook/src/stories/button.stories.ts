@@ -4,6 +4,9 @@ import '@auronforge/tangerine-components/button.js';
 
 // Story do Button usada pelo "Abrir no playground" da documentação. Nomes de stories ficam em inglês (DA-33).
 const meta: Meta = {
+  // Literal de propósito: o indexador do Storybook lê o meta sem executar o arquivo, então não aceita expressão aqui.
+  // Deve ser igual a STORIES_DA_DOCUMENTACAO['button-playground'].meta; o teste do Storybook confere no index.json.
+  id: 'components-button',
   title: 'Components/Button',
   component: 'tg-button',
   tags: ['autodocs'],
