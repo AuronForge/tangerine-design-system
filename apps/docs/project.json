@@ -16,7 +16,7 @@
         "{projectRoot}/dist"
       ],
       "options": {
-        "command": "astro build",
+        "command": "node scripts/copiar-bundle.mjs && astro build",
         "cwd": "{projectRoot}"
       },
       "inputs": [
