@@ -19,6 +19,8 @@ jobs:
     env:
       NX_BASE: origin/${{ github.base_ref }}
       NX_HEAD: HEAD
+      # O build da docs lê as releases na API do GitHub (HIST-27); o token só eleva o limite de requisições.
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

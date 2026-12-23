@@ -1,0 +1,16 @@
+---
+title: Contribuição
+description: Como sugerir uma mudança ou relatar um defeito no Tangerine, e o caminho de uma contribuição de código.
+---
+
+O Tangerine aceita sugestões e relatos de defeito como issue no repositório. Contribuições de código só entram mediante acordo de contribuição escrito.
+
+Para propor uma mudança de código, siga o fluxo: crie uma branch, abra um pull request com título no padrão Conventional Commits e acompanhe os portões de revisão até o merge.
+
+## O fluxo, passo a passo
+
+1. **Branch.** Crie a branch a partir de `develop`, com o nome `feature/HIST-nn` para uma história ou `fix/BUG-nn` para um defeito.
+2. **Pull request.** Abra o PR para `develop` como rascunho. O título segue o padrão Conventional Commits, como `feat(components): descrição curta`, com o escopo do pacote que muda.
+3. **Verificações.** Os checks automáticos precisam passar: tipos, lint, testes e build.
+4. **Portões de revisão.** O PR passa, nessa ordem, pelas revisões de qualidade, de acessibilidade, técnica, de design e de escopo. Mudança que altera o que já foi aprovado volta ao rascunho e refaz as revisões.
+5. **Merge.** Com todos os portões aprovados, o PR sai de rascunho e é mesclado por quem mantém o repositório.

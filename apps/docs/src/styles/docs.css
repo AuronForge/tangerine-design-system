@@ -10,3 +10,5 @@
 .tg-espaco { display: block; block-size: 1rem; min-inline-size: 1px; background: var(--tg-color-action-primary); border-radius: 2px; }
 .tg-tabela { max-inline-size: 100%; }
 .tg-tabela:focus-visible { outline: 2px solid var(--tg-color-focus-ring); outline-offset: 2px; }
+.tg-texto-puro { white-space: pre-wrap; overflow-wrap: anywhere; padding: 1rem; border: 1px solid #8884; border-radius: 0.5rem; font-size: 0.85rem; }
+.tg-release__corpo > :first-child { margin-block-start: 0; }
