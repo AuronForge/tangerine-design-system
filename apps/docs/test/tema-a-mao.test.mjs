@@ -25,7 +25,9 @@ test('CT-26.06: toda variável citada na página existe no theme-template.css', 
   const citadas = new Set([...pagina.matchAll(/--tg-[a-z0-9-]+/g)].map((m) => m[0]).filter((n) => !/^--tg-(?:exemplo)/.test(n)));
   // Um prefixo com asterisco (`--tg-color-action-secondary-*`, como na nota de migração da HIST-36) vale se algum token começa por ele.
   const ehPrefixoValido = (n) => n.endsWith('-') && [...todas].some((v) => v.startsWith(n));
-  const desconhecidas = [...citadas].filter((n) => !todas.has(n) && !ehPrefixoValido(n));
+  // Nomes que deixaram de existir e só aparecem na nota de migração da HIST-36, como o nome antigo da renomeação.
+  const renomeados = new Set(['--tg-color-text-on-action']);
+  const desconhecidas = [...citadas].filter((n) => !todas.has(n) && !ehPrefixoValido(n) && !renomeados.has(n));
   assert.deepEqual(desconhecidas, []);
 });
 
