@@ -52,6 +52,15 @@ jobs:
       - name: lista das referências geradas
         run: |
           find packages/components/test-browser/__screenshots__ -type f | sort | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: imprimir as referências em base64 (para quem não alcança o artefato)
+        run: |
+          for f in $(find packages/components/test-browser/__screenshots__ -type f | sort); do
+            echo "::group::$f"
+            echo "BEGIN-REF $f"
+            base64 -w0 "$f"; echo
+            echo "END-REF $f"
+            echo "::endgroup::"
+          done
       - name: publicar as referências
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
