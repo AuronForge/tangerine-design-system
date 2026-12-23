@@ -4,6 +4,7 @@ export type Idioma = 'pt' | 'en' | 'es';
 /** Reserva quando o `lang` é ausente ou de um idioma sem catálogo (DA-14). */
 export const IDIOMA_RESERVA: Idioma = 'pt';
 
+const DOCUMENT_FRAGMENT_NODE = 11;
 const SUPORTADOS: readonly string[] = ['pt', 'en', 'es'];
 
 /**
@@ -18,20 +19,21 @@ export function normalizarIdioma(lang: string | null | undefined): Idioma {
 /**
  * Valor de `lang` do ancestral mais próximo que o declara, atravessando shadow roots
  * (do shadow root segue-se para o host). Sem nenhum, vale `document.documentElement.lang`.
- * Um `lang` vazio não conta como declaração e a busca continua para cima.
+ * Como no HTML, `lang=""` é uma declaração (idioma desconhecido): a busca para ali e o idioma cai na reserva.
  */
 export function encontrarLang(inicio: Element): string {
   let no: Element | null = inicio;
   while (no) {
     const lang = no.getAttribute('lang');
-    if (lang !== null && lang.trim() !== '') return lang;
+    if (lang !== null) return lang;
     const pai: Element | null = no.parentElement;
     if (pai) {
       no = pai;
       continue;
     }
-    const raiz = no.getRootNode();
-    no = raiz instanceof ShadowRoot ? raiz.host : null;
+    // Sem `instanceof ShadowRoot`: ele falha com nós de outro realm (iframe, documento importado).
+    const raiz = no.getRootNode() as Node & { host?: Element };
+    no = raiz.nodeType === DOCUMENT_FRAGMENT_NODE && raiz.host ? raiz.host : null;
   }
   return inicio.ownerDocument.documentElement.getAttribute('lang') ?? '';
 }
