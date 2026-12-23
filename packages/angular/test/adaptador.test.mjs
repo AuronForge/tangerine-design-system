@@ -1,7 +1,7 @@
 // CT-20.01, CT-20.02 e CT-20.04: adaptador Angular no formato menor (DA-39) e fumaça AOT com Angular 21.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { readFile } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
@@ -54,4 +54,25 @@ test('CT-20.04: controle negativo: sem os esquemas o AOT falha', () => {
   const r = ngc('tsconfig.sem-schema.json');
   assert.notEqual(r.status, 0);
   assert.match(`${r.stdout}${r.stderr}`, /tg-button/);
+});
+
+test('CT-20.04: o import de registro sobrevive a um bundler de consumidor (sideEffects)', async () => {
+  const { build } = await import('vite');
+  // A entrada fica dentro do pacote para que a resolução de módulos funcione como num consumidor do workspace.
+  const pastaTmp = await mkdtemp(path.join(pasta, '.tmp-bundle-'));
+  const entrada = path.join(pastaTmp, 'entrada.mjs');
+  await writeFile(entrada, "import '@auronforge/tangerine-angular';\nconsole.log('app');\n");
+  let saida;
+  try {
+    saida = await build({
+    root: pasta,
+    logLevel: 'silent',
+    configFile: false,
+    build: { write: false, minify: false, lib: { entry: entrada, formats: ['es'], fileName: 'app' }, rollupOptions: { external: [/^lit/, /^@lit/] } },
+    });
+  } finally {
+    await rm(pastaTmp, { recursive: true, force: true });
+  }
+  const codigo = (Array.isArray(saida) ? saida : [saida]).flatMap((s) => s.output).map((o) => o.code ?? '').join('\n');
+  assert.match(codigo, /customElements\.define|registrar\(/, 'o registro do tg-button foi removido pelo bundler');
 });
