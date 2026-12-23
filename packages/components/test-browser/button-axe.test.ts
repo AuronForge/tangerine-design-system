@@ -27,7 +27,7 @@ function injetar(css: string): void {
   criados.push(estilo);
 }
 
-describe.skipIf(!/chrom/i.test(navigator.userAgent) || /firefox/i.test(navigator.userAgent))('CT-23.02 axe por tema, modo, cor, variante e tamanho', () => {
+describe.skipIf(!/chrom/i.test(navigator.userAgent) || /firefox/i.test(navigator.userAgent))('CT-23.02 axe por tema, modo, cor, variante e tamanho (só Chromium)', () => {
   for (const [tema, css] of Object.entries(TEMAS)) {
     for (const modo of MODOS) {
       it(`tema ${tema.toUpperCase()}, modo ${modo === 'light' ? 'claro' : 'escuro'}: zero violações`, async () => {
