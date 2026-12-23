@@ -163,6 +163,10 @@
         "$type": "color",
         "$value": "#E7E0F6"
       },
+      "150": {
+        "$type": "color",
+        "$value": "#D6C9FA"
+      },
       "200": {
         "$type": "color",
         "$value": "#CBBAF8"
@@ -206,6 +210,10 @@
       "100": {
         "$type": "color",
         "$value": "#D9E9E8"
+      },
+      "150": {
+        "$type": "color",
+        "$value": "#97DDD6"
       },
       "200": {
         "$type": "color",
