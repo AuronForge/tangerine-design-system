@@ -73,9 +73,14 @@ describe('CT-12.01 ancestral mais próximo', () => {
     const el = montar('<span lang="en-US"></span>').firstElementChild!;
     expect(resolverIdioma(el)).toBe('en');
   });
-  it('lang vazio não conta e a busca continua', () => {
+  it('lang vazio é uma declaração, como no HTML: a busca para ali e o idioma cai na reserva', () => {
     const el = montar('<div lang="es"><p lang=""><span></span></p></div>').querySelector('span')!;
-    expect(encontrarLang(el)).toBe('es');
+    expect(encontrarLang(el)).toBe('');
+    expect(resolverIdioma(el)).toBe('pt');
+  });
+  it('<html lang=""> também cai na reserva', () => {
+    document.documentElement.setAttribute('lang', '');
+    expect(resolverIdioma(montar('<span></span>').firstElementChild!)).toBe('pt');
   });
 });
 
@@ -119,6 +124,21 @@ describe('CT-12.03 <html>', () => {
     document.documentElement.setAttribute('lang', lang);
     const el = montar('<span></span>').firstElementChild!;
     expect(resolverIdioma(el)).toBe(esperado);
+  });
+});
+
+describe('CT-12.02 raiz de outro realm', () => {
+  it('atravessa o shadow root de um nó criado em outro documento (sem instanceof)', async () => {
+    const quadro = document.createElement('iframe');
+    document.body.append(quadro);
+    criados.push(quadro);
+    const doc = quadro.contentDocument!;
+    const host = doc.createElement('div');
+    host.setAttribute('lang', 'es');
+    doc.body.append(host);
+    const raiz = host.attachShadow({ mode: 'open' });
+    raiz.innerHTML = '<span></span>';
+    expect(resolverIdioma(raiz.querySelector('span')!)).toBe('es');
   });
 });
 
