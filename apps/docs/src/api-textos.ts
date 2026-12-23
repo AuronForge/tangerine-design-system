@@ -42,7 +42,7 @@ export const DESCRICOES: Record<'tg-button', Record<Exclude<Locale, 'pt'>, Texto
 export const ROTULOS: Record<Locale, Record<string, string>> = {
   pt: { propriedades: 'Propriedades e atributos', nome: 'Nome', atributo: 'Atributo', tipo: 'Tipo', padrao: 'Padrão', descricao: 'Descrição', slots: 'Slots', partes: 'Parts (CSS)', css: 'Propriedades CSS', padraoSlot: '(padrão)' },
   en: { propriedades: 'Properties and attributes', nome: 'Name', atributo: 'Attribute', tipo: 'Type', padrao: 'Default', descricao: 'Description', slots: 'Slots', partes: 'Parts (CSS)', css: 'CSS properties', padraoSlot: '(default)' },
-  es: { propriedades: 'Propiedades y atributos', nome: 'Nombre', atributo: 'Atributo', tipo: 'Tipo', padrao: 'Predeterminado', descricao: 'Descripción', slots: 'Ranuras', partes: 'Parts (CSS)', css: 'Propiedades CSS', padraoSlot: '(predeterminado)' },
+  es: { propriedades: 'Propiedades y atributos', nome: 'Nombre', atributo: 'Atributo', tipo: 'Tipo', padrao: 'Predeterminado', descricao: 'Descripción', slots: 'Slots', partes: 'Parts (CSS)', css: 'Propiedades CSS', padraoSlot: '(predeterminado)' },
 };
 
 export const ROTULOS_DO_LINK: Record<Locale, { texto: string; nome: string }> = {

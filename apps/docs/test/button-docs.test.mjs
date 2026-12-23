@@ -115,5 +115,5 @@ test('CT-22.04: o link e as tabelas da API ficam no idioma da página (rótulos 
     assert.deepEqual(Object.keys(ROTULOS[idioma]).sort(), Object.keys(ROTULOS.pt).sort());
     assert.ok(ROTULOS_DO_LINK[idioma].nome.length > 0);
   }
-  assert.equal(ROTULOS.es.slots, 'Ranuras');
+  assert.equal(ROTULOS.es.slots, 'Slots');
 });
