@@ -17,7 +17,8 @@
       ],
       "outputs": [
         "{projectRoot}/dist/fa",
-        "{projectRoot}/dist/brands"
+        "{projectRoot}/dist/brands",
+        "{projectRoot}/indice"
       ],
       "options": {
         "command": "node scripts/gerar-icones.mjs",

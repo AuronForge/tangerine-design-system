@@ -80,6 +80,15 @@ export function modulosDo(icone, versao) {
   };
 }
 
+/** Índice leve para busca (sem os desenhos), usado pela página de Ícones da documentação. Fica fora do `dist`: não é publicado. */
+export const indiceDeBusca = (icones) =>
+  icones.map(({ estilo, nome, pasta, arquivo, exportacao, aliases }) => ({ estilo, nome, modulo: `${pasta}/${arquivo}.js`, exportacao, aliases }));
+
+export async function gerarIndice(saida = path.join(pacote, 'indice')) {
+  await mkdir(saida, { recursive: true });
+  await writeFile(path.join(saida, 'icones.json'), JSON.stringify(indiceDeBusca(lerFontAwesome().icones)));
+}
+
 export async function gerarIcones(saida = path.join(pacote, 'dist')) {
   const { versao, icones } = lerFontAwesome();
   conferir(icones);
@@ -98,5 +107,6 @@ export async function gerarIcones(saida = path.join(pacote, 'dist')) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  await gerarIndice();
   console.log(`Gerados ${await gerarIcones(process.argv[2] && path.resolve(process.argv[2]))} ícones.`);
 }

@@ -4,7 +4,7 @@ import type { Locale } from './playground';
 
 type Textos = Record<string, string>;
 
-export const DESCRICOES: Record<'tg-button', Record<Exclude<Locale, 'pt'>, Textos>> = {
+export const DESCRICOES: Record<'tg-button' | 'tg-icon', Record<Exclude<Locale, 'pt'>, Textos>> = {
   'tg-button': {
     en: {
       color: 'Action color.',
@@ -37,6 +37,26 @@ export const DESCRICOES: Record<'tg-button', Record<Exclude<Locale, 'pt'>, Texto
       'part:label': 'El `<span>` que envuelve la etiqueta.',
       '--tg-button-radius': 'Radio del borde del botón.',
       '--tg-button-font-weight': 'Peso de la fuente de la etiqueta.',
+    },
+  },
+  'tg-icon': {
+    en: {
+      name: 'Name of the registered icon. If the name is not registered, the icon stays empty and warns in development.',
+      label: 'Accessible name, for an icon with its own meaning. Without it, the icon is decorative and screen readers skip it.',
+      size: 'Size of the icon.',
+      'part:svg': 'The inner `<svg>`.',
+      '--tg-icon-size-sm': 'Size of the `sm` icon.',
+      '--tg-icon-size-md': 'Size of the `md` icon.',
+      '--tg-icon-size-lg': 'Size of the `lg` icon.',
+    },
+    es: {
+      name: 'Nombre del ícono registrado. Si el nombre no está registrado, el ícono queda vacío y avisa en desarrollo.',
+      label: 'Nombre accesible, para un ícono con significado propio. Sin él, el ícono es decorativo y los lectores de pantalla lo omiten.',
+      size: 'Tamaño del ícono.',
+      'part:svg': 'El `<svg>` interno.',
+      '--tg-icon-size-sm': 'Tamaño del ícono `sm`.',
+      '--tg-icon-size-md': 'Tamaño del ícono `md`.',
+      '--tg-icon-size-lg': 'Tamaño del ícono `lg`.',
     },
   },
 };

@@ -1,0 +1,65 @@
+---
+title: Ícones
+description: "Biblioteca de ícones do Tangerine, com os estilos sólido, regular e marcas, prontos para usar em qualquer componente."
+---
+
+import ApiDoComponente from '../../../components/ApiDoComponente.astro';
+import BuscaDeIcones from '../../../components/BuscaDeIcones.astro';
+import ListaDeIcones from '../../../components/ListaDeIcones.astro';
+
+## Visão geral
+
+O Tangerine inclui todos os ícones gratuitos do Font Awesome, em três estilos. Cada ícone tem um nome que você usa no componente `tg-icon`. Escolha o estilo pelo peso visual que combina com a interface. O sólido é o padrão.
+
+## Buscar ícones
+
+<BuscaDeIcones />
+
+### Sólido
+
+O estilo padrão, com traço cheio. Use na maioria dos casos.
+
+<ListaDeIcones estilo="solid" />
+
+### Regular
+
+Traço mais leve, para interfaces com menos peso visual.
+
+<ListaDeIcones estilo="regular" />
+
+### Marcas
+
+Ícones de marcas de serviços de terceiros. A página mostra só o nome e o caminho do ícone, sem o logotipo. [Font Awesome](https://fontawesome.com/icons)
+
+As marcas são de seus respectivos donos. Elas aparecem na biblioteca só para identificar um serviço, e a página não mostra os logotipos. Os componentes do Tangerine não usam essas marcas, e o uso delas no seu produto é sua responsabilidade.
+
+<ListaDeIcones estilo="brands" />
+
+## Quando usar
+
+Use ícones para reforçar um texto ou uma ação que já são claros, como um botão de busca ou um alerta. Não use um ícone sozinho para explicar uma função nova: nesse caso, coloque um texto junto.
+
+## Uso
+
+1. Importe o registro de ícones e registre os ícones que a sua tela usa, com `registerIcons`.
+
+   ```js
+   import { registerIcons } from '@auronforge/tangerine-components';
+   import { faCheck } from '@auronforge/tangerine-icons/fa/solid/check.js';
+
+   registerIcons([faCheck]);
+   ```
+
+2. Use o componente `tg-icon` com três atributos: `name` (o nome do ícone), `size` (o tamanho) e `label` (o texto para leitor de tela, quando o ícone informa algo sozinho).
+
+   ```html
+   <tg-icon name="check" size="md"></tg-icon>
+   ```
+
+## Acessibilidade
+
+O ícone é decorativo por padrão: o leitor de tela o ignora. Dê um `label` só quando o ícone informar algo que o texto ao lado não diz, como um alerta sem texto. Um ícone usado dentro de um botão sem texto precisa do rótulo no botão, não no ícone.
+
+## API de código
+
+<ApiDoComponente tag="tg-icon" lang="pt-BR" />
