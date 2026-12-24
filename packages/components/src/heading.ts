@@ -1,2 +1,2 @@
-export { TgHeading, TAMANHO_POR_NIVEL } from './heading/heading.js';
-export type { TgHeadingLevel, TgHeadingSize } from './heading/heading.js';
+export { TgHeading } from './heading/heading.js';
+export type { TgHeadingLevel, TgHeadingSize, TgHeadingTone } from './heading/heading.js';

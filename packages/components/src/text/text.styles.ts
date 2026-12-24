@@ -1,6 +1,6 @@
 import { css } from 'lit';
 
-// Cada variante usa só tokens existentes de tamanho, altura de linha e peso (DA-43). A cor vem do `tone`.
+// Eixos independentes de tamanho, peso, fonte e tom, só com tokens existentes (DA-43a). A altura de linha é fixa.
 export const estilos = css`
   :host {
     display: block;
@@ -23,14 +23,25 @@ export const estilos = css`
   :host([tone='secondary']) .text {
     color: var(--tg-color-text-secondary);
   }
-  :host([variant='body-sm']) .text {
-    font-size: var(--tg-font-size-sm);
-  }
-  :host([variant='caption']) .text {
+  :host([size='xs']) .text {
     font-size: var(--tg-font-size-xs);
   }
-  :host([variant='label']) .text {
+  :host([size='sm']) .text {
     font-size: var(--tg-font-size-sm);
+  }
+  :host([size='lg']) .text {
+    font-size: var(--tg-font-size-lg);
+  }
+  :host([weight='medium']) .text {
     font-weight: var(--tg-font-weight-medium);
+  }
+  :host([weight='semibold']) .text {
+    font-weight: var(--tg-font-weight-semibold);
+  }
+  :host([weight='bold']) .text {
+    font-weight: var(--tg-font-weight-bold);
+  }
+  :host([font='mono']) .text {
+    font-family: var(--tg-font-family-mono);
   }
 `;

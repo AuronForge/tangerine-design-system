@@ -3,12 +3,14 @@ import { avisar, registrar } from '../registro.js';
 import { estilos } from './heading.styles.js';
 
 export type TgHeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
+export type TgHeadingTone = 'primary' | 'secondary';
 export type TgHeadingSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | '5xl';
 
 const NIVEIS: readonly TgHeadingLevel[] = [1, 2, 3, 4, 5, 6];
 const TAMANHOS: readonly TgHeadingSize[] = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', '5xl'];
-/** Tamanho padrão de cada nível (DA-43): a aparência é independente do nível, e este é só o ponto de partida. */
-export const TAMANHO_POR_NIVEL: Readonly<Record<TgHeadingLevel, TgHeadingSize>> = { 1: '4xl', 2: '3xl', 3: '2xl', 4: 'xl', 5: 'lg', 6: 'md' };
+/** Tamanho padrão de cada nível (DA-43a). Interno: é padrão visual (muda como patch, com aval da PD), então não é API pública. */
+export const TAMANHO_POR_NIVEL: Readonly<Record<TgHeadingLevel, TgHeadingSize>> = { 1: '5xl', 2: '4xl', 3: '3xl', 4: '2xl', 5: 'xl', 6: 'lg' };
+const TONS: readonly TgHeadingTone[] = ['primary', 'secondary'];
 const NIVEL_PADRAO: TgHeadingLevel = 2;
 
 /**
@@ -32,6 +34,7 @@ export class TgHeading extends LitElement {
       },
     },
     size: { reflect: true },
+    tone: { reflect: true, converter: { fromAttribute: (v: string | null) => v ?? 'primary' } },
   };
 
   #nivel: TgHeadingLevel = NIVEL_PADRAO;
@@ -55,8 +58,19 @@ export class TgHeading extends LitElement {
 
   /** Tamanho visual. Sem valor, vale o padrão do nível. */
   declare size: TgHeadingSize | undefined;
+  /** Cor do texto: `primary` ou `secondary`. */
+  declare tone: TgHeadingTone;
+
+  constructor() {
+    super();
+    this.tone = 'primary';
+  }
 
   override willUpdate(): void {
+    if (!TONS.includes(this.tone)) {
+      avisar(`<tg-heading> tone="${String(this.tone)}" é inválido; usando "primary". Valores aceitos: ${TONS.join(', ')}.`);
+      this.tone = 'primary';
+    }
     if (this.#nivelAvisado !== undefined) {
       avisar(`<tg-heading> level="${String(this.#nivelAvisado)}" é inválido; usando "${NIVEL_PADRAO}". Valores aceitos: ${NIVEIS.join(', ')}.`);
       this.#nivelAvisado = undefined;

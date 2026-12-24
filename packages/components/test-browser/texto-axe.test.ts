@@ -5,13 +5,13 @@ import '../src/text.js';
 import { porTemaEModo } from './icon-quadro.js';
 
 // HIST-29: axe sem violações no Heading e no Text, em cada tema e modo. Cobre `heading-order` (níveis sem salto) e o
-// contraste do texto primário e secundário (4,5:1), em todas as variantes.
-const VARIANTES = ['body', 'body-sm', 'caption', 'label'] as const;
+// contraste do texto primário e secundário (4,5:1), em todos os tamanhos.
+const TAMANHOS = ['xs', 'sm', 'md', 'lg'] as const;
 const html = `
   <tg-heading level="1">Título da página</tg-heading>
-  <tg-heading level="2" size="sm">Seção com aparência pequena</tg-heading>
+  <tg-heading level="2" size="sm" tone="secondary">Seção com aparência pequena</tg-heading>
   ${[3, 4, 5, 6].map((n) => `<tg-heading level="${n}" size="5xl">Nível ${n} grande</tg-heading>`).join('')}
-  ${VARIANTES.flatMap((v) => [`<tg-text variant="${v}">Texto ${v}</tg-text>`, `<tg-text variant="${v}" tone="secondary">Texto ${v} secundário</tg-text>`]).join('')}
+  ${TAMANHOS.flatMap((t) => [`<tg-text size="${t}">Texto ${t}</tg-text>`, `<tg-text size="${t}" weight="bold" font="mono" tone="secondary">Texto ${t} mono secundário</tg-text>`]).join('')}
   <p>Parágrafo com <tg-text as="span" tone="secondary">texto em linha</tg-text>.</p>
 `;
 

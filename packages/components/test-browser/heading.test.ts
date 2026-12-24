@@ -1,7 +1,9 @@
 /// <reference types="vite/client" />
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import tokensCss from '@auronforge/tangerine-tokens/tangerine.css?inline';
-import { TgHeading, TAMANHO_POR_NIVEL } from '../src/heading.js';
+import * as publico from '../src/heading.js';
+import { TgHeading } from '../src/heading.js';
+import { TAMANHO_POR_NIVEL } from '../src/heading/heading.js';
 import { TgHeading as TgHeadingDoAgregado } from '../src/index.js';
 
 const criados: HTMLElement[] = [];
@@ -28,7 +30,7 @@ describe('DA-43 contrato do <tg-heading>', () => {
     expect(TgHeadingDoAgregado).toBe(TgHeading);
   });
 
-  it.each([1, 2, 3, 4, 5, 6])('level=%i renderiza um <h%i> nativo, sem role nem aria-level, com o texto no light DOM', async (nivel) => {
+  it.each([1, 2, 3, 4, 5, 6])('level=%i renderiza um <hN> nativo, sem role nem aria-level, com o texto no light DOM', async (nivel) => {
     const avisos = vigiarAvisos();
     const titulo = await criar(`<tg-heading level="${nivel}">Título</tg-heading>`);
     expect(internoDe(titulo).localName).toBe(`h${nivel}`);
@@ -82,20 +84,20 @@ describe('DA-43 contrato do <tg-heading>', () => {
     criados.push(estilo);
     const tamanhoDe = (t: TgHeading) => getComputedStyle(internoDe(t)).fontSize;
     expect(TAMANHO_POR_NIVEL).toEqual({
-      1: '4xl',
-      2: '3xl',
-      3: '2xl',
-      4: 'xl',
-      5: 'lg',
-      6: 'md',
+      1: '5xl',
+      2: '4xl',
+      3: '3xl',
+      4: '2xl',
+      5: 'xl',
+      6: 'lg',
     });
     const px = {
-      1: '40px',
-      2: '32px',
-      3: '24px',
-      4: '20px',
-      5: '18px',
-      6: '16px',
+      1: '52px',
+      2: '40px',
+      3: '32px',
+      4: '24px',
+      5: '20px',
+      6: '18px',
     };
     for (const [nivel, esperado] of Object.entries(px)) {
       const titulo = await criar(`<tg-heading level="${nivel}">T</tg-heading>`);
@@ -104,15 +106,15 @@ describe('DA-43 contrato do <tg-heading>', () => {
     const grandeEPequeno = await criar('<tg-heading level="1" size="sm">T</tg-heading>');
     expect(internoDe(grandeEPequeno).localName).toBe('h1');
     expect(tamanhoDe(grandeEPequeno)).toBe('14px');
-    const pequenoEGrande = await criar('<tg-heading level="6" size="5xl">T</tg-heading>');
+    const pequenoEGrande = await criar('<tg-heading level="6" size="3xl">T</tg-heading>');
     expect(internoDe(pequenoEGrande).localName).toBe('h6');
-    expect(tamanhoDe(pequenoEGrande)).toBe('52px');
+    expect(tamanhoDe(pequenoEGrande)).toBe('32px');
   });
 
   it('size inválido volta para o padrão do nível e avisa', async () => {
     const avisos = vigiarAvisos();
     const titulo = await criar('<tg-heading level="3" size="enorme">T</tg-heading>');
-    expect(internoDe(titulo).classList.contains('t-2xl')).toBe(true);
+    expect(internoDe(titulo).classList.contains('t-3xl')).toBe(true);
     expect(titulo.size).toBeUndefined();
     expect(avisos.mock.calls.some(([m]) => String(m).includes('size="enorme"'))).toBe(true);
   });
@@ -122,7 +124,7 @@ describe('DA-43 contrato do <tg-heading>', () => {
     const titulo = await criar('<tg-heading level="2" size="xs">T</tg-heading>');
     titulo.removeAttribute('size');
     await titulo.updateComplete;
-    expect(internoDe(titulo).classList.contains('t-3xl')).toBe(true);
+    expect(internoDe(titulo).classList.contains('t-4xl')).toBe(true);
     expect(avisos).not.toHaveBeenCalled();
   });
 
@@ -132,5 +134,25 @@ describe('DA-43 contrato do <tg-heading>', () => {
     expect(internoDe(titulo).getAttribute('part')).toBe('heading');
     expect(getComputedStyle(internoDe(titulo)).marginTop).toBe('0px');
     expect(getComputedStyle(titulo).display).toBe('block');
+  });
+
+  it('o mapa de tamanho por nível não faz parte da API pública', () => {
+    expect(Object.keys(publico)).toEqual(['TgHeading']);
+  });
+
+  it('tone secondary usa a cor secundária de texto e tone inválido volta para primary com aviso', async () => {
+    const avisos = vigiarAvisos();
+    const estilo = document.createElement('style');
+    estilo.textContent = tokensCss;
+    document.head.append(estilo);
+    criados.push(estilo);
+    const primario = await criar('<tg-heading level="2">T</tg-heading>');
+    const secundario = await criar('<tg-heading level="2" tone="secondary">T</tg-heading>');
+    expect(getComputedStyle(internoDe(primario)).color).toBe('rgb(18, 22, 25)');
+    expect(getComputedStyle(internoDe(secundario)).color).toBe('rgb(74, 80, 87)');
+    expect(avisos).not.toHaveBeenCalled();
+    const invalido = await criar('<tg-heading level="2" tone="vermelho">T</tg-heading>');
+    expect(invalido.tone).toBe('primary');
+    expect(avisos.mock.calls.some(([m]) => String(m).includes('tone="vermelho"'))).toBe(true);
   });
 });

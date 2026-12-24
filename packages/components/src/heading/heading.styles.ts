@@ -17,6 +17,9 @@ export const estilos = css`
     line-height: var(--tg-font-line-height-heading);
     overflow-wrap: anywhere;
   }
+  :host([tone='secondary']) .heading {
+    color: var(--tg-color-text-secondary);
+  }
   .t-xs {
     font-size: var(--tg-font-size-xs);
   }
