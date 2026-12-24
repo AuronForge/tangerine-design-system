@@ -63,7 +63,7 @@ test('DA-42: registerIcons e TangerineIcon saem do agregado; TgIcon sai de icon.
 });
 
 test('CT-28.02: a atribuição do Font Awesome acompanha os ícones no bundle de CDN', () => {
-  assert.equal(bundle.match(ATRIBUICAO)?.length, 13);
+  assert.equal(bundle.match(ATRIBUICAO)?.length, 14);
   assert.match(bundle, /@license/, 'o aviso de licença do Lit também fica');
 });
 
@@ -80,11 +80,11 @@ test('CT-28.14: quem importa um ícone recebe só esse ícone (até 2 KB minific
   assert.ok(codigo.length < 2048, `${codigo.length} bytes`);
 });
 
-test('DA-42a/b: o bundle de CDN leva só os 13 ícones internos, todos do estilo sólido, e fica no limite de tamanho', async () => {
-  assert.equal(desenhos(bundle).length, 13);
+test('DA-42a/b: o bundle de CDN leva só os 14 ícones internos, todos do estilo sólido, e fica no limite de tamanho', async () => {
+  assert.equal(desenhos(bundle).length, 14);
   const { ICONES_INTERNOS } = await import('../dist/icon/icones-internos.js');
   assert.deepEqual(ICONES_INTERNOS.filter((i) => /^(regular|brands|tg)-/.test(i.name)), []);
-  // Medido: 12,7 KB com gzip (9,7 KB antes da HIST-28), teto de 13 KB (DA-42d). Um componente novo atualiza o limite na sua história.
+  // Medido: 14,7 KB com gzip (12,7 KB antes da HIST-30, que acrescentou o Link e o 14º ícone), teto de 15 KB (DA-42d). Um componente novo atualiza o limite na sua história.
   const tamanho = gzipSync(bundle).length;
-  assert.ok(tamanho <= 13_000, `${tamanho} bytes com gzip`);
+  assert.ok(tamanho <= 15_000, `${tamanho} bytes com gzip`);
 });

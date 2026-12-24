@@ -37,6 +37,10 @@
       "types": "./dist/icon.d.ts",
       "default": "./dist/icon.js"
     },
+    "./link.js": {
+      "types": "./dist/link.d.ts",
+      "default": "./dist/link.js"
+    },
     "./custom-elements.json": "./dist/custom-elements.json",
     "./package.json": "./package.json"
   },

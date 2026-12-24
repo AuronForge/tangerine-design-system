@@ -1,6 +1,7 @@
 // Ícones que os componentes do Tangerine usam, pré-registrados (DA-42a). Só do estilo sólido, com o nome canônico do Font Awesome.
 // O restante do conjunto nunca entra aqui: o produto importa o módulo do ícone e chama `registerIcons`.
 import { faArrowDown } from '@auronforge/tangerine-icons/fa/solid/arrow-down.js';
+import { faArrowUpRightFromSquare } from '@auronforge/tangerine-icons/fa/solid/arrow-up-right-from-square.js';
 import { faBars } from '@auronforge/tangerine-icons/fa/solid/bars.js';
 import { faCheck } from '@auronforge/tangerine-icons/fa/solid/check.js';
 import { faChevronRight } from '@auronforge/tangerine-icons/fa/solid/chevron-right.js';
@@ -16,6 +17,7 @@ import { faXmark } from '@auronforge/tangerine-icons/fa/solid/xmark.js';
 
 export const ICONES_INTERNOS = [
   faArrowDown,
+  faArrowUpRightFromSquare,
   faBars,
   faCheck,
   faChevronRight,
