@@ -84,7 +84,7 @@ test('DA-42a/b: o bundle de CDN leva só os 13 ícones internos, todos do estilo
   assert.equal(desenhos(bundle).length, 13);
   const { ICONES_INTERNOS } = await import('../dist/icon/icones-internos.js');
   assert.deepEqual(ICONES_INTERNOS.filter((i) => /^(regular|brands|tg)-/.test(i.name)), []);
-  // Medido: 12,7 KB com gzip (9,7 KB antes da HIST-28), teto de 13 KB (DA-42d). Um componente novo atualiza o limite na sua história.
+  // Medido: 13,9 KB com gzip (12,7 KB antes da HIST-29, que acrescentou Heading e Text), teto de 14,5 KB (DA-42d). Um componente novo atualiza o limite na sua história.
   const tamanho = gzipSync(bundle).length;
-  assert.ok(tamanho <= 13_000, `${tamanho} bytes com gzip`);
+  assert.ok(tamanho <= 14_500, `${tamanho} bytes com gzip`);
 });
