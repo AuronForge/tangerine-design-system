@@ -140,9 +140,9 @@ describe('CT-28.07 a CT-28.09 tamanho e cor', () => {
 });
 
 describe('CT-28.16 ícones pré-registrados', () => {
-  it('são os 13 internos, com o nome canônico do Font Awesome, e renderizam sem registerIcons', async () => {
+  it('são os 14 internos, com o nome canônico do Font Awesome, e renderizam sem registerIcons', async () => {
     const aviso = vigiarAvisos();
-    expect(ICONES_INTERNOS.map((i) => i.name)).toEqual(['arrow-down', 'bars', 'check', 'chevron-right', 'circle-check', 'circle-exclamation', 'circle-info', 'circle-xmark', 'eye', 'eye-slash', 'magnifying-glass', 'triangle-exclamation', 'xmark']);
+    expect(ICONES_INTERNOS.map((i) => i.name)).toEqual(['arrow-down', 'arrow-up-right-from-square', 'bars', 'check', 'chevron-right', 'circle-check', 'circle-exclamation', 'circle-info', 'circle-xmark', 'eye', 'eye-slash', 'magnifying-glass', 'triangle-exclamation', 'xmark']);
     for (const { name, paths } of ICONES_INTERNOS) expect(desenhoDe(await criar(`<tg-icon name="${name}"></tg-icon>`))).toEqual([...paths]);
     expect(aviso).not.toHaveBeenCalled();
   });
