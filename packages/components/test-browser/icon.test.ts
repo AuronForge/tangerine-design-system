@@ -104,7 +104,8 @@ describe('CT-28.07 a CT-28.09 tamanho e cor', () => {
     const icone = await criar('<tg-icon name="eye"></tg-icon>');
     const caixa = icone.getBoundingClientRect();
     const desenho = svgDe(icone)!.querySelector('path')!.getBoundingClientRect();
-    expect(desenho.width).toBeLessThanOrEqual(20.01);
+    // Folga menor que 0,1 px: o Firefox arredonda as caixas a 1/60 de pixel (mede 20,017).
+    expect(desenho.width).toBeLessThan(20.1);
     expect(desenho.left + desenho.width / 2).toBeCloseTo(caixa.left + 12, 0);
     expect(desenho.top + desenho.height / 2).toBeCloseTo(caixa.top + 12, 0);
   });
