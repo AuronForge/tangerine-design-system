@@ -14,6 +14,9 @@ const attw = join(resolve('.'), 'node_modules', '@arethetypeswrong', 'cli', 'dis
 
 const hash = (arquivo) => createHash('sha256').update(readFileSync(arquivo)).digest('hex');
 const licencaRaiz = hash('LICENSE.md');
+// Tarball dos ícones (HIST-28): medido em 627 KB com o Font Awesome 6.7.2, mais 15%. A contagem exata pega um barrel ou arquivo a mais
+// (2 x 2.060 módulos, index.js, index.d.ts, package.json, README, LICENSE e avisos). Só muda por história.
+const LIMITES = { '@auronforge/tangerine-icons': { bytes: 720_000, arquivos: 4126 } };
 const erros = [];
 const falha = (pacote, msg) => erros.push(`${pacote}: ${msg}`);
 
@@ -33,8 +36,14 @@ for (const pasta of readdirSync('packages')) {
   }
   if (pkg.publishConfig?.access !== 'public') falha(nome, 'publishConfig.access deve ser public');
 
-  const saida = execFileSync(process.execPath, [npmCli, 'pack', '--dry-run', '--json'], { cwd: dir, encoding: 'utf8' });
-  const arquivos = JSON.parse(saida)[0].files.map((f) => f.path);
+  const saida = execFileSync(process.execPath, [npmCli, 'pack', '--dry-run', '--json'], { cwd: dir, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  const [tarball] = JSON.parse(saida);
+  const arquivos = tarball.files.map((f) => f.path);
+  const limite = LIMITES[nome];
+  if (limite) {
+    if (tarball.size > limite.bytes) falha(nome, `tarball com ${tarball.size} bytes, acima do limite de ${limite.bytes}`);
+    if (arquivos.length !== limite.arquivos) falha(nome, `tarball com ${arquivos.length} arquivos, esperados ${limite.arquivos}`);
+  }
   for (const obrigatorio of ['LICENSE.md', 'THIRD-PARTY-NOTICES.md', 'README.md', 'dist/index.js', 'dist/index.d.ts']) {
     if (!arquivos.includes(obrigatorio)) falha(nome, `tarball sem ${obrigatorio}`);
   }
@@ -42,7 +51,9 @@ for (const pasta of readdirSync('packages')) {
     const alvos = typeof destino === 'string' ? [destino] : Object.values(destino);
     for (const alvo of alvos) {
       const arquivo = String(alvo).replace(/^\.\//, '');
-      if (!arquivos.includes(arquivo)) falha(nome, `exports "${subcaminho}" aponta para ${alvo}, que não está no tarball`);
+      const [inicio, fim] = arquivo.split('*');
+      const existe = fim === undefined ? arquivos.includes(arquivo) : arquivos.some((f) => f.startsWith(inicio) && f.endsWith(fim));
+      if (!existe) falha(nome, `exports "${subcaminho}" aponta para ${alvo}, que não está no tarball`);
     }
   }
   // DA-37: o dist dos componentes não pode importar tangerine-tokens (valores de movimento e z-index entram embutidos no build).

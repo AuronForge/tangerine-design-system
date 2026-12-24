@@ -91,10 +91,13 @@ function cabecalho(titulo) {
   return `/**\n * ${titulo}\n * Arquivo gerado por scripts/gerar-tokens.mjs a partir de src/tokens. Não edite à mão.\n */\n`;
 }
 
-// Tokens de componente (contrato da E04): poucos, só de forma, apontando para semânticos. Aparecem só no modelo, comentados.
+// Tokens de componente (contrato da E04): poucos, só de forma; os do Button apontam para semânticos. Aparecem só no modelo, comentados.
 const COMPONENTES = [
   ['--tg-button-radius', 'var(--tg-radius-md)'],
   ['--tg-button-font-weight', 'var(--tg-font-weight-medium)'],
+  ['--tg-icon-size-sm', '1rem'],
+  ['--tg-icon-size-md', '1.5rem'],
+  ['--tg-icon-size-lg', '2rem'],
 ];
 function blocoComponentes() {
   const linhas = COMPONENTES.map(([nome, valor]) => `  /* ${nome}: ${valor}; */`);
