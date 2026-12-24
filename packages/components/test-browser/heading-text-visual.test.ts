@@ -1,5 +1,6 @@
 /// <reference types="@vitest/browser-playwright" />
-import { describe, expect } from 'vitest';
+import { afterEach, beforeEach, describe, expect } from 'vitest';
+import fontsCss from '@auronforge/tangerine-tokens/fonts.css?inline';
 import '../src/heading.js';
 import '../src/text.js';
 import { porTemaEModo } from './icon-quadro.js';
@@ -17,6 +18,24 @@ const html = `
 `;
 
 describe.skipIf(!ligado)('HIST-29 regressão visual de <tg-heading> e <tg-text>', () => {
+  // A Geist e a Geist Mono carregam de verdade (parecer da PD, 24/12): sem elas a referência sairia com a fonte de reserva do runner.
+  let fontes: HTMLStyleElement;
+  beforeEach(async () => {
+    fontes = document.createElement('style');
+    fontes.textContent = fontsCss;
+    document.head.append(fontes);
+    await Promise.all([
+      document.fonts.load('400 16px Geist'),
+      document.fonts.load('600 16px Geist'),
+      document.fonts.load('700 16px Geist'),
+      document.fonts.load('400 16px "Geist Mono"'),
+    ]);
+    await document.fonts.ready;
+    const carregadas = [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/"/g, ''));
+    expect(carregadas, 'Geist e Geist Mono precisam estar carregadas').toEqual(expect.arrayContaining(['Geist', 'Geist Mono']));
+  });
+  afterEach(() => fontes.remove());
+
   porTemaEModo('títulos e textos', { html, estilo }, async (quadro, chave) => {
     await Promise.all([...quadro.querySelectorAll('tg-heading, tg-text')].map((e) => (e as HTMLElement & { updateComplete: Promise<boolean> }).updateComplete));
     await expect(quadro).toMatchScreenshot(`heading-text-${chave}`);
