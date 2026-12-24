@@ -19,7 +19,9 @@
     "tangerine"
   ],
   "type": "module",
-  "sideEffects": false,
+  "sideEffects": [
+    "./dist/**/*.js"
+  ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -27,6 +29,11 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./button.js": {
+      "types": "./dist/button.d.ts",
+      "default": "./dist/button.js"
+    },
+    "./custom-elements.json": "./dist/custom-elements.json",
     "./package.json": "./package.json"
   },
   "files": [
@@ -39,6 +46,15 @@
     "access": "public"
   },
   "dependencies": {
-    "@auronforge/tangerine-icons": "0.0.0"
+    "@auronforge/tangerine-icons": "0.0.0",
+    "lit": "^3.3.3"
+  },
+  "customElements": "dist/custom-elements.json",
+  "devDependencies": {
+    "@auronforge/tangerine-tokens": "0.0.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "axe-core": "^4.14.1",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
   }
 }

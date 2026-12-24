@@ -1,0 +1,34 @@
+---
+import { idiomaDaPagina, textos } from '../i18n/textos';
+const t = textos[idiomaDaPagina(Astro.url)];
+// Tema B (HIST-10) aplicado a uma amostra, em claro e escuro, lado a lado. A folha é a fixture dos testes de tokens,
+// lida no build; só os seletores são reescritos para valer dentro da amostra e não na página inteira.
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+
+const folha = // O build do docs roda em apps/docs (cwd do Nx); o caminho da fixture parte daí.
+readFileSync(path.resolve(process.cwd(), '../../tools/fixtures/tema-b.css'), 'utf8');
+const sobrescrita = folha
+  .replace(/\/\*[\s\S]*?\*\//g, '')
+  .split('@media')[0]!
+  .replace(/:root,\s*\[data-tg-mode="light"\]/, '.exemplo-tema-b[data-tg-mode="light"]')
+  .replace(/\[data-tg-mode="dark"\]\s*\{/, '.exemplo-tema-b[data-tg-mode="dark"] {');
+if (!sobrescrita.includes('.exemplo-tema-b[data-tg-mode="light"]') || !sobrescrita.includes('.exemplo-tema-b[data-tg-mode="dark"]')) {
+  throw new Error('A folha do tema B mudou de formato; ajuste o ExemploDeTema.');
+}
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const modos = [{ id: 'light', nome: t.claro }, { id: 'dark', nome: t.escuro }] as const;
+---
+
+<style is:inline set:html={sobrescrita}></style>
+<div class="tg-exemplo-lado">
+  {modos.map((m) => (
+    <figure class="exemplo-tema-b tg-exemplo-tema" data-tg-mode={m.id}>
+      <figcaption>{t.temaB(m.nome.toLowerCase())}</figcaption>
+      <p>{t.textoDoTemaB} <a href="#exemplo-o-tema-b">{t.umLink}</a>.</p>
+      <tg-button color="primary" variant="filled" label={t.salvar}></tg-button>
+      <tg-button color="primary" variant="outlined" label={t.cancelar}></tg-button>
+    </figure>
+  ))}
+</div>
+<script is:inline type="module" src={`${base}/exemplos/tangerine.js`}></script>

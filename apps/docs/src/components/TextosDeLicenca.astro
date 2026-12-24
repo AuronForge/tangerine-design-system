@@ -1,0 +1,17 @@
+---
+// Texto de licença e avisos de terceiros de cada pacote, exatamente como estão em packages/<pacote>/ (HIST-27).
+import { idiomaDaPagina, textos } from '../i18n/textos';
+import { lerLicencas } from '../lib/licencas.mjs';
+
+const t = textos[idiomaDaPagina(Astro.url)];
+const pacotes = await lerLicencas();
+---
+{pacotes.map((p) => (
+  <section class="tg-licenca">
+    <h2 id={p.pacote}><code>{p.nome}</code></h2>
+    <h3>{t.licenca}</h3>
+    <pre class="tg-texto-puro" data-texto="licenca" data-pacote={p.pacote}>{p.licenca}</pre>
+    <h3>{t.avisos}</h3>
+    <pre class="tg-texto-puro" data-texto="avisos" data-pacote={p.pacote}>{p.avisos}</pre>
+  </section>
+))}

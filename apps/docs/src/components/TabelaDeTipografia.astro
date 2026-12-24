@@ -1,0 +1,43 @@
+---
+import { idiomaDaPagina, textos } from '../i18n/textos';
+const t = textos[idiomaDaPagina(Astro.url)];
+// Lê tokens.json do pacote de tokens (leitura direta, sem lista escrita à mão), como a página de Cores.
+import tokens from '@auronforge/tangerine-tokens/tokens.json';
+
+interface Props { grupo: 'family' | 'size' | 'weight' }
+const { grupo } = Astro.props;
+const legenda = t.tabelaDeTipografia[grupo];
+
+type Token = { $value: unknown };
+const fonte = tokens.modes.light.font as Record<string, Record<string, Token>>;
+const prefixo = { family: '--tg-font-family-', size: '--tg-font-size-', weight: '--tg-font-weight-' }[grupo];
+
+function texto(valor: unknown): string {
+  if (Array.isArray(valor)) return valor.map((f: string) => (/\s/.test(f) ? `"${f}"` : f)).join(', ');
+  if (valor && typeof valor === 'object' && 'value' in valor) return `${(valor as { value: number }).value} px`;
+  return String(valor);
+}
+const linhas = Object.entries(fonte[grupo]).map(([nome, token]) => ({ nome: `${prefixo}${nome}`, valor: texto(token.$value) }));
+
+const estiloDaAmostra = (nome: string) =>
+  grupo === 'family' ? `font-family: var(${nome})` : grupo === 'size' ? `font-size: var(${nome})` : `font-weight: var(${nome})`;
+const exemplo = grupo === 'family' ? t.exemploFamilia : t.exemploTexto;
+---
+<table class="tg-tabela" tabindex="0" aria-label={legenda}>
+  <thead>
+    <tr><th>{t.amostra}</th><th>{t.token}</th><th>{t.valor}</th></tr>
+  </thead>
+  <tbody>
+    {linhas.map((linha) => (
+      <tr>
+        <td>
+          <span class="tg-tipo" style={`${estiloDaAmostra(linha.nome)}; color: var(--tg-color-text-primary)`}>
+            <span class="tg-tipo__aa" aria-hidden="true">Aa</span> <span class="tg-tipo__exemplo">{exemplo}</span>
+          </span>
+        </td>
+        <td><code>{linha.nome}</code></td>
+        <td>{linha.valor}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>

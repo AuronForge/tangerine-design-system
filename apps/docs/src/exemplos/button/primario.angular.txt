@@ -1,0 +1,10 @@
+import { CUSTOM_ELEMENTS_SCHEMA, Component } from '@angular/core';
+import '@auronforge/tangerine-components/button.js';
+
+@Component({
+  selector: 'app-exemplo',
+  standalone: true,
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  template: `<tg-button color="primary" variant="filled" label="Salvar"></tg-button>`,
+})
+export class ExemploComponent {}

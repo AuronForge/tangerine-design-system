@@ -40,6 +40,22 @@
     "access": "public"
   },
   "dependencies": {
-    "@auronforge/tangerine-components": "0.0.0"
+    "@auronforge/tangerine-components": "0.0.0",
+    "@lit/react": "^1.0.8"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "peerDependencies": {
+    "react": ">=19",
+    "@types/react": ">=19"
+  },
+  "peerDependenciesMeta": {
+    "@types/react": {
+      "optional": true
+    }
   }
 }

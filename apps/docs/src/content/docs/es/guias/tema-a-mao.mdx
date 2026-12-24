@@ -1,0 +1,84 @@
+---
+title: Escribir el tema a mano
+description: Cómo cambiar los colores, el radio y la tipografía de Tangerine con tu propia hoja de estilos, y cómo comprobar el contraste.
+---
+import { Code } from '@astrojs/starlight/components';
+import ListaDeVariaveis from '../../../../components/ListaDeVariaveis.astro';
+import ExemploDeTema from '../../../../components/ExemploDeTema.astro';
+import contraste from '../../../../exemplos/contraste.mjs?raw';
+
+## Qué es un tema parcial
+
+Un tema parcial es una hoja de estilos con solo las variables que quieres cambiar. Carga esta hoja después de `tangerine.css`. Lo que no definas sigue con el predeterminado de Tangerine, así que un tema con un solo color ya funciona.
+
+```html
+<link rel="stylesheet" href="tangerine.css" />
+<link rel="stylesheet" href="mi-tema.css" /> <!-- después de tangerine.css -->
+```
+
+```css
+/* mi-tema.css: cambia solo el color de acción */
+:root,
+[data-tg-mode="light"] {
+  --tg-color-action-primary: #315e48;
+}
+```
+
+Una variable definida solo en el bloque claro (`:root, [data-tg-mode="light"]`) también vale en el modo oscuro, porque el modo oscuro solo redefine los colores y las sombras. Los bloques oscuros de Tangerine tienen la misma especificidad que tu `:root`. Como tu hoja viene después de `tangerine.css`, tu valor gana. Si el color cambiado no tiene contraste suficiente sobre el fondo oscuro, define también el valor oscuro, como en la sección siguiente.
+
+El orden importa: si tu hoja viene antes de `tangerine.css`, el predeterminado de Tangerine gana y tu tema no aparece.
+
+## Variables que pueden sobrescribirse
+
+Usa `theme-template.css` como lista de referencia: incluye todas las variables que pueden cambiarse, con comentarios. Descomenta la variable que quieres cambiar y reemplaza el valor. Solo las variables de esta lista forman parte del contrato del tema. El archivo se genera al compilar el paquete `@auronforge/tangerine-tokens` (`@auronforge/tangerine-tokens/theme-template.css`).
+
+La tabla muestra las variables y los valores del modo claro. En el modo oscuro, solo se redefinen los colores y las sombras. Consulta los bloques oscuros de `theme-template.css`.
+
+<ListaDeVariaveis />
+
+## Migración de los tokens de acción (HIST-36)
+
+Los tokens `--tg-color-action-secondary-*` que el tema usaba para el botón de contorno pasan a llamarse `--tg-color-action-primary-*`. El nombre `--tg-color-action-secondary-*` vuelve a existir, pero ahora es el color secundario nuevo. Si tu tema sobrescribe los tokens anteriores, cámbialos a `--tg-color-action-primary-*` y revisa el color secundario. El token `--tg-color-text-on-action` también cambió de nombre: ahora es `--tg-color-text-on-action-primary`. Si tu tema sobrescribe el nombre anterior, cámbialo por el nuevo. Es un cambio incompatible en el paquete de tokens, permitido en 0.x y registrado en el changelog.
+
+## Cómo comprobar el contraste
+
+Al cambiar un color, comprueba el contraste. El texto sobre su fondo necesita al menos 4,5:1. El foco, los bordes y los componentes de interfaz necesitan al menos 3:1.
+
+Comprueba cada par en ambos modos (claro y oscuro) y en cada estado del componente:
+
+- **Predeterminado:** texto y fondo, con 4,5:1; borde y fondo, con 3:1.
+- **Hover y presionado:** los mismos pares, con los colores que tu tema define para esos estados. Cambian el color, así que hay que medirlos de nuevo.
+- **Foco:** el anillo de foco frente al fondo que lo rodea, con 3:1.
+- **Deshabilitado:** el texto deshabilitado del tema predeterminado tiene al menos 4,5:1 en ambos modos. En tu tema, mantén el mismo mínimo para el texto deshabilitado: WCAG exime los controles no disponibles, pero Tangerine no depende de esa excepción.
+
+El tema predeterminado ya está probado. El tuyo solo se prueba cuando lo pruebas tú.
+
+### Ejemplo de prueba
+
+El fragmento siguiente calcula la razón de contraste entre dos colores hexadecimales de seis dígitos, según la fórmula de WCAG:
+
+<Code code={`${contraste.replace(/^\/\/[^\n]*\n/gm, '').replace(/^export /gm, '')}\nrazao('#121619', '#ffffff') >= 4.5; // texto sobre fondo claro: true\n`} lang="js" />
+
+## Colores para el modo oscuro
+
+Para tener un valor propio en el modo oscuro, repite la variable en los dos bloques oscuros, con los mismos selectores de Tangerine:
+
+```css
+[data-tg-mode="dark"] {
+  --tg-color-action-primary: #5fa27f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-tg-mode="light"])) {
+    --tg-color-action-primary: #5fa27f;
+  }
+}
+```
+
+No uses `:root` solo dentro de la media query (`@media (prefers-color-scheme: dark) { :root { ... } }`). Hace que el modo oscuro del sistema se aplique incluso cuando la persona eligió el modo claro en `data-tg-mode`.
+
+## Ejemplo: el tema B
+
+Tema B: el mismo componente con el color primario, el radio y la tipografía del tema de ejemplo. El resto conserva el predeterminado de Tangerine.
+
+<ExemploDeTema />

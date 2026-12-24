@@ -2,9 +2,12 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "noEmit": true,
-    "rootDir": "src"
+    "experimentalDecorators": true,
+    "useDefineForClassFields": false,
+    "types": ["vite/client"]
   },
   "include": [
-    "src/**/*.ts"
+    "src/**/*.ts",
+    ".storybook/**/*.ts"
   ]
 }
