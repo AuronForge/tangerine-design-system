@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
 const folha = // O build do docs roda em apps/docs (cwd do Nx); o caminho da fixture parte daí.
-readFileSync(path.resolve(process.cwd(), '../../packages/tokens/test/fixtures/tema-b.css'), 'utf8');
+readFileSync(path.resolve(process.cwd(), '../../tools/fixtures/tema-b.css'), 'utf8');
 const sobrescrita = folha
   .replace(/\/\*[\s\S]*?\*\//g, '')
   .split('@media')[0]!
