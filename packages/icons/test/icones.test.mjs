@@ -4,7 +4,7 @@ import { access, readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { test } from 'node:test';
-import { ESTILOS, atribuicao, conferir, lerFontAwesome } from '../scripts/gerar-icones.mjs';
+import { ESTILOS, atribuicao, conferir, indiceDeBusca, lerFontAwesome } from '../scripts/gerar-icones.mjs';
 
 const pasta = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(pasta, 'dist');
@@ -90,4 +90,11 @@ test('CT-28.15: Font Awesome só em devDependencies, na mesma versão exata; sem
   assert.equal(pacote.peerDependencies, undefined);
   assert.deepEqual(pacote.devDependencies, Object.fromEntries(['brands', 'regular', 'solid'].map((e) => [`@fortawesome/free-${e}-svg-icons`, versao])));
   assert.deepEqual(Object.keys(await import(import.meta.resolve('@auronforge/tangerine-icons'))), []);
+});
+
+test('CT-28.17: o índice de busca vem do gerador, com aliases e sem desenho, e não entra no pacote publicado', async () => {
+  const indice = JSON.parse(await readFile(path.join(pasta, 'indice/icones.json'), 'utf8'));
+  assert.deepEqual(indice, indiceDeBusca(icones));
+  assert.deepEqual(indice.find((i) => i.nome === 'xmark'), { estilo: 'solid', nome: 'xmark', modulo: 'fa/solid/xmark.js', exportacao: 'faXmark', aliases: ['close', 'multiply', 'remove', 'times'] });
+  assert.ok(!pacote.files.includes('indice'));
 });

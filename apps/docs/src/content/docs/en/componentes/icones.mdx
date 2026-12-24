@@ -1,0 +1,65 @@
+---
+title: Icons
+description: "The Tangerine icon library, with solid, regular, and brands styles, ready to use in any component."
+---
+
+import ApiDoComponente from '../../../../components/ApiDoComponente.astro';
+import BuscaDeIcones from '../../../../components/BuscaDeIcones.astro';
+import ListaDeIcones from '../../../../components/ListaDeIcones.astro';
+
+## Overview
+
+Tangerine includes all the free Font Awesome icons, in three styles. Each icon has a name that you use in the `tg-icon` component. Choose the style by the visual weight that fits your interface. Solid is the default.
+
+## Search icons
+
+<BuscaDeIcones />
+
+### Solid
+
+The default style, with filled shapes. Use it in most cases.
+
+<ListaDeIcones estilo="solid" />
+
+### Regular
+
+A lighter outline, for interfaces with less visual weight.
+
+<ListaDeIcones estilo="regular" />
+
+### Brands
+
+Icons of third-party service brands. The page shows only the name and path of the icon, not the logo. [Font Awesome](https://fontawesome.com/icons)
+
+Brand logos belong to their respective owners. They appear in the library only to identify a service, and the page does not show the logos. Tangerine components do not use these brands, and using them in your product is your responsibility.
+
+<ListaDeIcones estilo="brands" />
+
+## When to use
+
+Use icons to reinforce a text or an action that is already clear, such as a search button or an alert. Do not use an icon alone to explain a new function: in that case, add a text next to it.
+
+## Usage
+
+1. Import the icon registry and register the icons your screen uses, with `registerIcons`.
+
+   ```js
+   import { registerIcons } from '@auronforge/tangerine-components';
+   import { faCheck } from '@auronforge/tangerine-icons/fa/solid/check.js';
+
+   registerIcons([faCheck]);
+   ```
+
+2. Use the `tg-icon` component with three attributes: `name` (the icon name), `size` (the size), and `label` (the text for screen readers, when the icon conveys something on its own).
+
+   ```html
+   <tg-icon name="check" size="md"></tg-icon>
+   ```
+
+## Accessibility
+
+The icon is decorative by default: screen readers skip it. Give it a `label` only when the icon conveys something the text next to it does not say, such as an alert without text. An icon used inside a button without visible text needs the label on the button, not on the icon.
+
+## Code API
+
+<ApiDoComponente tag="tg-icon" lang="en" />
