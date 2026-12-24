@@ -1,6 +1,6 @@
 name: atualizar referências visuais
 
-# Gera as referências da regressão visual do Button (HIST-23, CT-23.03/07) na imagem fixa do CI e as publica como artefato.
+# Gera as referências da regressão visual dos componentes (*-visual.test.ts; Button na HIST-23, Icon na HIST-28) na imagem fixa do CI e as publica como artefato.
 # Manual (referências regeneradas após HIST-36 e o fix dos tokens escuros), só em branch `feature/*` do próprio repositório. Só lê o repositório: quem baixa o artefato faz o commit, para o push
 # disparar o pr.yml (um push com GITHUB_TOKEN não dispara workflows e deixaria o PR sem o check `ci`).
 # A QA aprova as referências no PR, registrando o SHA e a lista de arquivos. O teste carrega a Geist (fonts.css) e falha se ela não carregar.
@@ -47,8 +47,8 @@ jobs:
         run: |
           rm -rf test-browser/__screenshots__
           # No CI o Vitest não cria referência sozinho (só com --update); a segunda execução, sem ele, confere que são estáveis.
-          TG_SEM_COBERTURA=1 npx vitest run --update --config vitest.config.mjs test-browser/button-visual.test.ts
-          TG_SEM_COBERTURA=1 npx vitest run --config vitest.config.mjs test-browser/button-visual.test.ts
+          TG_SEM_COBERTURA=1 npx vitest run --update --config vitest.config.mjs visual.test.ts
+          TG_SEM_COBERTURA=1 npx vitest run --config vitest.config.mjs visual.test.ts
       - name: lista das referências geradas
         run: |
           find packages/components/test-browser/__screenshots__ -type f | sort | tee -a "$GITHUB_STEP_SUMMARY"
