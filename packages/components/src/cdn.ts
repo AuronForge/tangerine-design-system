@@ -1,2 +1,2 @@
-// Ponto de entrada do bundle CDN (dist/tangerine.js): importar este módulo registra <tg-button> (DA-22).
+// Ponto de entrada do bundle CDN (dist/tangerine.js): importar este módulo registra os elementos <tg-*> (DA-22).
 export * from './index.js';

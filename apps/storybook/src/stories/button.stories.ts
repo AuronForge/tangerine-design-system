@@ -81,3 +81,18 @@ export const FormSubmit: Story = {
       <output aria-live="polite"></output>
     </form>`,
 };
+
+/** Roteiro NVDA (passo D2): o texto do slot vence o `label`. O leitor de tela deve anunciar "Cancelar", não "Fechar". */
+export const SlotOverridesLabel: Story = {
+  name: 'Slot text overrides label',
+  render: () => html`<tg-button label="Fechar">Cancelar</tg-button>`,
+};
+
+/**
+ * Roteiro NVDA (passo D5): `aria-label` no host não é repassado ao botão interno, então o botão fica sem nome.
+ * O aviso no console (que aponta `accessibleLabel`) só existe em desenvolvimento: aparece com `npm run storybook`, não na prévia publicada.
+ */
+export const AriaLabelOnHost: Story = {
+  name: 'aria-label on the host (warns)',
+  render: () => html`<tg-button aria-label="Fechar"></tg-button>`,
+};

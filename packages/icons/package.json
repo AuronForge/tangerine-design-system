@@ -27,6 +27,18 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./fa/solid/*.js": {
+      "types": "./dist/fa/solid/*.d.ts",
+      "default": "./dist/fa/solid/*.js"
+    },
+    "./fa/regular/*.js": {
+      "types": "./dist/fa/regular/*.d.ts",
+      "default": "./dist/fa/regular/*.js"
+    },
+    "./brands/*.js": {
+      "types": "./dist/brands/*.d.ts",
+      "default": "./dist/brands/*.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
@@ -37,5 +49,10 @@
   ],
   "publishConfig": {
     "access": "public"
+  },
+  "devDependencies": {
+    "@fortawesome/free-brands-svg-icons": "6.7.2",
+    "@fortawesome/free-regular-svg-icons": "6.7.2",
+    "@fortawesome/free-solid-svg-icons": "6.7.2"
   }
 }
