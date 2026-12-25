@@ -32,7 +32,7 @@ const TIPOS = {
 };
 const guias = process.argv.slice(2).length
   ? process.argv.slice(2)
-  : ["html", "react", "angular"];
+  : ["html", "react", "react-formulario", "angular"];
 
 function executar(comando, args, cwd) {
   try {
@@ -151,7 +151,7 @@ function servir(pasta) {
 
 async function pastaDeSaida(guia, pasta) {
   if (guia === "html") return pasta;
-  if (guia === "react") return path.join(pasta, "dist");
+  if (guia === "react" || guia === "react-formulario") return path.join(pasta, "dist");
   const navegador = path.join(pasta, "dist/browser");
   return (await readdir(path.join(pasta, "dist"))).includes("browser")
     ? navegador
@@ -174,6 +174,15 @@ async function conferir(guia, pasta, navegador) {
       throw new Error(
         `erros de página: ${erros.join("; ") || "tg-button não registrado"}`,
       );
+    if (guia === "react-formulario") {
+      // O exemplo de formulário também roda: digita no campo e envia pelo tg-button (type="submit").
+      await pagina.getByLabel("Nome").fill("Ana");
+      await botao.click();
+      await pagina
+        .getByRole("status")
+        .filter({ hasText: "Enviado: Ana" })
+        .waitFor({ timeout: 10_000 });
+    }
   } finally {
     await pagina.close();
     servidor.close();

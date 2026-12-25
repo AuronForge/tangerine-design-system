@@ -122,10 +122,16 @@ jobs:
           if-no-files-found: ignore
 
   # Instalação limpa dos três guias (HIST-25, CA2): empacota os pacotes, instala o exemplo fora do monorepo, compila e confere que o tg-button renderiza.
+  # Instalação limpa dos guias (HIST-25): uma matriz (html, react, angular), cada uma com tarballs de `npm pack` numa pasta fora do monorepo.
+  # Como `ci` exige `success` de todos os jobs, este NUNCA termina `skipped`: quando o PR não toca nada relevante, o job passa sem instalar.
   testes-instalacao:
-    name: testes-instalacao
+    name: testes-instalacao (${{ matrix.guia }})
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        guia: [html, react, react-formulario, angular]
     env:
       NX_BASE: origin/${{ github.base_ref }}
       NX_HEAD: HEAD
@@ -133,21 +139,37 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+      - name: este PR muda algo que afeta a instalação?
+        id: filtro
+        run: |
+          alterados="$(git diff --name-only "origin/${{ github.base_ref }}...HEAD")"
+          echo "$alterados"
+          if printf '%s\n' "$alterados" | grep -Eq '^(apps/docs/exemplos-instalacao/|apps/docs/src/content/docs/(en/|es/)?guias/instalacao|packages/(tokens|icons|components|react|angular)/|tools/|\.github/workflows/pr\.yml$|package-lock\.json$)'; then
+            echo "rodar=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "rodar=false" >> "$GITHUB_OUTPUT"
+            echo "Nenhum caminho relevante mudou: instalação limpa dispensada (o job termina em success, não em skipped)."
+          fi
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: steps.filtro.outputs.rodar == 'true'
         with:
           node-version-file: .nvmrc
           cache: npm
       - name: instalar dependências
+        if: steps.filtro.outputs.rodar == 'true'
         run: npm ci --ignore-scripts
       - name: navegador para o teste (Chromium)
+        if: steps.filtro.outputs.rodar == 'true'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-chromium-${{ hashFiles('package-lock.json') }}
       - name: instalar Chromium do Playwright
+        if: steps.filtro.outputs.rodar == 'true'
         run: npx playwright install --with-deps chromium
-      - name: instalação limpa dos guias
-        run: npx nx run docs:test-instalacao
+      - name: instalação limpa do guia ${{ matrix.guia }}
+        if: steps.filtro.outputs.rodar == 'true'
+        run: npx nx run docs:test-instalacao -- ${{ matrix.guia }}
 
   # Agregador: é o check `ci` que o ruleset exige. Passa só se `verificacoes`, a instalação limpa e os três motores terminarem em `success`.
   # `if: always()` e a conferência explícita evitam o caso em que `needs` deixa o job "skipped", que o GitHub trata como aprovado.
