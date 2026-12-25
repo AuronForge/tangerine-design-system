@@ -20,3 +20,30 @@ describe.skipIf(!ligado)('HIST-31 regressão visual do <tg-icon-button>', () => 
     await expect(quadro).toMatchScreenshot(`icon-button-${chave}`);
   });
 });
+
+// Condição do Product Designer (25/12): coluna de foco (anel de 2 px) na referência do Tema A claro. Só um elemento tem foco por vez,
+// então cada imagem mostra o quadro com um botão focado: sm preenchido, md contorno e lg texto (todos os tamanhos e tipos aparecem com anel).
+const quadroDeFoco = ['filled', 'outlined', 'text']
+  .map(
+    (v) =>
+      `<div style="display:flex;gap:16px;align-items:center">${['sm', 'md', 'lg'].map((t) => `<tg-icon-button id="${v}-${t}" icon="xmark" label="Fechar" color="primary" variant="${v}" size="${t}"></tg-icon-button>`).join('')}</div>`,
+  )
+  .join('');
+const FOCADOS = [
+  ['filled-sm', 'foco-sm'],
+  ['outlined-md', 'foco-md'],
+  ['text-lg', 'foco-lg'],
+] as const;
+
+describe.skipIf(!ligado)('HIST-31 foco do <tg-icon-button> (Tema A, modo claro)', () => {
+  porTemaEModo('anel de foco de 2 px', { html: quadroDeFoco, estilo }, async (quadro, chave) => {
+    if (chave !== 'tema-a-light') return;
+    await Promise.all([...quadro.querySelectorAll('tg-icon-button')].map((b) => (b as HTMLElement & { updateComplete: Promise<boolean> }).updateComplete));
+    for (const [id, nome] of FOCADOS) {
+      const botao = quadro.querySelector<HTMLElement>(`#${id}`)!;
+      botao.focus();
+      expect(botao.shadowRoot!.activeElement).not.toBeNull();
+      await expect(quadro).toMatchScreenshot(`icon-button-${chave}-${nome}`);
+    }
+  });
+});

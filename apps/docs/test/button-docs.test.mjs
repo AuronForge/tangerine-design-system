@@ -169,3 +169,12 @@ test('a figura da anatomia em inglês usa a versão com "Label" e as outras mant
   assert.match(es, /<img[^>]*src="\/componentes\/button\/anatomia\.png"/);
   await ler('../dist/componentes/button/anatomia-en.png');
 });
+
+test('HIST-31: o catálogo en/es cobre toda propriedade, part e variável CSS do tg-icon-button', async () => {
+  const { DESCRICOES } = await import('../src/api-textos.ts');
+  const icone = manifesto.modules.flatMap((m) => m.declarations ?? []).find((d) => d.tagName === 'tg-icon-button');
+  const itens = [...icone.attributes.map((a) => a.fieldName), ...icone.cssParts.map((p) => `part:${p.name}`), ...icone.cssProperties.map((c) => c.name)];
+  for (const idioma of ['en', 'es']) {
+    assert.deepEqual(Object.keys(DESCRICOES['tg-icon-button'][idioma]).sort(), [...itens].sort(), `catálogo ${idioma} fora do manifesto`);
+  }
+});
