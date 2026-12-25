@@ -25,6 +25,12 @@ export class TgIconButton extends BotaoBase {
   /** Nome acessível do botão, que não tem texto visível. Obrigatório: sem ele o componente renderiza e avisa em desenvolvimento. */
   declare label: string;
 
+  /**
+   * Aparência do botão. Padrão `text` (o `tg-button` usa `filled`).
+   * @default 'text'
+   */
+  declare variant: TgButtonVariant;
+
   #avisouSemNome = false;
   #avisouAriaNoHost = false;
   #observador?: MutationObserver;

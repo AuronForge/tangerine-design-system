@@ -53,3 +53,17 @@ test('CT-17.07: nada fora do escopo da E04 (loading, prefix, suffix, href, name,
   for (const proibido of ['loading', 'prefix', 'suffix', 'href']) assert.equal(nomes.includes(`"name":"${proibido}"`), false, proibido);
   assert.equal(botao.attributes.some((a) => ['name', 'value'].includes(a.name)), false);
 });
+
+test('HIST-31: o tg-icon-button publica o padrão do próprio componente (variant = text), em atributo e em campo', () => {
+  const icone = manifesto.modules.flatMap((m) => m.declarations ?? []).find((d) => d.tagName === 'tg-icon-button');
+  const padroes = (lista, chave) => Object.fromEntries(lista.filter((i) => i[chave]).map((i) => [i[chave], i.default]));
+  const atributos = padroes(icone.attributes, 'name');
+  const campos = padroes(icone.members.filter((m) => m.kind === 'field'), 'attribute');
+  assert.equal(atributos['variant'], "'text'");
+  assert.equal(campos['variant'], "'text'");
+  assert.deepEqual(
+    { color: atributos['color'], size: atributos['size'], type: atributos['type'], disabled: atributos['disabled'] },
+    { color: "'primary'", size: "'md'", type: "'button'", disabled: 'false' },
+  );
+  assert.deepEqual(Object.keys(atributos).sort(), Object.keys(campos).sort(), 'atributos e campos descrevem as mesmas propriedades');
+});
