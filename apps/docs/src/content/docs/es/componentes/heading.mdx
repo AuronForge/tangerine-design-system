@@ -1,0 +1,36 @@
+---
+title: Título
+description: "El título de Tangerine: nivel semántico (h1 a h6) y tamaño visual independientes. Madurez experimental."
+---
+
+import ApiDoComponente from '../../../../components/ApiDoComponente.astro';
+
+**Madurez:** Experimental
+
+## Descripción general
+
+Elige el nivel según la estructura de la página, no según el tamaño del texto. Empieza en el nivel 1 y no saltes niveles. El tamaño visual viene de la propiedad `size`, así que puedes usar un nivel alto con una apariencia más pequeña, o al revés.
+
+## Uso
+
+- Empieza en el nivel 1 y sigue el orden de la página.
+- Usa `size` para el tamaño visual, sin cambiar el nivel.
+
+## Niveles y tamaños predeterminados
+
+Sin `size`, el nivel define la apariencia: el nivel 1 usa 5xl, el 2 usa 4xl, el 3 usa 3xl, el 4 usa 2xl, el 5 usa xl y el 6 usa lg.
+
+## Accesibilidad
+
+- El título es un `h1` a `h6` nativo, dentro del componente. Los lectores de pantalla lo usan para navegar por la página.
+
+## Ejemplo
+
+```html
+<tg-heading level="2">Título de la sección</tg-heading>
+<tg-heading level="1" size="3xl" tone="secondary">Título con apariencia más pequeña</tg-heading>
+```
+
+## API de código
+
+<ApiDoComponente tag="tg-heading" lang="es-419" />
