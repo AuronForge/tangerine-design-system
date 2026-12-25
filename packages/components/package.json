@@ -33,6 +33,10 @@
       "types": "./dist/button.d.ts",
       "default": "./dist/button.js"
     },
+    "./heading.js": {
+      "types": "./dist/heading.d.ts",
+      "default": "./dist/heading.js"
+    },
     "./icon.js": {
       "types": "./dist/icon.d.ts",
       "default": "./dist/icon.js"
@@ -40,6 +44,10 @@
     "./link.js": {
       "types": "./dist/link.d.ts",
       "default": "./dist/link.js"
+    },
+    "./text.js": {
+      "types": "./dist/text.d.ts",
+      "default": "./dist/text.js"
     },
     "./custom-elements.json": "./dist/custom-elements.json",
     "./package.json": "./package.json"
