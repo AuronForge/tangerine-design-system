@@ -2,4 +2,5 @@
 export { TgButton } from './tg-button.js';
 export { TgHeading } from './tg-heading.js';
 export { TgIcon } from './tg-icon.js';
+export { TgLink } from './tg-link.js';
 export { TgText } from './tg-text.js';

@@ -41,6 +41,10 @@
       "types": "./dist/icon.d.ts",
       "default": "./dist/icon.js"
     },
+    "./link.js": {
+      "types": "./dist/link.d.ts",
+      "default": "./dist/link.js"
+    },
     "./text.js": {
       "types": "./dist/text.d.ts",
       "default": "./dist/text.js"
