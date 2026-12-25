@@ -26,9 +26,11 @@ test('CT-17.07: o manifesto descreve o tg-button com a classe TgButton', () => {
 
 test('CT-17.07: propriedades e atributos são exatamente os do contrato, com tipo e padrão', () => {
   const atributos = botao.attributes.map((a) => ({ propriedade: a.fieldName, atributo: a.name, tipo: a.type.text, padrao: a.default }));
-  assert.deepEqual(atributos, CONTRATO);
+  // A ordem não é contrato: as propriedades herdadas da base compartilhada (HIST-31) vêm depois das próprias no manifesto.
+  const porNome = (a, b) => a.propriedade.localeCompare(b.propriedade);
+  assert.deepEqual([...atributos].sort(porNome), [...CONTRATO].sort(porNome));
   const publicos = botao.members.filter((m) => m.kind === 'field' && m.privacy !== 'private' && m.privacy !== 'protected' && !m.static).map((m) => m.name);
-  assert.deepEqual(publicos, CONTRATO.map((c) => c.propriedade));
+  assert.deepEqual([...publicos].sort(), CONTRATO.map((c) => c.propriedade).sort());
 });
 
 test('CT-17.07: slot padrão, parts base e label, sem eventos e sem métodos próprios', () => {
