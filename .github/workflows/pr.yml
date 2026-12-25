@@ -121,7 +121,6 @@ jobs:
           path: packages/components/coverage/lcov.info
           if-no-files-found: ignore
 
-  # Instalação limpa dos três guias (HIST-25, CA2): empacota os pacotes, instala o exemplo fora do monorepo, compila e confere que o tg-button renderiza.
   # Instalação limpa dos guias (HIST-25): uma matriz (html, react, angular), cada uma com tarballs de `npm pack` numa pasta fora do monorepo.
   # Como `ci` exige `success` de todos os jobs, este NUNCA termina `skipped`: quando o PR não toca nada relevante, o job passa sem instalar.
   testes-instalacao:
@@ -144,7 +143,7 @@ jobs:
         run: |
           alterados="$(git diff --name-only "origin/${{ github.base_ref }}...HEAD")"
           echo "$alterados"
-          if printf '%s\n' "$alterados" | grep -Eq '^(apps/docs/exemplos-instalacao/|apps/docs/src/content/docs/(en/|es/)?guias/instalacao|packages/(tokens|icons|components|react|angular)/|tools/|\.github/workflows/pr\.yml$|package-lock\.json$)'; then
+          if printf '%s\n' "$alterados" | grep -Eq '^(apps/docs/exemplos-instalacao/|apps/docs/src/content/docs/(en/|es/)?guias/instalacao|packages/(tokens|icons|components|react|angular)/|tools/|\.github/workflows/pr\.yml$|(package|package-lock|nx)\.json$|\.nvmrc$|apps/docs/project\.json$)'; then
             echo "rodar=true" >> "$GITHUB_OUTPUT"
           else
             echo "rodar=false" >> "$GITHUB_OUTPUT"

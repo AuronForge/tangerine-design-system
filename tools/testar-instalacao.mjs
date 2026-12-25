@@ -113,11 +113,11 @@ async function prepararHtml(tarballs, pasta) {
   ]);
   const html = (await readFile(path.join(exemplos, "html/index.html"), "utf8"))
     .replace(
-      /https:\/\/cdn\.jsdelivr\.net\/npm\/@auronforge\/tangerine-tokens\/dist\//g,
+      /https:\/\/cdn\.jsdelivr\.net\/npm\/@auronforge\/tangerine-tokens(?:@[^/]+)?\/dist\//g,
       "/tokens/dist/",
     )
     .replace(
-      /https:\/\/cdn\.jsdelivr\.net\/npm\/@auronforge\/tangerine-components\/dist\//g,
+      /https:\/\/cdn\.jsdelivr\.net\/npm\/@auronforge\/tangerine-components(?:@[^/]+)?\/dist\//g,
       "/components/dist/",
     );
   await writeFile(path.join(origem, "index.html"), html);
