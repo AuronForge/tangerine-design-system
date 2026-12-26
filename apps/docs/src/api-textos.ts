@@ -4,7 +4,7 @@ import type { Locale } from './playground';
 
 type Textos = Record<string, string>;
 
-export const DESCRICOES: Record<'tg-button' | 'tg-icon' | 'tg-heading' | 'tg-text' | 'tg-link', Record<Exclude<Locale, 'pt'>, Textos>> = {
+export const DESCRICOES: Record<'tg-button' | 'tg-icon-button' | 'tg-icon' | 'tg-heading' | 'tg-text' | 'tg-link', Record<Exclude<Locale, 'pt'>, Textos>> = {
   'tg-button': {
     en: {
       color: 'Action color.',
@@ -37,6 +37,32 @@ export const DESCRICOES: Record<'tg-button' | 'tg-icon' | 'tg-heading' | 'tg-tex
       'part:label': 'El `<span>` que envuelve la etiqueta.',
       '--tg-button-radius': 'Radio del borde del botón.',
       '--tg-button-font-weight': 'Peso de la fuente de la etiqueta.',
+    },
+  },
+  'tg-icon-button': {
+    en: {
+      icon: 'Name of a registered icon.',
+      label: 'Accessible name of the button, which has no visible text. Required: without it the component renders and warns in development.',
+      color: 'Action color.',
+      variant: 'Button appearance. The default is `text`.',
+      size: 'Size of the button.',
+      type: 'Button type. The default is `button`, so it does not submit a form by accident.',
+      disabled: 'Disables the button.',
+      accessibleDescription: 'Accessible description of the button, announced after the name.',
+      'part:base': 'The inner native `<button>`.',
+      '--tg-icon-button-radius': 'Border radius of the button. Defaults to `--tg-button-radius`.',
+    },
+    es: {
+      icon: 'Nombre de un ícono registrado.',
+      label: 'Nombre accesible del botón, que no tiene texto visible. Obligatorio: sin él el componente se renderiza y avisa en desarrollo.',
+      color: 'Color de la acción.',
+      variant: 'Apariencia del botón. El valor predeterminado es `text`.',
+      size: 'Tamaño del botón.',
+      type: 'Tipo del botón. El valor predeterminado es `button`, para no enviar el formulario por accidente.',
+      disabled: 'Deshabilita el botón.',
+      accessibleDescription: 'Descripción accesible del botón, anunciada después del nombre.',
+      'part:base': 'El `<button>` nativo interno.',
+      '--tg-icon-button-radius': 'Radio del borde del botón. Por defecto es `--tg-button-radius`.',
     },
   },
   'tg-icon': {

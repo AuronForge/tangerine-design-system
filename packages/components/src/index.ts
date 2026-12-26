@@ -1,5 +1,6 @@
 export * from './button.js';
 export * from './heading.js';
+export * from './icon-button.js';
 export * from './icon.js';
 export * from './link.js';
 export * from './text.js';

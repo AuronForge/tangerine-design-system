@@ -37,6 +37,10 @@
       "types": "./dist/heading.d.ts",
       "default": "./dist/heading.js"
     },
+    "./icon-button.js": {
+      "types": "./dist/icon-button.d.ts",
+      "default": "./dist/icon-button.js"
+    },
     "./icon.js": {
       "types": "./dist/icon.d.ts",
       "default": "./dist/icon.js"
