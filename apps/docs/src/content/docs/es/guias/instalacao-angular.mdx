@@ -27,7 +27,7 @@ Agrega la hoja de tokens en `angular.json`, en la lista `styles` del destino de 
 
 Importa el paquete en el componente donde vas a usar el Button y usa la etiqueta `tg-button` en la plantilla. Agrega `CUSTOM_ELEMENTS_SCHEMA` a los `schemas` del componente. Sin esa línea, Angular rechaza la etiqueta.
 
-<Code code={appAngular} lang="ts" title="app.component.ts" />
+<Code code={appAngular.replaceAll('Salvar', 'Guardar')} lang="ts" title="app.component.ts" />
 
 ## Registro
 
@@ -38,7 +38,7 @@ El paquete registra los elementos al importarlo. No necesitas registrar nada a m
 `tg-link` no acepta `routerLink`, porque el clic recargaría la página. Maneja el clic con `(click)`: impide el comportamiento predeterminado y navega con `router.navigateByUrl()`.
 
 ```html
-<tg-link href="/licencas" (click)="ir($event, '/licencas')">Licenças</tg-link>
+<tg-link href="/licencias" (click)="ir($event, '/licencias')">Licencias</tg-link>
 ```
 
 ```ts

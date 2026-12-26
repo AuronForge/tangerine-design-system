@@ -27,7 +27,7 @@ Import the tokens stylesheet once, in your entry file (`main.jsx` or `main.tsx`)
 
 Import the Button component and use it in your JSX. The variants and sizes are the same as in the HTML version:
 
-<Code code={appReact} lang="jsx" title="App.jsx" />
+<Code code={appReact.replaceAll('Salvar', 'Save')} lang="jsx" title="App.jsx" />
 
 ## Registration
 
@@ -37,15 +37,15 @@ The package registers the elements when you import it. You don't need to registe
 
 With React Hook Form, register the field with `register` and use `TgButton` with `type="submit"` to submit the form. The example below runs in Tangerine's installation test.
 
-<Code code={appFormulario} lang="jsx" title="App.jsx" />
+<Code code={appFormulario.replaceAll('Salvar', 'Save').replaceAll('Nome', 'Name').replaceAll('Enviado: ', 'Submitted: ')} lang="jsx" title="App.jsx" />
 
 ## Links in router-based applications
 
 `tg-link` does not accept `routerLink`, because the click would reload the page. In a router-based application, handle the click: prevent the link's default behavior and navigate with your application's router.
 
 ```jsx
-<TgLink href="/licencas" onClick={(e) => { e.preventDefault(); navigate('/licencas'); }}>
-  Licenças
+<TgLink href="/licenses" onClick={(e) => { e.preventDefault(); navigate('/licenses'); }}>
+  Licenses
 </TgLink>
 ```
 

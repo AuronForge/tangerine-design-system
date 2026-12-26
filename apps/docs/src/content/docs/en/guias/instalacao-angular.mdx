@@ -27,7 +27,7 @@ Add the tokens stylesheet in `angular.json`, in the `styles` list of the build t
 
 Import the package in the component where you will use the Button, and use the `tg-button` tag in the template. Add `CUSTOM_ELEMENTS_SCHEMA` to the component's `schemas`. Without this line, Angular rejects the tag.
 
-<Code code={appAngular} lang="ts" title="app.component.ts" />
+<Code code={appAngular.replaceAll('Salvar', 'Save')} lang="ts" title="app.component.ts" />
 
 ## Registration
 
@@ -38,13 +38,13 @@ The package registers the elements when you import it. You don't need to registe
 `tg-link` does not accept `routerLink`, because the click would reload the page. Handle the click with `(click)`: prevent the default behavior and navigate with `router.navigateByUrl()`.
 
 ```html
-<tg-link href="/licencas" (click)="ir($event, '/licencas')">Licenças</tg-link>
+<tg-link href="/licenses" (click)="go($event, '/licenses')">Licenses</tg-link>
 ```
 
 ```ts
-ir(evento: Event, destino: string) {
-  evento.preventDefault();
-  this.router.navigateByUrl(destino);
+go(event: Event, destination: string) {
+  event.preventDefault();
+  this.router.navigateByUrl(destination);
 }
 ```
 

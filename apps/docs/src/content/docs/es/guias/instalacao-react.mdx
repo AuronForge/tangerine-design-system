@@ -27,7 +27,7 @@ Importa la hoja de tokens una sola vez, en el archivo de entrada (`main.jsx` o `
 
 Importa el componente Button y úsalo en tu JSX. Las variantes y los tamaños son los mismos que en la versión HTML:
 
-<Code code={appReact} lang="jsx" title="App.jsx" />
+<Code code={appReact.replaceAll('Salvar', 'Guardar')} lang="jsx" title="App.jsx" />
 
 ## Registro
 
@@ -37,15 +37,15 @@ El paquete registra los elementos al importarlo. No necesitas registrar nada a m
 
 Con React Hook Form, registra el campo con `register` y usa `TgButton` con `type="submit"` para enviar el formulario. El ejemplo de abajo se ejecuta en la prueba de instalación de Tangerine.
 
-<Code code={appFormulario} lang="jsx" title="App.jsx" />
+<Code code={appFormulario.replaceAll('Salvar', 'Guardar').replaceAll('Nome', 'Nombre').replaceAll('Enviado: ', 'Enviado: ')} lang="jsx" title="App.jsx" />
 
 ## Enlaces en aplicaciones con enrutador
 
 `tg-link` no acepta `routerLink`, porque el clic recargaría la página. En una aplicación con enrutador, maneja el clic: impide el comportamiento predeterminado del enlace y navega con el enrutador de tu aplicación.
 
 ```jsx
-<TgLink href="/licencas" onClick={(e) => { e.preventDefault(); navigate('/licencas'); }}>
-  Licenças
+<TgLink href="/licencias" onClick={(e) => { e.preventDefault(); navigate('/licencias'); }}>
+  Licencias
 </TgLink>
 ```
 
