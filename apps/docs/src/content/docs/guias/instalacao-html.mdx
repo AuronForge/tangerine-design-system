@@ -1,0 +1,39 @@
+---
+title: "Instalação com HTML puro"
+description: "Use o Tangerine em uma página HTML, sem build, com o bundle pela CDN."
+---
+
+import PlaygroundLink from '../../../components/PlaygroundLink.astro';
+
+Use o Tangerine em uma página HTML, sem build. Você carrega os estilos e os componentes pela CDN e usa os componentes com a tag `tg-`. Este guia leva você do zero ao primeiro componente renderizado.
+
+## Instalação
+
+Não precisa de instalação local para este caminho. Inclua os dois arquivos abaixo no `<head>` da página.
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@auronforge/tangerine-tokens@0.1/dist/tangerine.css" />
+<script type="module" src="https://cdn.jsdelivr.net/npm/@auronforge/tangerine-components@0.1/dist/tangerine.js"></script>
+```
+
+A faixa `@0.1` pega a última versão 0.1.x. Em produção, fixe a versão exata, como `@0.1.0`, para que a sua página não mude quando sair uma versão nova.
+
+## Primeiro componente
+
+Depois de incluir os arquivos, use a tag do componente no HTML. Por exemplo, um botão primário com o rótulo "Salvar":
+
+```html
+<tg-button color="primary" variant="filled" label="Salvar"></tg-button>
+```
+
+## Registro
+
+A importação do script registra os elementos. Você não precisa registrar nada à mão. Se a mesma tag já existir na página, o Tangerine mantém a existente e avisa no console.
+
+## Links em aplicações com roteador
+
+Em uma página HTML sem roteador, o `tg-link` funciona como um link comum. Você não precisa de nada além do `href`.
+
+## Próximo passo
+
+Quer ver o Button funcionando e testar as variantes antes de usar? <PlaygroundLink story="button-playground" lang="pt-BR" />
