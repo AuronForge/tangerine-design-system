@@ -285,6 +285,21 @@ describe('CT-32.12 a CT-32.15 validação nativa no host', () => {
     await vi.waitFor(() => expect(estado(el, 'user-invalid')).toBe(true));
     expect(parte(el, 'error')).not.toBeNull();
   });
+  it('form.reset() limpa o user-invalid e esconde o erro, além de voltar o valor', async () => {
+    const form = criar('<form><tg-text-input label="Código" name="c" minlength="5"></tg-text-input></form>') as HTMLFormElement;
+    const el = form.querySelector('tg-text-input') as TgTextInput;
+    await el.updateComplete;
+    el.focus();
+    await userEvent.keyboard('ab');
+    await userEvent.tab();
+    await vi.waitFor(() => expect(estado(el, 'user-invalid')).toBe(true));
+    expect(parte(el, 'error')).not.toBeNull();
+    form.reset();
+    await vi.waitFor(() => expect(estado(el, 'user-invalid')).toBe(false));
+    await el.updateComplete;
+    expect(el.value).toBe('');
+    expect(parte(el, 'error')).toBeNull();
+  });
   it('errorMessage do produto vence a mensagem nativa quando há erro', async () => {
     const el = await campo('<tg-text-input label="Nome" required error-message="Informe o nome"></tg-text-input>');
     el.reportValidity();
