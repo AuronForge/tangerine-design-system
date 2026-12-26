@@ -59,3 +59,25 @@ test('CA4: cada guia termina com o link do playground do Button', async () => {
     }
   }
 });
+
+test('Documentação (#64): as trocas de rótulo por idioma (replaceAll) ainda casam com o texto dos exemplos executados', async () => {
+  const fontes = {
+    react: await ler('../exemplos-instalacao/react/src/App.jsx'),
+    formulario: await ler('../exemplos-instalacao/react-formulario/src/App.jsx'),
+    angular: await ler('../exemplos-instalacao/angular/src/app/app.component.ts'),
+  };
+  const usadas = new Map([
+    ['instalacao-react', [['react', 'Salvar'], ['formulario', 'Salvar'], ['formulario', 'Nome'], ['formulario', 'Enviado: ']]],
+    ['instalacao-angular', [['angular', 'Salvar']]],
+  ]);
+  for (const arvore of [ARVORES.en, ARVORES.es]) {
+    for (const [pagina, trocas] of usadas) {
+      const mdx = await ler(`${arvore}${pagina}.mdx`);
+      for (const [fonte, rotulo] of trocas) {
+        assert.ok(fontes[fonte].includes(rotulo), `o exemplo ${fonte} não tem mais "${rotulo}": ajuste as trocas de ${arvore}${pagina}`);
+        assert.ok(mdx.includes(`replaceAll('${rotulo}'`), `${arvore}${pagina} não troca "${rotulo}"`);
+      }
+      assert.doesNotMatch(mdx.replace(/replaceAll\('[^']*'/g, ''), /Salvar/, `${arvore}${pagina}: sobrou Salvar fora da troca`);
+    }
+  }
+});
