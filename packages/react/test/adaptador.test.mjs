@@ -9,7 +9,7 @@ import { test } from 'node:test';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { TgButton as ElementoTgButton } from '@auronforge/tangerine-components';
-import { TgButton } from '../dist/index.js';
+import { TgButton, TgTextInput } from '../dist/index.js';
 import { ELEMENTOS_TANGERINE } from '../dist/generated/elementos.js';
 
 
@@ -39,7 +39,7 @@ test('CT-20.03: o teste de build detecta um wrapper desatualizado (manifesto com
 
 test('CT-20.02: a API do adaptador bate com o manifesto e com a classe do elemento', () => {
   const [meta] = ELEMENTOS_TANGERINE;
-  assert.deepEqual(ELEMENTOS_TANGERINE.map((e) => e.tag), ['tg-button', 'tg-heading', 'tg-icon', 'tg-icon-button', 'tg-link', 'tg-text']);
+  assert.deepEqual(ELEMENTOS_TANGERINE.map((e) => e.tag), ['tg-button', 'tg-heading', 'tg-icon', 'tg-icon-button', 'tg-link', 'tg-text', 'tg-text-input']);
   assert.equal(meta.tag, 'tg-button');
   assert.deepEqual([...meta.propriedades], esperadas.map((p) => p.name));
   assert.deepEqual([...meta.atributos], esperadas.map((p) => p.attribute));
@@ -58,4 +58,9 @@ test('CT-20.02: o Button não declara evento e o adaptador não cria nenhum', ()
 test('CT-20.01: no servidor o adaptador renderiza a tag (as propriedades entram no cliente; ver test-browser)', () => {
   const html = renderToStaticMarkup(React.createElement(TgButton, { label: 'Salvar' }));
   assert.match(html, /^<tg-button/);
+});
+
+test('HIST-32: o TgTextInput renderiza a tag no servidor com value e sem erro (campo controlado, DA-47b)', () => {
+  const html = renderToStaticMarkup(React.createElement(TgTextInput, { label: 'Nome', value: 'Ana', onInput: () => undefined }));
+  assert.match(html, /^<tg-text-input/);
 });

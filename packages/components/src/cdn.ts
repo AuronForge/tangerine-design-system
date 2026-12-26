@@ -1,2 +1,3 @@
 // Ponto de entrada do bundle CDN (dist/tangerine.js): importar este módulo registra os elementos <tg-*> (DA-22).
 export * from './index.js';
+export { TgTextInput } from './text-input/text-input.js';

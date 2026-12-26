@@ -49,6 +49,10 @@
       "types": "./dist/link.d.ts",
       "default": "./dist/link.js"
     },
+    "./text-input.js": {
+      "types": "./dist/text-input.d.ts",
+      "default": "./dist/text-input.js"
+    },
     "./text.js": {
       "types": "./dist/text.d.ts",
       "default": "./dist/text.js"
