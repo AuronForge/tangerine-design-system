@@ -26,9 +26,11 @@ test('CT-17.07: o manifesto descreve o tg-button com a classe TgButton', () => {
 
 test('CT-17.07: propriedades e atributos são exatamente os do contrato, com tipo e padrão', () => {
   const atributos = botao.attributes.map((a) => ({ propriedade: a.fieldName, atributo: a.name, tipo: a.type.text, padrao: a.default }));
-  assert.deepEqual(atributos, CONTRATO);
+  // A ordem não é contrato: as propriedades herdadas da base compartilhada (HIST-31) vêm depois das próprias no manifesto.
+  const porNome = (a, b) => a.propriedade.localeCompare(b.propriedade);
+  assert.deepEqual([...atributos].sort(porNome), [...CONTRATO].sort(porNome));
   const publicos = botao.members.filter((m) => m.kind === 'field' && m.privacy !== 'private' && m.privacy !== 'protected' && !m.static).map((m) => m.name);
-  assert.deepEqual(publicos, CONTRATO.map((c) => c.propriedade));
+  assert.deepEqual([...publicos].sort(), CONTRATO.map((c) => c.propriedade).sort());
 });
 
 test('CT-17.07: slot padrão, parts base e label, sem eventos e sem métodos próprios', () => {
@@ -50,4 +52,18 @@ test('CT-17.07: nada fora do escopo da E04 (loading, prefix, suffix, href, name,
   const nomes = JSON.stringify(botao);
   for (const proibido of ['loading', 'prefix', 'suffix', 'href']) assert.equal(nomes.includes(`"name":"${proibido}"`), false, proibido);
   assert.equal(botao.attributes.some((a) => ['name', 'value'].includes(a.name)), false);
+});
+
+test('HIST-31: o tg-icon-button publica o padrão do próprio componente (variant = text), em atributo e em campo', () => {
+  const icone = manifesto.modules.flatMap((m) => m.declarations ?? []).find((d) => d.tagName === 'tg-icon-button');
+  const padroes = (lista, chave) => Object.fromEntries(lista.filter((i) => i[chave]).map((i) => [i[chave], i.default]));
+  const atributos = padroes(icone.attributes, 'name');
+  const campos = padroes(icone.members.filter((m) => m.kind === 'field'), 'attribute');
+  assert.equal(atributos['variant'], "'text'");
+  assert.equal(campos['variant'], "'text'");
+  assert.deepEqual(
+    { color: atributos['color'], size: atributos['size'], type: atributos['type'], disabled: atributos['disabled'] },
+    { color: "'primary'", size: "'md'", type: "'button'", disabled: 'false' },
+  );
+  assert.deepEqual(Object.keys(atributos).sort(), Object.keys(campos).sort(), 'atributos e campos descrevem as mesmas propriedades');
 });
