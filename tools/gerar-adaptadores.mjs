@@ -15,9 +15,9 @@ export function lerElementos(manifesto) {
   for (const modulo of manifesto.modules ?? []) {
     for (const declaracao of modulo.declarations ?? []) {
       if (declaracao.kind !== 'class' || !declaracao.customElement || !declaracao.tagName) continue;
-      if (declaracao.events?.length) {
-        throw new Error(`${declaracao.name} declara eventos no manifesto; o Button não tem evento customizado (HIST-18, CA5).`);
-      }
+      // DA-08: evento `tg-*` (customizado) segue proibido. Os eventos nativos (`input`, `change`) dos campos são documentados com `@fires`.
+      const proprio = (declaracao.events ?? []).find((ev) => ev.name.startsWith('tg-'));
+      if (proprio) throw new Error(`${declaracao.name} declara o evento ${proprio.name}; eventos tg-* são proibidos (DA-08).`);
       const propriedades = (declaracao.members ?? [])
         .filter((m) => m.kind === 'field' && m.privacy === 'public' && !m.static && m.attribute)
         .map((m) => ({ nome: m.name, atributo: m.attribute }));
@@ -25,6 +25,7 @@ export function lerElementos(manifesto) {
         classe: declaracao.name,
         tag: declaracao.tagName,
         propriedades,
+        formulario: declaracao.formulario,
         slots: (declaracao.slots ?? []).map((s) => s.name),
         partes: (declaracao.cssParts ?? []).map((p) => p.name),
       });
@@ -40,6 +41,17 @@ const lista = (itens) => `[${itens.map((i) => JSON.stringify(i)).join(', ')}]`;
 export function gerarArquivos(elementos) {
   const arquivos = {};
   for (const e of elementos) {
+    if (e.formulario) {
+      // Campo de formulário (@formValue/@formEvent): `onInput` e `onChange` mapeados, e o controlado de verdade por cima (DA-47b, D2).
+      const { valor } = e.formulario;
+      arquivos[`packages/react/src/generated/${arquivoDe(e.tag)}.ts`] =
+        `${CABECALHO}import { createComponent, type EventName } from '@lit/react';\nimport React from 'react';\nimport { ${e.classe} as ${e.classe}Elemento } from '@auronforge/tangerine-components';\nimport { controlarCampo } from '../campo-controlado.js';\n\n` +
+        `/** Evento do campo: \`currentTarget\` é o elemento, para \`e.currentTarget.${valor}\`. */\ntype EventoDoCampo = Event & { currentTarget: ${e.classe}Elemento };\n\n` +
+        `const ${e.classe}Base = createComponent({\n  tagName: '${e.tag}',\n  elementClass: ${e.classe}Elemento,\n  react: React,\n  events: { onInput: 'input' as EventName<EventoDoCampo>, onChange: 'change' as EventName<EventoDoCampo> },\n});\n\n` +
+        `/**\n * Adaptador React de <${e.tag}>. \`onInput\` dispara a cada alteração e \`onChange\`, na confirmação (como na web, não como o \`onChange\` do React).\n * Com \`${valor}\`, o campo é controlado: mostra sempre o estado do React (atualize-o no \`onInput\`). Sem \`${valor}\`, é não controlado.\n */\n` +
+        `export const ${e.classe} = controlarCampo(${e.classe}Base, '${valor}', ['input', 'change']);\n`;
+      continue;
+    }
     arquivos[`packages/react/src/generated/${arquivoDe(e.tag)}.ts`] =
       `${CABECALHO}import { createComponent } from '@lit/react';\nimport React from 'react';\nimport { ${e.classe} as ${e.classe}Elemento } from '@auronforge/tangerine-components';\n\n` +
       `/** Adaptador React de <${e.tag}>. O \`click\` é o nativo do elemento; não há evento customizado. */\n` +

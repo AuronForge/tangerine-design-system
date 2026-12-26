@@ -5,3 +5,4 @@ export { TgIcon } from './tg-icon.js';
 export { TgIconButton } from './tg-icon-button.js';
 export { TgLink } from './tg-link.js';
 export { TgText } from './tg-text.js';
+export { TgTextInput } from './tg-text-input.js';
