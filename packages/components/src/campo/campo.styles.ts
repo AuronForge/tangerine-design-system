@@ -1,12 +1,12 @@
 import { css } from 'lit';
 
 // Estilos comuns dos campos (CampoBase). Só tokens semânticos existentes (contrato 1.6). Variável de componente: `--tg-field-radius`.
-// Altura e preenchimento ficam em variáveis internas (`--_altura`, `--_padding`) até a Product Designer definir (T11 da HIST-32).
+// Altura (40 px, igual ao Button md) e preenchimento horizontal (12 px dentro da borda de 1 px, sem preenchimento vertical) definidos pela Product Designer (26/12), em variáveis internas `--_altura` e `--_padding`.
 export const estilosDoCampo = css`
   :host {
     display: block;
     --_altura: 2.5rem;
-    --_padding: 1rem;
+    --_padding: 0.75rem;
     --_fonte: var(--tg-font-size-md, 1rem);
     --_borda: var(--tg-color-border-field);
     --_borda-hover: var(--tg-color-border-field-hover);
