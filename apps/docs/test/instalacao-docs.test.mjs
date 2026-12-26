@@ -87,5 +87,7 @@ test('Arquiteto (#64): o .nxignore não ignora a pasta dos exemplos inteira, par
   assert.ok(!nxignore.some((l) => /^\/?apps\/docs\/exemplos-instalacao\/?\*{0,2}\/?$/.test(l)), 'a pasta inteira está ignorada');
   assert.ok(nxignore.includes('apps/docs/exemplos-instalacao/**/package.json'));
   assert.ok(nxignore.includes('apps/docs/exemplos-instalacao/**/node_modules/'));
-  assert.match(await ler('../../../eslint.config.mjs'), /apps\/docs\/exemplos-instalacao/, 'os exemplos têm dependências próprias e ficam fora do eslint');
+  const eslint = await ler('../../../eslint.config.mjs');
+  assert.match(eslint, /apps\/docs\/exemplos-instalacao/, 'os exemplos têm dependências próprias e ficam fora do eslint');
+  assert.match(eslint, /\{projectRoot\}\/exemplos-instalacao\/\*\*/, 'o dependency-checks precisa ignorar os exemplos');
 });
