@@ -1,1 +1,2 @@
-apps/docs/exemplos-instalacao/
+apps/docs/exemplos-instalacao/**/package.json
+apps/docs/exemplos-instalacao/**/node_modules/

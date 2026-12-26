@@ -81,3 +81,11 @@ test('Documentação (#64): as trocas de rótulo por idioma (replaceAll) ainda c
     }
   }
 });
+
+test('Arquiteto (#64): o .nxignore não ignora a pasta dos exemplos inteira, para o build do docs enxergar o código importado por ?raw', async () => {
+  const nxignore = (await ler('../../../.nxignore')).split('\n').map((l) => l.trim()).filter(Boolean);
+  assert.ok(!nxignore.some((l) => /^\/?apps\/docs\/exemplos-instalacao\/?\*{0,2}\/?$/.test(l)), 'a pasta inteira está ignorada');
+  assert.ok(nxignore.includes('apps/docs/exemplos-instalacao/**/package.json'));
+  assert.ok(nxignore.includes('apps/docs/exemplos-instalacao/**/node_modules/'));
+  assert.match(await ler('../../../eslint.config.mjs'), /apps\/docs\/exemplos-instalacao/, 'os exemplos têm dependências próprias e ficam fora do eslint');
+});
