@@ -1,0 +1,56 @@
+---
+title: "Instalação com React"
+description: "Use o Tangerine em um projeto React 19 ou superior, com os adaptadores de @auronforge/tangerine-react."
+---
+
+import { Code } from '@astrojs/starlight/components';
+import PlaygroundLink from '../../../components/PlaygroundLink.astro';
+import mainReact from '../../../../exemplos-instalacao/react/src/main.jsx?raw';
+import appReact from '../../../../exemplos-instalacao/react/src/App.jsx?raw';
+import appFormulario from '../../../../exemplos-instalacao/react-formulario/src/App.jsx?raw';
+
+Use o Tangerine em um projeto React 19 ou superior. Os componentes chegam como componentes React, com as mesmas propriedades e eventos da versão HTML.
+
+## Instalação
+
+Instale os pacotes com o npm. Não precisa de configuração extra:
+
+```bash
+npm install @auronforge/tangerine-react @auronforge/tangerine-tokens
+```
+
+Importe a folha de tokens uma vez, no arquivo de entrada (`main.jsx` ou `main.tsx`). Sem ela, os componentes aparecem sem cor e sem tipografia.
+
+<Code code={mainReact} lang="jsx" title="main.jsx" />
+
+## Primeiro componente
+
+Importe o componente Button e use-o no seu JSX. As variantes e os tamanhos são os mesmos da versão HTML:
+
+<Code code={appReact} lang="jsx" title="App.jsx" />
+
+## Registro
+
+O pacote registra os elementos ao ser importado. Você não precisa registrar nada à mão.
+
+## Formulários com React Hook Form
+
+Com o React Hook Form, registre o campo com `register` e use o `TgButton` com `type="submit"` para enviar o formulário. O exemplo abaixo é executado no teste de instalação do Tangerine.
+
+<Code code={appFormulario} lang="jsx" title="App.jsx" />
+
+## Links em aplicações com roteador
+
+O `tg-link` não aceita `routerLink`, porque o clique recarregaria a página. Em uma aplicação com roteador, trate o clique: impeça o comportamento padrão do link e navegue com o roteador da sua aplicação.
+
+```jsx
+<TgLink href="/licencas" onClick={(e) => { e.preventDefault(); navigate('/licencas'); }}>
+  Licenças
+</TgLink>
+```
+
+O ícone de nova aba aparece só quando `target="_blank"` está definido, então links externos não precisam de tratamento extra.
+
+## Próximo passo
+
+Quer ver o Button funcionando e testar as variantes antes de usar? <PlaygroundLink story="button-playground" lang="pt-BR" />

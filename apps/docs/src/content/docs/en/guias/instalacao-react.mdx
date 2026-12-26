@@ -1,0 +1,56 @@
+---
+title: "Installation with React"
+description: "Use Tangerine in a React 19 or later project, with the @auronforge/tangerine-react adapters."
+---
+
+import { Code } from '@astrojs/starlight/components';
+import PlaygroundLink from '../../../../components/PlaygroundLink.astro';
+import mainReact from '../../../../../exemplos-instalacao/react/src/main.jsx?raw';
+import appReact from '../../../../../exemplos-instalacao/react/src/App.jsx?raw';
+import appFormulario from '../../../../../exemplos-instalacao/react-formulario/src/App.jsx?raw';
+
+Use Tangerine in a React 19 or later project. The components arrive as React components, with the same properties and events as the HTML version.
+
+## Install
+
+Install the packages with npm. No extra configuration is needed:
+
+```bash
+npm install @auronforge/tangerine-react @auronforge/tangerine-tokens
+```
+
+Import the tokens stylesheet once, in your entry file (`main.jsx` or `main.tsx`). Without it, the components appear without color or typography.
+
+<Code code={mainReact} lang="jsx" title="main.jsx" />
+
+## First component
+
+Import the Button component and use it in your JSX. The variants and sizes are the same as in the HTML version:
+
+<Code code={appReact} lang="jsx" title="App.jsx" />
+
+## Registration
+
+The package registers the elements when you import it. You don't need to register anything by hand.
+
+## Forms with React Hook Form
+
+With React Hook Form, register the field with `register` and use `TgButton` with `type="submit"` to submit the form. The example below runs in Tangerine's installation test.
+
+<Code code={appFormulario} lang="jsx" title="App.jsx" />
+
+## Links in router-based applications
+
+`tg-link` does not accept `routerLink`, because the click would reload the page. In a router-based application, handle the click: prevent the link's default behavior and navigate with your application's router.
+
+```jsx
+<TgLink href="/licencas" onClick={(e) => { e.preventDefault(); navigate('/licencas'); }}>
+  Licenças
+</TgLink>
+```
+
+The new-tab icon appears only when `target="_blank"` is set, so external links need no extra handling.
+
+## Next step
+
+Want to see the Button working and test its variants before you use it? <PlaygroundLink story="button-playground" lang="en" />

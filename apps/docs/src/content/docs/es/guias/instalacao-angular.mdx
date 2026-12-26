@@ -1,0 +1,53 @@
+---
+title: "Instalación con Angular"
+description: "Usa Tangerine en un proyecto Angular 21 o 22, con CUSTOM_ELEMENTS_SCHEMA."
+---
+
+import { Code } from '@astrojs/starlight/components';
+import PlaygroundLink from '../../../../components/PlaygroundLink.astro';
+import appAngular from '../../../../../exemplos-instalacao/angular/src/app/app.component.ts?raw';
+
+Usa Tangerine en un proyecto Angular 21 o 22. Como los componentes son elementos web, Angular debe aceptarlos en la plantilla.
+
+## Instalación
+
+Instala los paquetes con npm:
+
+```bash
+npm install @auronforge/tangerine-angular @auronforge/tangerine-tokens
+```
+
+Agrega la hoja de tokens en `angular.json`, en la lista `styles` del destino de compilación:
+
+```json
+"styles": ["node_modules/@auronforge/tangerine-tokens/dist/tangerine.css"]
+```
+
+## Primer componente
+
+Importa el paquete en el componente donde vas a usar el Button y usa la etiqueta `tg-button` en la plantilla. Agrega `CUSTOM_ELEMENTS_SCHEMA` a los `schemas` del componente. Sin esa línea, Angular rechaza la etiqueta.
+
+<Code code={appAngular} lang="ts" title="app.component.ts" />
+
+## Registro
+
+El paquete registra los elementos al importarlo. No necesitas registrar nada a mano.
+
+## Enlaces en aplicaciones con enrutador
+
+`tg-link` no acepta `routerLink`, porque el clic recargaría la página. Maneja el clic con `(click)`: impide el comportamiento predeterminado y navega con `router.navigateByUrl()`.
+
+```html
+<tg-link href="/licencas" (click)="ir($event, '/licencas')">Licenças</tg-link>
+```
+
+```ts
+ir(evento: Event, destino: string) {
+  evento.preventDefault();
+  this.router.navigateByUrl(destino);
+}
+```
+
+## Siguiente paso
+
+¿Quieres ver el Button funcionando y probar sus variantes antes de usarlo? <PlaygroundLink story="button-playground" lang="es" />
