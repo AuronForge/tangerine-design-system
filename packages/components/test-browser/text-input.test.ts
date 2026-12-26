@@ -64,7 +64,7 @@ describe('CT-32.01 registro, Shadow DOM, foco e API pública', () => {
   it('name, autocomplete, inputmode, placeholder e type vão ao <input> interno', async () => {
     const el = await campo('<tg-text-input label="E-mail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="voce@exemplo.com"></tg-text-input>');
     const i = interno(el);
-    expect([i.type, i.name, i.autocomplete, i.inputMode, i.placeholder]).toEqual(['email', 'email', 'email', 'email', 'voce@exemplo.com']);
+    expect([i.type, i.name, i.getAttribute('autocomplete'), i.getAttribute('inputmode'), i.placeholder]).toEqual(['email', 'email', 'email', 'email', 'voce@exemplo.com']);
   });
   it('type inválido avisa e usa text', async () => {
     const aviso = vi.spyOn(console, 'warn').mockImplementation(() => undefined);

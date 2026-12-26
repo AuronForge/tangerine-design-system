@@ -19,6 +19,7 @@ const criados: HTMLElement[] = [];
 afterEach(() => {
   criados.splice(0).forEach((c) => c.remove());
   document.documentElement.removeAttribute('data-tg-mode');
+  document.documentElement.removeAttribute('lang');
   document.body.style.background = '';
 });
 function injetar(css: string): void {
@@ -32,6 +33,8 @@ async function montar(css: string, modo: string, html: string): Promise<HTMLElem
   injetar(tokensCss);
   if (css) injetar(css);
   document.documentElement.setAttribute('data-tg-mode', modo);
+  // O texto "obrigatório" vem do catálogo: sem `lang` fixo a referência dependeria do idioma do runner.
+  document.documentElement.lang = 'pt-BR';
   document.body.style.background = 'var(--tg-color-surface)';
   const quadro = document.createElement('main');
   quadro.style.cssText = 'display:grid;gap:20px;padding:24px;width:360px;background:var(--tg-color-surface)';
