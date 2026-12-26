@@ -6,7 +6,7 @@ import importX from 'eslint-plugin-import-x';
 export default [
   ...nx.configs['flat/base'],
   ...nx.configs['flat/typescript'],
-  { ignores: ['**/dist', '**/node_modules', '**/.nx', '**/.astro', '**/public/exemplos/icones', '**/test/fixture-aot'] },
+  { ignores: ['**/dist', '**/node_modules', '**/.nx', '**/.astro', '**/public/exemplos/icones', '**/test/fixture-aot', 'apps/docs/exemplos-instalacao'] },
   {
     files: ['**/*.ts', '**/*.tsx', '**/*.js', '**/*.mjs'],
     rules: {
