@@ -42,14 +42,14 @@ test('CA3 e DA-47b: o código do React e do Angular vem dos exemplos executávei
   }
 });
 
-test('Arquiteto (#62): o guia HTML fixa a faixa @0.1 da CDN e recomenda a versão exata em produção', async () => {
+test('Arquiteto (#62): o guia HTML fixa a faixa @0.2 da CDN e recomenda a versão exata em produção', async () => {
   for (const arvore of Object.values(ARVORES)) {
     const html = await ler(`${arvore}instalacao-html.mdx`);
-    assert.match(html, /tangerine-components@0\.1\/dist\/tangerine\.js/);
-    assert.match(html, /tangerine-tokens@0\.1\/dist\/tangerine\.css/);
-    assert.match(html, /@0\.1\.0/);
+    assert.match(html, /tangerine-components@0\.2\/dist\/tangerine\.js/);
+    assert.match(html, /tangerine-tokens@0\.2\/dist\/tangerine\.css/);
+    assert.match(html, /@0\.2\.0/);
   }
-  assert.match(await ler('../exemplos-instalacao/html/index.html'), /tangerine-components@0\.1\/dist/);
+  assert.match(await ler('../exemplos-instalacao/html/index.html'), /tangerine-components@0\.2\/dist/);
 });
 
 test('CA4: cada guia termina com o link do playground do Button', async () => {
