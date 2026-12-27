@@ -23,7 +23,8 @@ jobs:
   atualizar:
     name: atualizar
     if: github.repository == 'AuronForge/tangerine-design-system' && startsWith(github.ref, 'refs/heads/feature/')
-    runs-on: ubuntu-latest
+    # Imagem fixa, a mesma do `testes-navegador` do pr.yml: as referências só valem na imagem em que foram geradas.
+    runs-on: ubuntu-26.04
     timeout-minutes: 20
     env:
       TG_VISUAL: '1'
