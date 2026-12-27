@@ -53,6 +53,10 @@
       "types": "./dist/text-input.d.ts",
       "default": "./dist/text-input.js"
     },
+    "./checkbox.js": {
+      "types": "./dist/checkbox.d.ts",
+      "default": "./dist/checkbox.js"
+    },
     "./text.js": {
       "types": "./dist/text.d.ts",
       "default": "./dist/text.js"

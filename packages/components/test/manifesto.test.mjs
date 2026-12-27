@@ -102,3 +102,25 @@ test('HIST-32: o manifesto descreve o tg-text-input com a API do contrato, as ta
   const metodos = campo.members.filter((m) => m.kind === 'method' && m.privacy !== 'private' && m.privacy !== 'protected' && !m.static).map((m) => m.name);
   for (const esperado of ['select', 'setSelectionRange', 'checkValidity', 'reportValidity', 'setCustomValidity']) assert.ok(metodos.includes(esperado), esperado);
 });
+
+// HIST-33 (DA-47d, condição 1): a divisão da base em CampoBase e CampoValidavel não muda a API pública do tg-text-input.
+// `fixtures/text-input-api.json` é a API do manifesto antes da divisão (atributos, membros públicos, eventos, parts, variáveis CSS
+// e a tag de formulário). A ordem não é contrato; as classes internas não saem do pacote.
+test('DA-47d: o manifesto do tg-text-input é idêntico ao anterior à divisão da base', async () => {
+  const esperado = JSON.parse(await readFile(new URL('./fixtures/text-input-api.json', import.meta.url), 'utf8'));
+  const campo = manifesto.modules.flatMap((m) => m.declarations ?? []).find((d) => d.tagName === 'tg-text-input');
+  const por = (a, b) => a.name.localeCompare(b.name);
+  const atual = {
+    atributos: campo.attributes.map((a) => ({ name: a.name, fieldName: a.fieldName, tipo: a.type?.text, padrao: a.default, descricao: a.description })).sort(por),
+    membrosPublicos: campo.members
+      .filter((x) => x.privacy !== 'private' && x.privacy !== 'protected')
+      .map((x) => ({ kind: x.kind, name: x.name, static: !!x.static, tipo: x.type?.text, padrao: x.default, descricao: x.description }))
+      .sort(por),
+    eventos: campo.events.map((e) => ({ name: e.name, descricao: e.description })).sort(por),
+    parts: campo.cssParts.map((p) => ({ name: p.name, descricao: p.description })).sort(por),
+    propriedadesCss: campo.cssProperties.map((p) => ({ name: p.name, padrao: p.default, descricao: p.description })).sort(por),
+    formulario: campo.formulario,
+    slots: campo.slots ?? null,
+  };
+  assert.deepEqual(JSON.parse(JSON.stringify(atual)), esperado);
+});

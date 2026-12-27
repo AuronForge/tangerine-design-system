@@ -187,3 +187,12 @@ test('HIST-32: o catálogo en/es cobre toda propriedade, part e variável CSS do
     assert.deepEqual(Object.keys(DESCRICOES['tg-text-input'][idioma]).sort(), [...itens].sort(), `catálogo ${idioma} fora do manifesto`);
   }
 });
+
+test('HIST-33: o catálogo en/es cobre toda propriedade, part e variável CSS do tg-checkbox', async () => {
+  const { DESCRICOES } = await import('../src/api-textos.ts');
+  const caixa = manifesto.modules.flatMap((m) => m.declarations ?? []).find((d) => d.tagName === 'tg-checkbox');
+  const itens = [...caixa.attributes.map((a) => a.fieldName), ...caixa.cssParts.map((p) => `part:${p.name}`), ...caixa.cssProperties.map((c) => c.name)];
+  for (const idioma of ['en', 'es']) {
+    assert.deepEqual(Object.keys(DESCRICOES['tg-checkbox'][idioma]).sort(), [...itens].sort(), `catálogo ${idioma} fora do manifesto`);
+  }
+});
