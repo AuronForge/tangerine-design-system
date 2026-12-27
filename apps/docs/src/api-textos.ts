@@ -4,7 +4,7 @@ import type { Locale } from './playground';
 
 type Textos = Record<string, string>;
 
-export const DESCRICOES: Record<'tg-button' | 'tg-icon-button' | 'tg-icon' | 'tg-heading' | 'tg-text' | 'tg-link', Record<Exclude<Locale, 'pt'>, Textos>> = {
+export const DESCRICOES: Record<'tg-button' | 'tg-icon-button' | 'tg-icon' | 'tg-heading' | 'tg-text' | 'tg-link' | 'tg-text-input', Record<Exclude<Locale, 'pt'>, Textos>> = {
   'tg-button': {
     en: {
       color: 'Action color.',
@@ -137,6 +137,58 @@ export const DESCRICOES: Record<'tg-button' | 'tg-icon-button' | 'tg-icon' | 'tg
       download: 'Nombre del archivo a descargar. Se pasa al `<a>`.',
       slot: 'Texto del enlace, por la ranura predeterminada.',
       'part:link': 'El `<a>` nativo interno.',
+    },
+  },
+  'tg-text-input': {
+    en: {
+      value: 'Current value of the field. The attribute sets the initial value.',
+      type: 'Kind of text: `text` (default), `email`, `password`, `search`, `tel` or `url`.',
+      placeholder: 'Example text shown while the field is empty. It never replaces the label.',
+      autocomplete: 'Autofill hint for the browser, such as `name`, `email` or `tel`.',
+      inputmode: 'Virtual keyboard hint, such as `numeric` or `email`.',
+      readonly: 'The user cannot edit the value, but it is still submitted.',
+      minlength: 'Minimum number of characters.',
+      maxlength: 'Maximum number of characters.',
+      pattern: 'Regular expression the value must match.',
+      name: 'Field name, used when the form is submitted.',
+      label: 'Visible label of the field. Required.',
+      labelHidden: 'Hides the label visually and keeps it as the accessible name. Only for search with an icon and table-row fields.',
+      hint: 'Help text shown below the field.',
+      errorMessage: 'Error message shown below the field when it is invalid.',
+      accessibleDescription: 'Extra accessible description, announced after the name.',
+      invalid: 'Marks the field as invalid and shows the error.',
+      required: 'The field must be filled in. The label shows "required".',
+      disabled: 'Disables the field. Its value is not submitted.',
+      'part:label': 'The `<label>` of the field.',
+      'part:input': 'The inner native `<input>`.',
+      'part:hint': 'The hint text.',
+      'part:error': 'The error message.',
+      '--tg-field-radius': 'Border radius of the field.',
+    },
+    es: {
+      value: 'Valor actual del campo. El atributo define el valor inicial.',
+      type: 'Tipo de texto: `text` (predeterminado), `email`, `password`, `search`, `tel` o `url`.',
+      placeholder: 'Texto de ejemplo mostrado mientras el campo está vacío. Nunca reemplaza la etiqueta.',
+      autocomplete: 'Pista de autocompletado para el navegador, como `name`, `email` o `tel`.',
+      inputmode: 'Pista del teclado virtual, como `numeric` o `email`.',
+      readonly: 'El usuario no puede editar el valor, pero este se envía igualmente.',
+      minlength: 'Cantidad mínima de caracteres.',
+      maxlength: 'Cantidad máxima de caracteres.',
+      pattern: 'Expresión regular que el valor debe cumplir.',
+      name: 'Nombre del campo, usado al enviar el formulario.',
+      label: 'Etiqueta visible del campo. Obligatoria.',
+      labelHidden: 'Oculta la etiqueta visualmente y la mantiene como nombre accesible. Solo para búsqueda con ícono y campos de fila de tabla.',
+      hint: 'Texto de ayuda mostrado debajo del campo.',
+      errorMessage: 'Mensaje de error mostrado debajo del campo cuando no es válido.',
+      accessibleDescription: 'Descripción accesible adicional, anunciada después del nombre.',
+      invalid: 'Marca el campo como no válido y muestra el error.',
+      required: 'El campo debe completarse. La etiqueta muestra "obligatorio".',
+      disabled: 'Deshabilita el campo. Su valor no se envía.',
+      'part:label': 'El `<label>` del campo.',
+      'part:input': 'El `<input>` nativo interno.',
+      'part:hint': 'El texto de ayuda.',
+      'part:error': 'El mensaje de error.',
+      '--tg-field-radius': 'Radio del borde del campo.',
     },
   },
 };

@@ -130,7 +130,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        guia: [html, react, react-formulario, angular]
+        guia: [html, html-campo, react, react-formulario, angular]
     env:
       NX_BASE: origin/${{ github.base_ref }}
       NX_HEAD: HEAD

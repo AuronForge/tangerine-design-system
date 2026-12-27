@@ -1,0 +1,97 @@
+---
+title: Text Input
+description: "Campo de texto de uma linha, com rótulo, dica e erro, que participa do formulário. Maturidade experimental."
+---
+
+import { Code } from '@astrojs/starlight/components';
+import ApiDoComponente from '../../../components/ApiDoComponente.astro';
+import exemploHtml from '../../../../exemplos-instalacao/html-campo/index.html?raw';
+import exemploReact from '../../../../exemplos-instalacao/react-formulario/src/App.jsx?raw';
+
+**Maturidade:** Experimental
+
+## Visão geral
+
+O Text Input é um campo de texto de uma linha. Ele mostra o rótulo, o campo, uma dica e a mensagem de erro, e participa do formulário como um campo nativo: o valor vai no envio, a validação nativa funciona e o botão de redefinir volta ao valor inicial.
+
+<div class="tg-exemplo-vivo" style="max-width: 20rem;">
+  <tg-text-input label="Nome" name="nome" autocomplete="name" hint="Como no documento"></tg-text-input>
+</div>
+
+## Uso
+
+- **Rótulo (`label`):** é obrigatório e fica sempre visível. Ele dá o nome do campo para o leitor de tela. O texto de exemplo (`placeholder`) nunca substitui o rótulo.
+- **Dica (`hint`):** texto de ajuda abaixo do campo, como o formato esperado. O leitor de tela a anuncia junto com o campo.
+- **Obrigatório (`required`):** o rótulo ganha o texto "obrigatório", visível, e não só um asterisco.
+- **Erro:** o campo mostra o erro com um ícone, o texto e a borda de erro. Passe `invalid` e `errorMessage` quando o seu produto valida o campo. Sem `errorMessage`, vale a mensagem nativa do navegador.
+- **Rótulo oculto (`labelHidden`):** esconde o rótulo só visualmente e o mantém no nome acessível. Use apenas em busca com ícone e em campo de linha de tabela. Nos demais casos, mantenha o rótulo visível.
+- **Preenchimento automático (`autocomplete`):** informe o valor certo em dados pessoais, como `name`, `email` e `tel`. Isso ajuda quem usa o preenchimento do navegador e atende o critério 1.3.5 da WCAG.
+
+### Tipos
+
+`type` aceita `text` (padrão), `email`, `password`, `search`, `tel` e `url`. O tipo `number` não existe. Mostrar e ocultar a senha é de um componente próprio, que vem depois.
+
+### Tamanho
+
+O campo tem 40 px de altura, a mesma do Button `md`, e 12 px de espaço dentro da borda, nos lados.
+
+## Formulário e validação
+
+- **Valor:** a propriedade `value` é o valor atual. O atributo `value` é o valor inicial, usado quando o formulário é redefinido. Alterar `value` por código não dispara evento.
+- **Validação nativa:** `required`, `minlength`, `maxlength`, `pattern` e `type` validam como no `<input>`. O host expõe `validity`, `validationMessage`, `checkValidity()`, `reportValidity()` e `setCustomValidity()`.
+- **Quando o erro aparece:** com `invalid`, na hora. Pela validação nativa, só depois de o usuário sair do campo com um valor alterado, de confirmar ou de tentar enviar o formulário. Você pode estilizar esses estados com `:state(invalid)` e `:state(user-invalid)`.
+- **Somente leitura (`readonly`):** não entra na validação e continua enviando o valor.
+- **Desabilitado (`disabled`):** o valor não é enviado. Um `<fieldset disabled>` em volta também desabilita o campo.
+
+## Eventos
+
+O campo dispara dois eventos, como o `<input>` nativo:
+
+- **`input`:** a cada alteração do texto, uma vez por tecla.
+- **`change`:** na confirmação, quando o usuário sai do campo ou aperta Enter.
+
+Não há eventos `tg-*`. Os dois são eventos comuns do DOM e chegam ao host.
+
+## HTML
+
+O exemplo abaixo é executado no teste de instalação do Tangerine. O campo vai no `FormData`, com o `name` dele.
+
+<Code code={exemploHtml} lang="html" title="index.html" />
+
+## React
+
+Use os adaptadores de `@auronforge/tangerine-react` (`TgTextInput`), e não a tag direta. Só os adaptadores mapeiam os eventos e deixam o campo controlado.
+
+1. **Use os adaptadores.** Importe `TgTextInput` de `@auronforge/tangerine-react`.
+2. **Campo controlado.** Passe `value` e atualize o estado no `onInput`:
+
+   ```jsx
+   <TgTextInput label="Nome" value={nome} onInput={(e) => setNome(e.currentTarget.value)} />
+   ```
+
+   Com `value`, o campo mostra sempre o estado do React. Se o estado não muda, o campo volta ao valor do estado. Sem `value`, o campo é não controlado, como um `<input>` sem `value`.
+3. **`onChange` não é o `onChange` do React.** Aqui ele dispara na confirmação (sair do campo ou Enter), como na web. Quem vem do `<input>` do React deve trocar `onChange` por `onInput`.
+4. **Bibliotecas de formulário.** Com o React Hook Form, use o `Controller`, com `onInput`, `onBlur` e `ref`. O exemplo abaixo é executado no teste de instalação do Tangerine.
+
+<Code code={exemploReact} lang="jsx" title="App.jsx" />
+
+## Angular
+
+Com o Angular, use o campo com `formControl` ou `[(value)]`. O projeto precisa do `CUSTOM_ELEMENTS_SCHEMA`, como nos outros componentes.
+
+```html
+<tg-text-input label="Nome" [formControl]="nome" [invalid]="nome.invalid && nome.touched" errorMessage="Informe o nome"></tg-text-input>
+
+<tg-text-input label="Cidade" [(value)]="cidade"></tg-text-input>
+```
+
+## Acessibilidade
+
+- O campo usa um `<input>` nativo, então teclado, foco e leitor de tela funcionam como no HTML. Clicar no rótulo leva o foco ao campo.
+- O rótulo é visível e é o nome acessível. A dica, o erro e a descrição extra (`accessibleDescription`) ficam ligados ao campo por `aria-describedby`.
+- O erro não depende só da cor: tem ícone, texto e borda mais grossa.
+- Não coloque `aria-label` nem `aria-describedby` no elemento. Use `label`, `hint` e `accessibleDescription`.
+
+## API de código
+
+<ApiDoComponente tag="tg-text-input" lang="pt-BR" />
