@@ -15,6 +15,11 @@ export const estilos = css`
     padding-block: 0.125rem;
     cursor: pointer;
   }
+  /* A dica e o erro alinham com o texto do rótulo, não com a caixa (20 px da caixa + 8 px de respiro). */
+  .campo-ao-lado [part='hint'],
+  .campo-ao-lado [part='error'] {
+    margin-inline-start: 1.75rem;
+  }
   .caixa {
     position: relative;
     flex: none;

@@ -58,7 +58,7 @@ const ESTADOS = `
   <tg-checkbox label="Desabilitado" disabled></tg-checkbox>
   <tg-checkbox label="Desabilitado marcado" disabled checked></tg-checkbox>`;
 
-describe.skipIf(!ligado)('HIST-32 regressão visual do <tg-checkbox>', () => {
+describe.skipIf(!ligado)('HIST-33 regressão visual do <tg-checkbox>', () => {
   for (const [tema, css] of Object.entries(TEMAS)) {
     for (const modo of MODOS) {
       it(`tema ${tema.toUpperCase()}, modo ${modo === 'light' ? 'claro' : 'escuro'}: estados`, async () => {
