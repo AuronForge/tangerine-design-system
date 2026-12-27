@@ -82,7 +82,7 @@ En Angular, el componente que usa el campo importa `TgValueAccessor` de `@auronf
 
 El ejemplo siguiente se ejecuta en la prueba de instalación de Tangerine. Sin control de formulario, `[(value)]` enlaza el valor en ambos sentidos: `<tg-text-input label="Ciudad" [(value)]="ciudad">`.
 
-<Code code={exemploAngular} lang="ts" title="app.component.ts" />
+<Code code={exemploAngular.replaceAll('Informe o nome', 'Informa el nombre').replaceAll('Nome', 'Nombre').replaceAll('Salvar', 'Guardar').replaceAll('Cidade', 'Ciudad').replaceAll('cidade', 'ciudad')} lang="ts" title="app.component.ts" />
 
 Con un control, el control decide el error: la directiva escribe `invalid` (inválido y tocado, o formulario enviado) en cada ciclo. Tu producto pasa solo el `errorMessage`.
 

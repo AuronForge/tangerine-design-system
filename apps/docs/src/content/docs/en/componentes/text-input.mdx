@@ -82,7 +82,7 @@ In Angular, the component that uses the field imports `TgValueAccessor` from `@a
 
 The example below runs in the Tangerine installation test. Without a form control, `[(value)]` binds the value both ways: `<tg-text-input label="City" [(value)]="city">`.
 
-<Code code={exemploAngular} lang="ts" title="app.component.ts" />
+<Code code={exemploAngular.replaceAll('Informe o nome', 'Enter the name').replaceAll('Nome', 'Name').replaceAll('Salvar', 'Save').replaceAll('Cidade', 'City').replaceAll('cidade', 'city').replaceAll('Enviado', 'Submitted')} lang="ts" title="app.component.ts" />
 
 With a control, the control decides the error: the directive writes `invalid` (invalid and touched, or form submitted) on every cycle. Your product passes only the `errorMessage`.
 
