@@ -67,3 +67,38 @@ test('HIST-31: o tg-icon-button publica o padrão do próprio componente (varian
   );
   assert.deepEqual(Object.keys(atributos).sort(), Object.keys(campos).sort(), 'atributos e campos descrevem as mesmas propriedades');
 });
+
+// HIST-32 (contrato DA-47, seção 2): o tg-text-input no manifesto, com as tags de formulário que alimentam os adaptadores (DA-47c).
+test('HIST-32: o manifesto descreve o tg-text-input com a API do contrato, as tags de formulário e só eventos nativos', () => {
+  const campo = manifesto.modules.flatMap((m) => m.declarations ?? []).find((d) => d.tagName === 'tg-text-input');
+  assert.ok(campo, 'tg-text-input ausente do manifesto');
+  assert.equal(campo.name, 'TgTextInput');
+  const atributos = Object.fromEntries(campo.attributes.map((a) => [a.name, a.default]));
+  assert.deepEqual(atributos, {
+    value: "''",
+    type: "'text'",
+    placeholder: "''",
+    autocomplete: undefined,
+    inputmode: undefined,
+    readonly: 'false',
+    minlength: undefined,
+    maxlength: undefined,
+    pattern: undefined,
+    name: "''",
+    label: "''",
+    'label-hidden': 'false',
+    hint: "''",
+    'error-message': "''",
+    'accessible-description': "''",
+    invalid: 'false',
+    required: 'false',
+    disabled: 'false',
+  });
+  assert.deepEqual(campo.formulario, { valor: 'value', evento: 'input' });
+  assert.deepEqual(campo.events.map((e) => e.name).sort(), ['change', 'input']);
+  assert.equal(campo.events.some((e) => e.name.startsWith('tg-')), false, 'evento tg-* é proibido (DA-08)');
+  assert.deepEqual(campo.cssParts.map((p) => p.name).sort(), ['error', 'hint', 'input', 'label']);
+  assert.deepEqual(campo.cssProperties.map((p) => p.name), ['--tg-field-radius']);
+  const metodos = campo.members.filter((m) => m.kind === 'method' && m.privacy !== 'private' && m.privacy !== 'protected' && !m.static).map((m) => m.name);
+  for (const esperado of ['select', 'setSelectionRange', 'checkValidity', 'reportValidity', 'setCustomValidity']) assert.ok(metodos.includes(esperado), esperado);
+});
