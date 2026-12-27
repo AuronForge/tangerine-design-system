@@ -13,7 +13,7 @@
         "{projectRoot}/dist"
       ],
       "options": {
-        "command": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+        "command": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && ngc -p tsconfig.build.json",
         "cwd": "{projectRoot}"
       }
     },
@@ -40,6 +40,16 @@
         "default",
         "^default",
         "{workspaceRoot}/tools/gerar-adaptadores.mjs"
+      ]
+    },
+    "test-navegador": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vitest run --config vitest.config.mjs",
+        "cwd": "{projectRoot}"
+      },
+      "dependsOn": [
+        "build"
       ]
     }
   }

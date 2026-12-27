@@ -62,9 +62,60 @@ export function gerarArquivos(elementos) {
   const manifestoTs = `${CABECALHO}/** API pública de cada elemento, como declarada no manifesto. */\nexport const ELEMENTOS_TANGERINE = [\n${elementos.map(meta).join('')}] as const;\n`;
   arquivos['packages/react/src/generated/elementos.ts'] = manifestoTs;
   arquivos['packages/angular/src/generated/elementos.ts'] = manifestoTs;
+  arquivos['packages/angular/src/generated/acessores.ts'] = gerarAcessoresAngular(elementos);
   arquivos['packages/react/src/generated/index.ts'] =
     `${CABECALHO}${elementos.map((e) => `export { ${e.classe} } from './${arquivoDe(e.tag)}.js';\n`).join('')}`;
   return arquivos;
+}
+
+/** Seletores de uma diretiva de campo: Forms (`formControlName`, `formControl`, `ngModel`) e a propriedade, para o `[(valor)]` sem Forms (DA-47c). */
+const seletores = (tags, propriedade) =>
+  tags.flatMap((tag) => [`${tag}[formControlName]`, `${tag}[formControl]`, `${tag}[ngModel]`, `${tag}[${propriedade}]`]).join(', ');
+
+/**
+ * Diretivas Angular dos campos (DA-39, DA-47c), geradas das tags `@formValue` e `@formEvent`:
+ * `TgValueAccessor` (propriedade `value`, evento `input`, saída `valueChange`) e `TgCheckedAccessor` (`checked`, evento `change`, saída `checkedChange`).
+ * Cada classe só existe se algum elemento do manifesto a usa.
+ */
+export function gerarAcessoresAngular(elementos) {
+  const campos = elementos.filter((e) => e.formulario?.valor);
+  const grupos = [
+    { classe: 'TgValueAccessor', propriedade: 'value', saida: 'valueChange', tipo: 'string', vazio: "''" },
+    { classe: 'TgCheckedAccessor', propriedade: 'checked', saida: 'checkedChange', tipo: 'boolean', vazio: 'false' },
+  ];
+  const usados = grupos.map((g) => ({ ...g, tags: campos.filter((e) => e.formulario.valor === g.propriedade) })).filter((g) => g.tags.length);
+  const cabecalho =
+    `${CABECALHO}import { Directive, DoCheck, ElementRef, Injector, forwardRef, inject, output } from '@angular/core';\n` +
+    `import { ControlContainer, ControlValueAccessor, NG_VALUE_ACCESSOR, NgControl } from '@angular/forms';\n\n` +
+    `/** Campo do Tangerine como a diretiva o enxerga: a propriedade do valor e o que o formulário escreve. */\n` +
+    `type CampoTangerine = HTMLElement & { value?: string; checked?: boolean; disabled: boolean; invalid: boolean };\n\n`;
+  const classes = usados.map((g) => {
+    const evento = campos.find((e) => e.formulario.valor === g.propriedade).formulario.evento ?? 'input';
+    return (
+      `/**\n * Integra ${g.tags.map((e) => `\`<${e.tag}>\``).join(', ')} com \`formControl\`, \`formControlName\` e \`ngModel\` (ControlValueAccessor).\n` +
+      ` * Sem Forms, a saída \`${g.saida}\` faz o \`[(${g.propriedade})]\` funcionar: ela só repassa o evento \`${evento}\` do elemento, sem criar evento novo no DOM.\n` +
+      ` * Com um controle, escreve \`invalid\` no campo quando o controle é inválido e foi tocado ou o formulário foi enviado.\n */\n` +
+      `@Directive({\n  selector: ${JSON.stringify(seletores(g.tags.map((e) => e.tag), g.propriedade))},\n  standalone: true,\n` +
+      `  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => ${g.classe}), multi: true }],\n` +
+      `  host: { '(${evento})': 'aoAlterar()', '(focusout)': 'aoTocar()' },\n})\n` +
+      `export class ${g.classe} implements ControlValueAccessor, DoCheck {\n` +
+      `  private readonly elemento = inject<ElementRef<CampoTangerine>>(ElementRef).nativeElement;\n` +
+      `  private readonly injetor = inject(Injector);\n` +
+      `  /** Valor atual do campo, a cada \`${evento}\`. */\n  readonly ${g.saida} = output<${g.tipo}>();\n` +
+      `  private aoMudar: (valor: ${g.tipo}) => void = () => undefined;\n  private aoTocarRegistrado: () => void = () => undefined;\n\n` +
+      `  writeValue(valor: ${g.tipo} | null): void {\n    this.elemento.${g.propriedade} = valor ?? ${g.vazio};\n  }\n` +
+      `  registerOnChange(fn: (valor: ${g.tipo}) => void): void {\n    this.aoMudar = fn;\n  }\n` +
+      `  registerOnTouched(fn: () => void): void {\n    this.aoTocarRegistrado = fn;\n  }\n` +
+      `  setDisabledState(desabilitado: boolean): void {\n    this.elemento.disabled = desabilitado;\n  }\n\n` +
+      `  /** @internal */\n  aoAlterar(): void {\n    const valor = this.elemento.${g.propriedade} as ${g.tipo};\n    this.aoMudar(valor);\n    this.${g.saida}.emit(valor);\n  }\n` +
+      `  /** @internal */\n  aoTocar(): void {\n    this.aoTocarRegistrado();\n  }\n\n` +
+      `  /** Com um controle, o erro aparece quando o controle é inválido e foi tocado ou o formulário foi enviado (o \`:user-invalid\` do Angular). */\n` +
+      `  ngDoCheck(): void {\n    const controle = this.injetor.get(NgControl, null, { optional: true, self: true })?.control;\n    if (!controle) return;\n` +
+      `    const formulario = this.injetor.get(ControlContainer, null, { optional: true })?.formDirective as { submitted?: boolean } | null | undefined;\n` +
+      `    const invalido = !!controle.invalid && (controle.touched || !!formulario?.submitted);\n    if (this.elemento.invalid !== invalido) this.elemento.invalid = invalido;\n  }\n}\n`
+    );
+  });
+  return `${cabecalho}${classes.join('\n')}`;
 }
 
 export async function carregarManifesto() {
