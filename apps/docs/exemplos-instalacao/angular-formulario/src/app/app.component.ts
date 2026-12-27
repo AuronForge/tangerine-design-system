@@ -10,6 +10,7 @@ import { TgValueAccessor } from '@auronforge/tangerine-angular';
   template: `
     <form [formGroup]="formulario" (ngSubmit)="enviar()" novalidate>
       <tg-text-input label="Nome" formControlName="nome" errorMessage="Informe o nome"></tg-text-input>
+      <tg-text-input label="Cidade" [(value)]="cidade"></tg-text-input>
       <tg-button type="submit" color="primary" variant="filled" label="Salvar"></tg-button>
       <p role="status">{{ enviado && 'Enviado: ' + enviado }}</p>
     </form>
@@ -17,6 +18,7 @@ import { TgValueAccessor } from '@auronforge/tangerine-angular';
 })
 export class AppComponent {
   enviado = '';
+  cidade = '';
   formulario = new FormGroup({
     nome: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
   });
