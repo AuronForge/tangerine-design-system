@@ -72,9 +72,11 @@ jobs:
         run: npm audit --omit=dev --audit-level=high
 
   # Um job por motor, em paralelo (HIST-23, CA1). O motor vem de TG_MOTOR; só o Chromium mede cobertura e roda a regressão visual.
+  # A imagem é fixa (ubuntu-26.04), a mesma que gera as referências visuais: com `ubuntu-latest`, uma troca de imagem mudaria as fontes e o
+  # antisserrilhado e quebraria o `ci` de todos os PRs. Trocar a imagem é um PR próprio, que também regera as referências.
   testes-navegador:
     name: testes-navegador (${{ matrix.motor }})
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 20
     strategy:
       fail-fast: false
