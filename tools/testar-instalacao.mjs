@@ -32,7 +32,7 @@ const TIPOS = {
 };
 const guias = process.argv.slice(2).length
   ? process.argv.slice(2)
-  : ["html", "html-campo", "react", "react-formulario", "angular"];
+  : ["html", "html-campo", "react", "react-formulario", "angular", "angular-formulario"];
 
 function executar(comando, args, cwd) {
   try {
@@ -174,7 +174,7 @@ async function conferir(guia, pasta, navegador) {
       throw new Error(
         `erros de página: ${erros.join("; ") || "tg-button não registrado"}`,
       );
-    if (guia === "react-formulario" || guia === "html-campo") {
+    if (guia.endsWith("-formulario") || guia === "html-campo") {
       // Os exemplos de formulário também rodam: digita no TgTextInput e envia pelo tg-button (type="submit").
       // No html-campo o valor sai do FormData, o que prova que o campo participa do formulário.
       await pagina.getByLabel("Nome").fill("Ana");
