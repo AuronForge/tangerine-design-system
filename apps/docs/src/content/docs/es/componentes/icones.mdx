@@ -39,6 +39,28 @@ Las marcas pertenecen a sus respectivos dueños. Aparecen en la biblioteca solo 
 
 Usa íconos para reforzar un texto o una acción que ya son claros, como un botón de búsqueda o una alerta. No uses un ícono solo para explicar una función nueva: en ese caso, agrega un texto junto a él.
 
+## Tamaños y espacio
+
+`tg-icon` tiene tres tamaños. Dentro de cada caja, el dibujo deja 2 px de espacio en todos los lados, por lo que el área útil es menor que la caja. El espacio está en `rem`, así que sigue el tamaño de fuente base del navegador.
+
+| `size` | Caja | Espacio por lado | Área útil del dibujo |
+| --- | --- | --- | --- |
+| `sm` | 16 px | 2 px | 12 px |
+| `md` (predeterminado) | 24 px | 2 px | 20 px |
+| `lg` | 32 px | 2 px | 28 px |
+
+## Qué ícono usar para cada rol
+
+Los íconos usan los nombres de Font Awesome, y Tangerine no crea otros nombres para los mismos dibujos. Para los roles de mensaje, usa estos:
+
+| Rol | Nombre del ícono | Dibujo |
+| --- | --- | --- |
+| Alerta | `circle-exclamation` | Círculo con exclamación |
+| Aviso | `triangle-exclamation` | Triángulo con exclamación |
+| Información | `circle-info` | Círculo con "i" |
+| Error | `circle-xmark` | Círculo con "x" |
+| Éxito | `circle-check` | Círculo con marca de verificación |
+
 ## Uso
 
 1. Importa el registro de íconos y registra los íconos que usa tu pantalla, con `registerIcons`.

@@ -39,6 +39,28 @@ Brand logos belong to their respective owners. They appear in the library only t
 
 Use icons to reinforce a text or an action that is already clear, such as a search button or an alert. Do not use an icon alone to explain a new function: in that case, add a text next to it.
 
+## Sizes and spacing
+
+`tg-icon` comes in three sizes. Inside each box, the drawing leaves 2 px of spacing on every side, so the usable area is smaller than the box. The spacing is in `rem`, so it follows the browser's base font size.
+
+| `size` | Box | Spacing per side | Usable drawing area |
+| --- | --- | --- | --- |
+| `sm` | 16 px | 2 px | 12 px |
+| `md` (default) | 24 px | 2 px | 20 px |
+| `lg` | 32 px | 2 px | 28 px |
+
+## Which icon to use for each role
+
+Icons use the Font Awesome names, and Tangerine does not create other names for the same drawings. For message roles, use these:
+
+| Role | Icon name | Drawing |
+| --- | --- | --- |
+| Alert | `circle-exclamation` | Circle with an exclamation mark |
+| Warning | `triangle-exclamation` | Triangle with an exclamation mark |
+| Information | `circle-info` | Circle with an "i" |
+| Error | `circle-xmark` | Circle with an "x" |
+| Success | `circle-check` | Circle with a check mark |
+
 ## Usage
 
 1. Import the icon registry and register the icons your screen uses, with `registerIcons`.
