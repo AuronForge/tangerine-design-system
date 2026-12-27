@@ -77,13 +77,15 @@ Use the adapters from `@auronforge/tangerine-react` (`TgTextInput`), not the bar
 
 ## Angular
 
-In Angular, use the field with `formControl` or `[(value)]`. The project needs `CUSTOM_ELEMENTS_SCHEMA`, as with the other components.
+In Angular, the component that uses the field imports `TgValueAccessor` from `@auronforge/tangerine-angular`, besides `CUSTOM_ELEMENTS_SCHEMA`. Without the directive, `[formControl]` and `[(value)]` do not work.
 
 ```html
-<tg-text-input label="Name" [formControl]="nome" [invalid]="nome.invalid && nome.touched" errorMessage="Enter the name"></tg-text-input>
+<tg-text-input label="Name" [formControl]="nome" errorMessage="Enter the name"></tg-text-input>
 
 <tg-text-input label="City" [(value)]="cidade"></tg-text-input>
 ```
+
+With a control, the control decides the error: the directive writes `invalid` (invalid and touched, or form submitted) on every cycle. Your product passes only the `errorMessage`.
 
 ## Accessibility
 

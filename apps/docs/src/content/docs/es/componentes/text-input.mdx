@@ -77,13 +77,15 @@ Usa los adaptadores de `@auronforge/tangerine-react` (`TgTextInput`), y no la et
 
 ## Angular
 
-En Angular, usa el campo con `formControl` o `[(value)]`. El proyecto necesita `CUSTOM_ELEMENTS_SCHEMA`, como con los demás componentes.
+En Angular, el componente que usa el campo importa `TgValueAccessor` de `@auronforge/tangerine-angular`, además de `CUSTOM_ELEMENTS_SCHEMA`. Sin la directiva, `[formControl]` y `[(value)]` no funcionan.
 
 ```html
-<tg-text-input label="Nombre" [formControl]="nome" [invalid]="nome.invalid && nome.touched" errorMessage="Informa el nombre"></tg-text-input>
+<tg-text-input label="Nombre" [formControl]="nome" errorMessage="Informa el nombre"></tg-text-input>
 
 <tg-text-input label="Ciudad" [(value)]="cidade"></tg-text-input>
 ```
+
+Con un control, el control decide el error: la directiva escribe `invalid` (inválido y tocado, o formulario enviado) en cada ciclo. Tu producto pasa solo el `errorMessage`.
 
 ## Accesibilidad
 
