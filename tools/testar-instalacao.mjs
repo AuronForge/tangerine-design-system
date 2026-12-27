@@ -32,7 +32,7 @@ const TIPOS = {
 };
 const guias = process.argv.slice(2).length
   ? process.argv.slice(2)
-  : ["html", "react", "react-formulario", "angular"];
+  : ["html", "html-campo", "react", "react-formulario", "angular"];
 
 function executar(comando, args, cwd) {
   try {
@@ -91,7 +91,7 @@ async function prepararProjeto(guia, tarballs, pasta) {
 }
 
 // HTML puro: o guia usa a CDN; no teste as duas URLs apontam para os arquivos dos tarballs.
-async function prepararHtml(tarballs, pasta) {
+async function prepararHtml(guia, tarballs, pasta) {
   const origem = await mkdtemp(path.join(pasta, "tar-"));
   const pasta_tokens = path.join(origem, "tokens");
   const pasta_comp = path.join(origem, "components");
@@ -111,7 +111,7 @@ async function prepararHtml(tarballs, pasta) {
     pasta_comp,
     "--strip-components=1",
   ]);
-  const html = (await readFile(path.join(exemplos, "html/index.html"), "utf8"))
+  const html = (await readFile(path.join(exemplos, guia, "index.html"), "utf8"))
     .replace(
       /https:\/\/cdn\.jsdelivr\.net\/npm\/@auronforge\/tangerine-tokens(?:@[^/]+)?\/dist\//g,
       "/tokens/dist/",
@@ -150,7 +150,7 @@ function servir(pasta) {
 }
 
 async function pastaDeSaida(guia, pasta) {
-  if (guia === "html") return pasta;
+  if (guia.startsWith("html")) return pasta;
   if (guia === "react" || guia === "react-formulario") return path.join(pasta, "dist");
   const navegador = path.join(pasta, "dist/browser");
   return (await readdir(path.join(pasta, "dist"))).includes("browser")
@@ -174,8 +174,9 @@ async function conferir(guia, pasta, navegador) {
       throw new Error(
         `erros de página: ${erros.join("; ") || "tg-button não registrado"}`,
       );
-    if (guia === "react-formulario") {
-      // O exemplo de formulário também roda: digita no campo e envia pelo tg-button (type="submit").
+    if (guia === "react-formulario" || guia === "html-campo") {
+      // Os exemplos de formulário também rodam: digita no TgTextInput e envia pelo tg-button (type="submit").
+      // No html-campo o valor sai do FormData, o que prova que o campo participa do formulário.
       await pagina.getByLabel("Nome").fill("Ana");
       await botao.click();
       await pagina
@@ -200,8 +201,8 @@ try {
     try {
       const pasta = path.join(trabalho, guia);
       let servida;
-      if (guia === "html") {
-        servida = await prepararHtml(tarballs, trabalho);
+      if (guia.startsWith("html")) {
+        servida = await prepararHtml(guia, tarballs, trabalho);
       } else {
         await prepararProjeto(guia, tarballs, pasta);
         servida = await pastaDeSaida(guia, pasta);

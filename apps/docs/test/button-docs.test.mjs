@@ -178,3 +178,12 @@ test('HIST-31: o catálogo en/es cobre toda propriedade, part e variável CSS do
     assert.deepEqual(Object.keys(DESCRICOES['tg-icon-button'][idioma]).sort(), [...itens].sort(), `catálogo ${idioma} fora do manifesto`);
   }
 });
+
+test('HIST-32: o catálogo en/es cobre toda propriedade, part e variável CSS do tg-text-input', async () => {
+  const { DESCRICOES } = await import('../src/api-textos.ts');
+  const campo = manifesto.modules.flatMap((m) => m.declarations ?? []).find((d) => d.tagName === 'tg-text-input');
+  const itens = [...campo.attributes.map((a) => a.fieldName), ...campo.cssParts.map((p) => `part:${p.name}`), ...campo.cssProperties.map((c) => c.name)];
+  for (const idioma of ['en', 'es']) {
+    assert.deepEqual(Object.keys(DESCRICOES['tg-text-input'][idioma]).sort(), [...itens].sort(), `catálogo ${idioma} fora do manifesto`);
+  }
+});
