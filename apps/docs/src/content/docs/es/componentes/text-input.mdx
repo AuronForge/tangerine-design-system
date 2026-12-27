@@ -7,6 +7,7 @@ import { Code } from '@astrojs/starlight/components';
 import ApiDoComponente from '../../../../components/ApiDoComponente.astro';
 import exemploHtml from '../../../../../exemplos-instalacao/html-campo/index.html?raw';
 import exemploReact from '../../../../../exemplos-instalacao/react-formulario/src/App.jsx?raw';
+import exemploAngular from '../../../../../exemplos-instalacao/angular-formulario/src/app/app.component.ts?raw';
 
 **Madurez:** Experimental
 
@@ -79,11 +80,9 @@ Usa los adaptadores de `@auronforge/tangerine-react` (`TgTextInput`), y no la et
 
 En Angular, el componente que usa el campo importa `TgValueAccessor` de `@auronforge/tangerine-angular`, además de `CUSTOM_ELEMENTS_SCHEMA`. Sin la directiva, `[formControl]` y `[(value)]` no funcionan.
 
-```html
-<tg-text-input label="Nombre" [formControl]="nome" errorMessage="Informa el nombre"></tg-text-input>
+El ejemplo siguiente se ejecuta en la prueba de instalación de Tangerine. Sin control de formulario, `[(value)]` enlaza el valor en ambos sentidos: `<tg-text-input label="Ciudad" [(value)]="ciudad">`.
 
-<tg-text-input label="Ciudad" [(value)]="cidade"></tg-text-input>
-```
+<Code code={exemploAngular.replaceAll('Informe o nome', 'Informa el nombre').replaceAll('Nome', 'Nombre').replaceAll('Salvar', 'Guardar').replaceAll('Cidade', 'Ciudad').replaceAll('cidade', 'ciudad')} lang="ts" title="app.component.ts" />
 
 Con un control, el control decide el error: la directiva escribe `invalid` (inválido y tocado, o formulario enviado) en cada ciclo. Tu producto pasa solo el `errorMessage`.
 

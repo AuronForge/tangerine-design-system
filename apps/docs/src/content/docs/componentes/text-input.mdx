@@ -7,6 +7,7 @@ import { Code } from '@astrojs/starlight/components';
 import ApiDoComponente from '../../../components/ApiDoComponente.astro';
 import exemploHtml from '../../../../exemplos-instalacao/html-campo/index.html?raw';
 import exemploReact from '../../../../exemplos-instalacao/react-formulario/src/App.jsx?raw';
+import exemploAngular from '../../../../exemplos-instalacao/angular-formulario/src/app/app.component.ts?raw';
 
 **Maturidade:** Experimental
 
@@ -79,11 +80,9 @@ Use os adaptadores de `@auronforge/tangerine-react` (`TgTextInput`), e não a ta
 
 No Angular, o componente que usa o campo importa `TgValueAccessor` de `@auronforge/tangerine-angular`, além do `CUSTOM_ELEMENTS_SCHEMA`. Sem a diretiva, `[formControl]` e `[(value)]` não funcionam.
 
-```html
-<tg-text-input label="Nome" [formControl]="nome" errorMessage="Informe o nome"></tg-text-input>
+O exemplo abaixo é executado no teste de instalação do Tangerine. Sem controle de formulário, `[(value)]` liga o valor em duas vias: `<tg-text-input label="Cidade" [(value)]="cidade">`.
 
-<tg-text-input label="Cidade" [(value)]="cidade"></tg-text-input>
-```
+<Code code={exemploAngular} lang="ts" title="app.component.ts" />
 
 Com um controle, quem decide o erro é o controle: a diretiva escreve `invalid` (campo inválido e tocado, ou formulário enviado) a cada ciclo. O seu produto passa só o `errorMessage`.
 
