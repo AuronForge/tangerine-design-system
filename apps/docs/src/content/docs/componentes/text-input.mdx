@@ -70,7 +70,7 @@ Use os adaptadores de `@auronforge/tangerine-react` (`TgTextInput`), e não a ta
    ```
 
    Com `value`, o campo mostra sempre o estado do React. Se o estado não muda, o campo volta ao valor do estado. Sem `value`, o campo é não controlado, como um `<input>` sem `value`.
-3. **`onChange` não é o `onChange` do React.** Aqui ele dispara na confirmação (sair do campo ou Enter), como na web. Quem vem do `<input>` do React deve trocar `onChange` por `onInput`.
+3. **`onChange` não é o `onChange` do React.** Aqui ele dispara na confirmação (sair do campo ou Enter), como na web. Se você vem do `<input>` do React, troque o `onChange` por `onInput` para reagir a cada tecla.
 4. **Bibliotecas de formulário.** Com o React Hook Form, use o `Controller`, com `onInput`, `onBlur` e `ref`. O exemplo abaixo é executado no teste de instalação do Tangerine.
 
 <Code code={exemploReact} lang="jsx" title="App.jsx" />
