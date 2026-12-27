@@ -15,9 +15,24 @@ const alinharPadroesHerdados = {
   },
 };
 
+// T6 da HIST-32 (DA-47c): as tags JSDoc `@formValue` (propriedade que carrega o valor) e `@formEvent` (evento que o anuncia) são o
+// contrato dos campos. O plugin as grava em `declaration.formulario = { valor, evento }`; o gerador de adaptadores lê dali.
+const lerTagsDeFormulario = {
+  name: 'ler-tags-de-formulario',
+  analyzePhase({ ts, node, moduleDoc }) {
+    if (node.kind !== ts.SyntaxKind.ClassDeclaration || !node.name) return;
+    const tags = Object.fromEntries(
+      ts.getJSDocTags(node).map((t) => [t.tagName.text, (typeof t.comment === 'string' ? t.comment : '').trim()]),
+    );
+    if (!tags.formValue && !tags.formEvent) return;
+    const declaracao = moduleDoc.declarations?.find((d) => d.name === node.name.text);
+    if (declaracao) declaracao.formulario = { valor: tags.formValue || undefined, evento: tags.formEvent || undefined };
+  },
+};
+
 export default {
-  plugins: [alinharPadroesHerdados],
-  globs: ['src/button/botao-base.ts', 'src/button/button.ts', 'src/heading/heading.ts', 'src/icon-button/icon-button.ts', 'src/icon/icon.ts', 'src/link/link.ts', 'src/text/text.ts'],
+  plugins: [alinharPadroesHerdados, lerTagsDeFormulario],
+  globs: ['src/button/botao-base.ts', 'src/button/button.ts', 'src/heading/heading.ts', 'src/icon-button/icon-button.ts', 'src/icon/icon.ts', 'src/link/link.ts', 'src/text/text.ts', 'src/campo/campo-base.ts', 'src/text-input/text-input.ts'],
   outdir: 'dist',
   litelement: true,
   dev: false,

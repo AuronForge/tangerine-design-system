@@ -1,5 +1,6 @@
 {
   "chaves": [
+    "field.required",
     "link.newTab",
     "pagination.page",
     "passwordField.hide",
