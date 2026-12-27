@@ -31,6 +31,7 @@ export interface CampoMarcavelApi {
  */
 export function CampoMarcavel<B extends Construtor<CampoBase>>(Base: B): B & Construtor<CampoMarcavelApi> {
   abstract class Marcavel extends Base {
+    /** @internal */
     static properties = {
       ...(Base as unknown as { properties: Record<string, unknown> }).properties,
       checked: { type: Boolean },

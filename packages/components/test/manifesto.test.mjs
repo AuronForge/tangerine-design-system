@@ -124,3 +124,13 @@ test('DA-47d: o manifesto do tg-text-input é idêntico ao anterior à divisão 
   };
   assert.deepEqual(JSON.parse(JSON.stringify(atual)), esperado);
 });
+
+// HIST-33 (Arquiteto): `properties` e `styles` do Lit são detalhe de implementação; nenhum elemento os expõe na API (tabela, adaptadores).
+test('nenhum elemento expõe properties nem styles como membro público no manifesto', () => {
+  const elementos = manifesto.modules.flatMap((m) => m.declarations ?? []).filter((d) => d.customElement);
+  assert.ok(elementos.length >= 8, 'elementos ausentes do manifesto');
+  for (const el of elementos) {
+    const indevidos = (el.members ?? []).filter((m) => ['properties', 'styles'].includes(m.name) && m.privacy !== 'private' && m.privacy !== 'protected');
+    assert.deepEqual(indevidos.map((m) => m.name), [], `${el.tagName} expõe membros internos do Lit`);
+  }
+});
