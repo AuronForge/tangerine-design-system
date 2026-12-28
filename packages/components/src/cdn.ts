@@ -2,3 +2,5 @@
 export * from './index.js';
 export { TgTextInput } from './text-input/text-input.js';
 export { TgCheckbox } from './checkbox/checkbox.js';
+export { TgRadio } from './radio/radio.js';
+export { TgRadioGroup } from './radio-group/radio-group.js';

@@ -12,17 +12,21 @@
     <form id="cadastro">
       <tg-text-input label="Nome" name="nome" autocomplete="name" required hint="Como no documento"></tg-text-input>
       <tg-checkbox label="Receber novidades" name="novidades" value="sim"></tg-checkbox>
+      <tg-radio-group label="Plano" name="plano" value="basico" hint="Você pode mudar depois">
+        <tg-radio value="basico">Básico</tg-radio>
+        <tg-radio value="pro">Pro</tg-radio>
+      </tg-radio-group>
       <tg-button type="submit" color="primary" variant="filled" label="Salvar"></tg-button>
       <p role="status" id="resultado"></p>
     </form>
 
     <script type="module">
-      // Os campos participam do formulário: o valor chega no FormData, com o name de cada um. O Checkbox só envia quando marcado.
+      // Os campos participam do formulário: o valor chega no FormData, com o name de cada um. O Checkbox só envia quando marcado, e o grupo de opções envia o valor da opção escolhida.
       const form = document.getElementById('cadastro');
       form.addEventListener('submit', (evento) => {
         evento.preventDefault();
         const dados = new FormData(form);
-        document.getElementById('resultado').textContent = `Enviado: ${dados.get('nome')}, novidades: ${dados.get('novidades') ?? 'não'}`;
+        document.getElementById('resultado').textContent = `Enviado: ${dados.get('nome')}, novidades: ${dados.get('novidades') ?? 'não'}, plano: ${dados.get('plano')}`;
       });
     </script>
   </body>

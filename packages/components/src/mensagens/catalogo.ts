@@ -19,6 +19,7 @@ export const pt = {
   },
   field: {
     required: 'obrigatório',
+    selectOne: 'Selecione uma opção',
   },
 } as const;
 
@@ -42,6 +43,7 @@ export const en: TangerineMessages = {
   },
   field: {
     required: 'required',
+    selectOne: 'Select an option',
   },
 };
 
@@ -58,6 +60,7 @@ export const es: TangerineMessages = {
   },
   field: {
     required: 'obligatorio',
+    selectOne: 'Seleccione una opción',
   },
 };
 

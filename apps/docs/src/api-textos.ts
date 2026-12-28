@@ -4,7 +4,7 @@ import type { Locale } from './playground';
 
 type Textos = Record<string, string>;
 
-export const DESCRICOES: Record<'tg-button' | 'tg-icon-button' | 'tg-icon' | 'tg-heading' | 'tg-text' | 'tg-link' | 'tg-text-input' | 'tg-checkbox', Record<Exclude<Locale, 'pt'>, Textos>> = {
+export const DESCRICOES: Record<'tg-button' | 'tg-icon-button' | 'tg-icon' | 'tg-heading' | 'tg-text' | 'tg-link' | 'tg-text-input' | 'tg-checkbox' | 'tg-radio-group' | 'tg-radio', Record<Exclude<Locale, 'pt'>, Textos>> = {
   'tg-button': {
     en: {
       color: 'Action color.',
@@ -229,6 +229,60 @@ export const DESCRICOES: Record<'tg-button' | 'tg-icon-button' | 'tg-icon' | 'tg
       'part:hint': 'El texto de ayuda.',
       'part:error': 'El mensaje de error.',
       '--tg-field-radius': 'Radio del borde de la casilla.',
+    },
+  },
+  'tg-radio-group': {
+    en: {
+      value: 'The `value` of the checked radio. Setting it checks the matching radio; a value with no match unchecks all and warns. The attribute sets the initial value, used on form reset.',
+      orientation: 'Layout of the options. All four arrow keys work in both orientations.',
+      errorMessage: 'Error message shown below the group when it is invalid.',
+      invalid: 'Marks the group as invalid and shows the error.',
+      required: 'One option must be checked. The legend shows "required".',
+      name: 'Group name, used when the form is submitted. The options have no `name`.',
+      label: 'Legend of the group: the name of the `radiogroup`. Required.',
+      labelHidden: 'Hides the legend visually and keeps it as the accessible name.',
+      hint: 'Help text shown below the group.',
+      accessibleDescription: 'Extra accessible description, announced after the name.',
+      disabled: 'Disables all the options. The value is not submitted.',
+      'part:label': 'The legend of the group.',
+      'part:group': 'The `radiogroup` container that holds the options.',
+      'part:hint': 'The hint text.',
+      'part:error': 'The error message.',
+    },
+    es: {
+      value: 'El `value` del radio marcado. Asignarlo marca el radio correspondiente; un valor sin coincidencia desmarca todos y avisa. El atributo define el valor inicial, usado al restablecer el formulario.',
+      orientation: 'Disposición de las opciones. Las cuatro flechas funcionan en las dos orientaciones.',
+      errorMessage: 'Mensaje de error mostrado debajo del grupo cuando no es válido.',
+      invalid: 'Marca el grupo como no válido y muestra el error.',
+      required: 'Una opción debe estar marcada. La leyenda muestra "obligatorio".',
+      name: 'Nombre del grupo, usado al enviar el formulario. Las opciones no tienen `name`.',
+      label: 'Leyenda del grupo: el nombre del `radiogroup`. Obligatoria.',
+      labelHidden: 'Oculta la leyenda visualmente y la mantiene como nombre accesible.',
+      hint: 'Texto de ayuda mostrado debajo del grupo.',
+      accessibleDescription: 'Descripción accesible adicional, anunciada después del nombre.',
+      disabled: 'Deshabilita todas las opciones. El valor no se envía.',
+      'part:label': 'La leyenda del grupo.',
+      'part:group': 'El contenedor `radiogroup` que reúne las opciones.',
+      'part:hint': 'El texto de ayuda.',
+      'part:error': 'El mensaje de error.',
+    },
+  },
+  'tg-radio': {
+    en: {
+      value: 'Value of the option, submitted by the group when it is checked. Required.',
+      checked: 'Checked option. The group controls it: checking one from code unchecks the others, with no event. The attribute sets the initial state.',
+      disabled: 'Disables the option: arrow keys skip it and it never enters the group value.',
+      label: 'Text of the option. The default slot wins.',
+      'part:control': 'The drawn circle, with the dot.',
+      'part:label': 'The text of the option.',
+    },
+    es: {
+      value: 'Valor de la opción, enviado por el grupo cuando está marcada. Obligatorio.',
+      checked: 'Opción marcada. La controla el grupo: marcar una por código desmarca las otras, sin evento. El atributo define el estado inicial.',
+      disabled: 'Deshabilita la opción: las flechas la saltan y nunca entra en el valor del grupo.',
+      label: 'Texto de la opción. El slot predeterminado tiene prioridad.',
+      'part:control': 'El círculo dibujado, con el punto.',
+      'part:label': 'El texto de la opción.',
     },
   },
 };
