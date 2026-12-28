@@ -1,0 +1,54 @@
+---
+title: Icon Button
+description: Botão que mostra só um ícone, com rótulo acessível obrigatório. Maturidade experimental.
+---
+
+import ApiDoComponente from '../../../components/ApiDoComponente.astro';
+
+**Maturidade:** Experimental
+
+## Visão geral
+
+Um botão que mostra só um ícone. Todo botão de ícone precisa de um rótulo (`label`). Ele é o nome que o leitor de tela anuncia, e a única informação do botão quando não há texto visível. Use ações claras, como "Fechar" ou "Abrir menu". Não use rótulos genéricos, como "Ícone" ou "Botão".
+
+O Icon Button tem as mesmas cores (`color`), tipos (`variant`) e tamanhos (`size`) do [Button](/componentes/button/). O tipo padrão é `text` (o do Button é `filled`). O botão é quadrado, com a altura do Button: sm 32 px, md 40 px, lg 48 px, e ícone de 16, 24 e 32 px.
+
+## Uso
+
+- Dê sempre um `label` com a ação, como "Fechar" ou "Abrir menu".
+- Para alternar uma ação, como mostrar e ocultar uma senha, troque o `label` e o `icon` juntos. "Mostrar senha" vira "Ocultar senha" e o ícone muda com ele.
+
+### Espaçamento
+
+Deixe pelo menos 8 px entre botões de ícone de tamanho `sm`, para que o alvo de toque não se sobreponha. O `sm` tem 32 px visíveis e uma área de toque de 40 px, sem mudar o visual nem o anel de foco.
+
+### Fazer e evitar
+
+**Fazer**
+
+- Use um rótulo que diga a ação.
+
+**Evitar**
+
+- Rótulos genéricos, como "Ícone" ou "Botão".
+- Trocar só o ícone sem trocar o rótulo.
+
+## Exemplo
+
+```html
+<tg-icon-button icon="xmark" label="Fechar"></tg-icon-button>
+```
+
+O `icon` recebe o nome de um ícone registrado (veja a página de [Ícones](/componentes/icones/)).
+
+## Acessibilidade
+
+- O botão usa o elemento `button` nativo, então funciona com teclado e com leitor de tela. Enter e Espaço o ativam.
+- O rótulo vira o nome acessível do botão. Ele precisa descrever a ação e fazer sentido para quem usa o leitor de tela.
+- O ícone é decorativo e fica escondido do leitor de tela.
+- Não coloque `aria-label` no elemento. Use `label`.
+- Um botão desabilitado não recebe foco nem dispara ação.
+
+## API de código
+
+<ApiDoComponente tag="tg-icon-button" lang="pt-BR" />

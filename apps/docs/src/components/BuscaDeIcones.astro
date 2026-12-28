@@ -1,0 +1,20 @@
+---
+// Campo de busca das listas de ícones da página (HIST-28, CA6): filtra por nome e alias, em lotes, e carrega cada desenho sob demanda.
+import { idiomaDaPagina, textos } from '../i18n/textos';
+
+const t = textos[idiomaDaPagina(Astro.url)].icones;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<div class="tg-busca-icones not-content" data-busca-icones data-base={`${base}/exemplos`} data-contagem={t.contagem} data-contagem-um={t.contagemUm} data-nenhum={t.nenhum} hidden>
+  <label for="busca-de-icones">{t.rotulo}</label>
+  <input id="busca-de-icones" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="dica-da-busca-de-icones" />
+  <p id="dica-da-busca-de-icones">{t.dica}</p>
+  <p role="status" data-status></p>
+</div>
+
+<script>
+  import { iniciarBuscaDeIcones } from '../lib/busca-de-icones';
+
+  iniciarBuscaDeIcones();
+</script>

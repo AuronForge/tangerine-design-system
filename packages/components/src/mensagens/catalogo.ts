@@ -14,6 +14,12 @@ export const pt = {
   pagination: {
     page: (n: number) => `Página ${n}`,
   },
+  link: {
+    newTab: 'abre em nova aba',
+  },
+  field: {
+    required: 'obrigatório',
+  },
 } as const;
 
 type Forma<T> = {
@@ -31,6 +37,12 @@ export const en: TangerineMessages = {
   pagination: {
     page: (n) => `Page ${n}`,
   },
+  link: {
+    newTab: 'opens in a new tab',
+  },
+  field: {
+    required: 'required',
+  },
 };
 
 export const es: TangerineMessages = {
@@ -40,6 +52,12 @@ export const es: TangerineMessages = {
   },
   pagination: {
     page: (n) => `Página ${n}`,
+  },
+  link: {
+    newTab: 'se abre en una pestaña nueva',
+  },
+  field: {
+    required: 'obligatorio',
   },
 };
 

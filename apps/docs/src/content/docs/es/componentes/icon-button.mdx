@@ -1,0 +1,54 @@
+---
+title: Icon Button
+description: "Botón que muestra solo un ícono, con etiqueta accesible obligatoria. Madurez: experimental."
+---
+
+import ApiDoComponente from '../../../../components/ApiDoComponente.astro';
+
+**Madurez:** Experimental
+
+## Descripción general
+
+Un botón que muestra solo un ícono. Todo botón de ícono necesita una etiqueta (`label`). Es el nombre que anuncia el lector de pantalla y la única información del botón cuando no hay texto visible. Usa acciones claras, como "Cerrar" o "Abrir menú". No uses etiquetas genéricas, como "Ícono" o "Botón".
+
+El Icon Button tiene los mismos colores (`color`), tipos (`variant`) y tamaños (`size`) que el [Button](/es/componentes/button/). El tipo predeterminado es `text` (el del Button es `filled`). El botón es cuadrado, con la altura del Button: sm 32 px, md 40 px, lg 48 px, e íconos de 16, 24 y 32 px.
+
+## Uso
+
+- Pon siempre un `label` con la acción, como "Cerrar" o "Abrir menú".
+- Para alternar una acción, como mostrar y ocultar una contraseña, cambia la `label` y el `icon` juntos. "Mostrar contraseña" pasa a "Ocultar contraseña" y el ícono cambia con él.
+
+### Espaciado
+
+Deja al menos 8 px entre botones de ícono de tamaño `sm`, para que sus áreas de toque no se superpongan. El `sm` mide 32 px visibles y tiene un área de toque de 40 px, sin cambiar el aspecto ni el anillo de foco.
+
+### Hacer y evitar
+
+**Hacer**
+
+- Usa una etiqueta que nombre la acción.
+
+**Evitar**
+
+- Etiquetas genéricas, como "Ícono" o "Botón".
+- Cambiar solo el ícono y mantener la etiqueta.
+
+## Ejemplo
+
+```html
+<tg-icon-button icon="xmark" label="Cerrar"></tg-icon-button>
+```
+
+`icon` recibe el nombre de un ícono registrado (consulta la página de [Íconos](/es/componentes/icones/)).
+
+## Accesibilidad
+
+- El botón usa el elemento `button` nativo, así que funciona con teclado y con lector de pantalla. Enter y Espacio lo activan.
+- La etiqueta se convierte en el nombre accesible del botón. Debe describir la acción y tener sentido para quien usa el lector de pantalla.
+- El ícono es decorativo y se oculta del lector de pantalla.
+- No pongas `aria-label` en el elemento. Usa `label`.
+- Un botón deshabilitado no recibe foco ni dispara ninguna acción.
+
+## API de código
+
+<ApiDoComponente tag="tg-icon-button" lang="es" />

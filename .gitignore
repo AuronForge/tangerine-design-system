@@ -7,4 +7,6 @@ graph.json
 .astro/
 .vitest/
 apps/docs/public/exemplos/tangerine.js
+apps/docs/public/exemplos/icones/
+packages/icons/indice/
 coverage/

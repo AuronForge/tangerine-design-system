@@ -1,0 +1,59 @@
+// Arquivo gerado por tools/gerar-adaptadores.mjs a partir do custom-elements.json. Não edite à mão.
+import { Directive, DoCheck, ElementRef, Injector, forwardRef, inject, output } from '@angular/core';
+import { ControlContainer, ControlValueAccessor, NG_VALUE_ACCESSOR, NgControl } from '@angular/forms';
+
+/** Campo do Tangerine como a diretiva o enxerga: a propriedade do valor e o que o formulário escreve. */
+type CampoTangerine = HTMLElement & { value?: string; checked?: boolean; disabled: boolean; invalid: boolean };
+
+/**
+ * Integra `<tg-text-input>` com `formControl`, `formControlName` e `ngModel` (ControlValueAccessor).
+ * Sem Forms, a saída `valueChange` faz o `[(value)]` funcionar: ela só repassa o evento `input` do elemento, sem criar evento novo no DOM.
+ * Com um controle, escreve `invalid` no campo quando o controle é inválido e foi tocado ou o formulário foi enviado.
+ */
+@Directive({
+  selector: "tg-text-input[formControlName], tg-text-input[formControl], tg-text-input[ngModel], tg-text-input[value]",
+  standalone: true,
+  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => TgValueAccessor), multi: true }],
+  host: { '(input)': 'aoAlterar()', '(focusout)': 'aoTocar()' },
+})
+export class TgValueAccessor implements ControlValueAccessor, DoCheck {
+  private readonly elemento = inject<ElementRef<CampoTangerine>>(ElementRef).nativeElement;
+  private readonly injetor = inject(Injector);
+  /** Valor atual do campo, a cada `input`. */
+  readonly valueChange = output<string>();
+  private aoMudar: (valor: string) => void = () => undefined;
+  private aoTocarRegistrado: () => void = () => undefined;
+
+  writeValue(valor: string | null): void {
+    this.elemento.value = valor ?? '';
+  }
+  registerOnChange(fn: (valor: string) => void): void {
+    this.aoMudar = fn;
+  }
+  registerOnTouched(fn: () => void): void {
+    this.aoTocarRegistrado = fn;
+  }
+  setDisabledState(desabilitado: boolean): void {
+    this.elemento.disabled = desabilitado;
+  }
+
+  /** @internal */
+  aoAlterar(): void {
+    const valor = this.elemento.value as string;
+    this.aoMudar(valor);
+    this.valueChange.emit(valor);
+  }
+  /** @internal */
+  aoTocar(): void {
+    this.aoTocarRegistrado();
+  }
+
+  /** Com um controle, o erro aparece quando o controle é inválido e foi tocado ou o formulário foi enviado (o `:user-invalid` do Angular). */
+  ngDoCheck(): void {
+    const controle = this.injetor.get(NgControl, null, { optional: true, self: true })?.control;
+    if (!controle) return;
+    const formulario = this.injetor.get(ControlContainer, null, { optional: true })?.formDirective as { submitted?: boolean } | null | undefined;
+    const invalido = !!controle.invalid && (controle.touched || !!formulario?.submitted);
+    if (this.elemento.invalid !== invalido) this.elemento.invalid = invalido;
+  }
+}

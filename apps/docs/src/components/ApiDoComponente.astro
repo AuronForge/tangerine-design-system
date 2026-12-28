@@ -25,7 +25,7 @@ const propriedadesCss = declaracao.cssProperties ?? [];
 
 // Rótulos e descrições por idioma (UX Writer). O pt vem do JSDoc do manifesto; en e es, de `api-textos.ts`.
 const T = ROTULOS[locale]!;
-const catalogo = locale === 'pt' ? undefined : DESCRICOES[tag as 'tg-button']?.[locale];
+const catalogo = locale === 'pt' ? undefined : DESCRICOES[tag as keyof typeof DESCRICOES]?.[locale];
 const descricao = (chave: string, doManifesto?: string) => catalogo?.[chave] ?? doManifesto;
 ---
 
@@ -41,6 +41,7 @@ const descricao = (chave: string, doManifesto?: string) => catalogo?.[chave] ?? 
 </table>
 </div>
 
+{slots.length > 0 && <Fragment>
 <h3>{T.slots}</h3>
 <div class="tg-rolagem" role="region" tabindex="0" aria-label={T.slots}>
 <table class="tg-api" data-api="slots">
@@ -48,6 +49,7 @@ const descricao = (chave: string, doManifesto?: string) => catalogo?.[chave] ?? 
   <tbody>{slots.map((s) => <tr><td>{s.name ? <code>{s.name}</code> : T.padraoSlot}</td><td>{descricao('slot', s.description)}</td></tr>)}</tbody>
 </table>
 </div>
+</Fragment>}
 
 <h3>{T.partes}</h3>
 <div class="tg-rolagem" role="region" tabindex="0" aria-label={T.partes}>

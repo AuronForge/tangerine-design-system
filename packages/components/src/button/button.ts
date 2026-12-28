@@ -1,29 +1,9 @@
-import { LitElement, html, nothing } from 'lit';
-import { ifDefined } from 'lit/directives/if-defined.js';
+import { html } from 'lit';
 import { avisar, emDesenvolvimento, registrar } from '../registro.js';
+import { BotaoBase } from './botao-base.js';
 import { estilos } from './button.styles.js';
 
-export type TgButtonColor = 'primary' | 'secondary' | 'tertiary';
-export type TgButtonVariant = 'filled' | 'outlined' | 'text';
-export type TgButtonSize = 'sm' | 'md' | 'lg';
-export type TgButtonType = 'button' | 'submit' | 'reset';
-
-const CORES: readonly TgButtonColor[] = ['primary', 'secondary', 'tertiary'];
-const VARIANTES: readonly TgButtonVariant[] = ['filled', 'outlined', 'text'];
-const TAMANHOS: readonly TgButtonSize[] = ['sm', 'md', 'lg'];
-const TIPOS: readonly TgButtonType[] = ['button', 'submit', 'reset'];
-
-/** Valor inválido cai no padrão e avisa (só em desenvolvimento). */
-function converter<T extends string>(nome: string, validos: readonly T[], padrao: T) {
-  return {
-    fromAttribute(valor: string | null): T {
-      if (valor === null) return padrao;
-      if ((validos as readonly string[]).includes(valor)) return valor as T;
-      avisar(`<tg-button> ${nome}="${valor}" é inválido; usando "${padrao}". Valores aceitos: ${validos.join(', ')}.`);
-      return padrao;
-    },
-  };
-}
+export type { TgButtonColor, TgButtonSize, TgButtonType, TgButtonVariant } from './botao-base.js';
 
 /**
  * Botão do Tangerine.
@@ -35,52 +15,20 @@ function converter<T extends string>(nome: string, validos: readonly T[], padrao
  * @cssprop [--tg-button-radius=var(--tg-radius-md)] - Raio da borda do botão.
  * @cssprop [--tg-button-font-weight=var(--tg-font-weight-medium)] - Peso da fonte do rótulo.
  */
-export class TgButton extends LitElement {
-  /** @internal */
-  static override shadowRootOptions: ShadowRootInit = { ...LitElement.shadowRootOptions, mode: 'open', delegatesFocus: true };
+export class TgButton extends BotaoBase {
   static override styles = estilos;
-  /** Participa do formulário só para chegar ao `<form>` dono (`ElementInternals.form`); não envia `name`/`value`. */
-  static formAssociated = true;
-  /** Disabled herdado de um `<fieldset disabled>` ancestral (o navegador avisa por `formDisabledCallback`). */
-  #desabilitadoPeloFieldset = false;
-  get #desativado(): boolean {
-    return this.disabled || this.#desabilitadoPeloFieldset;
-  }
-  /** @internal */
-  formDisabledCallback(desabilitado: boolean): void {
-    this.#desabilitadoPeloFieldset = desabilitado;
-    this.requestUpdate();
-  }
 
   static override properties = {
-    color: { reflect: true, converter: converter('color', CORES, 'primary') },
-    variant: { reflect: true, converter: converter('variant', VARIANTES, 'filled') },
-    size: { reflect: true, converter: converter('size', TAMANHOS, 'md') },
-    type: { reflect: true, converter: converter('type', TIPOS, 'button') },
-    disabled: { type: Boolean, reflect: true },
+    ...BotaoBase.properties,
     label: { reflect: true },
     accessibleLabel: { attribute: 'accessible-label', reflect: true },
-    accessibleDescription: { attribute: 'accessible-description', reflect: true },
   };
 
-  /** Cor da ação. */
-  declare color: TgButtonColor;
-  /** Aparência do botão. */
-  declare variant: TgButtonVariant;
-  /** Tamanho do botão. */
-  declare size: TgButtonSize;
-  /** Tipo do botão. O padrão é `button`, para não enviar o formulário por acidente. */
-  declare type: TgButtonType;
-  /** Desabilita o botão. */
-  declare disabled: boolean;
   /** Texto do rótulo. O conteúdo do slot padrão tem prioridade. */
   declare label: string;
   /** Nome acessível do botão, para leitores de tela. */
   declare accessibleLabel: string;
-  /** Descrição acessível do botão, anunciada depois do nome. */
-  declare accessibleDescription: string;
 
-  readonly #internals: ElementInternals = this.attachInternals();
   #observador?: MutationObserver;
   #observadorDoSlot?: MutationObserver;
   #avisouNomeVazio = false;
@@ -88,57 +36,12 @@ export class TgButton extends LitElement {
 
   constructor() {
     super();
-    // B7: com `disabled`, o clique não chega a quem ouve no host, mesmo fora do `<button>` interno.
-    this.addEventListener(
-      'click',
-      (evento) => {
-        if (this.#desativado) {
-          evento.stopImmediatePropagation();
-          evento.preventDefault();
-        }
-      },
-      true,
-    );
-    // B6: o `<button>` do shadow não tem formulário dono; o host faz o submit/reset. A decisão vem depois do
-    // despacho, para que `preventDefault()` em qualquer ouvinte (host ou ancestral) cancele a ação, como no nativo.
-    this.addEventListener('click', (evento) => {
-      if (this.#desativado) return;
-      setTimeout(() => {
-        if (evento.defaultPrevented) return;
-        const form = this.#internals.form;
-        // Pelo protótipo: um controle chamado `reset` ou `requestSubmit` no form sombrearia o método.
-        if (form && this.type === 'submit') HTMLFormElement.prototype.requestSubmit.call(form);
-        else if (form && this.type === 'reset') HTMLFormElement.prototype.reset.call(form);
-      }, 0);
-    });
-    this.color = 'primary';
-    this.variant = 'filled';
-    this.size = 'md';
-    this.type = 'button';
-    this.disabled = false;
     this.label = '';
     this.accessibleLabel = '';
-    this.accessibleDescription = '';
   }
 
-  /** Valor atribuído por propriedade também passa pela validação do contrato. */
-  override willUpdate(): void {
-    if (!CORES.includes(this.color)) {
-      avisar(`<tg-button> color="${String(this.color)}" é inválido; usando "primary".`);
-      this.color = 'primary';
-    }
-    if (!VARIANTES.includes(this.variant)) {
-      avisar(`<tg-button> variant="${String(this.variant)}" é inválido; usando "filled".`);
-      this.variant = 'filled';
-    }
-    if (!TAMANHOS.includes(this.size)) {
-      avisar(`<tg-button> size="${String(this.size)}" é inválido; usando "md".`);
-      this.size = 'md';
-    }
-    if (!TIPOS.includes(this.type)) {
-      avisar(`<tg-button> type="${String(this.type)}" é inválido; usando "button".`);
-      this.type = 'button';
-    }
+  protected get nomeAcessivel(): string | undefined {
+    return this.accessibleLabel?.trim() || undefined;
   }
 
   override connectedCallback(): void {
@@ -195,17 +98,7 @@ export class TgButton extends LitElement {
   };
 
   override render() {
-    const descricao = this.accessibleDescription;
-    return html`<button
-        part="base"
-        type=${this.type}
-        ?disabled=${this.#desativado}
-        aria-label=${ifDefined(this.accessibleLabel?.trim() || undefined)}
-        aria-describedby=${ifDefined(descricao ? 'descricao' : undefined)}
-      >
-        <span part="label"><slot @slotchange=${this.#verificarNome}>${this.label}</slot></span>
-      </button>
-      ${descricao ? html`<span id="descricao" hidden>${descricao}</span>` : nothing}`;
+    return this.renderizarBotao(html`<span part="label"><slot @slotchange=${this.#verificarNome}>${this.label}</slot></span>`);
   }
 }
 

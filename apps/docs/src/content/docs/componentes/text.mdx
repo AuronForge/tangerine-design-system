@@ -1,0 +1,31 @@
+---
+title: Texto
+description: "Texto do Tangerine, com tamanho, peso, fonte e tom independentes. Maturidade experimental."
+---
+
+import ApiDoComponente from '../../../components/ApiDoComponente.astro';
+
+**Maturidade:** Experimental
+
+## Visão geral
+
+Use `size` para o tamanho do texto corrido e das legendas. Use `weight` só para dar ênfase, não para títulos, que são do `tg-heading`. Use `font="mono"` para código, valores e identificadores. Use `tone="secondary"` para informações de apoio, como uma dica ou o nome de quem escreveu. Não use `size="xs"` para instruções ou mensagens de erro, que precisam de leitura com atenção.
+
+## Fazer
+
+- Use `size` para o texto corrido e as legendas.
+- Use `font="mono"` para código e valores.
+
+## Evitar
+
+- Usar `size="xs"` para instruções ou mensagens de erro.
+
+## Exemplo
+
+```html
+<tg-text>Texto</tg-text>
+```
+
+## API de código
+
+<ApiDoComponente tag="tg-text" lang="pt-BR" />
