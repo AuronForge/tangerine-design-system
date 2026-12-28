@@ -1,0 +1,108 @@
+---
+title: Checkbox
+description: "Caixa de seleção com rótulo, dica e erro, que participa do formulário. Maturidade experimental."
+---
+
+import { Code } from '@astrojs/starlight/components';
+import ApiDoComponente from '../../../components/ApiDoComponente.astro';
+import exemploHtml from '../../../../exemplos-instalacao/html-campo/index.html?raw';
+import exemploReact from '../../../../exemplos-instalacao/react-checkbox/src/App.jsx?raw';
+
+**Maturidade:** Experimental
+
+## Visão geral
+
+O Checkbox é uma caixa de seleção para marcar ou desmarcar uma opção. Ele mostra a caixa, o rótulo, uma dica e a mensagem de erro, e participa do formulário como um campo nativo: o `value` vai no envio só quando está marcado, a validação nativa funciona e o botão de redefinir volta ao estado inicial.
+
+<div class="tg-exemplo-vivo" style="max-width: 20rem;">
+  <tg-checkbox label="Receber novidades" name="novidades" hint="No máximo uma por semana"></tg-checkbox>
+</div>
+
+## Uso
+
+- **Rótulo (`label`):** é obrigatório e fica sempre visível. O rótulo inteiro é área de clique, com pelo menos 24 px de altura.
+- **Dica (`hint`):** texto de ajuda abaixo do campo. O leitor de tela a anuncia junto com o campo.
+- **Obrigatório (`required`):** o campo precisa estar marcado para o formulário ser válido. O rótulo ganha o texto "obrigatório", visível, e não só um asterisco. Use para "aceito os termos".
+- **Erro:** o campo mostra o erro com um ícone, o texto e a borda de erro. Passe `invalid` e `errorMessage` quando o seu produto valida o campo. Sem `errorMessage`, vale a mensagem nativa do navegador.
+- **Rótulo oculto (`labelHidden`):** esconde o rótulo só visualmente e o mantém no nome acessível. Use apenas na seleção de linha de tabela, com um rótulo como "Selecionar linha 1". Nos demais casos, mantenha o rótulo visível.
+
+### Marcado, desmarcado e misto
+
+- **`checked`:** o estado atual. O atributo `checked` é o estado inicial, usado quando o formulário é redefinido. Alterar `checked` por código não dispara evento.
+- **`indeterminate`:** o estado misto, que o leitor de tela anuncia como "misto". Use só em um grupo com filhos, no checkbox pai quando parte dos filhos está marcada. O clique do usuário desliga o estado misto e marca o campo, como no campo nativo. Sem filhos, o componente avisa no console, em desenvolvimento.
+- **`value`:** o valor enviado, só quando marcado. O padrão é `on`.
+
+### Grupo de checkboxes
+
+Em volta de um grupo, use o `<fieldset>` nativo com um `<legend>`. O componente de grupo vem depois.
+
+```html
+<fieldset>
+  <legend>Sabores</legend>
+  <tg-checkbox label="Todos" indeterminate></tg-checkbox>
+  <tg-checkbox label="Chocolate" checked></tg-checkbox>
+  <tg-checkbox label="Baunilha"></tg-checkbox>
+</fieldset>
+```
+
+## Formulário e validação
+
+- **Valor enviado:** marcado envia `name=value`. Desmarcado não envia nada, como o campo nativo.
+- **Validação nativa:** `required` exige o campo marcado (`valueMissing`). O host expõe `validity`, `validationMessage`, `checkValidity()`, `reportValidity()` e `setCustomValidity()`.
+- **Quando o erro aparece:** com `invalid`, na hora. Pela validação nativa, só depois de o usuário interagir ou tentar enviar o formulário. Você pode estilizar esses estados com `:state(invalid)` e `:state(user-invalid)`; o estado marcado é `:state(checked)` e o misto, `:state(indeterminate)`.
+- **Desabilitado (`disabled`):** o valor não é enviado e o clique não altera o campo. Um `<fieldset disabled>` em volta também desabilita o campo.
+
+## Eventos
+
+O campo dispara dois eventos, como o `<input type="checkbox">` nativo, **um de cada por ação do usuário**:
+
+- **`input`:** a cada alternância. Quando o seu ouvinte roda, o `checked` do host já tem o valor novo.
+- **`change`:** logo depois do `input`.
+
+Não há eventos `tg-*`. Os dois são eventos comuns do DOM e chegam ao host.
+
+## HTML
+
+O exemplo abaixo é executado no teste de instalação do Tangerine. O Checkbox vai no `FormData` só quando marcado.
+
+<Code code={exemploHtml} lang="html" title="index.html" />
+
+## React
+
+Use os adaptadores de `@auronforge/tangerine-react` (`TgCheckbox`), e não a tag direta. Só os adaptadores mapeiam os eventos e deixam o campo controlado.
+
+1. **Use os adaptadores.** Importe `TgCheckbox` de `@auronforge/tangerine-react`.
+2. **Campo controlado.** Passe `checked` e atualize o estado no `onInput`:
+
+   ```jsx
+   <TgCheckbox label="Aceito" checked={aceito} onInput={(e) => setAceito(e.currentTarget.checked)} />
+   ```
+
+   Com `checked`, o campo mostra sempre o estado do React. Se o estado não muda, o campo volta ao valor do estado. Sem `checked`, o campo é não controlado, como um `<input type="checkbox">` sem `checked`.
+3. **`onChange` não é o `onChange` do React.** Aqui ele dispara logo depois do `onInput`, uma vez por clique, como na web. Se você vem do `<input>` do React, use `onInput` para ler `e.currentTarget.checked`.
+4. **Bibliotecas de formulário.** Com o React Hook Form, use o `Controller`, com `onInput`, `onBlur` e `ref`. O exemplo abaixo é executado no teste de instalação do Tangerine.
+
+<Code code={exemploReact} lang="jsx" title="App.jsx" />
+
+## Angular
+
+No Angular, o componente que usa o campo importa `TgCheckedAccessor` de `@auronforge/tangerine-angular`, além do `CUSTOM_ELEMENTS_SCHEMA`. Sem a diretiva, `[formControl]`, `ngModel` e `[(checked)]` não funcionam.
+
+```html
+<tg-checkbox label="Aceito os termos" [formControl]="aceito" errorMessage="Aceite os termos para continuar"></tg-checkbox>
+
+<tg-checkbox label="Receber novidades" [(checked)]="novidades"></tg-checkbox>
+```
+
+Com um controle, quem decide o erro é o controle: a diretiva escreve `invalid` (campo inválido e tocado, ou formulário enviado) a cada ciclo. O seu produto passa só o `errorMessage`.
+
+## Acessibilidade
+
+- O campo usa um `<input type="checkbox">` nativo, então teclado, foco e leitor de tela funcionam como no HTML. **Espaço** alterna; **Enter** não alterna. Clicar no rótulo alterna o campo.
+- A marca (`check` ou `minus`) é a pista de forma além da cor, e a caixa e a marca têm contraste de pelo menos 3:1 nos dois temas e modos.
+- A dica, o erro e a descrição extra (`accessibleDescription`) ficam ligados ao campo por `aria-describedby`. O erro não depende só da cor: tem ícone, texto e borda mais grossa.
+- Não coloque `aria-label` nem `aria-describedby` no elemento. Use `label`, `hint` e `accessibleDescription`.
+
+## API de código
+
+<ApiDoComponente tag="tg-checkbox" lang="pt-BR" />

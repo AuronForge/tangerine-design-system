@@ -132,7 +132,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        guia: [html, html-campo, react, react-formulario, angular, angular-formulario]
+        guia: [html, html-campo, react, react-formulario, react-checkbox, angular, angular-formulario]
     env:
       NX_BASE: origin/${{ github.base_ref }}
       NX_HEAD: HEAD
