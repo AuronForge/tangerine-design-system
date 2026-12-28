@@ -17,11 +17,19 @@ const comparar = (a, b) => {
   return y[0] - x[0] || y[1] - x[1] || y[2] - x[2];
 };
 
+/** Tira o número da história; uma tag solta no título do commit, como <tg-icon>, sumiria na página e vira código. */
+function limparItem(linha) {
+  return linha
+    .replace(/ ?\(HIST-\d+\)/g, '')
+    .replace(/^- ⚠️ +/u, '- ⚠️ ')
+    .replace(/(?<!`)<(\/?[a-z][\w-]*)>/g, '`<$1>`');
+}
+
 /** Corpo de uma GitHub Release (formato do Nx Release) como texto de uma seção do CHANGELOG.md. */
 export function resumirCorpo(corpo) {
   const grupos = [];
   let manter = false;
-  for (const linha of corpo.replace(/\r/g, '').split('\n')) {
+  for (const linha of corpo.replaceAll('\r', '').split('\n')) {
     const titulo = /^### (.+)$/.exec(linha);
     if (titulo) {
       grupos.push({ titulo: /breaking/i.test(titulo[1]) ? 'Quebras' : titulo[1].trim(), linhas: [] });
@@ -33,8 +41,7 @@ export function resumirCorpo(corpo) {
     if (linha.startsWith('- ')) {
       const escopos = /^- (?:⚠️\s*)?\*\*([^*]+):\*\*/u.exec(linha)?.[1].split(',').map((e) => e.trim()) ?? [];
       manter = grupo.titulo === 'Quebras' || escopos.length === 0 || escopos.some((e) => !ESCOPOS_FORA_DOS_PACOTES.has(e));
-      // Uma tag solta no título do commit, como <tg-icon>, sumiria na página: vira código.
-      if (manter) grupo.linhas.push(linha.replace(/\s*\(HIST-\d+\)/g, '').replace(/^- ⚠️\s*/u, '- ⚠️ ').replace(/(?<!`)<(\/?[a-z][\w-]*)>/g, '`<$1>`'));
+      if (manter) grupo.linhas.push(limparItem(linha));
     } else if (manter && /^\s+\S/.test(linha)) {
       grupo.linhas.push(linha); // continuação do item, como o passo de migração de uma quebra
     }
