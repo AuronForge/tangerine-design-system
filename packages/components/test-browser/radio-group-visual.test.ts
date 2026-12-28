@@ -66,6 +66,7 @@ describe.skipIf(!ligado)('HIST-34 regressão visual do <tg-radio-group>', () => 
     for (const modo of MODOS) {
       it(`tema ${tema.toUpperCase()}, modo ${modo === 'light' ? 'claro' : 'escuro'}: estados`, async () => {
         const quadro = await montar(css, modo, ESTADOS);
+        await userEvent.unhover(document.body); // o ponteiro vai para o canto (0, 0), fora do quadro
         await expect(quadro).toMatchScreenshot(`radio-group-tema-${tema}-${modo}`);
       });
     }
@@ -74,6 +75,7 @@ describe.skipIf(!ligado)('HIST-34 regressão visual do <tg-radio-group>', () => 
   it('tema A, modo claro: foco (anel de 2 px)', async () => {
     const quadro = await montar('', 'light', ESTADOS);
     quadro.querySelector<TgRadioGroup>('tg-radio-group')!.focus();
+    await userEvent.unhover(document.body); // o ponteiro vai para o canto (0, 0), fora do quadro
     await expect(quadro).toMatchScreenshot('radio-group-tema-a-light-foco');
   });
 
