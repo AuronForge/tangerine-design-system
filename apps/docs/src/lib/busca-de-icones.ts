@@ -60,7 +60,9 @@ export function iniciarBuscaDeIcones(): void {
       mostrar();
       // O foco vai para o primeiro ícone novo: o botão desce na página, ou some no último lote.
       if (primeiroNovo) {
+        // O tabindex="-1" só existe para o <li> poder receber o foco por código; sai quando o foco sai, para o item não ficar como alvo de foco.
         primeiroNovo.tabIndex = -1;
+        primeiroNovo.addEventListener('blur', () => primeiroNovo.removeAttribute('tabindex'), { once: true });
         primeiroNovo.focus();
       }
     });
