@@ -62,6 +62,7 @@ describe.skipIf(!ligado)('HIST-35 regressão visual do <tg-switch>', () => {
     for (const modo of MODOS) {
       it(`tema ${tema.toUpperCase()}, modo ${modo === 'light' ? 'claro' : 'escuro'}: estados`, async () => {
         const quadro = await montar(css, modo, ESTADOS);
+        await userEvent.unhover(document.body); // o ponteiro vai para o canto (0, 0), fora do quadro
         await expect(quadro).toMatchScreenshot(`switch-tema-${tema}-${modo}`);
       });
     }
@@ -70,6 +71,7 @@ describe.skipIf(!ligado)('HIST-35 regressão visual do <tg-switch>', () => {
   it('tema A, modo claro: foco (anel de 2 px)', async () => {
     const quadro = await montar('', 'light', ESTADOS);
     quadro.querySelector<TgSwitch>('tg-switch')!.focus();
+    await userEvent.unhover(document.body); // o ponteiro vai para o canto (0, 0), fora do quadro
     await expect(quadro).toMatchScreenshot('switch-tema-a-light-foco');
   });
 
