@@ -24,7 +24,7 @@ export const textos = {
       desabilitado: 'texto desabilitado sobre esta cor:', acaoPrimaria: 'texto sobre esta cor:', sobreSuperficie: 'sobre a superfície:',
     },
     icones: {
-      rotulo: 'Buscar ícones', dica: 'Digite um nome em inglês, como "user" ou "arrow".', contagem: '{n} ícones encontrados', contagemUm: '1 ícone encontrado',
+      rotulo: 'Buscar ícones', dica: 'Digite um nome em inglês, como "<span lang="en">user</span>" ou "<span lang="en">arrow</span>".', contagem: '{n} ícones encontrados', contagemUm: '1 ícone encontrado',
       nenhum: 'Nenhum ícone encontrado para "{termo}". Tente outro nome.', mostrarMais: 'Mostrar mais', estilos: { solid: 'Sólido', regular: 'Regular', brands: 'Marcas' },
     },
     separadorDecimal: ',',
@@ -66,7 +66,7 @@ export const textos = {
       desabilitado: 'texto deshabilitado sobre este color:', acaoPrimaria: 'texto sobre este color:', sobreSuperficie: 'sobre la superficie:',
     },
     icones: {
-      rotulo: 'Buscar íconos', dica: 'Escribe un nombre en inglés, como "user" o "arrow".', contagem: '{n} íconos encontrados', contagemUm: '1 ícono encontrado',
+      rotulo: 'Buscar íconos', dica: 'Escribe un nombre en inglés, como "<span lang="en">user</span>" o "<span lang="en">arrow</span>".', contagem: '{n} íconos encontrados', contagemUm: '1 ícono encontrado',
       nenhum: 'No se encontraron íconos para "{termo}". Prueba con otro nombre.', mostrarMais: 'Mostrar más', estilos: { solid: 'Sólido', regular: 'Regular', brands: 'Marcas' },
     },
     separadorDecimal: '.',
