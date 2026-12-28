@@ -68,7 +68,7 @@ export const es: TangerineMessages = {
   },
   field: {
     required: 'obligatorio',
-    selectOne: 'Seleccione una opción',
+    selectOne: 'Selecciona una opción',
   },
   switch: {
     on: 'Activado',

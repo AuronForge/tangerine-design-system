@@ -1,6 +1,6 @@
 import { css } from 'lit';
 
-// Círculo de 20 px com ponto de 10 px (PD, como a caixa do Checkbox). O foco fica no host (tabindex itinerante do grupo), mas o anel é
+// Círculo de 20 px com ponto de 8 px (PD, como a caixa do Checkbox). O foco fica no host (tabindex itinerante do grupo), mas o anel é
 // desenhado no círculo; o host não tem outline. Só tokens semânticos existentes (contrato 1.6).
 export const estilos = css`
   :host {
@@ -35,8 +35,8 @@ export const estilos = css`
     border-color: var(--_borda-hover);
   }
   .ponto {
-    inline-size: 0.625rem;
-    block-size: 0.625rem;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
     border-radius: 50%;
     background-color: var(--tg-color-action-primary);
     transform: scale(0);

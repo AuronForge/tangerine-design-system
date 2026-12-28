@@ -1,6 +1,6 @@
 ---
 title: Radio Group
-description: "Grupo de opciones de elección única (Radio Group y Radio), con leyenda, ayuda y error, que participa del formulario. Madurez: experimental."
+description: "Grupo de opciones de elección única (Radio Group y Radio), con etiqueta, ayuda y error, que participa del formulario. Madurez: experimental."
 ---
 
 import { Code } from '@astrojs/starlight/components';
@@ -11,7 +11,7 @@ import exemploHtml from '../../../../../exemplos-instalacao/html-campo/index.htm
 
 ## Visión general
 
-El Radio Group reúne varias opciones (`<tg-radio>`) de las que el usuario elige **una sola**. El grupo es el elemento del formulario: muestra la leyenda, la ayuda y el error, maneja el teclado y participa del formulario como un grupo de `<input type="radio">` nativos. El `value` del radio marcado se envía, la validación nativa funciona y el botón de restablecer vuelve a la opción inicial.
+El Radio Group reúne varias opciones (`<tg-radio>`) de las que el usuario elige **una sola**. El grupo es el elemento del formulario: muestra la etiqueta, la ayuda y el error, maneja el teclado y participa del formulario como un grupo de `<input type="radio">` nativos. El `value` del radio marcado se envía, la validación nativa funciona y el botón de restablecer vuelve a la opción inicial.
 
 <div class="tg-exemplo-vivo" style="max-width: 20rem;">
   <tg-radio-group label="Plan" name="plano" value="pro" hint="Puedes cambiarlo después">
@@ -23,15 +23,15 @@ El Radio Group reúne varias opciones (`<tg-radio>`) de las que el usuario elige
 
 ## Uso
 
-- **Leyenda (`label`):** es obligatoria y siempre visible. Es el nombre del grupo para el lector de pantalla. En lugar de un `<fieldset>` con `<legend>`, usa solo el `label` del grupo.
+- **Etiqueta (`label`):** es obligatoria y siempre visible. Es el nombre del grupo para el lector de pantalla. En lugar de un `<fieldset>` con `<legend>`, usa solo el `label` del grupo.
 - **Opciones (`<tg-radio>`):** cada opción tiene un `value` (obligatorio) y su texto dentro del elemento. Sin texto en el slot, vale el atributo `label`. El `name` queda en el grupo; las opciones no tienen `name`.
 - **Valor (`value`):** el `value` del radio marcado. Asignar `value` marca la opción correspondiente; un valor sin opción desmarca todas y avisa en la consola, en desarrollo. El atributo `value` es el valor inicial, usado al restablecer el formulario. Sin él, vale la opción que tiene el atributo `checked`.
 - **Marcar por código:** `radio.checked = true` marca esa opción y desmarca las otras, sin disparar evento.
-- **Obligatorio (`required`):** el formulario solo es válido con una opción marcada. La leyenda recibe el texto "obligatorio", visible, y el grupo se anuncia como obligatorio. El mensaje de error predeterminado ("Seleccione una opción") viene del catálogo de textos de Tangerine, en los tres idiomas.
+- **Obligatorio (`required`):** el formulario solo es válido con una opción marcada. La etiqueta recibe el texto "obligatorio", visible, y el grupo se anuncia como obligatorio. El mensaje de error predeterminado ("Selecciona una opción") viene del catálogo de textos de Tangerine, en los tres idiomas.
 - **Error:** pasa `invalid` y `errorMessage` cuando tu producto valida el grupo. Con la validación nativa, el error solo aparece después de que el usuario interactúa o intenta enviar el formulario.
 - **Disposición (`orientation`):** `vertical` (predeterminada) u `horizontal`. Solo cambia el diseño.
 - **Deshabilitar:** `disabled` en el grupo deshabilita todas las opciones; `disabled` en un `<tg-radio>` deshabilita solo esa opción, que las flechas saltan y que nunca entra en el valor.
-- **Leyenda oculta (`labelHidden`):** oculta la leyenda solo visualmente y la mantiene en el nombre accesible. Mantén la leyenda visible siempre que sea posible.
+- **Etiqueta oculta (`labelHidden`):** oculta la etiqueta solo visualmente y la mantiene en el nombre accesible. Mantén la etiqueta visible siempre que sea posible.
 
 ## Teclado
 
@@ -89,7 +89,7 @@ En el Radio Group la directiva escucha el `change` (en el Text Input, el `input`
 
 ## Accesibilidad
 
-- El grupo es un `radiogroup` nombrado por la leyenda, y cada `<tg-radio>` tiene `role="radio"`, `aria-checked` y `aria-disabled`. El lector de pantalla anuncia el nombre de la opción, su estado y su posición ("1 de 3").
+- El grupo es un `radiogroup` nombrado por la etiqueta, y cada `<tg-radio>` tiene `role="radio"`, `aria-checked` y `aria-disabled`. El lector de pantalla anuncia el nombre de la opción, su estado y su posición ("1 de 3").
 - El punto dentro del círculo es la pista de forma además del color. El círculo y el punto tienen un contraste de al menos 3:1 en los dos temas y modos, y el anillo de foco se dibuja en el círculo, también con 3:1.
 - Con `required`, el grupo se anuncia como obligatorio. La ayuda y el error quedan ligados al grupo por `aria-describedby`, y el error tiene ícono, texto y color.
 - No pongas `aria-label` ni `aria-describedby` en el elemento. Usa `label`, `hint` y `accessibleDescription`.
