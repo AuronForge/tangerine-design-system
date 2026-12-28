@@ -62,6 +62,7 @@ describe.skipIf(!ligado)('HIST-32 regressão visual do <tg-text-input>', () => {
     for (const modo of MODOS) {
       it(`tema ${tema.toUpperCase()}, modo ${modo === 'light' ? 'claro' : 'escuro'}: estados`, async () => {
         const quadro = await montar(css, modo, ESTADOS);
+        await userEvent.unhover(document.body); // o ponteiro é da página: leva-o ao canto (0, 0), fora do quadro
         await expect(quadro).toMatchScreenshot(`text-input-tema-${tema}-${modo}`);
       });
     }
@@ -70,6 +71,7 @@ describe.skipIf(!ligado)('HIST-32 regressão visual do <tg-text-input>', () => {
   it('tema A, modo claro: foco (anel de 2 px)', async () => {
     const quadro = await montar('', 'light', ESTADOS);
     quadro.querySelector<TgTextInput>('tg-text-input')!.focus();
+    await userEvent.unhover(document.body); // o ponteiro é da página: leva-o ao canto (0, 0), fora do quadro
     await expect(quadro).toMatchScreenshot('text-input-tema-a-light-foco');
   });
 
