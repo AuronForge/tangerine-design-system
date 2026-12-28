@@ -51,8 +51,7 @@ jobs:
         id: gerar
         run: |
           set -euo pipefail
-          gh api "repos/$REPO/releases?per_page=100" --paginate --slurp > "$RUNNER_TEMP/releases.json"
-          node tools/gerar-changelog.mjs "$RUNNER_TEMP/releases.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          gh api "repos/$REPO/releases?per_page=100" --paginate --slurp | node tools/gerar-changelog.mjs | tee -a "$GITHUB_STEP_SUMMARY"
           if git diff --quiet -- CHANGELOG.md; then
             echo "mudou=false" >> "$GITHUB_OUTPUT"
           else
