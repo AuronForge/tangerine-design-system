@@ -32,7 +32,7 @@ const lerTagsDeFormulario = {
 
 export default {
   plugins: [alinharPadroesHerdados, lerTagsDeFormulario],
-  globs: ['src/button/botao-base.ts', 'src/button/button.ts', 'src/heading/heading.ts', 'src/icon-button/icon-button.ts', 'src/icon/icon.ts', 'src/link/link.ts', 'src/text/text.ts', 'src/campo/campo-base.ts', 'src/campo/campo-validavel.ts', 'src/campo/campo-marcavel.ts', 'src/text-input/text-input.ts', 'src/checkbox/checkbox.ts', 'src/switch/switch.ts'],
+  globs: ['src/button/botao-base.ts', 'src/button/button.ts', 'src/heading/heading.ts', 'src/icon-button/icon-button.ts', 'src/icon/icon.ts', 'src/link/link.ts', 'src/text/text.ts', 'src/campo/campo-base.ts', 'src/campo/campo-validavel.ts', 'src/campo/campo-marcavel.ts', 'src/text-input/text-input.ts', 'src/checkbox/checkbox.ts', 'src/switch/switch.ts', 'src/radio/radio.ts', 'src/radio-group/radio-group.ts'],
   outdir: 'dist',
   litelement: true,
   dev: false,
