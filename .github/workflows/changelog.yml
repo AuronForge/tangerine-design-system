@@ -83,8 +83,8 @@ jobs:
             echo "PR #$aberto atualizado." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          corpo='Gerado pelo workflow `Changelog` a partir das GitHub Releases, depois da publicação da versão. Para o CI rodar, use "Approve workflows to run" neste PR (ou feche e reabra, se o botão não aparecer).'
-          if ! gh pr create --repo "$REPO" --head "$RAMO" --base develop --title "$TITULO" --body "$corpo"; then
+          corpo='Gerado pelo workflow `Changelog` a partir das GitHub Releases, depois da publicação da versão. O PR nasce em rascunho e passa pelos gates do time. Quando aprovados, tire do rascunho; para o CI rodar, use "Approve workflows to run" (ou feche e reabra, se o botão não aparecer).'
+          if ! gh pr create --repo "$REPO" --head "$RAMO" --base develop --draft --title "$TITULO" --body "$corpo"; then
             echo "::error::O ramo $RAMO foi enviado, mas o PR não abriu. Ligue \"Allow GitHub Actions to create and approve pull requests\" em Settings > Actions > General, ou abra o PR em https://github.com/$REPO/compare/develop...$RAMO"
             exit 1
           fi

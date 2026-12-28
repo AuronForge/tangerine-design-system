@@ -30,8 +30,8 @@ O job `simulacao-release` roda em PR para `develop` e `release`, mostra a versã
 O `CHANGELOG.md` da raiz é **gerado a cada versão final**. Não edite esse arquivo em PR de história: o que aparece nele é o título do commit, então escreva o `feat`, o `fix` ou o `perf` para quem usa os pacotes.
 
 1. O fluxo Release publica a versão e cria a GitHub Release com os commits, como sempre.
-2. O workflow `Changelog` acrescenta a seção da versão e abre um PR `docs:` para `develop`, no ramo `chore/changelog`.
-3. O Mantenedor usa "Approve workflows to run" no PR, para o CI rodar, e faz o merge logo depois da publicação. Se o botão não aparecer, fechar e reabrir o PR também aciona o CI.
+2. O workflow `Changelog` acrescenta a seção da versão e abre um PR `docs:` em rascunho para `develop`, no ramo `chore/changelog`. Esse PR passa pelos mesmos gates de qualquer PR de história (QA, TechLead, PM, Arquiteto e Release Manager).
+3. Com os gates aprovados, o PR sai do rascunho. O Mantenedor usa "Approve workflows to run" para o CI rodar, se ainda não rodou, e faz o merge logo depois da publicação. Se o botão não aparecer, fechar e reabrir o PR também aciona o CI.
 
 Ficam de fora os commits de escopo `docs`, `storybook`, `release`, `tools` e `ci`, que não chegam aos pacotes; a lista completa está na GitHub Release. As RCs não entram no arquivo. Quebra precisa do rodapé `BREAKING CHANGE:` com o passo de migração, que vai para o topo da seção.
 
