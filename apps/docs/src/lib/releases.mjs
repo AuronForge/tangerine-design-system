@@ -69,6 +69,16 @@ export async function lerReleases({ buscar = fetch, arquivo = process.env.TG_REL
     .map((r) => ({ tag: String(r.tag_name), corpo: typeof r.body === 'string' ? r.body : '', url: String(r.html_url ?? '') }));
 }
 
+let leituraDoBuild;
+/** As releases do build, lidas uma só vez: as três páginas do Changelog (pt, en, es) dividem a mesma leitura, em vez de pedir à API três vezes. */
+export function lerReleasesDoBuild() {
+  leituraDoBuild ??= lerReleases().catch((erro) => {
+    leituraDoBuild = undefined;
+    throw erro;
+  });
+  return leituraDoBuild;
+}
+
 /** Markdown do corpo de uma release em HTML, com os títulos um nível abaixo do título da release. */
 export function renderizarCorpo(corpo) {
   if (corpo.trim() === '') return '';
