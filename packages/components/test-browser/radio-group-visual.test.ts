@@ -16,7 +16,9 @@ const MODOS = ['light', 'dark'] as const;
 const ligado = import.meta.env['TG_VISUAL'] === '1';
 
 const criados: HTMLElement[] = [];
-afterEach(() => {
+afterEach(async () => {
+  // O ponteiro é da página e sobrevive ao arquivo: sem tirá-lo daqui, o próximo teste visual (o do Button claro) renderiza um elemento em hover.
+  await userEvent.unhover(document.body);
   criados.splice(0).forEach((c) => c.remove());
   document.documentElement.removeAttribute('data-tg-mode');
   document.documentElement.removeAttribute('lang');
