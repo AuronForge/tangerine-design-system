@@ -37,6 +37,11 @@
         "command": "node --test",
         "cwd": "{projectRoot}"
       },
+      "inputs": [
+        "default",
+        "^default",
+        "{workspaceRoot}/CHANGELOG.md"
+      ],
       "dependsOn": [
         "build"
       ]
