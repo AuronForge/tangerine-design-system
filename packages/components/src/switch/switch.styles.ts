@@ -72,6 +72,10 @@ export const estilos = css`
     background-color: var(--tg-color-action-primary);
     border-color: var(--tg-color-action-primary);
   }
+  :host(:state(checked):not(:disabled)) .trilho:hover {
+    background-color: var(--tg-color-action-primary-hover);
+    border-color: var(--tg-color-action-primary-hover);
+  }
   :host(:state(checked)) .botao {
     background-color: var(--tg-color-text-on-action-primary);
     transform: translateX(1rem);

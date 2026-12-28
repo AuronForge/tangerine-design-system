@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+import { userEvent } from 'vitest/browser';
 import { afterEach, describe, expect, it } from 'vitest';
 import tokensCss from '@auronforge/tangerine-tokens/tangerine.css?inline';
 import temaB from 'tangerine-fixtures/tema-b.css?inline';
@@ -82,6 +83,37 @@ for (const [tema, css] of Object.entries(TEMAS)) {
         const fundo = getComputedStyle(trilho(c)).backgroundColor;
         expect(razao(fundo, superficie())).toBeGreaterThanOrEqual(3);
         expect(razao(getComputedStyle(botao(c)).backgroundColor, fundo)).toBeGreaterThanOrEqual(3);
+      });
+
+      it('hover desligado: a borda do trilho vira border-field-hover e passa em 3:1 contra a superfície', async () => {
+        const c = await montar('<tg-switch label="Notificações"></tg-switch>');
+        await userEvent.hover(trilho(c));
+        await new Promise((r) => setTimeout(r, 250)); // a transição de cor dura 100 ms
+        const borda = getComputedStyle(trilho(c)).borderTopColor;
+        expect(borda).toBe(token('--tg-color-border-field-hover'));
+        expect(razao(borda, superficie())).toBeGreaterThanOrEqual(3);
+        await userEvent.unhover(document.body);
+      });
+
+      it('hover ligado: o fundo do trilho vira action-primary-hover, com 3:1 contra a superfície e o botão com 3:1 contra o fundo', async () => {
+        const c = await montar('<tg-switch label="Notificações" checked></tg-switch>');
+        await userEvent.hover(trilho(c));
+        await new Promise((r) => setTimeout(r, 250)); // a transição de cor dura 100 ms
+        const fundo = getComputedStyle(trilho(c)).backgroundColor;
+        expect(fundo).toBe(token('--tg-color-action-primary-hover'));
+        expect(razao(fundo, superficie())).toBeGreaterThanOrEqual(3);
+        expect(razao(getComputedStyle(botao(c)).backgroundColor, fundo)).toBeGreaterThanOrEqual(3);
+        await userEvent.unhover(document.body);
+      });
+
+      it('desabilitado: o hover não muda o trilho tracejado', async () => {
+        const c = await montar('<tg-switch label="Notificações" checked disabled></tg-switch>');
+        const antes = getComputedStyle(trilho(c)).backgroundColor;
+        await userEvent.hover(trilho(c), { force: true });
+        await new Promise((r) => setTimeout(r, 250));
+        expect(getComputedStyle(trilho(c)).backgroundColor).toBe(antes);
+        expect(getComputedStyle(trilho(c)).borderTopStyle).toBe('dashed');
+        await userEvent.unhover(document.body);
       });
 
       it('anel de foco: 3:1 contra a superfície', async () => {

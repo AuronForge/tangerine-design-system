@@ -77,7 +77,7 @@ describe.skipIf(!ligado)('HIST-35 regressão visual do <tg-switch>', () => {
 
   it('tema A, modo claro: hover', async () => {
     const quadro = await montar('', 'light', ESTADOS);
-    await userEvent.hover(quadro.querySelectorAll<TgSwitch>('tg-switch')[0]!);
+    await userEvent.hover(quadro.querySelectorAll<TgSwitch>('tg-switch')[0]!.shadowRoot!.querySelector<HTMLElement>('[part=track]')!);
     await expect(quadro).toMatchScreenshot('switch-tema-a-light-hover');
   });
 });
