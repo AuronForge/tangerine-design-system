@@ -48,6 +48,10 @@ Tema, modo (claro, escuro ou automático) e idioma. Detalhes a definir junto com
 
 Ficam nas páginas de tokens e de temas da documentação, para não duplicar conteúdo aqui.
 
+## Versões
+
+O que mudou em cada versão está no [CHANGELOG.md](CHANGELOG.md).
+
 ## Contribuição
 
 Para contribuir, veja o [CONTRIBUTING.md](CONTRIBUTING.md).
