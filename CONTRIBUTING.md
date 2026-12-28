@@ -27,9 +27,12 @@ O job `simulacao-release` roda em PR para `develop` e `release`, mostra a versã
 
 ## CHANGELOG.md
 
-O `CHANGELOG.md` da raiz conta, em português e para quem usa os pacotes, o que muda em cada versão. Ele é escrito à mão, **uma vez por release**, e não em cada PR de história, para não gerar conflito de merge entre PRs abertos:
+O `CHANGELOG.md` da raiz é **gerado a cada versão final**. Não edite esse arquivo em PR de história: o que aparece nele é o título do commit, então escreva o `feat`, o `fix` ou o `perf` para quem usa os pacotes.
 
-1. Antes do PR que promove `develop` para `release`, um PR `docs:` transforma "Não publicado" na seção da nova versão, como "em validação", com o que entra nela.
-2. Depois da publicação final, o PR que sincroniza `main` em `develop` troca "em validação" pela data e atualiza o link de comparação.
+1. O fluxo Release publica a versão e cria a GitHub Release com os commits, como sempre.
+2. O workflow `Changelog` acrescenta a seção da versão e abre um PR `docs:` para `develop`, no ramo `chore/changelog`.
+3. O Mantenedor usa "Approve workflows to run" no PR, para o CI rodar, e faz o merge.
 
-Só entra o que muda para o consumidor: componente, propriedade, token, dependência ou correção visível. Quebra traz o passo de migração. O corpo das GitHub Releases, que a página Changelog da documentação mostra, continua gerado pelo Nx Release a partir dos commits.
+Ficam de fora os commits de escopo `docs`, `storybook`, `release`, `tools` e `ci`, que não chegam aos pacotes; a lista completa está na GitHub Release. As RCs não entram no arquivo. Quebra precisa do rodapé `BREAKING CHANGE:` com o passo de migração, que vai para o topo da seção.
+
+Se uma versão precisar de texto próprio, escreva a seção antes da publicação com o título `## [x.y.z] - em validação`: o workflow mantém o texto e troca só a data e o link.

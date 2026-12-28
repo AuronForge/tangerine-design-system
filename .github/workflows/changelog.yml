@@ -1,0 +1,89 @@
+name: Changelog
+
+# Depois de cada versão final publicada, atualiza o CHANGELOG.md a partir das GitHub Releases e abre um PR para `develop`.
+# - Nada é commitado em branch protegida (X3): o robô só escreve em `chore/changelog`, e o merge é do Mantenedor.
+# - `workflow_run` usa este arquivo como está em `develop` (branch padrão) e roda depois do fluxo Release: uma falha aqui
+#   nunca afeta a publicação no npm. Push em `release` (RC) não o aciona.
+# - Precisa da opção "Allow GitHub Actions to create and approve pull requests" ligada no repositório.
+# - Em PR aberto pelo GITHUB_TOKEN, o CI espera o botão "Approve workflows to run" de quem tem escrita no repositório.
+# O disparo manual, em `develop`, serve para recuperar uma falha; sem release nova, ele não faz nada.
+
+on:
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: changelog
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    name: atualizar
+    if: >-
+      github.repository == 'AuronForge/tangerine-design-system' &&
+      ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/develop') ||
+      github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      RAMO: chore/changelog
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: develop
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - name: atualizar o CHANGELOG.md a partir das GitHub Releases
+        id: gerar
+        run: |
+          set -euo pipefail
+          gh api "repos/$REPO/releases?per_page=100" --paginate --slurp > "$RUNNER_TEMP/releases.json"
+          node tools/gerar-changelog.mjs "$RUNNER_TEMP/releases.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          if git diff --quiet -- CHANGELOG.md; then
+            echo "mudou=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "mudou=true" >> "$GITHUB_OUTPUT"
+            versao=$(sed -nE 's/^## \[([0-9.]+)\] - [0-9]{4}-.*/\1/p' CHANGELOG.md | head -n 1)
+            echo "titulo=docs: CHANGELOG.md da versão $versao" >> "$GITHUB_OUTPUT"
+          fi
+      - name: enviar para o ramo do robô
+        if: steps.gerar.outputs.mudou == 'true'
+        env:
+          TITULO: ${{ steps.gerar.outputs.titulo }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -C "$RAMO"
+          git commit -m "$TITULO" -- CHANGELOG.md
+          # O ramo é só do robô e nasce sempre da develop atual.
+          git push --force origin "$RAMO"
+      - name: abrir o PR para develop (ou atualizar o que já está aberto)
+        if: steps.gerar.outputs.mudou == 'true'
+        env:
+          TITULO: ${{ steps.gerar.outputs.titulo }}
+        run: |
+          set -euo pipefail
+          aberto=$(gh pr list --repo "$REPO" --head "$RAMO" --base develop --state open --json number --jq '.[0].number // empty')
+          if [ -n "$aberto" ]; then
+            gh pr edit "$aberto" --repo "$REPO" --title "$TITULO"
+            echo "PR #$aberto atualizado." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          corpo='Gerado pelo workflow `Changelog` a partir das GitHub Releases, depois da publicação da versão. Para o CI rodar, use "Approve workflows to run" neste PR.'
+          if ! gh pr create --repo "$REPO" --head "$RAMO" --base develop --title "$TITULO" --body "$corpo"; then
+            echo "::error::O ramo $RAMO foi enviado, mas o PR não abriu. Ligue \"Allow GitHub Actions to create and approve pull requests\" em Settings > Actions > General, ou abra o PR em https://github.com/$REPO/compare/develop...$RAMO"
+            exit 1
+          fi
