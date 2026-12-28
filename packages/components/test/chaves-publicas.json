@@ -5,6 +5,8 @@
     "link.newTab",
     "pagination.page",
     "passwordField.hide",
-    "passwordField.show"
+    "passwordField.show",
+    "switch.off",
+    "switch.on"
   ]
 }

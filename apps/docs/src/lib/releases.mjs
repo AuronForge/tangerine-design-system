@@ -1,4 +1,4 @@
-// Lê as releases do repositório na API do GitHub, no build da docs (HIST-27, X3). Não há CHANGELOG.md versionado.
+// Lê as releases do repositório na API do GitHub, no build da docs (HIST-27, X3). O CHANGELOG.md da raiz é o resumo escrito à mão e não entra aqui.
 import { readFile } from 'node:fs/promises';
 import { Marked } from 'marked';
 

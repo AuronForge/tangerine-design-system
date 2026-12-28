@@ -62,8 +62,20 @@ test('CT-27.01/03: a página Changelog lista uma seção por release, com a mesm
   for (const r of releases) if (r.corpo.trim()) assert.ok(html.includes(renderizarCorpo(r.corpo).trim().split('\n')[0]), `corpo de ${r.tag}`);
 });
 
-test('CT-27.04: não há CHANGELOG.md versionado no repositório', async () => {
-  await assert.rejects(access(new URL('CHANGELOG.md', raiz)));
+test('CT-27.04: o CHANGELOG.md fica só na raiz, com as versões da mais nova para a mais antiga, datadas e com link', async () => {
+  const texto = await readFile(new URL('CHANGELOG.md', raiz), 'utf8');
+  const [topo, ...versoes] = [...texto.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
+  assert.equal(topo, '[Não publicado]');
+  assert.ok(versoes.length >= 1);
+  const numeros = versoes.map((titulo, i) => {
+    const m = titulo.match(/^\[(\d+)\.(\d+)\.(\d+)\] - (\d{4}-\d{2}-\d{2}|em validação)$/);
+    assert.ok(m, `título fora do formato: ${titulo}`);
+    assert.ok(i === 0 || m[4] !== 'em validação', `só a versão mais nova pode estar em validação: ${titulo}`);
+    assert.ok(texto.includes(`\n[${m[1]}.${m[2]}.${m[3]}]: https://github.com/AuronForge/tangerine-design-system/`), `sem link: ${titulo}`);
+    return m.slice(1, 4).map(Number);
+  });
+  const ordenados = numeros.toSorted((a, b) => b[0] - a[0] || b[1] - a[1] || b[2] - a[2]);
+  assert.deepEqual(numeros, ordenados);
   for (const p of PACOTES) await assert.rejects(access(new URL(`packages/${p}/CHANGELOG.md`, raiz)));
 });
 

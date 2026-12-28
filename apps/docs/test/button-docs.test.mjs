@@ -197,6 +197,15 @@ test('HIST-33: o catálogo en/es cobre toda propriedade, part e variável CSS do
   }
 });
 
+test('HIST-35: o catálogo en/es cobre toda propriedade e part do tg-switch', async () => {
+  const { DESCRICOES } = await import('../src/api-textos.ts');
+  const interruptor = manifesto.modules.flatMap((m) => m.declarations ?? []).find((d) => d.tagName === 'tg-switch');
+  const itens = [...interruptor.attributes.map((a) => a.fieldName), ...interruptor.cssParts.map((p) => `part:${p.name}`), ...(interruptor.cssProperties ?? []).map((c) => c.name)];
+  for (const idioma of ['en', 'es']) {
+    assert.deepEqual(Object.keys(DESCRICOES['tg-switch'][idioma]).sort(), [...itens].sort(), `catálogo ${idioma} fora do manifesto`);
+  }
+});
+
 test('HIST-34: o catálogo en/es cobre toda propriedade e part do tg-radio-group e do tg-radio', async () => {
   const { DESCRICOES } = await import('../src/api-textos.ts');
   for (const tag of ['tg-radio-group', 'tg-radio']) {

@@ -21,6 +21,10 @@ export const pt = {
     required: 'obrigatório',
     selectOne: 'Selecione uma opção',
   },
+  switch: {
+    on: 'Ligado',
+    off: 'Desligado',
+  },
 } as const;
 
 type Forma<T> = {
@@ -45,6 +49,10 @@ export const en: TangerineMessages = {
     required: 'required',
     selectOne: 'Select an option',
   },
+  switch: {
+    on: 'On',
+    off: 'Off',
+  },
 };
 
 export const es: TangerineMessages = {
@@ -61,6 +69,10 @@ export const es: TangerineMessages = {
   field: {
     required: 'obligatorio',
     selectOne: 'Seleccione una opción',
+  },
+  switch: {
+    on: 'Activado',
+    off: 'Desactivado',
   },
 };
 

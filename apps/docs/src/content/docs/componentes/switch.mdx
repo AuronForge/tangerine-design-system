@@ -1,0 +1,87 @@
+---
+title: Switch
+description: "Interruptor de liga e desliga, com rótulo e dica, que participa do formulário. Maturidade experimental."
+---
+
+import { Code } from '@astrojs/starlight/components';
+import ApiDoComponente from '../../../components/ApiDoComponente.astro';
+import exemploHtml from '../../../../exemplos-instalacao/html-campo/index.html?raw';
+
+**Maturidade:** Experimental
+
+## Visão geral
+
+O Switch é um interruptor para ligar ou desligar uma configuração com efeito imediato, como "Notificações". Ele mostra o trilho, o rótulo, o texto de estado ("Ligado" ou "Desligado") e uma dica, e participa do formulário como um campo nativo: o `value` vai no envio só quando está ligado e o botão de redefinir volta ao estado inicial.
+
+<div class="tg-exemplo-vivo" style="max-width: 20rem;">
+  <tg-switch label="Notificações" name="notificacoes" hint="Avisos por e-mail"></tg-switch>
+</div>
+
+## Uso
+
+- **Rótulo (`label`):** é obrigatório e fica sempre visível. Ele descreve o controle, e não o estado: escreva "Notificações", e não "Ativar notificações". O estado vem do texto "Ligado" ou "Desligado" ao lado do trilho, que o componente traduz e que fica fora do nome acessível.
+- **Dica (`hint`):** texto de ajuda abaixo do campo. O leitor de tela a anuncia junto com o campo.
+- **Rótulo oculto (`labelHidden`):** esconde o rótulo só visualmente e o mantém no nome acessível. Use apenas na seleção de linha de tabela. Nos demais casos, mantenha o rótulo visível.
+- **Ligado (`checked`):** o estado atual. O atributo `checked` é o estado inicial, usado quando o formulário é redefinido. Alterar `checked` por código não dispara evento.
+- **`value`:** o valor enviado, só quando ligado. O padrão é `on`.
+- **Sem validação.** O Switch aplica o efeito na hora e não é um campo a validar: não tem `required`, `invalid` nem mensagem de erro. Para "aceito os termos", use o [Checkbox](/componentes/checkbox/).
+
+## Formulário
+
+- **Valor enviado:** ligado envia `name=value`. Desligado não envia nada, como o campo nativo.
+- **Desabilitado (`disabled`):** o valor não é enviado e o clique não altera o campo. Um `<fieldset disabled>` em volta também desabilita o campo.
+- **Estado CSS:** o estado ligado é `:state(checked)`.
+
+## Eventos
+
+O campo dispara dois eventos, **um de cada por alternância**:
+
+- **`input`:** a cada alternância. Quando o seu ouvinte roda, o `checked` do host já tem o valor novo.
+- **`change`:** logo depois do `input`.
+
+Não há eventos `tg-*`. Os dois são eventos comuns do DOM e chegam ao host.
+
+## HTML
+
+O exemplo abaixo é executado no teste de instalação do Tangerine. O Switch vai no `FormData` só quando ligado.
+
+<Code code={exemploHtml} lang="html" title="index.html" />
+
+## React
+
+Use os adaptadores de `@auronforge/tangerine-react` (`TgSwitch`), e não a tag direta. Só os adaptadores mapeiam os eventos e deixam o campo controlado.
+
+1. **Use os adaptadores.** Importe `TgSwitch` de `@auronforge/tangerine-react`.
+2. **Campo controlado.** Passe `checked` e atualize o estado no `onInput`:
+
+   ```jsx
+   <TgSwitch label="Notificações" checked={ligado} onInput={(e) => setLigado(e.currentTarget.checked)} />
+   ```
+
+   Com `checked`, o campo mostra sempre o estado do React. Se o estado não muda, o campo volta ao valor do estado. Sem `checked`, o campo é não controlado.
+3. **`onChange` não é o `onChange` do React.** Aqui ele dispara logo depois do `onInput`, uma vez por alternância, como na web. Use `onInput` para ler `e.currentTarget.checked`.
+4. **Bibliotecas de formulário.** Com o React Hook Form, use o `Controller`, com `onInput`, `onBlur` e `ref`, como no exemplo do [Checkbox](/componentes/checkbox/).
+
+## Angular
+
+No Angular, o componente que usa o campo importa `TgCheckedAccessor` de `@auronforge/tangerine-angular`, além do `CUSTOM_ELEMENTS_SCHEMA`. A mesma diretiva atende o Checkbox e o Switch. Sem ela, `[formControl]`, `ngModel` e `[(checked)]` não funcionam.
+
+```html
+<tg-switch label="Notificações" [formControl]="notificacoes"></tg-switch>
+
+<tg-switch label="Alertas" [(checked)]="alertas"></tg-switch>
+```
+
+Como o Switch não valida, a diretiva não escreve `invalid` nele.
+
+## Acessibilidade
+
+- O campo usa um `<input type="checkbox" role="switch">` nativo, então teclado, foco e leitor de tela funcionam como no HTML. **Espaço** alterna; **Enter** não alterna. Clicar no rótulo alterna o campo.
+- O estado aparece pela posição do botão e pelo texto "Ligado" ou "Desligado", além da cor. O texto fica fora do rótulo e escondido do leitor de tela, que já anuncia o estado do `switch` uma vez só.
+- O trilho e o botão têm contraste de pelo menos 3:1 nos dois temas e modos, e o anel de foco também.
+- A dica e a descrição extra (`accessibleDescription`) ficam ligadas ao campo por `aria-describedby`.
+- Não coloque `aria-label` nem `aria-describedby` no elemento. Use `label`, `hint` e `accessibleDescription`.
+
+## API de código
+
+<ApiDoComponente tag="tg-switch" lang="pt-BR" />

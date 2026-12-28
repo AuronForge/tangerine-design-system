@@ -5,6 +5,7 @@ export * from './icon.js';
 export * from './link.js';
 export * from './text-input.js';
 export * from './checkbox.js';
+export * from './switch.js';
 export * from './radio.js';
 export * from './radio-group.js';
 export * from './text.js';
