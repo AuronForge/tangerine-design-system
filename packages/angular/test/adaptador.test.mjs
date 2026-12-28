@@ -35,7 +35,7 @@ test('CT-20.02: a API do adaptador bate com o manifesto', () => {
 });
 
 test('DA-39 e DA-47c: o pacote exporta só as diretivas dos campos; peers @angular/core e @angular/forms; sem ng-packagr', () => {
-  assert.deepEqual(Object.keys(pacoteAngular).sort(), ['TgValueAccessor'], 'sem constante de schemas (DA-39a); só as diretivas geradas');
+  assert.deepEqual(Object.keys(pacoteAngular).sort(), ['TgCheckedAccessor', 'TgValueAccessor'], 'sem constante de schemas (DA-39a); só as diretivas geradas');
   assert.deepEqual(Object.keys(pacote.peerDependencies).sort(), ['@angular/core', '@angular/forms']);
   assert.equal(pacote.peerDependencies['@angular/core'], '>=21 <23');
   assert.equal(pacote.peerDependencies['@angular/forms'], '>=21 <23');
@@ -46,6 +46,8 @@ test('DA-47c: a diretiva sai em compilação parcial (consumidor liga com o link
   const js = await readFile(path.join(pasta, 'dist/generated/acessores.js'), 'utf8');
   assert.match(js, /ɵɵngDeclareDirective/);
   assert.match(js, /outputs: \{ valueChange: "valueChange" \}/);
+  assert.match(js, /outputs: \{ checkedChange: "checkedChange" \}/);
+  assert.match(js, /tg-checkbox\[formControlName\], tg-checkbox\[formControl\], tg-checkbox\[ngModel\], tg-checkbox\[checked\]/);
   assert.match(js, /tg-text-input\[formControlName\], tg-text-input\[formControl\], tg-text-input\[ngModel\], tg-text-input\[value\]/);
 });
 

@@ -1,0 +1,371 @@
+{
+  "atributos": [
+    {
+      "name": "accessible-description",
+      "fieldName": "accessibleDescription",
+      "tipo": "string",
+      "padrao": "''",
+      "descricao": "Descrição acessível extra, anunciada depois da dica e do erro."
+    },
+    {
+      "name": "autocomplete",
+      "fieldName": "autocomplete",
+      "tipo": "string | undefined",
+      "descricao": "Dica de preenchimento automático (obrigatória em dados pessoais, WCAG 1.3.5)."
+    },
+    {
+      "name": "disabled",
+      "fieldName": "disabled",
+      "tipo": "boolean",
+      "padrao": "false",
+      "descricao": "Desabilita o campo."
+    },
+    {
+      "name": "error-message",
+      "fieldName": "errorMessage",
+      "tipo": "string",
+      "padrao": "''",
+      "descricao": "Mensagem de erro do produto, mostrada no estado de erro. Sem ela, vale a mensagem nativa de validação."
+    },
+    {
+      "name": "hint",
+      "fieldName": "hint",
+      "tipo": "string",
+      "padrao": "''",
+      "descricao": "Texto de ajuda abaixo do campo."
+    },
+    {
+      "name": "inputmode",
+      "fieldName": "inputmode",
+      "tipo": "string | undefined",
+      "descricao": "Teclado virtual sugerido."
+    },
+    {
+      "name": "invalid",
+      "fieldName": "invalid",
+      "tipo": "boolean",
+      "padrao": "false",
+      "descricao": "Força o estado de erro."
+    },
+    {
+      "name": "label",
+      "fieldName": "label",
+      "tipo": "string",
+      "padrao": "''",
+      "descricao": "Rótulo visível do campo. Obrigatório."
+    },
+    {
+      "name": "label-hidden",
+      "fieldName": "labelHidden",
+      "tipo": "boolean",
+      "padrao": "false",
+      "descricao": "Oculta o rótulo só visualmente (continua no nome acessível). Só para busca com ícone e seleção de linha de tabela."
+    },
+    {
+      "name": "maxlength",
+      "fieldName": "maxlength",
+      "tipo": "number | undefined",
+      "descricao": "Comprimento máximo do texto."
+    },
+    {
+      "name": "minlength",
+      "fieldName": "minlength",
+      "tipo": "number | undefined",
+      "descricao": "Comprimento mínimo do texto."
+    },
+    {
+      "name": "name",
+      "fieldName": "name",
+      "tipo": "string",
+      "padrao": "''",
+      "descricao": "Nome do campo no formulário."
+    },
+    {
+      "name": "pattern",
+      "fieldName": "pattern",
+      "tipo": "string | undefined",
+      "descricao": "Expressão regular que o texto deve casar."
+    },
+    {
+      "name": "placeholder",
+      "fieldName": "placeholder",
+      "tipo": "string",
+      "padrao": "''",
+      "descricao": "Texto de exemplo mostrado com o campo vazio. Nunca substitui o rótulo."
+    },
+    {
+      "name": "readonly",
+      "fieldName": "readonly",
+      "tipo": "boolean",
+      "padrao": "false",
+      "descricao": "Somente leitura: não entra na validação e continua enviando o valor."
+    },
+    {
+      "name": "required",
+      "fieldName": "required",
+      "tipo": "boolean",
+      "padrao": "false",
+      "descricao": "Campo obrigatório."
+    },
+    {
+      "name": "type",
+      "fieldName": "type",
+      "tipo": "TgTextInputType",
+      "padrao": "'text'",
+      "descricao": "Tipo do campo."
+    },
+    {
+      "name": "value",
+      "fieldName": "value",
+      "tipo": "string",
+      "padrao": "''",
+      "descricao": "Valor atual do campo. O atributo `value` é o valor inicial, usado ao redefinir o formulário."
+    }
+  ],
+  "membrosPublicos": [
+    {
+      "kind": "field",
+      "name": "accessibleDescription",
+      "static": false,
+      "tipo": "string",
+      "padrao": "''",
+      "descricao": "Descrição acessível extra, anunciada depois da dica e do erro."
+    },
+    {
+      "kind": "field",
+      "name": "autocomplete",
+      "static": false,
+      "tipo": "string | undefined",
+      "descricao": "Dica de preenchimento automático (obrigatória em dados pessoais, WCAG 1.3.5)."
+    },
+    {
+      "kind": "method",
+      "name": "checkValidity",
+      "static": false
+    },
+    {
+      "kind": "field",
+      "name": "disabled",
+      "static": false,
+      "tipo": "boolean",
+      "padrao": "false",
+      "descricao": "Desabilita o campo."
+    },
+    {
+      "kind": "field",
+      "name": "errorMessage",
+      "static": false,
+      "tipo": "string",
+      "padrao": "''",
+      "descricao": "Mensagem de erro do produto, mostrada no estado de erro. Sem ela, vale a mensagem nativa de validação."
+    },
+    {
+      "kind": "field",
+      "name": "form",
+      "static": false,
+      "tipo": "HTMLFormElement | null"
+    },
+    {
+      "kind": "field",
+      "name": "formAssociated",
+      "static": true,
+      "tipo": "boolean",
+      "padrao": "true"
+    },
+    {
+      "kind": "field",
+      "name": "hint",
+      "static": false,
+      "tipo": "string",
+      "padrao": "''",
+      "descricao": "Texto de ajuda abaixo do campo."
+    },
+    {
+      "kind": "field",
+      "name": "inputmode",
+      "static": false,
+      "tipo": "string | undefined",
+      "descricao": "Teclado virtual sugerido."
+    },
+    {
+      "kind": "field",
+      "name": "invalid",
+      "static": false,
+      "tipo": "boolean",
+      "padrao": "false",
+      "descricao": "Força o estado de erro."
+    },
+    {
+      "kind": "field",
+      "name": "label",
+      "static": false,
+      "tipo": "string",
+      "padrao": "''",
+      "descricao": "Rótulo visível do campo. Obrigatório."
+    },
+    {
+      "kind": "field",
+      "name": "labelHidden",
+      "static": false,
+      "tipo": "boolean",
+      "padrao": "false",
+      "descricao": "Oculta o rótulo só visualmente (continua no nome acessível). Só para busca com ícone e seleção de linha de tabela."
+    },
+    {
+      "kind": "field",
+      "name": "labels",
+      "static": false,
+      "tipo": "NodeListOf<HTMLLabelElement>"
+    },
+    {
+      "kind": "field",
+      "name": "maxlength",
+      "static": false,
+      "tipo": "number | undefined",
+      "descricao": "Comprimento máximo do texto."
+    },
+    {
+      "kind": "field",
+      "name": "minlength",
+      "static": false,
+      "tipo": "number | undefined",
+      "descricao": "Comprimento mínimo do texto."
+    },
+    {
+      "kind": "field",
+      "name": "name",
+      "static": false,
+      "tipo": "string",
+      "padrao": "''",
+      "descricao": "Nome do campo no formulário."
+    },
+    {
+      "kind": "field",
+      "name": "pattern",
+      "static": false,
+      "tipo": "string | undefined",
+      "descricao": "Expressão regular que o texto deve casar."
+    },
+    {
+      "kind": "field",
+      "name": "placeholder",
+      "static": false,
+      "tipo": "string",
+      "padrao": "''",
+      "descricao": "Texto de exemplo mostrado com o campo vazio. Nunca substitui o rótulo."
+    },
+    {
+      "kind": "field",
+      "name": "readonly",
+      "static": false,
+      "tipo": "boolean",
+      "padrao": "false",
+      "descricao": "Somente leitura: não entra na validação e continua enviando o valor."
+    },
+    {
+      "kind": "method",
+      "name": "reportValidity",
+      "static": false
+    },
+    {
+      "kind": "field",
+      "name": "required",
+      "static": false,
+      "tipo": "boolean",
+      "padrao": "false",
+      "descricao": "Campo obrigatório."
+    },
+    {
+      "kind": "method",
+      "name": "select",
+      "static": false,
+      "descricao": "Seleciona todo o texto do campo."
+    },
+    {
+      "kind": "method",
+      "name": "setCustomValidity",
+      "static": false,
+      "descricao": "Define uma mensagem de erro personalizada; texto vazio limpa o erro, como no nativo."
+    },
+    {
+      "kind": "method",
+      "name": "setSelectionRange",
+      "static": false,
+      "descricao": "Define o intervalo de seleção do texto."
+    },
+    {
+      "kind": "field",
+      "name": "type",
+      "static": false,
+      "tipo": "TgTextInputType",
+      "padrao": "'text'",
+      "descricao": "Tipo do campo."
+    },
+    {
+      "kind": "field",
+      "name": "validationMessage",
+      "static": false,
+      "tipo": "string"
+    },
+    {
+      "kind": "field",
+      "name": "validity",
+      "static": false,
+      "tipo": "ValidityState"
+    },
+    {
+      "kind": "field",
+      "name": "value",
+      "static": false,
+      "tipo": "string",
+      "padrao": "''",
+      "descricao": "Valor atual do campo. O atributo `value` é o valor inicial, usado ao redefinir o formulário."
+    },
+    {
+      "kind": "field",
+      "name": "willValidate",
+      "static": false,
+      "tipo": "boolean"
+    }
+  ],
+  "eventos": [
+    {
+      "name": "change",
+      "descricao": "Na confirmação (sair do campo ou Enter). O host recria o evento, porque o nativo não atravessa o shadow."
+    },
+    {
+      "name": "input",
+      "descricao": "A cada alteração do texto (o evento nativo do `<input>`, uma vez por alteração)."
+    }
+  ],
+  "parts": [
+    {
+      "name": "error",
+      "descricao": "A mensagem de erro, com o ícone."
+    },
+    {
+      "name": "hint",
+      "descricao": "O texto de ajuda."
+    },
+    {
+      "name": "input",
+      "descricao": "O `<input>` nativo interno."
+    },
+    {
+      "name": "label",
+      "descricao": "O `<label>` do campo."
+    }
+  ],
+  "propriedadesCss": [
+    {
+      "name": "--tg-field-radius",
+      "padrao": "var(--tg-radius-md)",
+      "descricao": "Raio da borda do campo."
+    }
+  ],
+  "formulario": {
+    "valor": "value",
+    "evento": "input"
+  },
+  "slots": null
+}

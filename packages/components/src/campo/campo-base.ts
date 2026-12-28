@@ -4,10 +4,10 @@ import { ControladorDeMensagens } from '../mensagens/controlador.js';
 import { avisar, emDesenvolvimento } from '../registro.js';
 
 /**
- * Base interna dos campos do Tangerine (`tg-text-input` e, nas HIST-33 a 35, Checkbox, Radio Group e Switch): form-associated
- * com `ElementInternals`, rótulo, dica, erro e descrição dentro do shadow, os estados CSS `invalid` e `user-invalid`, o foco
- * delegado, o `change` recriado no host e a API de validação nativa. Não é um elemento registrado nem faz parte da API pública
- * (não sai de `index.ts`). Reúne só o que o Text Input usa hoje (T1 do plano da HIST-32).
+ * Base interna dos campos do Tangerine: form-associated com `ElementInternals`, rótulo, dica e descrição dentro do shadow, o foco
+ * delegado, o `change` recriado no host e a API de validação nativa no host. Não tem `required`, `invalid` nem erro: esses vêm de
+ * `CampoValidavel` (Text Input, Checkbox, Radio Group); o Switch herda direto daqui (P1 do plano da HIST-33). Não é um elemento
+ * registrado nem faz parte da API pública (não sai de `index.ts`).
  *
  * @internal
  */
@@ -21,10 +21,7 @@ export abstract class CampoBase extends LitElement {
     label: { reflect: true },
     labelHidden: { type: Boolean, attribute: 'label-hidden', reflect: true },
     hint: { reflect: true },
-    errorMessage: { attribute: 'error-message', reflect: true },
     accessibleDescription: { attribute: 'accessible-description', reflect: true },
-    invalid: { type: Boolean, reflect: true },
-    required: { type: Boolean, reflect: true },
     disabled: { type: Boolean, reflect: true },
   };
 
@@ -36,37 +33,10 @@ export abstract class CampoBase extends LitElement {
   declare labelHidden: boolean;
   /** Texto de ajuda abaixo do campo. */
   declare hint: string;
-  /** Mensagem de erro do produto, mostrada no estado de erro. Sem ela, vale a mensagem nativa de validação. */
-  declare errorMessage: string;
   /** Descrição acessível extra, anunciada depois da dica e do erro. */
   declare accessibleDescription: string;
-  /** Força o estado de erro. */
-  declare invalid: boolean;
-  /** Campo obrigatório. */
-  declare required: boolean;
   /** Desabilita o campo. */
   declare disabled: boolean;
-
-  // Estado interno (fora da API pública): pede nova renderização quando a interação ou a validade mudam.
-  #interagiu = false;
-  #validade = true;
-
-  protected get _interagiu(): boolean {
-    return this.#interagiu;
-  }
-  protected set _interagiu(valor: boolean) {
-    if (valor === this.#interagiu) return;
-    this.#interagiu = valor;
-    this.requestUpdate();
-  }
-  protected get _validade(): boolean {
-    return this.#validade;
-  }
-  protected set _validade(valor: boolean) {
-    if (valor === this.#validade) return;
-    this.#validade = valor;
-    this.requestUpdate();
-  }
 
   protected readonly internals: ElementInternals = this.attachInternals();
   protected readonly mensagens = new ControladorDeMensagens(this);
@@ -83,15 +53,8 @@ export abstract class CampoBase extends LitElement {
     this.label = '';
     this.labelHidden = false;
     this.hint = '';
-    this.errorMessage = '';
     this.accessibleDescription = '';
-    this.invalid = false;
-    this.required = false;
     this.disabled = false;
-    // O navegador dispara `invalid` no host na tentativa de envio de um formulário com campo inválido.
-    this.addEventListener('invalid', () => {
-      this._interagiu = true;
-    });
   }
 
   protected get desativado(): boolean {
@@ -137,7 +100,6 @@ export abstract class CampoBase extends LitElement {
 
   /** @internal */
   formResetCallback(): void {
-    this._interagiu = false;
     this.aoRedefinir();
   }
 
@@ -148,43 +110,27 @@ export abstract class CampoBase extends LitElement {
 
   // --- Ganchos dos campos concretos ---
 
-  /** O controle nativo interno que dá a validade ao campo. */
-  protected abstract get controle(): (HTMLElement & { validity: ValidityState; validationMessage: string }) | null;
   /** Volta ao estado inicial (`formResetCallback`). */
-  protected abstract aoRedefinir(): void;
+  protected aoRedefinir(): void {
+    /* gancho: os campos concretos o implementam */
+  }
   /** Restaura o valor guardado pelo navegador. */
-  protected abstract aoRestaurar(estado: string): void;
-
-  /**
-   * Copia a validade do controle interno para o host (`internals.setValidity`), com o controle como âncora do balão nativo,
-   * e liga ou desliga o estado CSS `invalid`. A mensagem de `setCustomValidity` entra como `customError`.
-   */
-  protected sincronizarValidade(): void {
-    const controle = this.controle;
-    if (!controle) return;
-    const v = controle.validity;
-    const personalizada = this.#mensagemPersonalizada !== '';
-    const flags: ValidityStateFlags = {
-      valueMissing: v.valueMissing,
-      typeMismatch: v.typeMismatch,
-      patternMismatch: v.patternMismatch,
-      tooLong: v.tooLong,
-      tooShort: v.tooShort,
-      rangeUnderflow: v.rangeUnderflow,
-      rangeOverflow: v.rangeOverflow,
-      stepMismatch: v.stepMismatch,
-      badInput: v.badInput,
-      customError: personalizada,
-    };
-    const invalido = Object.values(flags).some(Boolean);
-    if (invalido) this.internals.setValidity(flags, personalizada ? this.#mensagemPersonalizada : controle.validationMessage, controle);
-    else this.internals.setValidity({});
-    this.#estado('invalid', invalido);
-    this.#estado('user-invalid', invalido && this._interagiu);
-    this._validade = !invalido;
+  protected aoRestaurar(estado: string): void {
+    void estado; /* gancho: os campos concretos o implementam */
   }
 
-  #estado(nome: string, ligado: boolean): void {
+  /** A mensagem de `setCustomValidity` (vazia quando não há erro personalizado). */
+  protected get mensagemPersonalizada(): string {
+    return this.#mensagemPersonalizada;
+  }
+
+  /** Recalcula a validade do host. Sem regras de validação, não faz nada; `CampoValidavel` o implementa. */
+  protected sincronizarValidade(): void {
+    /* gancho: só CampoValidavel valida */
+  }
+
+  /** Liga ou desliga um estado CSS (`:state(nome)`). */
+  protected estado(nome: string, ligado: boolean): void {
     // `CustomStateSet` chega com Chrome 125, Firefox 126 e Safari 17.4 (DD-37); antes disso, o campo só perde o estado CSS.
     try {
       const estados = this.internals.states;
@@ -193,16 +139,6 @@ export abstract class CampoBase extends LitElement {
     } catch {
       /* sem suporte a :state() */
     }
-  }
-
-  /** O campo mostra o estado de erro? `invalid` força; a regra nativa só vale depois de interação ou tentativa de envio. */
-  protected get comErro(): boolean {
-    return this.invalid || (!this._validade && this._interagiu);
-  }
-
-  /** Marca que houve interação (saída do campo, confirmação ou envio) e atualiza o estado `user-invalid`. */
-  protected marcarInteracao(): void {
-    this._interagiu = true;
   }
 
   /** O `change` do controle interno não atravessa o shadow: o host dispara o seu (contrato 1.4, T5). O `input` nativo chega sozinho. */
@@ -236,7 +172,6 @@ export abstract class CampoBase extends LitElement {
   }
 
   override updated(): void {
-    this.sincronizarValidade();
     if (emDesenvolvimento && !this.#avisouRotulo && (this.label ?? '').trim() === '') {
       this.#avisouRotulo = true;
       avisar(`<${this.localName}> sem label: o rótulo visível é obrigatório (WCAG 3.3.2). O placeholder não o substitui.`);
@@ -245,29 +180,39 @@ export abstract class CampoBase extends LitElement {
 
   // --- Renderização ---
 
+  /** Texto do erro mostrado abaixo do campo. Sem validação, vazio; `CampoValidavel` o define. */
+  protected get textoDoErro(): string {
+    return '';
+  }
+
+  /** O rótulo mostra o texto "obrigatório"? Só `CampoValidavel` liga. */
+  protected get rotuloObrigatorio(): boolean {
+    return false;
+  }
+
+  /** Bloco do erro (ícone e texto). Sem validação, nada; `CampoValidavel` o sobrescreve. */
+  protected renderizarErro(): TemplateResult | typeof nothing {
+    return nothing;
+  }
+
   /** Ids que o controle interno liga em `aria-describedby`: dica, erro e descrição, nessa ordem. */
   protected get idsDeDescricao(): string | undefined {
-    const ids = [this.hint ? 'dica' : '', this.#textoDoErro ? 'erro' : '', this.accessibleDescription ? 'descricao' : ''].filter(Boolean);
+    const ids = [this.hint ? 'dica' : '', this.textoDoErro ? 'erro' : '', this.accessibleDescription ? 'descricao' : ''].filter(Boolean);
     return ids.length ? ids.join(' ') : undefined;
   }
 
-  get #textoDoErro(): string {
-    if (!this.comErro) return '';
-    return this.errorMessage || this.internals.validationMessage;
-  }
-
-  /** Rótulo, controle, dica, erro e descrição, no mesmo shadow root (ADR-0009). */
-  protected renderizarCampo(controle: TemplateResult): TemplateResult {
-    const erro = this.#textoDoErro;
-    return html`<div class="campo">
-      <label part="label" for="controle" class=${this.labelHidden ? 'so-leitor' : ''}
-        >${this.label}${this.required ? html` <span class="obrigatorio">(${this.mensagens.t('field.required')})</span>` : nothing}</label
-      >
-      ${controle}
+  /**
+   * Rótulo, controle, dica, erro e descrição, no mesmo shadow root (ADR-0009). Com `rotuloAoLado`, o controle e o rótulo ficam na
+   * mesma linha e o rótulo inteiro é área de clique (Checkbox e Switch).
+   */
+  protected renderizarCampo(controle: TemplateResult, opcoes: { rotuloAoLado?: boolean } = {}): TemplateResult {
+    const rotulo = html`<label part="label" for="controle" class=${this.labelHidden ? 'so-leitor' : ''}
+      >${this.label}${this.rotuloObrigatorio ? html` <span class="obrigatorio">(${this.mensagens.t('field.required')})</span>` : nothing}</label
+    >`;
+    return html`<div class=${opcoes.rotuloAoLado ? 'campo campo-ao-lado' : 'campo'}>
+      ${opcoes.rotuloAoLado ? html`<div class="linha">${controle}${rotulo}</div>` : html`${rotulo}${controle}`}
       ${this.hint ? html`<div part="hint" id="dica">${this.hint}</div>` : nothing}
-      ${erro
-        ? html`<div part="error" id="erro"><tg-icon name="circle-exclamation" size="sm" aria-hidden="true"></tg-icon><span>${erro}</span></div>`
-        : nothing}
+      ${this.renderizarErro()}
       ${this.accessibleDescription ? html`<span id="descricao" hidden>${this.accessibleDescription}</span>` : nothing}
     </div>`;
   }

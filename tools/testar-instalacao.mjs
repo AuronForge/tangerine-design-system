@@ -32,7 +32,7 @@ const TIPOS = {
 };
 const guias = process.argv.slice(2).length
   ? process.argv.slice(2)
-  : ["html", "html-campo", "react", "react-formulario", "angular", "angular-formulario"];
+  : ["html", "html-campo", "react", "react-formulario", "react-checkbox", "angular", "angular-formulario"];
 
 function executar(comando, args, cwd) {
   try {
@@ -151,7 +151,7 @@ function servir(pasta) {
 
 async function pastaDeSaida(guia, pasta) {
   if (guia.startsWith("html")) return pasta;
-  if (guia === "react" || guia === "react-formulario") return path.join(pasta, "dist");
+  if (guia.startsWith("react")) return path.join(pasta, "dist");
   const navegador = path.join(pasta, "dist/browser");
   return (await readdir(path.join(pasta, "dist"))).includes("browser")
     ? navegador
@@ -182,6 +182,27 @@ async function conferir(guia, pasta, navegador) {
       await pagina
         .getByRole("status")
         .filter({ hasText: "Enviado: Ana" })
+        .waitFor({ timeout: 10_000 });
+    }
+    if (guia === "html-campo") {
+      // O Checkbox participa do formulário como o campo nativo: marcado, o valor sai no FormData.
+      await pagina.getByLabel("Receber novidades").check();
+      await botao.click();
+      await pagina
+        .getByRole("status")
+        .filter({ hasText: "novidades: sim" })
+        .waitFor({ timeout: 10_000 });
+    }
+    if (guia === "react-checkbox") {
+      // Sem o aceite o envio é recusado e o erro aparece; com o aceite (campo controlado), o estado chega ao React Hook Form.
+      await botao.click();
+      await pagina.getByText("Aceite os termos para continuar").waitFor({ timeout: 10_000 });
+      await pagina.getByLabel("Aceito os termos").check();
+      await pagina.getByLabel("Receber novidades").check();
+      await botao.click();
+      await pagina
+        .getByRole("status")
+        .filter({ hasText: "Enviado: Aceito com novidades" })
         .waitFor({ timeout: 10_000 });
     }
   } finally {

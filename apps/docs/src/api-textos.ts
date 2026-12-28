@@ -4,7 +4,7 @@ import type { Locale } from './playground';
 
 type Textos = Record<string, string>;
 
-export const DESCRICOES: Record<'tg-button' | 'tg-icon-button' | 'tg-icon' | 'tg-heading' | 'tg-text' | 'tg-link' | 'tg-text-input', Record<Exclude<Locale, 'pt'>, Textos>> = {
+export const DESCRICOES: Record<'tg-button' | 'tg-icon-button' | 'tg-icon' | 'tg-heading' | 'tg-text' | 'tg-link' | 'tg-text-input' | 'tg-checkbox', Record<Exclude<Locale, 'pt'>, Textos>> = {
   'tg-button': {
     en: {
       color: 'Action color.',
@@ -189,6 +189,46 @@ export const DESCRICOES: Record<'tg-button' | 'tg-icon-button' | 'tg-icon' | 'tg
       'part:hint': 'El texto de ayuda.',
       'part:error': 'El mensaje de error.',
       '--tg-field-radius': 'Radio del borde del campo.',
+    },
+  },
+  'tg-checkbox': {
+    en: {
+      checked: 'Current state: checked. The attribute sets the initial state, used on form reset.',
+      value: 'Value submitted with the form, only when checked.',
+      indeterminate: 'Mixed state, announced as "mixed". Only for a group with children; the user\'s click turns it off.',
+      errorMessage: 'Error message shown below the field when it is invalid.',
+      invalid: 'Marks the field as invalid and shows the error.',
+      required: 'The field must be checked. The label shows "required".',
+      name: 'Field name, used when the form is submitted.',
+      label: 'Visible label of the field. Required.',
+      labelHidden: 'Hides the label visually and keeps it as the accessible name. Only for table-row selection.',
+      hint: 'Help text shown below the field.',
+      accessibleDescription: 'Extra accessible description, announced after the name.',
+      disabled: 'Disables the field. Its value is not submitted.',
+      'part:control': 'The drawn box, with the mark.',
+      'part:label': 'The `<label>` of the field; the whole label is a click area.',
+      'part:hint': 'The hint text.',
+      'part:error': 'The error message.',
+      '--tg-field-radius': 'Border radius of the box.',
+    },
+    es: {
+      checked: 'Estado actual: marcado. El atributo define el estado inicial, usado al restablecer el formulario.',
+      value: 'Valor enviado con el formulario, solo cuando está marcado.',
+      indeterminate: 'Estado mixto, anunciado como "mixto". Solo para un grupo con hijos; el clic del usuario lo apaga.',
+      errorMessage: 'Mensaje de error mostrado debajo del campo cuando no es válido.',
+      invalid: 'Marca el campo como no válido y muestra el error.',
+      required: 'El campo debe estar marcado. La etiqueta muestra "obligatorio".',
+      name: 'Nombre del campo, usado al enviar el formulario.',
+      label: 'Etiqueta visible del campo. Obligatoria.',
+      labelHidden: 'Oculta la etiqueta visualmente y la mantiene como nombre accesible. Solo para la selección de filas de tabla.',
+      hint: 'Texto de ayuda mostrado debajo del campo.',
+      accessibleDescription: 'Descripción accesible adicional, anunciada después del nombre.',
+      disabled: 'Deshabilita el campo. Su valor no se envía.',
+      'part:control': 'La casilla dibujada, con la marca.',
+      'part:label': 'El `<label>` del campo; toda la etiqueta es área de clic.',
+      'part:hint': 'El texto de ayuda.',
+      'part:error': 'El mensaje de error.',
+      '--tg-field-radius': 'Radio del borde de la casilla.',
     },
   },
 };
