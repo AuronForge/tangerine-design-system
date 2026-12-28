@@ -57,6 +57,10 @@
       "types": "./dist/checkbox.d.ts",
       "default": "./dist/checkbox.js"
     },
+    "./switch.js": {
+      "types": "./dist/switch.d.ts",
+      "default": "./dist/switch.js"
+    },
     "./text.js": {
       "types": "./dist/text.d.ts",
       "default": "./dist/text.js"

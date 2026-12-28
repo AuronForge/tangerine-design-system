@@ -51,7 +51,7 @@ export class TgValueAccessor implements ControlValueAccessor, DoCheck {
   /** Com um controle, o erro aparece quando o controle é inválido e foi tocado ou o formulário foi enviado (o `:user-invalid` do Angular). */
   ngDoCheck(): void {
     const controle = this.injetor.get(NgControl, null, { optional: true, self: true })?.control;
-    if (!controle) return;
+    if (!controle || !('invalid' in this.elemento)) return; // o Switch não tem `invalid`
     const formulario = this.injetor.get(ControlContainer, null, { optional: true })?.formDirective as { submitted?: boolean } | null | undefined;
     const invalido = !!controle.invalid && (controle.touched || !!formulario?.submitted);
     if (this.elemento.invalid !== invalido) this.elemento.invalid = invalido;
@@ -59,12 +59,12 @@ export class TgValueAccessor implements ControlValueAccessor, DoCheck {
 }
 
 /**
- * Integra `<tg-checkbox>` com `formControl`, `formControlName` e `ngModel` (ControlValueAccessor).
+ * Integra `<tg-checkbox>`, `<tg-switch>` com `formControl`, `formControlName` e `ngModel` (ControlValueAccessor).
  * Sem Forms, a saída `checkedChange` faz o `[(checked)]` funcionar: ela só repassa o evento `change` do elemento, sem criar evento novo no DOM.
  * Com um controle, escreve `invalid` no campo quando o controle é inválido e foi tocado ou o formulário foi enviado.
  */
 @Directive({
-  selector: "tg-checkbox[formControlName], tg-checkbox[formControl], tg-checkbox[ngModel], tg-checkbox[checked]",
+  selector: "tg-checkbox[formControlName], tg-checkbox[formControl], tg-checkbox[ngModel], tg-checkbox[checked], tg-switch[formControlName], tg-switch[formControl], tg-switch[ngModel], tg-switch[checked]",
   standalone: true,
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => TgCheckedAccessor), multi: true }],
   host: { '(change)': 'aoAlterar()', '(focusout)': 'aoTocar()' },
@@ -104,7 +104,7 @@ export class TgCheckedAccessor implements ControlValueAccessor, DoCheck {
   /** Com um controle, o erro aparece quando o controle é inválido e foi tocado ou o formulário foi enviado (o `:user-invalid` do Angular). */
   ngDoCheck(): void {
     const controle = this.injetor.get(NgControl, null, { optional: true, self: true })?.control;
-    if (!controle) return;
+    if (!controle || !('invalid' in this.elemento)) return; // o Switch não tem `invalid`
     const formulario = this.injetor.get(ControlContainer, null, { optional: true })?.formDirective as { submitted?: boolean } | null | undefined;
     const invalido = !!controle.invalid && (controle.touched || !!formulario?.submitted);
     if (this.elemento.invalid !== invalido) this.elemento.invalid = invalido;

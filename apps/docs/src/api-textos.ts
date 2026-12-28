@@ -4,7 +4,7 @@ import type { Locale } from './playground';
 
 type Textos = Record<string, string>;
 
-export const DESCRICOES: Record<'tg-button' | 'tg-icon-button' | 'tg-icon' | 'tg-heading' | 'tg-text' | 'tg-link' | 'tg-text-input' | 'tg-checkbox', Record<Exclude<Locale, 'pt'>, Textos>> = {
+export const DESCRICOES: Record<'tg-button' | 'tg-icon-button' | 'tg-icon' | 'tg-heading' | 'tg-text' | 'tg-link' | 'tg-text-input' | 'tg-checkbox' | 'tg-switch', Record<Exclude<Locale, 'pt'>, Textos>> = {
   'tg-button': {
     en: {
       color: 'Action color.',
@@ -229,6 +229,38 @@ export const DESCRICOES: Record<'tg-button' | 'tg-icon-button' | 'tg-icon' | 'tg
       'part:hint': 'El texto de ayuda.',
       'part:error': 'El mensaje de error.',
       '--tg-field-radius': 'Radio del borde de la casilla.',
+    },
+  },
+  'tg-switch': {
+    en: {
+      checked: 'Current state: on. The attribute sets the initial state, used on form reset.',
+      value: 'Value submitted with the form, only when on.',
+      name: 'Field name, used when the form is submitted.',
+      label: 'Visible label of the field. Describes the control, not its state. Required.',
+      labelHidden: 'Hides the label visually and keeps it as the accessible name. Only for table-row selection.',
+      hint: 'Help text shown below the field.',
+      accessibleDescription: 'Extra accessible description, announced after the name.',
+      disabled: 'Disables the field. Its value is not submitted.',
+      'part:track': 'The drawn track.',
+      'part:thumb': 'The thumb that slides on the track.',
+      'part:label': 'The `<label>` of the field; the whole label is a click area.',
+      'part:state': 'The state text ("On" or "Off"), outside the label.',
+      'part:hint': 'The hint text.',
+    },
+    es: {
+      checked: 'Estado actual: activado. El atributo define el estado inicial, usado al restablecer el formulario.',
+      value: 'Valor enviado con el formulario, solo cuando está activado.',
+      name: 'Nombre del campo, usado al enviar el formulario.',
+      label: 'Etiqueta visible del campo. Describe el control, no su estado. Obligatoria.',
+      labelHidden: 'Oculta la etiqueta visualmente y la mantiene como nombre accesible. Solo para la selección de filas de tabla.',
+      hint: 'Texto de ayuda mostrado debajo del campo.',
+      accessibleDescription: 'Descripción accesible adicional, anunciada después del nombre.',
+      disabled: 'Deshabilita el campo. Su valor no se envía.',
+      'part:track': 'El riel dibujado.',
+      'part:thumb': 'El botón que se desliza por el riel.',
+      'part:label': 'El `<label>` del campo; toda la etiqueta es área de clic.',
+      'part:state': 'El texto de estado ("Activado" o "Desactivado"), fuera de la etiqueta.',
+      'part:hint': 'El texto de ayuda.',
     },
   },
 };

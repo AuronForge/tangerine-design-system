@@ -48,6 +48,7 @@ test('DA-47c: a diretiva sai em compilação parcial (consumidor liga com o link
   assert.match(js, /outputs: \{ valueChange: "valueChange" \}/);
   assert.match(js, /outputs: \{ checkedChange: "checkedChange" \}/);
   assert.match(js, /tg-checkbox\[formControlName\], tg-checkbox\[formControl\], tg-checkbox\[ngModel\], tg-checkbox\[checked\]/);
+  assert.match(js, /tg-switch\[formControlName\], tg-switch\[formControl\], tg-switch\[ngModel\], tg-switch\[checked\]/);
   assert.match(js, /tg-text-input\[formControlName\], tg-text-input\[formControl\], tg-text-input\[ngModel\], tg-text-input\[value\]/);
 });
 
