@@ -31,8 +31,8 @@ O `CHANGELOG.md` da raiz é **gerado a cada versão final**. Não edite esse arq
 
 1. O fluxo Release publica a versão e cria a GitHub Release com os commits, como sempre.
 2. O workflow `Changelog` acrescenta a seção da versão e abre um PR `docs:` para `develop`, no ramo `chore/changelog`.
-3. O Mantenedor usa "Approve workflows to run" no PR, para o CI rodar, e faz o merge.
+3. O Mantenedor usa "Approve workflows to run" no PR, para o CI rodar, e faz o merge logo depois da publicação. Se o botão não aparecer, fechar e reabrir o PR também aciona o CI.
 
 Ficam de fora os commits de escopo `docs`, `storybook`, `release`, `tools` e `ci`, que não chegam aos pacotes; a lista completa está na GitHub Release. As RCs não entram no arquivo. Quebra precisa do rodapé `BREAKING CHANGE:` com o passo de migração, que vai para o topo da seção.
 
-Se uma versão precisar de texto próprio, escreva a seção antes da publicação com o título `## [x.y.z] - em validação`: o workflow mantém o texto e troca só a data e o link.
+Se uma versão precisar de texto próprio, escreva a seção antes da publicação com o título `## [x.y.z] - em validação`: o workflow mantém o texto e troca só a data e o link. Outros títulos, como "Não publicado", param o gerador; o teste CT-27.04 os barra antes do merge.

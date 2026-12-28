@@ -6,6 +6,7 @@ name: Changelog
 #   nunca afeta a publicação no npm. Push em `release` (RC) não o aciona.
 # - Precisa da opção "Allow GitHub Actions to create and approve pull requests" ligada no repositório.
 # - Em PR aberto pelo GITHUB_TOKEN, o CI espera o botão "Approve workflows to run" de quem tem escrita no repositório.
+#   Se o botão não aparecer, fechar e reabrir o PR aciona o CI (o pr.yml escuta `reopened`).
 # - Nunca executa código de fork: o checkout é sempre de `develop`, e o fluxo Release não roda em pull request.
 # O disparo manual, em `develop`, serve para recuperar uma falha; sem release nova, ele não faz nada.
 
@@ -83,7 +84,7 @@ jobs:
             echo "PR #$aberto atualizado." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          corpo='Gerado pelo workflow `Changelog` a partir das GitHub Releases, depois da publicação da versão. Para o CI rodar, use "Approve workflows to run" neste PR.'
+          corpo='Gerado pelo workflow `Changelog` a partir das GitHub Releases, depois da publicação da versão. Para o CI rodar, use "Approve workflows to run" neste PR (ou feche e reabra, se o botão não aparecer).'
           if ! gh pr create --repo "$REPO" --head "$RAMO" --base develop --title "$TITULO" --body "$corpo"; then
             echo "::error::O ramo $RAMO foi enviado, mas o PR não abriu. Ligue \"Allow GitHub Actions to create and approve pull requests\" em Settings > Actions > General, ou abra o PR em https://github.com/$REPO/compare/develop...$RAMO"
             exit 1
