@@ -63,6 +63,7 @@ describe.skipIf(!ligado)('HIST-33 regressão visual do <tg-checkbox>', () => {
     for (const modo of MODOS) {
       it(`tema ${tema.toUpperCase()}, modo ${modo === 'light' ? 'claro' : 'escuro'}: estados`, async () => {
         const quadro = await montar(css, modo, ESTADOS);
+        await userEvent.unhover(document.body); // o ponteiro é da página: leva-o ao canto (0, 0), fora do quadro
         await expect(quadro).toMatchScreenshot(`checkbox-tema-${tema}-${modo}`);
       });
     }
@@ -71,6 +72,7 @@ describe.skipIf(!ligado)('HIST-33 regressão visual do <tg-checkbox>', () => {
   it('tema A, modo claro: foco (anel de 2 px)', async () => {
     const quadro = await montar('', 'light', ESTADOS);
     quadro.querySelector<TgCheckbox>('tg-checkbox')!.focus();
+    await userEvent.unhover(document.body); // o ponteiro é da página: leva-o ao canto (0, 0), fora do quadro
     await expect(quadro).toMatchScreenshot('checkbox-tema-a-light-foco');
   });
 
