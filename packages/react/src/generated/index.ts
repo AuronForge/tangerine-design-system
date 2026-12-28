@@ -5,5 +5,6 @@ export { TgHeading } from './tg-heading.js';
 export { TgIcon } from './tg-icon.js';
 export { TgIconButton } from './tg-icon-button.js';
 export { TgLink } from './tg-link.js';
+export { TgSwitch } from './tg-switch.js';
 export { TgText } from './tg-text.js';
 export { TgTextInput } from './tg-text-input.js';

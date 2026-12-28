@@ -134,3 +134,13 @@ test('nenhum elemento expõe properties nem styles como membro público no manif
     assert.deepEqual(indevidos.map((m) => m.name), [], `${el.tagName} expõe membros internos do Lit`);
   }
 });
+
+// HIST-35 (contrato, seção 5): o Switch aplica o efeito na hora e não é um campo a validar; a API sai do manifesto, que lê as propriedades herdadas.
+test('HIST-35: o manifesto do tg-switch tem checked, value, name, disabled, label e dicas, e nenhum required, invalid ou errorMessage', () => {
+  const sw = manifesto.modules.flatMap((m) => m.declarations ?? []).find((d) => d.tagName === 'tg-switch');
+  assert.ok(sw, 'tg-switch ausente do manifesto');
+  assert.deepEqual(sw.attributes.map((a) => a.name).sort(), ['accessible-description', 'checked', 'disabled', 'hint', 'label', 'label-hidden', 'name', 'value']);
+  const campos = sw.members.filter((m) => m.kind === 'field' && m.privacy !== 'private' && m.privacy !== 'protected' && !m.static).map((m) => m.name);
+  for (const proibido of ['required', 'invalid', 'errorMessage']) assert.equal(campos.includes(proibido), false, proibido);
+  assert.deepEqual(sw.cssParts.map((p) => p.name).sort(), ['hint', 'label', 'state', 'thumb', 'track']);
+});

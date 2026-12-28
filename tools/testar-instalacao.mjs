@@ -192,6 +192,13 @@ async function conferir(guia, pasta, navegador) {
         .getByRole("status")
         .filter({ hasText: "novidades: sim" })
         .waitFor({ timeout: 10_000 });
+      // O Switch também: ligado, o valor sai no FormData (o clique é o do teclado e do mouse, no input nativo por baixo do trilho).
+      await pagina.getByLabel("Notificações").check();
+      await botao.click();
+      await pagina
+        .getByRole("status")
+        .filter({ hasText: "notificações: sim" })
+        .waitFor({ timeout: 10_000 });
     }
     if (guia === "react-checkbox") {
       // Sem o aceite o envio é recusado e o erro aparece; com o aceite (campo controlado), o estado chega ao React Hook Form.

@@ -20,6 +20,10 @@ export const pt = {
   field: {
     required: 'obrigatório',
   },
+  switch: {
+    on: 'Ligado',
+    off: 'Desligado',
+  },
 } as const;
 
 type Forma<T> = {
@@ -43,6 +47,10 @@ export const en: TangerineMessages = {
   field: {
     required: 'required',
   },
+  switch: {
+    on: 'On',
+    off: 'Off',
+  },
 };
 
 export const es: TangerineMessages = {
@@ -58,6 +66,10 @@ export const es: TangerineMessages = {
   },
   field: {
     required: 'obligatorio',
+  },
+  switch: {
+    on: 'Activado',
+    off: 'Desactivado',
   },
 };
 
