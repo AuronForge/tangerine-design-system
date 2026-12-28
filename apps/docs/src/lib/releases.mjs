@@ -1,4 +1,4 @@
-// Lê as releases do repositório na API do GitHub, no build da docs (HIST-27, X3). O CHANGELOG.md da raiz sai das mesmas releases, por tools/gerar-changelog.mjs.
+// Lê as releases do repositório na API do GitHub, no build da docs (HIST-27, X3). O CHANGELOG.md da raiz sai das mesmas releases, por gerar-changelog.mjs.
 import { readFile } from 'node:fs/promises';
 import { Marked } from 'marked';
 

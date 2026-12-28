@@ -1,5 +1,5 @@
 // Atualiza o CHANGELOG.md da raiz a partir das GitHub Releases, que o Nx Release gera dos commits.
-// Uso: gh api repos/<dono>/<repo>/releases --paginate --slurp | node tools/gerar-changelog.mjs
+// Uso: gh api repos/<dono>/<repo>/releases --paginate --slurp | node apps/docs/src/lib/gerar-changelog.mjs
 // - Só versões finais entram; as RCs ficam nas GitHub Releases.
 // - Versão nova ganha uma seção com o corpo da release, sem o que não chega aos pacotes (docs, storybook, ferramentas).
 // - Seção que já existe mantém o texto: "em validação" só troca pela data quando a versão final sai.
@@ -83,7 +83,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const releases = JSON.parse(entrada).flat();
   // Uma lista vazia seria erro de leitura, nunca o estado real do repositório.
   if (releases.length === 0) throw new Error('A entrada não tem nenhuma release.');
-  const arquivo = new URL('../CHANGELOG.md', import.meta.url);
+  const arquivo = new URL('../../../../CHANGELOG.md', import.meta.url);
   const atual = await readFile(arquivo, 'utf8');
   const novo = atualizarChangelog(atual, releases);
   if (novo !== atual) await writeFile(arquivo, novo);

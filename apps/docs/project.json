@@ -41,7 +41,7 @@
         "default",
         "^default",
         "{workspaceRoot}/CHANGELOG.md",
-        "{workspaceRoot}/tools/gerar-changelog.mjs"
+        "{projectRoot}/src/lib/gerar-changelog.mjs"
       ],
       "dependsOn": [
         "build"

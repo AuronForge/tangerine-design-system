@@ -1,8 +1,8 @@
-// CHANGELOG.md gerado das GitHub Releases (tools/gerar-changelog.mjs, chamado por .github/workflows/changelog.yml).
+// CHANGELOG.md gerado das GitHub Releases (apps/docs/src/lib/gerar-changelog.mjs, chamado por .github/workflows/changelog.yml).
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
-import { atualizarChangelog, resumirCorpo } from '../../../tools/gerar-changelog.mjs';
+import { atualizarChangelog, resumirCorpo } from '../src/lib/gerar-changelog.mjs';
 
 const REPO = 'https://github.com/AuronForge/tangerine-design-system';
 const release = (versao, body, extra = {}) => ({ tag_name: `v${versao}`, body, published_at: '2027-01-15T12:00:00Z', draft: false, prerelease: false, ...extra });
