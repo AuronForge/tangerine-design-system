@@ -16,9 +16,9 @@ Disponível como `0.2.0-rc.1` desde 28/12/2026, com `npm install @auronforge/tan
 
 ### Adicionado
 
-- **Ícones** (`tg-icon`): os 2.060 ícones gratuitos do Font Awesome Free 6.7.2 no pacote `tangerine-icons`, um módulo por ícone. O produto registra só os que usa, com `registerIcons`.
+- **Ícones** (`tg-icon`): os 2.060 ícones gratuitos do Font Awesome Free 6.7.2 no pacote `tangerine-icons`, um módulo por ícone. O produto registra só os que usa, com `registerIcons`. Os logotipos de marcas pertencem aos respectivos titulares: veja os avisos na página Licenças da documentação.
 - **Título e texto** (`tg-heading` e `tg-text`): no título, o nível semântico é independente do tamanho visual. No texto, tamanho, peso, fonte e tom são independentes.
-- **Link** (`tg-link`): avisa quando abre em nova aba e recusa endereços com esquema inseguro, como `javascript:`.
+- **Link** (`tg-link`): avisa quando abre em nova aba. Endereços com esquema não permitido, como `javascript:`, aparecem como texto, sem link.
 - **Botão de ícone** (`tg-icon-button`): as mesmas cores, variantes e tamanhos do Button, com nome acessível obrigatório em `label`.
 - **Campo de texto** (`tg-text-input`): rótulo, dica, erro e validação nativa, dentro de qualquer formulário HTML.
 - **React:** adaptadores dos novos componentes. O campo de texto funciona como campo controlado.
@@ -26,7 +26,7 @@ Disponível como `0.2.0-rc.1` desde 28/12/2026, com `npm install @auronforge/tan
 
 ### Alterado
 
-- **Angular:** `@angular/forms` (de 21 a 22) passa a ser dependência obrigatória (`peerDependency`) do `tangerine-angular`.
+- **Angular:** o `tangerine-angular` passa a exigir `@angular/forms`, do Angular 21 ou 22, como peer dependency.
 
 ### Limitações conhecidas
 
@@ -38,7 +38,7 @@ Primeira versão com componentes. As versões 0.0.x não tinham componentes nem 
 
 ### Adicionado
 
-- **Button** (`tg-button`): cor (`primary`, `secondary`, `tertiary`) e variante (`filled`, `outlined`, `text`) em propriedades separadas, três tamanhos, envio e limpeza de formulário.
+- **Button** (`tg-button`): cor (`primary`, `secondary`, `tertiary`) e variante (`filled`, `outlined`, `text`) em propriedades separadas, três tamanhos e os tipos `submit` e `reset` de formulário.
 - **Tokens:** cores, tipografia, espaçamento, tamanho, borda, raio e sombra em variáveis CSS `--tg-*`, com modo claro, escuro e automático.
 - **Tema do produto:** modelo `theme-template.css` para sobrescrever só os tokens necessários.
 - **Fontes:** `fonts.css` opcional, com Geist e Geist Mono.
@@ -58,7 +58,7 @@ Primeira versão com componentes. As versões 0.0.x não tinham componentes nem 
 
 ## [0.0.2] - 2026-12-13
 
-Primeira publicação pelo fluxo automático de release, com procedência no npm. Ainda sem componentes.
+Primeira publicação pelo fluxo automático de release, com a origem do pacote registrada no npm. Ainda sem componentes.
 
 ## [0.0.1] - 2026-12-13
 
