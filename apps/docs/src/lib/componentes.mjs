@@ -104,6 +104,13 @@ export const COMPONENTES = [
     en: { nome: 'Chip', descricao: 'Filter, selection or removal tag.', rotulo: 'Filter' },
     es: { nome: 'Chip', descricao: 'Etiqueta para filtrar, seleccionar o quitar.', rotulo: 'Filtro' },
   },
+  {
+    slug: 'badge', tags: ['tg-badge'], grupo: 'exibicao', estado: 'experimental', destaque: false,
+    previa: (r) => `<tg-badge color="primary" label="${r}"></tg-badge>`,
+    pt: { nome: 'Badge', descricao: 'Indicador curto de contagem, estado ou novidade.', rotulo: 'Novo' },
+    en: { nome: 'Badge', descricao: 'Short indicator of a count, status or news.', rotulo: 'New' },
+    es: { nome: 'Badge', descricao: 'Indicador corto de cantidad, estado o novedad.', rotulo: 'Nuevo' },
+  },
 ];
 
 /** Componentes de um grupo, na ordem do registro. */

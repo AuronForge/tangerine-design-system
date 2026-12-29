@@ -1,0 +1,81 @@
+---
+title: Badge
+description: "Marca de estado o de conteo, solo de visualización, con color, tamaño y nombre accesible. Madurez: experimental."
+---
+
+import ApiDoComponente from '../../../../components/ApiDoComponente.astro';
+
+**Madurez:** Experimental
+
+## Resumen
+
+El Badge es una marca pequeña con forma de píldora, solo de visualización. Muestra un **texto corto** (`label`, como "Nuevo"), un **número** (`count`) o, sin ninguno de los dos, un **punto**. No recibe foco, no se puede hacer clic en él y no dispara eventos.
+
+<div class="tg-exemplo-vivo" style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
+  <tg-badge label="Nuevo"></tg-badge>
+  <tg-badge color="primary" count="3" accessible-label="3 mensajes sin leer"></tg-badge>
+  <tg-badge color="secondary" count="120"></tg-badge>
+  <tg-badge color="tertiary" size="sm" label="Beta"></tg-badge>
+  <tg-badge color="primary" accessible-label="Hay novedades"></tg-badge>
+</div>
+
+## Uso
+
+- **Texto (`label`):** un texto corto, de una o dos palabras.
+- **Conteo (`count`):** un entero mayor o igual a 0. `0` muestra "0" y no se vuelve punto. Un valor negativo, decimal o no numérico vale 0 y avisa en desarrollo.
+- **Límite (`max`):** el valor predeterminado es 99. Por encima de él, el Badge muestra `{max}+`, como "99+". Quien usa lector de pantalla recibe igualmente el número completo.
+- **Texto y conteo juntos:** vale el conteo, y hay un aviso en desarrollo. Usa uno u otro.
+- **Punto:** sin `label` ni `count`, el Badge es un círculo pequeño. Consulta Accesibilidad para su nombre.
+- **Color (`color`):** `neutral` (predeterminado), `primary`, `secondary` o `tertiary`. El Badge siempre es relleno, para no confundirse con el [Chip](/es/componentes/chip/) ni con el [Button](/es/componentes/button/).
+- **Tamaño (`size`):** `md` (24 px, predeterminado) o `sm` (20 px).
+- **Radio:** la variable `--tg-badge-radius` cambia el radio (el predeterminado es píldora).
+
+## Cuándo usar Badge o Chip
+
+- Usa el **Badge** para **mostrar** un estado o un conteo que la persona solo lee: "Nuevo", "3", "99+".
+- Usa el [Chip](/es/componentes/chip/) cuando la persona **actúa** sobre la etiqueta: filtrar (selección) o quitarla (eliminación).
+- Si la marca debe ser clicable, no es un Badge: usa un [Button](/es/componentes/button/) o un [Enlace](/es/componentes/link/).
+
+## Qué hacer y qué evitar
+
+**Hacer**
+
+- Muestra el conteo con `count` y deja que `max` se encargue del "99+".
+- Da un `accessible-label` al número y al punto cuando informan algo, como "3 mensajes sin leer".
+- Combina el Badge con un texto al lado cuando el color solo cargaría el sentido.
+
+**Evitar**
+
+- No uses el punto como única pista de un estado importante. El color y la forma no bastan para quien no los ve.
+- No pongas `aria-label` en el elemento. Usa `accessible-label`.
+- No uses el Badge como botón ni como filtro.
+- No escribas frases: el Badge es para una o dos palabras.
+
+## React
+
+Usa `TgBadge` de `@auronforge/tangerine-react`. Las props son las mismas, en camelCase:
+
+```jsx
+<TgBadge label="Nuevo" />
+<TgBadge count={mensajes} accessibleLabel={`${mensajes} mensajes sin leer`} />
+```
+
+## Angular
+
+Usa el `CUSTOM_ELEMENTS_SCHEMA` y enlaza las propiedades en la plantilla:
+
+```html
+<tg-badge [count]="mensajes" [accessibleLabel]="mensajes + ' mensajes sin leer'"></tg-badge>
+```
+
+## Accesibilidad
+
+- El texto visible queda oculto para el lector de pantalla (`aria-hidden`), y un texto oculto visualmente trae lo que se debe leer: el `accessible-label`, o el número completo, o el `label`. Así "99+" se lee como el número real y nada se lee dos veces.
+- **Punto:** sin `accessible-label`, el punto es decorativo y sale de la lectura. Si informa algo, como "hay novedades", dale un `accessible-label` o escribe el sentido como texto al lado.
+- **Sin foco:** el Badge no entra en el orden de Tab y no tiene rol interactivo.
+- **Contraste:** el texto pasa 4,5:1 en todos los colores, en los dos temas y modos.
+- **Alto contraste y texto ampliado:** con colores forzados, el texto y el punto siguen visibles. Con el texto al 200 %, el Badge crece con el contenido y no recorta el número.
+
+## API de código
+
+<ApiDoComponente tag="tg-badge" lang="es" />

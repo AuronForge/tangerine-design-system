@@ -1,4 +1,5 @@
 // Arquivo gerado por tools/gerar-adaptadores.mjs a partir do custom-elements.json. Não edite à mão.
+export { TgBadge } from './tg-badge.js';
 export { TgButton } from './tg-button.js';
 export { TgCheckbox } from './tg-checkbox.js';
 export { TgChip } from './tg-chip.js';

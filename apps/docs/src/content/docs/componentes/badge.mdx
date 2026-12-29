@@ -1,0 +1,81 @@
+---
+title: Badge
+description: "Marca de status ou de contagem, só de exibição, com cor, tamanho e nome acessível. Maturidade experimental."
+---
+
+import ApiDoComponente from '../../../components/ApiDoComponente.astro';
+
+**Maturidade:** Experimental
+
+## Visão geral
+
+O Badge é uma marca pequena em forma de pílula, só de exibição. Ele mostra um **texto curto** (`label`, como "Novo"), um **número** (`count`) ou, sem nenhum dos dois, um **ponto**. Ele não recebe foco, não é clicável e não dispara eventos.
+
+<div class="tg-exemplo-vivo" style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
+  <tg-badge label="Novo"></tg-badge>
+  <tg-badge color="primary" count="3" accessible-label="3 mensagens não lidas"></tg-badge>
+  <tg-badge color="secondary" count="120"></tg-badge>
+  <tg-badge color="tertiary" size="sm" label="Beta"></tg-badge>
+  <tg-badge color="primary" accessible-label="Há novidades"></tg-badge>
+</div>
+
+## Uso
+
+- **Texto (`label`):** um texto curto, de uma ou duas palavras.
+- **Contagem (`count`):** um inteiro maior ou igual a 0. `0` mostra "0" e não vira ponto. Valor negativo, decimal ou não numérico vale 0 e avisa em desenvolvimento.
+- **Limite (`max`):** o padrão é 99. Acima dele o Badge mostra `{max}+`, como "99+". Quem usa leitor de tela ainda recebe o número completo.
+- **Texto e contagem juntos:** vale a contagem, e há aviso em desenvolvimento. Use um ou outro.
+- **Ponto:** sem `label` nem `count`, o Badge é um círculo pequeno. Veja a Acessibilidade para o nome dele.
+- **Cor (`color`):** `neutral` (padrão), `primary`, `secondary` ou `tertiary`. O Badge é sempre preenchido, para não se confundir com o [Chip](/componentes/chip/) nem com o [Button](/componentes/button/).
+- **Tamanho (`size`):** `md` (24 px, padrão) ou `sm` (20 px).
+- **Raio:** a variável `--tg-badge-radius` troca o raio (o padrão é pílula).
+
+## Quando usar Badge ou Chip
+
+- Use o **Badge** para **mostrar** um status ou uma contagem que a pessoa só lê: "Novo", "3", "99+".
+- Use o [Chip](/componentes/chip/) quando a pessoa **age** sobre a etiqueta: filtrar (seleção) ou tirar (remoção).
+- Se a marca precisa ser clicável, ela não é um Badge: use um [Button](/componentes/button/) ou um [Link](/componentes/link/).
+
+## Fazer e evitar
+
+**Fazer**
+
+- Mostre a contagem com `count` e deixe o `max` cuidar do "99+".
+- Dê `accessible-label` ao número e ao ponto quando eles informam algo, como "3 mensagens não lidas".
+- Combine o Badge com um texto ao lado quando a cor sozinha carregaria o sentido.
+
+**Evitar**
+
+- Não use o ponto como única pista de um estado importante. A cor e a forma não bastam para quem não as vê.
+- Não coloque `aria-label` no elemento. Use `accessible-label`.
+- Não use o Badge como botão nem como filtro.
+- Não escreva frases: o Badge é para uma ou duas palavras.
+
+## React
+
+Use `TgBadge` de `@auronforge/tangerine-react`. As props são as mesmas, em camelCase:
+
+```jsx
+<TgBadge label="Novo" />
+<TgBadge count={mensagens} accessibleLabel={`${mensagens} mensagens não lidas`} />
+```
+
+## Angular
+
+Use o `CUSTOM_ELEMENTS_SCHEMA` e ligue as propriedades no template:
+
+```html
+<tg-badge [count]="mensagens" [accessibleLabel]="mensagens + ' mensagens não lidas'"></tg-badge>
+```
+
+## Acessibilidade
+
+- O texto visível fica escondido do leitor de tela (`aria-hidden`), e um texto oculto traz o que deve ser lido: o `accessible-label`, ou o número completo, ou o `label`. Assim "99+" é lido como o número real e nada é lido duas vezes.
+- **Ponto:** sem `accessible-label`, o ponto é decorativo e sai da leitura. Se ele informa algo, como "há novidades", dê um `accessible-label` ou escreva o sentido em texto ao lado.
+- **Sem foco:** o Badge não entra na ordem de Tab e não tem papel interativo.
+- **Contraste:** o texto passa em 4,5:1 em todas as cores, nos dois temas e modos.
+- **Alto contraste e texto ampliado:** com cores forçadas, o texto e o ponto continuam visíveis. Com o texto em 200%, o Badge cresce com o conteúdo e não corta o número.
+
+## API de código
+
+<ApiDoComponente tag="tg-badge" lang="pt-BR" />
