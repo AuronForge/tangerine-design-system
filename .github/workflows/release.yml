@@ -29,6 +29,11 @@ on:
           - ensaio
           - publicar
           - registrar-tag
+      ensaio_congelamento:
+        description: "Ensaio do congelamento da minor anterior (build e pós-processamento; não cria projeto nem envia nada)"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -278,3 +283,114 @@ jobs:
       contents: write
     with:
       versao: ${{ needs.versao.outputs.versao }}
+
+
+  # HIST-46 PR B (ADR-0020, item 2): congela a minor anterior depois da publicação da x.y.0 final.
+  # Não publica nada no npm e não pede aprovação nova: roda só depois de `publicar` ter passado pelo
+  # `npm-publish` que o Mantenedor aprovou. Só age na x.y.0 com y ≥ 3 (a 0.2 é o primeiro congelamento, P6).
+  # Falha aqui não derruba o Release: o erro é anotado e o changelog.yml continua (continue-on-error).
+  congelar-versao-anterior:
+    name: congelar-versao-anterior
+    needs: [versao, publicar]
+    if: ${{ !cancelled() && ((needs.versao.outputs.acao == 'publicar' && needs.publicar.result == 'success') || (needs.versao.outputs.acao == 'ensaio' && inputs.ensaio_congelamento)) }}
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+      - name: guardar as ferramentas fora da árvore (o checkout da tag não as tem)
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/tooling/scripts" "$RUNNER_TEMP/tooling/src/lib"
+          cp apps/docs/scripts/pos-processar-versao-congelada.mjs "$RUNNER_TEMP/tooling/scripts/"
+          cp apps/docs/src/lib/versoes.mjs "$RUNNER_TEMP/tooling/src/lib/"
+          cp apps/docs/public/_headers "$RUNNER_TEMP/tooling/_headers"
+      - name: calcular a minor a congelar
+        id: alvo
+        env:
+          VERSAO: ${{ needs.versao.outputs.versao }}
+        run: |
+          set -euo pipefail
+          # Regra no alvo-congelamento.mjs (ADR-0020, DA-50): 0.3.0 congela 0.2; 1.0.0 congela a última 0.x; 1.1.0 congela 1.0.
+          git tag -l 'v*' | node apps/docs/scripts/alvo-congelamento.mjs "$VERSAO" > alvo.txt
+          cat alvo.txt
+          if grep -q '^congelar=true$' alvo.txt; then
+            grep -E '^(minor|tag|slug)=' alvo.txt >> "$GITHUB_OUTPUT"
+            echo "congelar=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "congelar=false" >> "$GITHUB_OUTPUT"
+            echo "Nada a congelar em $VERSAO: $(grep '^motivo=' alvo.txt | cut -d= -f2-)" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: steps.alvo.outputs.congelar == 'true'
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: instalar dependências da tag congelada
+        if: steps.alvo.outputs.congelar == 'true'
+        env:
+          TAG: ${{ steps.alvo.outputs.tag }}
+        run: |
+          set -euo pipefail
+          git checkout --detach "$TAG"
+          npm ci --ignore-scripts
+      - name: build da documentação e do Storybook da mesma versão
+        if: steps.alvo.outputs.congelar == 'true'
+        env:
+          MINOR: ${{ steps.alvo.outputs.minor }}
+          SLUG: ${{ steps.alvo.outputs.slug }}
+        run: |
+          set -euo pipefail
+          PUBLIC_VERSAO_DOCS="$MINOR" PUBLIC_STORYBOOK_URL="https://tangerine-storybook-$SLUG.pages.dev" \
+            npx nx run docs:build --skip-nx-cache
+          npx nx run storybook:build --skip-nx-cache
+      - name: pós-processar o dist da documentação (faixa, noindex, rotas.json e _headers)
+        if: steps.alvo.outputs.congelar == 'true'
+        env:
+          MINOR: ${{ steps.alvo.outputs.minor }}
+        run: node "$RUNNER_TEMP/tooling/scripts/pos-processar-versao-congelada.mjs" apps/docs/dist --versao "$MINOR" --url https://tangerine-docs.pages.dev/ --cabecalhos "$RUNNER_TEMP/tooling/_headers"
+      - name: criar os projetos do par congelado, se não existirem
+        if: steps.alvo.outputs.congelar == 'true' && !inputs.ensaio_congelamento
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SLUG: ${{ steps.alvo.outputs.slug }}
+        run: |
+          set -uo pipefail
+          for projeto in "tangerine-docs-$SLUG" "tangerine-storybook-$SLUG"; do
+            saida=$(npx wrangler pages project create "$projeto" --production-branch=main 2>&1)
+            estado=$?
+            if [ "$estado" -ne 0 ] && ! printf '%s' "$saida" | grep -qi "already exists"; then
+              echo "$saida"
+              echo "::error::Não foi possível criar o projeto $projeto. Confira a permissão Cloudflare Pages: Edit do token."
+              exit 1
+            fi
+            echo "$projeto pronto."
+          done
+      - name: enviar a documentação e o Storybook congelados
+        if: steps.alvo.outputs.congelar == 'true' && !inputs.ensaio_congelamento
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SLUG: ${{ steps.alvo.outputs.slug }}
+        run: |
+          set -euo pipefail
+          npx wrangler pages deploy apps/docs/dist --project-name="tangerine-docs-$SLUG" --branch=main --commit-dirty=true
+          npx wrangler pages deploy apps/storybook/dist --project-name="tangerine-storybook-$SLUG" --branch=main --commit-dirty=true
+      - name: registrar o congelamento no resumo
+        if: steps.alvo.outputs.congelar == 'true'
+        env:
+          MINOR: ${{ steps.alvo.outputs.minor }}
+          SLUG: ${{ steps.alvo.outputs.slug }}
+          ENSAIO: ${{ inputs.ensaio_congelamento }}
+        run: |
+          if [ "$ENSAIO" = "true" ]; then
+            echo "### Ensaio do congelamento de $MINOR: build e pós-processamento feitos, nada enviado." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "### Versão $MINOR congelada em tangerine-docs-$SLUG.pages.dev e tangerine-storybook-$SLUG.pages.dev" >> "$GITHUB_STEP_SUMMARY"
+          fi
