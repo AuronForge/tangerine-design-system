@@ -3,8 +3,6 @@ title: Button
 description: Botão que dispara uma ação na tela. Maturidade experimental.
 ---
 
-import ApiDoComponente from '../../../components/ApiDoComponente.astro';
-import ExemploEmAbas from '../../../components/ExemploEmAbas.astro';
 import ExemplosDoButton from '../../../components/ExemplosDoButton.astro';
 
 **Maturidade:** Experimental
@@ -50,11 +48,15 @@ Cor e tipo são independentes: qualquer cor pode usar qualquer tipo. O padrão �
 
 <ExemplosDoButton tipo="matriz" />
 
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="Propriedades de cor e tipo do botão">
+
 | Propriedade | Valores | Padrão | Descrição |
 | --- | --- | --- | --- |
 | `color` | `primary`, `secondary`, `tertiary` | `primary` | Cor da ação. |
 | `variant` | `filled`, `outlined`, `text` | `filled` | Aparência do botão. |
 | `type` (atributo HTML) | `button`, `submit`, `reset` | `button` | Tipo nativo do botão. Não define a aparência. |
+
+</div>
 
 Tamanhos: pequeno (`sm`), médio (`md`, padrão) e grande (`lg`). Escolha pelo espaço e pelo contexto, e use o mesmo tamanho em botões vizinhos.
 
@@ -137,20 +139,3 @@ As grades do Tema B usam fonte com serifa (Georgia, com fonte alternativa). O Te
 <div class="tg-rolagem" role="region" tabindex="0" aria-label="Grade de estados, cor terciária, Tema B, modo escuro">
   <img src="/componentes/button/grade-tema-b-terciaria-escuro.png" alt="Grade de estados do botão na cor terciária, Tema B, modo escuro: linhas por tamanho (sm, md, lg) e colunas por estado (padrão, hover, pressionado, foco, desabilitado), nos tipos preenchido, contorno e texto. A amostra usa fonte com serifa (Georgia, com fonte alternativa)." />
 </div>
-
-## Acessibilidade
-
-- O botão usa o elemento `button` nativo, então funciona com teclado e com leitor de tela.
-- Segue o padrão de botão do [APG](https://www.w3.org/WAI/ARIA/apg/patterns/button/) (WAI-ARIA Authoring Practices). Tab leva o foco até o botão. Enter e Espaço o ativam, como em um botão comum.
-- Um botão desabilitado não recebe foco nem dispara ação. Explique por perto por que ele está indisponível.
-- Não coloque `aria-label` ou `aria-describedby` no elemento. Use `accessibleLabel` e `accessibleDescription`.
-
-## API de código
-
-<ApiDoComponente tag="tg-button" lang="pt-BR" />
-
-## Exemplos
-
-<ExemploEmAbas story="button-playground" lang="pt-BR" />
-
-**Limitação de formulário:** o Button não envia `name` nem `value` no envio, e `event.submitter` não é preenchido. Os tipos `submit` e `reset` funcionam chamando `form.requestSubmit()` e `form.reset()`.

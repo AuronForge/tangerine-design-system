@@ -2,9 +2,12 @@
 // Exemplo com o componente real renderizado e o código em abas HTML, React e Angular (ADR-0018, HIST-22).
 // O trecho HTML é o mesmo markup que renderiza o exemplo (fonte única); React e Angular são arquivos-fonte revisados no PR.
 import { Code, TabItem, Tabs } from '@astrojs/starlight/components';
-import html from '../exemplos/button/primario.html?raw';
-import react from '../exemplos/button/primario.react.txt?raw';
-import angular from '../exemplos/button/primario.angular.txt?raw';
+import buttonHtml from '../exemplos/button/primario.html?raw';
+import buttonReact from '../exemplos/button/primario.react.txt?raw';
+import buttonAngular from '../exemplos/button/primario.angular.txt?raw';
+import textHtml from '../exemplos/text/principal.html?raw';
+import textReact from '../exemplos/text/principal.react.txt?raw';
+import textAngular from '../exemplos/text/principal.angular.txt?raw';
 import type { ChaveDeStory } from '@auronforge/tangerine-contrato-playground';
 import PlaygroundLink from './PlaygroundLink.astro';
 
@@ -12,13 +15,20 @@ interface Props {
   /** Chave da story do Storybook que corresponde ao exemplo (contrato `@auronforge/tangerine-contrato-playground`). */
   story: ChaveDeStory;
   lang: string;
+  /** Componente do exemplo (um conjunto de arquivos em `src/exemplos/<componente>/`). */
+  componente?: 'button' | 'text';
 }
-const { story, lang } = Astro.props;
+const { story, lang, componente = 'button' } = Astro.props;
+const EXEMPLOS = {
+  button: { html: buttonHtml, react: buttonReact, angular: buttonAngular },
+  text: { html: textHtml, react: textReact, angular: textAngular },
+};
+const { html, react, angular } = EXEMPLOS[componente];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const htmlComScript = `<script type="module" src="https://cdn.jsdelivr.net/npm/@auronforge/tangerine-components/dist/tangerine.js"></script>\n\n${html.trim()}`;
 ---
 
-<div class="tg-exemplo-vivo" data-exemplo="button" set:html={html} />
+<div class="tg-exemplo-vivo" data-exemplo={componente} set:html={html} />
 <Tabs syncKey="framework">
   <TabItem label="HTML"><Code code={htmlComScript} lang="html" /></TabItem>
   <TabItem label="React"><Code code={react.trim()} lang="tsx" /></TabItem>
