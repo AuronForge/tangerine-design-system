@@ -196,3 +196,14 @@ test('HIST-39: o manifesto do tg-chip traz atributos, parts, eventos e variável
   assert.deepEqual(chip.events.map((e) => e.name).sort(), ['change', 'tg-remove']);
   assert.deepEqual(chip.cssProperties.map((c) => c.name), ['--tg-chip-radius']);
 });
+
+// HIST-38: contrato público do tg-badge (DA-49a).
+test('HIST-38: o manifesto do tg-badge traz atributos, part e variável CSS do contrato, sem eventos', async () => {
+  const manifesto = JSON.parse(await readFile(new URL('../dist/custom-elements.json', import.meta.url), 'utf8'));
+  const badge = manifesto.modules.flatMap((m) => m.declarations ?? []).find((d) => d.tagName === 'tg-badge');
+  assert.ok(badge, 'tg-badge ausente do manifesto');
+  assert.deepEqual(badge.attributes.map((a) => a.name).sort(), ['accessible-label', 'color', 'count', 'label', 'max', 'size']);
+  assert.deepEqual(badge.cssParts.map((p) => p.name), ['base']);
+  assert.deepEqual(badge.events ?? [], []);
+  assert.deepEqual(badge.cssProperties.map((c) => c.name), ['--tg-badge-radius']);
+});
