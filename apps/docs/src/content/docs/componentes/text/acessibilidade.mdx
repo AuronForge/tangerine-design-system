@@ -8,6 +8,8 @@ head:
 ## Acessibilidade
 
 - O texto é um `p` ou um `span` nativo, dentro do componente. Não tem papel ARIA próprio, não recebe foco e não dispara eventos.
-- Os dois tons, `primary` e `secondary`, têm contraste de 4,5:1 com a superfície.
+- Os dois tons, `primary` e `secondary`, têm contraste de pelo menos 4,5:1 com a superfície padrão (branca no modo claro) e com a superfície sutil, nos modos claro e escuro.
+- Não use só a cor do tom para indicar um estado, como erro ou campo obrigatório: acrescente texto ou um ícone com nome acessível.
+- Se o texto estiver em outro idioma que o da página, marque o `tg-text` com o atributo `lang`, para o leitor de tela usar a pronúncia certa.
 - A semântica fica com o produto: use `as="p"` para parágrafo e `as="span"` para texto em linha. Para títulos, use o `tg-heading`.
 - Não use `size="xs"` para instruções ou mensagens de erro, que pedem leitura com atenção.

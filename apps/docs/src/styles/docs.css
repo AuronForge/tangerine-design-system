@@ -19,12 +19,24 @@
 /* Exemplo vivo com abas de código (HIST-22) */
 .tg-exemplo-vivo { display: flex; gap: 0.75rem; flex-wrap: wrap; padding: 1.25rem; border: 1px solid var(--tg-color-border-divider, #8886); border-radius: var(--tg-radius-lg, 12px); background: var(--tg-color-surface); }
 .tg-playground-link { display: inline-block; margin-block: 0.5rem 1.5rem; }
-table.tg-api code { white-space: pre-wrap; }
+table.tg-api code { white-space: pre-wrap; overflow-wrap: break-word; }
+table.tg-api :is(th, td):not(:last-child) { overflow-wrap: break-word; }
 /* Contêiner que rola na horizontal, focável pelo teclado e com nome (tabelas da API e grades de estados do Button). */
-.tg-rolagem { overflow-x: auto; max-inline-size: 100%; margin-block: 1rem; }
+.tg-rolagem { overflow-x: auto; max-inline-size: 100%; margin-block: 1rem; scrollbar-width: thin;
+  /* Sombra nas bordas que ainda têm conteúdo para rolar (a PD pediu um sinal de rolagem): as duas primeiras camadas cobrem a sombra na ponta, as duas últimas a desenham. */
+  background:
+    linear-gradient(90deg, var(--tg-color-surface) 30%, #0000) 0 0 / 2rem 100% no-repeat local,
+    linear-gradient(270deg, var(--tg-color-surface) 30%, #0000) 100% 0 / 2rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--tg-color-text-primary) 22%, #0000), #0000) 0 0 / 0.75rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--tg-color-text-primary) 22%, #0000), #0000) 100% 0 / 0.75rem 100% no-repeat scroll; }
 .tg-rolagem:focus-visible { outline: 2px solid var(--tg-color-focus-ring); outline-offset: 2px; }
 .tg-rolagem table { display: table; margin-block: 0; min-inline-size: 100%; overflow: visible; }
-table.tg-api td:last-child { min-inline-size: 16rem; }
+table.tg-api td:last-child { min-inline-size: 8rem; }
+table.tg-api :is(th, td) { padding-inline: 0.5rem; }
+table.tg-api code { font-size: 0.8125rem; }
+/* Só o nome (camelCase longo, sem ponto de quebra) quebra em qualquer lugar; os demais ficam inteiros. */
+table.tg-api td:first-child code { overflow-wrap: anywhere; }
+table.tg-api td:first-child { min-inline-size: 6rem; }
 .tg-rolagem img { display: block; margin: 0; inline-size: 100%; }
 @media (max-width: 50rem) { .tg-rolagem img { min-inline-size: 50rem; } }
 .tg-rodape-licencas { margin-block-start: 1rem; font-size: 0.85rem; }

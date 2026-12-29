@@ -17,7 +17,7 @@ const PREFIXOS = { pt: '', en: '/en', es: '/es' };
 const ROTULOS = {
   pt: { nav: 'Abas do componente', visao: 'Visão geral', exemplos: 'Exemplos', api: 'API', acessibilidade: 'Acessibilidade' },
   en: { nav: 'Component tabs', visao: 'Overview', exemplos: 'Examples', api: 'API', acessibilidade: 'Accessibility' },
-  es: { nav: 'Pestañas del componente', visao: 'Descripción general', exemplos: 'Ejemplos', api: 'API', acessibilidade: 'Accesibilidad' },
+  es: { nav: 'Pestañas del componente', visao: 'Resumen', exemplos: 'Ejemplos', api: 'API', acessibilidade: 'Accesibilidad' },
 };
 // Títulos de nível 2 das páginas de antes da divisão, por componente e idioma (escritos uma vez, da develop de 29/12): nenhum pode se perder nas abas.
 const TITULOS = {
@@ -182,4 +182,32 @@ test('HIST-45 (CA 7): as abas são links com foco visível e o teclado percorre 
   }
   assert.deepEqual(ordem, ['Visão geral', 'Exemplos', 'API', 'Acessibilidade']);
   await contexto.close();
+});
+
+test('HIST-45 (PD): na aba API, em tela larga a tabela cabe sem rolar, e quando rola a região mostra a sombra de rolagem', async () => {
+  for (const [idioma, prefixo] of Object.entries(PREFIXOS)) {
+    const larga = await navegador.newContext({ viewport: { width: 1280, height: 900 } });
+    const pagina = await larga.newPage();
+    await pagina.goto(`${origem}${rotaDaAba(prefixo, 'button', 'api')}`);
+    const estouros = await pagina.locator('.tg-rolagem').evaluateAll((rs) => rs.map((r) => r.scrollWidth - r.clientWidth));
+    assert.ok(estouros.length >= 4 && estouros.every((e) => e <= 1), `${idioma}: tabela corta a coluna em 1280 px (${estouros})`);
+    await larga.close();
+    const estreita = await navegador.newContext({ viewport: { width: 420, height: 900 } });
+    const pagina2 = await estreita.newPage();
+    await pagina2.goto(`${origem}${rotaDaAba(prefixo, 'button', 'api')}`);
+    const fundo = await pagina2.locator('.tg-rolagem').first().evaluate((r) => getComputedStyle(r).backgroundImage);
+    assert.ok(fundo.includes('radial-gradient'), `${idioma}: sem sombra de rolagem (${fundo})`);
+    await estreita.close();
+  }
+});
+
+test('HIST-45 (QA, CA 3): a aba Exemplos do Text tem o componente real, HTML, React, Angular e o link do playground, nos três idiomas', async () => {
+  for (const [idioma, prefixo] of Object.entries(PREFIXOS)) {
+    const html = await lerHtml(rotaDaAba(prefixo, 'text', 'exemplos'));
+    assert.match(html, /<div class="tg-exemplo-vivo"[^>]*data-exemplo="text"[^>]*><tg-text size="lg" weight="semibold">Tangerine<\/tg-text>/, `${idioma}: sem o exemplo real`);
+    for (const aba of ['HTML', 'React', 'Angular']) assert.ok(html.includes(`>${aba}</a>`) || html.includes(`>${aba}<`), `${idioma}: sem a aba ${aba}`);
+    assert.match(html, /TgText/, `${idioma}: sem o código React`);
+    assert.match(html, /tangerine-components\/text\.js/, `${idioma}: sem o código Angular`);
+    assert.match(html, /data-story="components-text--playground"/, `${idioma}: sem o link do playground`);
+  }
 });

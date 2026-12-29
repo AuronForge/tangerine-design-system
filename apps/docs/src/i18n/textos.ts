@@ -69,7 +69,7 @@ export const textos = {
     separadorDecimal: '.',
   },
   es: {
-    abas: { nav: 'Pestañas del componente', visao: 'Descripción general', exemplos: 'Ejemplos', api: 'API', acessibilidade: 'Accesibilidad' },
+    abas: { nav: 'Pestañas del componente', visao: 'Resumen', exemplos: 'Ejemplos', api: 'API', acessibilidade: 'Accesibilidad' },
     cabecalho: {
       marca: 'Tangerine, inicio', menu: { guias: 'Guías', fundamentos: 'Fundamentos', componentes: 'Componentes', temas: 'Temas' },
       ferramentas: 'Herramientas del sitio', menuSecoes: 'Secciones del sitio', versao: (v: string) => `Versión ${v.replace(/^v/, '')}`,
