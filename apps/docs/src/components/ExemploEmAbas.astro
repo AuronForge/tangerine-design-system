@@ -8,6 +8,9 @@ import buttonAngular from '../exemplos/button/primario.angular.txt?raw';
 import textHtml from '../exemplos/text/principal.html?raw';
 import textReact from '../exemplos/text/principal.react.txt?raw';
 import textAngular from '../exemplos/text/principal.angular.txt?raw';
+import boxHtml from '../exemplos/box/principal.html?raw';
+import boxReact from '../exemplos/box/principal.react.txt?raw';
+import boxAngular from '../exemplos/box/principal.angular.txt?raw';
 import type { ChaveDeStory } from '@auronforge/tangerine-contrato-playground';
 import PlaygroundLink from './PlaygroundLink.astro';
 
@@ -16,12 +19,13 @@ interface Props {
   story: ChaveDeStory;
   lang: string;
   /** Componente do exemplo (um conjunto de arquivos em `src/exemplos/<componente>/`). */
-  componente?: 'button' | 'text';
+  componente?: 'button' | 'text' | 'box';
 }
 const { story, lang, componente = 'button' } = Astro.props;
 const EXEMPLOS = {
   button: { html: buttonHtml, react: buttonReact, angular: buttonAngular },
   text: { html: textHtml, react: textReact, angular: textAngular },
+  box: { html: boxHtml, react: boxReact, angular: boxAngular },
 };
 const { html, react, angular } = EXEMPLOS[componente];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');

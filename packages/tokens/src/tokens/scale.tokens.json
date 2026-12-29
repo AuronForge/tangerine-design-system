@@ -87,6 +87,31 @@
         "unit": "px"
       },
       "$description": "Espaçamento da grade de 4 px. Origem: Decisão do Mantenedor, 12/12/2026 (marca/figcraft/entregas-e02/01-hist-08-escala-proposta.md)."
+    },
+    "xs": {
+      "$type": "dimension",
+      "$value": "{space.1}",
+      "$description": "Escala semântica de espaçamento (DA-52/53), para padding e gap dos componentes de layout. Origem: contrato da E09 (Arquiteto, 29/12/2026)."
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": "{space.2}",
+      "$description": "Escala semântica de espaçamento (DA-52/53), para padding e gap dos componentes de layout. Origem: contrato da E09 (Arquiteto, 29/12/2026)."
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "{space.4}",
+      "$description": "Escala semântica de espaçamento (DA-52/53), para padding e gap dos componentes de layout. Origem: contrato da E09 (Arquiteto, 29/12/2026)."
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "{space.6}",
+      "$description": "Escala semântica de espaçamento (DA-52/53), para padding e gap dos componentes de layout. Origem: contrato da E09 (Arquiteto, 29/12/2026)."
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": "{space.8}",
+      "$description": "Escala semântica de espaçamento (DA-52/53), para padding e gap dos componentes de layout. Origem: contrato da E09 (Arquiteto, 29/12/2026)."
     }
   },
   "size": {

@@ -11,7 +11,7 @@ const PALAVRAS = {
     'surface', 'subtle', 'raised', 'placeholder', 'text', 'primary', 'secondary', 'tertiary', 'disabled', 'on', 'action', 'brand', 'link', 'focus', 'ring',
     'border', 'field', 'divider', 'feedback', 'success', 'warning', 'error', 'info', 'background', 'hover', 'pressed',
   ],
-  space: ['0', '1', '2', '3', '4', '5', '6', '8', '10', '12', '16'],
+  space: ['0', '1', '2', '3', '4', '5', '6', '8', '10', '12', '16', 'xs', 'sm', 'md', 'lg', 'xl'],
   size: ['control', 'sm', 'md', 'lg'],
   focus: ['ring', 'width', 'offset'],
   radius: ['none', 'sm', 'md', 'lg', 'full'],

@@ -29,6 +29,7 @@ export const LANG_POR_LOCALE: Readonly<Record<Locale, string>> = { pt: 'pt-BR', 
 export const STORIES_DA_DOCUMENTACAO = {
   'button-playground': { meta: 'components-button', story: 'playground' },
   'text-playground': { meta: 'components-text', story: 'playground' },
+  'box-playground': { meta: 'components-box', story: 'playground' },
 } as const;
 
 export type ChaveDeStory = keyof typeof STORIES_DA_DOCUMENTACAO;
