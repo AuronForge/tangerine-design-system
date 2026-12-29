@@ -20,7 +20,7 @@ test('injeta a faixa e o noindex uma vez', () => {
 test('a nota do índice oculto fica abaixo do título, fora da faixa, com o link', () => {
   const comTitulo = '<!doctype html><html lang="pt-BR"><head><title>Button</title></head><body><main><h1>Button</h1><p>Texto</p></main></body></html>';
   const saida = posProcessarHtml(comTitulo, opcoes);
-  assert.match(saida, /<\/h1><p data-indice-oculto[^>]*>Nesta versão, o índice &quot;Nesta página&quot; não aparece em telas estreitas\. <a href="https:\/\/tangerine-docs\.pages\.dev\/"[^>]*>Veja a página na versão atual<\/a>\./);
+  assert.match(saida, /<\/h1><p data-indice-oculto[^>]*>Nesta versão, o índice &quot;Nesta página&quot; não aparece em telas menores\. <a href="https:\/\/tangerine-docs\.pages\.dev\/"[^>]*>Veja a página na versão atual<\/a>\./);
   assert.doesNotMatch(saida.slice(saida.indexOf('<section data-versao-congelada'), saida.indexOf('</section>')), /data-indice-oculto/);
 });
 

@@ -11,9 +11,9 @@ import { rotasDasPaginas } from '../src/lib/versoes.mjs';
 export const MARCA = 'data-versao-congelada';
 
 const TEXTOS = {
-  pt: { titulo: 'Versão da documentação', aviso: (v) => `Você está vendo a versão ${v}.`, ir: 'Ir para a versão atual', indice: 'Nesta versão, o índice "Nesta página" não aparece em telas estreitas.', ver: 'Veja a página na versão atual' },
-  en: { titulo: 'Documentation version', aviso: (v) => `You are viewing version ${v}.`, ir: 'Go to the current version', indice: 'In this version, the "On this page" outline does not show on narrow screens.', ver: 'See this page in the current version' },
-  es: { titulo: 'Versión de la documentación', aviso: (v) => `Estás viendo la versión ${v}.`, ir: 'Ir a la versión actual', indice: 'En esta versión, el índice "En esta página" no aparece en pantallas estrechas.', ver: 'Consulta la página en la versión actual' },
+  pt: { titulo: 'Versão da documentação', aviso: (v) => `Você está vendo a versão ${v}.`, ir: 'Ir para a versão atual', indice: 'Nesta versão, o índice "Nesta página" não aparece em telas menores.', ver: 'Veja a página na versão atual' },
+  en: { titulo: 'Documentation version', aviso: (v) => `You are viewing version ${v}.`, ir: 'Go to the current version', indice: 'In this version, the "On this page" outline does not show on smaller screens.', ver: 'See this page in the current version' },
+  es: { titulo: 'Versión de la documentación', aviso: (v) => `Estás viendo la versión ${v}.`, ir: 'Ir a la versión actual', indice: 'En esta versión, el índice "En esta página" no aparece en pantallas más pequeñas.', ver: 'Consulta la página en la versión actual' },
 };
 
 const escapar = (texto) => texto.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
