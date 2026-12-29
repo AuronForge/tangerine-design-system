@@ -66,6 +66,14 @@ test('o seletor de idioma lista os três idiomas e a barra lateral é traduzida'
   assert.ok((await dist('es/guias/tema-a-mao')).includes('Guías'));
 });
 
+test('o link do exemplo do tema B aponta para o título do mesmo exemplo nos três idiomas', async () => {
+  for (const [rota, ancora] of [['guias/tema-a-mao', 'exemplo-o-tema-b'], ['en/guias/tema-a-mao', 'example-theme-b'], ['es/guias/tema-a-mao', 'ejemplo-el-tema-b']]) {
+    const html = await dist(rota);
+    assert.ok(html.includes(`id="${ancora}"`), `${rota}: sem o título #${ancora}`);
+    assert.ok(html.includes(`href="#${ancora}"`), `${rota}: o link não aponta para #${ancora}`);
+  }
+});
+
 test('o exemplo de contraste mostrado nas páginas não carrega comentários em português', async () => {
   for (const rota of ['guias/tema-a-mao', 'en/guias/tema-a-mao', 'es/guias/tema-a-mao']) {
     assert.ok(!(await dist(rota)).includes('Luminância relativa'), rota);

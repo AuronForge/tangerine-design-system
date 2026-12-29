@@ -16,7 +16,7 @@ export const textos = {
     tabelaDeEspacamento: 'Tabela da escala de espaçamento',
     tabelaDeTipografia: { family: 'Tabela de famílias de fonte', size: 'Tabela de tamanhos de fonte', weight: 'Tabela de pesos de fonte' },
     exemploFamilia: 'Interfaces claras, código preciso.', exemploTexto: 'Interfaces claras com o Tangerine.',
-    temaB: (modo: string) => `Tema B, modo ${modo}`, textoDoTemaB: 'Texto do tema B com', umLink: 'um link', salvar: 'Salvar', cancelar: 'Cancelar',
+    temaB: (modo: string) => `Tema B, modo ${modo}`, textoDoTemaB: 'Texto do tema B com', umLink: 'um link', ancoraDoTemaB: 'exemplo-o-tema-b', salvar: 'Salvar', cancelar: 'Cancelar',
     exemplosDoButton: { variantes: 'Tipos do botão', cores: 'Cores do botão', matriz: 'Cores e tipos do botão', tamanhos: 'Tamanhos do botão', fazer: 'Fazer', evitar: 'Evitar', rotuloBom: 'Salvar alteração', rotuloRuim: 'Clique aqui' },
     legendas: {
       divisor: 'divisor: não use para texto', marca: 'texto sobre esta cor:', superficie: 'texto principal sobre esta cor:',
@@ -37,7 +37,7 @@ export const textos = {
     tabelaDeEspacamento: 'Spacing scale table',
     tabelaDeTipografia: { family: 'Font family table', size: 'Font size table', weight: 'Font weight table' },
     exemploFamilia: 'Clear interfaces, precise code.', exemploTexto: 'Clear interfaces with Tangerine.',
-    temaB: (modo: string) => `Theme B, ${modo} mode`, textoDoTemaB: 'Theme B text with', umLink: 'a link', salvar: 'Save', cancelar: 'Cancel',
+    temaB: (modo: string) => `Theme B, ${modo} mode`, textoDoTemaB: 'Theme B text with', umLink: 'a link', ancoraDoTemaB: 'example-theme-b', salvar: 'Save', cancelar: 'Cancel',
     exemplosDoButton: { variantes: 'Button variants', cores: 'Button colors', matriz: 'Button colors and variants', tamanhos: 'Button sizes', fazer: 'Do', evitar: "Don't", rotuloBom: 'Save changes', rotuloRuim: 'Click here' },
     legendas: {
       divisor: 'divider: do not use for text', marca: 'text on this color:', superficie: 'primary text on this color:',
@@ -58,7 +58,7 @@ export const textos = {
     tabelaDeEspacamento: 'Tabla de la escala de espaciado',
     tabelaDeTipografia: { family: 'Tabla de familias de fuente', size: 'Tabla de tamaños de fuente', weight: 'Tabla de pesos de fuente' },
     exemploFamilia: 'Interfaces claras, código preciso.', exemploTexto: 'Interfaces claras con Tangerine.',
-    temaB: (modo: string) => `Tema B, modo ${modo}`, textoDoTemaB: 'Texto del tema B con', umLink: 'un enlace', salvar: 'Guardar', cancelar: 'Cancelar',
+    temaB: (modo: string) => `Tema B, modo ${modo}`, textoDoTemaB: 'Texto del tema B con', umLink: 'un enlace', ancoraDoTemaB: 'ejemplo-el-tema-b', salvar: 'Guardar', cancelar: 'Cancelar',
     exemplosDoButton: { variantes: 'Tipos del botón', cores: 'Colores del botón', matriz: 'Colores y tipos del botón', tamanhos: 'Tamaños del botón', fazer: 'Hacer', evitar: 'Evitar', rotuloBom: 'Guardar cambios', rotuloRuim: 'Haz clic aquí' },
     legendas: {
       divisor: 'divisor: no lo uses para texto', marca: 'texto sobre este color:', superficie: 'texto principal sobre este color:',

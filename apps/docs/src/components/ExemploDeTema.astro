@@ -25,7 +25,7 @@ const modos = [{ id: 'light', nome: t.claro }, { id: 'dark', nome: t.escuro }] a
   {modos.map((m) => (
     <figure class="exemplo-tema-b tg-exemplo-tema" data-tg-mode={m.id}>
       <figcaption>{t.temaB(m.nome.toLowerCase())}</figcaption>
-      <p>{t.textoDoTemaB} <a href="#exemplo-o-tema-b">{t.umLink}</a>.</p>
+      <p>{t.textoDoTemaB} <a href={`#${t.ancoraDoTemaB}`}>{t.umLink}</a>.</p>
       <tg-button color="primary" variant="filled" label={t.salvar}></tg-button>
       <tg-button color="primary" variant="outlined" label={t.cancelar}></tg-button>
     </figure>
