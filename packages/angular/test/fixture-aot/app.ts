@@ -15,7 +15,11 @@ import { TgCheckedAccessor, TgValueAccessor } from '@auronforge/tangerine-angula
     <tg-text-input label="Cidade" [(ngModel)]="cidade"></tg-text-input>
     <tg-text-input label="Rua" [(value)]="rua"></tg-text-input>
     <tg-checkbox label="Aceito" [formControl]="aceito"></tg-checkbox>
-    <tg-checkbox label="Novidades" [(checked)]="novidades"></tg-checkbox>`,
+    <tg-checkbox label="Novidades" [(checked)]="novidades"></tg-checkbox>
+    <tg-switch label="Notificações" [formControl]="notificacoes"></tg-switch>
+    <tg-switch label="Alertas" [(checked)]="alertas"></tg-switch>
+    <tg-radio-group label="Plano" [formControl]="plano"><tg-radio value="a">Básico</tg-radio><tg-radio value="b">Pro</tg-radio></tg-radio-group>
+    <tg-radio-group label="Ciclo" [(value)]="ciclo"><tg-radio value="m">Mensal</tg-radio><tg-radio value="a">Anual</tg-radio></tg-radio-group>`,
 })
 export class Exemplo {
   nome = new FormControl('');
@@ -24,5 +28,9 @@ export class Exemplo {
   rua = '';
   aceito = new FormControl(false);
   novidades = false;
+  notificacoes = new FormControl(false);
+  alertas = false;
+  plano = new FormControl('a');
+  ciclo = 'm';
   clicou(): void {}
 }

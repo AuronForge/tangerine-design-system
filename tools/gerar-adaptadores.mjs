@@ -90,27 +90,39 @@ export function gerarAcessoresAngular(elementos) {
     `/** Campo do Tangerine como a diretiva o enxerga: a propriedade do valor e o que o formulário escreve. */\n` +
     `type CampoTangerine = HTMLElement & { value?: string; checked?: boolean; disabled: boolean; invalid: boolean };\n\n`;
   const classes = usados.map((g) => {
-    const evento = campos.find((e) => e.formulario.valor === g.propriedade).formulario.evento ?? 'input';
+    // Cada elemento escuta o seu evento (`@formEvent`): o Text Input, o `input`; o Radio Group, o `change`. Com mais de um evento no grupo,
+    // a diretiva escuta todos e só age no do elemento em que está (senão o Radio Group emitiria duas vezes: `input` e `change`).
+    const eventoDe = (e) => e.formulario.evento ?? 'input';
+    const eventos = [...new Set(g.tags.map(eventoDe))];
+    const evento = eventos[0];
+    const varios = eventos.length > 1;
+    const porTag = `{ ${g.tags.map((e) => `${JSON.stringify(e.tag)}: ${JSON.stringify(eventoDe(e))}`).join(', ')} }`;
+    const descricaoDoEvento = varios ? `o evento de cada elemento (${g.tags.map((e) => `\`${eventoDe(e)}\` no \`<${e.tag}>\``).join(', ')})` : `o evento \`${evento}\` do elemento`;
     return (
       `/**\n * Integra ${g.tags.map((e) => `\`<${e.tag}>\``).join(', ')} com \`formControl\`, \`formControlName\` e \`ngModel\` (ControlValueAccessor).\n` +
-      ` * Sem Forms, a saída \`${g.saida}\` faz o \`[(${g.propriedade})]\` funcionar: ela só repassa o evento \`${evento}\` do elemento, sem criar evento novo no DOM.\n` +
+      ` * Sem Forms, a saída \`${g.saida}\` faz o \`[(${g.propriedade})]\` funcionar: ela só repassa ${descricaoDoEvento}, sem criar evento novo no DOM.\n` +
       ` * Com um controle, escreve \`invalid\` no campo quando o controle é inválido e foi tocado ou o formulário foi enviado.\n */\n` +
       `@Directive({\n  selector: ${JSON.stringify(seletores(g.tags.map((e) => e.tag), g.propriedade))},\n  standalone: true,\n` +
       `  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => ${g.classe}), multi: true }],\n` +
-      `  host: { '(${evento})': 'aoAlterar()', '(focusout)': 'aoTocar()' },\n})\n` +
+      (varios
+        ? `  host: { ${eventos.map((ev) => `'(${ev})': "aoEvento('${ev}')"`).join(', ')}, '(focusout)': 'aoTocar()' },\n})\n`
+        : `  host: { '(${evento})': 'aoAlterar()', '(focusout)': 'aoTocar()' },\n})\n`) +
       `export class ${g.classe} implements ControlValueAccessor, DoCheck {\n` +
       `  private readonly elemento = inject<ElementRef<CampoTangerine>>(ElementRef).nativeElement;\n` +
       `  private readonly injetor = inject(Injector);\n` +
-      `  /** Valor atual do campo, a cada \`${evento}\`. */\n  readonly ${g.saida} = output<${g.tipo}>();\n` +
+      `  /** Valor atual do campo, a cada ${varios ? 'evento do elemento' : `\`${evento}\``}. */\n  readonly ${g.saida} = output<${g.tipo}>();\n` +
       `  private aoMudar: (valor: ${g.tipo}) => void = () => undefined;\n  private aoTocarRegistrado: () => void = () => undefined;\n\n` +
       `  writeValue(valor: ${g.tipo} | null): void {\n    this.elemento.${g.propriedade} = valor ?? ${g.vazio};\n  }\n` +
       `  registerOnChange(fn: (valor: ${g.tipo}) => void): void {\n    this.aoMudar = fn;\n  }\n` +
       `  registerOnTouched(fn: () => void): void {\n    this.aoTocarRegistrado = fn;\n  }\n` +
       `  setDisabledState(desabilitado: boolean): void {\n    this.elemento.disabled = desabilitado;\n  }\n\n` +
+      (varios
+        ? `  private readonly eventoDoElemento = ${porTag}[this.elemento.localName];\n  /** @internal */\n  aoEvento(tipo: string): void {\n    if (tipo === this.eventoDoElemento) this.aoAlterar();\n  }\n`
+        : '') +
       `  /** @internal */\n  aoAlterar(): void {\n    const valor = this.elemento.${g.propriedade} as ${g.tipo};\n    this.aoMudar(valor);\n    this.${g.saida}.emit(valor);\n  }\n` +
       `  /** @internal */\n  aoTocar(): void {\n    this.aoTocarRegistrado();\n  }\n\n` +
       `  /** Com um controle, o erro aparece quando o controle é inválido e foi tocado ou o formulário foi enviado (o \`:user-invalid\` do Angular). */\n` +
-      `  ngDoCheck(): void {\n    const controle = this.injetor.get(NgControl, null, { optional: true, self: true })?.control;\n    if (!controle) return;\n` +
+      `  ngDoCheck(): void {\n    const controle = this.injetor.get(NgControl, null, { optional: true, self: true })?.control;\n    if (!controle || !('invalid' in this.elemento)) return; // o Switch não tem \`invalid\`\n` +
       `    const formulario = this.injetor.get(ControlContainer, null, { optional: true })?.formDirective as { submitted?: boolean } | null | undefined;\n` +
       `    const invalido = !!controle.invalid && (controle.touched || !!formulario?.submitted);\n    if (this.elemento.invalid !== invalido) this.elemento.invalid = invalido;\n  }\n}\n`
     );

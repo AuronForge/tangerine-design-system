@@ -5,6 +5,7 @@ import tokensCss from '@auronforge/tangerine-tokens/tangerine.css?inline';
 import fontsCss from '@auronforge/tangerine-tokens/fonts.css?inline';
 import temaB from 'tangerine-fixtures/tema-b.css?inline';
 import '../src/button.js';
+import { userEvent } from 'vitest/browser';
 
 // HIST-23, CT-23.03/07/09/10 (CA3): regressão visual do Button por tema e modo, em Chromium e na imagem fixa do CI.
 // As referências ficam em test-browser/__screenshots__/ e são geradas pelo workflow manual "atualizar-referencias-visuais",
@@ -59,6 +60,7 @@ describe.skipIf(!ligado)('CT-23.03 regressão visual do Button', () => {
         await document.fonts.load('500 16px Geist');
         await document.fonts.ready;
         expect([...document.fonts].some((f) => f.family.replace(/"/g, '') === 'Geist' && f.status === 'loaded'), 'a fonte Geist não carregou').toBe(true);
+        await userEvent.unhover(document.body); // o ponteiro é da página: leva-o ao canto (0, 0), fora do quadro
         await expect(quadro).toMatchScreenshot(`button-tema-${tema}-${modo}`);
       });
     }

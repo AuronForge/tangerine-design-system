@@ -4,6 +4,7 @@ import fontsCss from '@auronforge/tangerine-tokens/fonts.css?inline';
 import '../src/heading.js';
 import '../src/text.js';
 import { porTemaEModo } from './icon-quadro.js';
+import { userEvent } from 'vitest/browser';
 
 // HIST-29: regressão visual por pixel (quadro definido pela QA, 24/12). Mesmas regras do icon-visual.test.ts: só com TG_VISUAL=1
 // (CI, Chromium) e referências geradas pelo workflow "atualizar-referencias-visuais", nunca na máquina local.
@@ -38,6 +39,7 @@ describe.skipIf(!ligado)('HIST-29 regressão visual de <tg-heading> e <tg-text>'
 
   porTemaEModo('títulos e textos', { html, estilo }, async (quadro, chave) => {
     await Promise.all([...quadro.querySelectorAll('tg-heading, tg-text')].map((e) => (e as HTMLElement & { updateComplete: Promise<boolean> }).updateComplete));
+    await userEvent.unhover(document.body); // o ponteiro é da página: leva-o ao canto (0, 0), fora do quadro
     await expect(quadro).toMatchScreenshot(`heading-text-${chave}`);
   });
 });
