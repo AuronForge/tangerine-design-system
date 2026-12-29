@@ -1,0 +1,5 @@
+import { TgText } from '@auronforge/tangerine-react';
+
+export function Exemplo() {
+  return <TgText size="lg" weight="semibold">Tangerine</TgText>;
+}

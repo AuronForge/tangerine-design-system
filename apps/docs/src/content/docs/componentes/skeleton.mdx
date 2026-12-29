@@ -1,0 +1,95 @@
+---
+title: Skeleton
+description: "Espaço reservado para conteúdo que está carregando, em linhas de texto, retângulo ou círculo. Maturidade experimental."
+---
+
+import ApiDoComponente from '../../../components/ApiDoComponente.astro';
+
+**Maturidade:** Experimental
+
+## Visão geral
+
+O Skeleton ocupa o lugar de um conteúdo que ainda está carregando, com a forma aproximada dele. Assim a página não muda de tamanho quando o conteúdo chega. Ele é **decorativo**: não recebe foco, não dispara eventos e não é lido por leitores de tela.
+
+<div class="tg-exemplo-vivo" style="display: grid; gap: 1.5rem;">
+  <div style="display: flex; gap: 1rem; align-items: center;">
+    <tg-skeleton variant="circle" style="width: 48px;"></tg-skeleton>
+    <tg-skeleton lines="2" style="flex: 1; margin: 0;"></tg-skeleton>
+  </div>
+  <tg-skeleton variant="rect" style="height: 120px; margin: 0;"></tg-skeleton>
+</div>
+
+```html
+<tg-skeleton variant="circle" style="width: 48px"></tg-skeleton>
+<tg-skeleton lines="2"></tg-skeleton>
+<tg-skeleton variant="rect" style="height: 120px"></tg-skeleton>
+```
+
+## Uso
+
+- **Forma (`variant`):** `text` (padrão), `rect` ou `circle`.
+- **Linhas (`lines`):** só em `text`, de 1 a 20. Com mais de uma, a última tem 60% da largura. Acima de 20 vale 20, e outro valor inválido vale 1, sempre com aviso em desenvolvimento.
+- **Tamanho:** é seu, por `width` e `height` em CSS no próprio elemento. O `text` só precisa da largura, porque cada linha tem a altura da linha do [Texto](/componentes/text/) `md`. O `rect` precisa de `height`. O `circle` usa o menor lado e aceita só um dos dois.
+- **Raio:** a variável `--tg-skeleton-radius` troca o raio do `rect` (o padrão é 4 px).
+
+## Marque o contêiner com `aria-busy`
+
+O Skeleton não diz a ninguém que algo está carregando. Marque com `aria-busy="true"` o contêiner que está sendo preenchido e escreva um texto de apoio:
+
+```html
+<section aria-label="Pedidos" aria-busy="true">
+  <p>Carregando pedidos</p>
+  <tg-skeleton lines="3"></tg-skeleton>
+</section>
+```
+
+Quando o conteúdo chegar, troque o Skeleton e o texto de apoio por ele e mude para `aria-busy="false"`.
+
+## Fazer e evitar
+
+**Fazer**
+
+- Use a forma e o tamanho mais próximos do conteúdo real.
+- Marque o contêiner com `aria-busy="true"` enquanto ele carrega.
+- Mostre uma mensagem de erro no lugar do Skeleton quando o carregamento falhar.
+
+**Evitar**
+
+- Não use o Skeleton como única pista de que algo está carregando.
+- Não use o Skeleton para uma ação em andamento, como salvar ou enviar.
+- Não deixe o Skeleton na tela depois que o conteúdo chegou, nem em uma lista vazia.
+
+## React
+
+Use `TgSkeleton` de `@auronforge/tangerine-react`:
+
+```jsx
+<section aria-label="Pedidos" aria-busy={carregando}>
+  {carregando ? <TgSkeleton lines={3} /> : <ListaDePedidos />}
+</section>
+```
+
+## Angular
+
+Use o `CUSTOM_ELEMENTS_SCHEMA` no componente:
+
+```html
+<section aria-label="Pedidos" [attr.aria-busy]="carregando">
+  @if (carregando) {
+    <tg-skeleton [lines]="3"></tg-skeleton>
+  } @else {
+    <app-lista-de-pedidos />
+  }
+</section>
+```
+
+## Acessibilidade
+
+- **Fora da leitura:** o elemento é oculto para leitores de tela e não cria região viva. O `aria-busy` e o texto de apoio são do produto.
+- **Movimento reduzido:** com `prefers-reduced-motion`, não há brilho, animação nem transição. A forma fica parada.
+- **Contraste:** a cor é suave de propósito e não chega a 3:1, porque a forma é decorativa. Quem informa é o texto de apoio.
+- **Alto contraste:** com cores forçadas, um contorno mantém a forma visível.
+
+## API de código
+
+<ApiDoComponente tag="tg-skeleton" lang="pt-BR" />

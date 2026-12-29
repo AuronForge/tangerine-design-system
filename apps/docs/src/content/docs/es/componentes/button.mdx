@@ -3,8 +3,6 @@ title: Button
 description: "Botón que activa una acción en la pantalla. Madurez: experimental."
 ---
 
-import ApiDoComponente from '../../../../components/ApiDoComponente.astro';
-import ExemploEmAbas from '../../../../components/ExemploEmAbas.astro';
 import ExemplosDoButton from '../../../../components/ExemplosDoButton.astro';
 
 **Madurez:** experimental
@@ -50,11 +48,15 @@ El color y el tipo son independientes: cualquier color puede usar cualquier tipo
 
 <ExemplosDoButton tipo="matriz" />
 
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="Propiedades de color y tipo del botón">
+
 | Propiedad | Valores | Predeterminado | Descripción |
 | --- | --- | --- | --- |
 | `color` | `primary`, `secondary`, `tertiary` | `primary` | Color de la acción. |
 | `variant` | `filled`, `outlined`, `text` | `filled` | Apariencia del botón. |
 | `type` (atributo HTML) | `button`, `submit`, `reset` | `button` | Tipo nativo del botón. No define la apariencia. |
+
+</div>
 
 Tamaños: pequeño (`sm`), mediano (`md`, predeterminado) y grande (`lg`). Elige según el espacio y el contexto, y usa el mismo tamaño en botones contiguos.
 
@@ -137,20 +139,3 @@ Las cuadrículas del Tema B usan una fuente con serifa (Georgia, con fuente alte
 <div class="tg-rolagem" role="region" tabindex="0" aria-label="Cuadrícula de estados, color terciario, Tema B, modo oscuro">
   <img src="/componentes/button/grade-tema-b-terciaria-escuro.png" alt="Cuadrícula de estados del botón en el color terciario, Tema B, modo oscuro: filas por tamaño (sm, md, lg) y columnas por estado (predeterminado, hover, presionado, foco, deshabilitado), en los tipos relleno, contorno y texto. La muestra usa una fuente con serifa (Georgia, con fuente alternativa)." />
 </div>
-
-## Accesibilidad
-
-- El botón usa el elemento `button` nativo, así que funciona con el teclado y con lectores de pantalla.
-- Sigue el patrón de botón de [APG](https://www.w3.org/WAI/ARIA/apg/patterns/button/) (WAI-ARIA Authoring Practices). Tab lleva el foco hasta el botón. Enter y Espacio lo activan, como en un botón común.
-- Un botón deshabilitado no recibe foco ni activa una acción. Explica cerca por qué no está disponible.
-- No pongas `aria-label` ni `aria-describedby` en el elemento. Usa `accessibleLabel` y `accessibleDescription`.
-
-## API de código
-
-<ApiDoComponente tag="tg-button" lang="es-419" />
-
-## Ejemplos
-
-<ExemploEmAbas story="button-playground" lang="es-419" />
-
-**Limitación de formulario:** el botón no envía `name` ni `value` al enviar, y `event.submitter` no se asigna. Los tipos `submit` y `reset` funcionan llamando a `form.requestSubmit()` y `form.reset()`.
