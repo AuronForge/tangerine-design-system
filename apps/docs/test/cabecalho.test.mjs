@@ -19,7 +19,7 @@ const IDIOMAS = [
   ['/es/componentes/button/', ['Guías', 'Fundamentos', 'Componentes', 'Temas'], 'Pie de página', ['Changelog', 'Contribución', 'Licencias', 'Playground'], 'Versión'],
 ];
 const textoDe = (trecho) => trecho.replace(/<[^>]+>/g, '').trim();
-// O <nav> do menu principal (primeiro <nav> com aria-label "Principal" ou "Main" dentro do cabeçalho).
+// O <nav> do menu principal (primeiro <nav> com aria-label "Seções do site" (menuSecoes) dentro do cabeçalho).
 const menu = (html) => /<nav class="tg-menu"[^>]*>([\s\S]*?)<\/nav>/.exec(html)?.[1] ?? '';
 
 for (const [rota, itens, rotuloRodape, linksRodape, palavraVersao] of IDIOMAS) {

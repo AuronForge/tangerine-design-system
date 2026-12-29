@@ -1,0 +1,30 @@
+---
+// Lista das páginas de uma seção na página de entrada (HIST-43): título e descrição vêm do conteúdo de cada página, sem texto escrito à mão aqui.
+// A ordem é a do menu (PAGINAS_DA_SECAO). `test/secoes.test.mjs` exige que toda página das pastas esteja nessa lista.
+import { getCollection } from 'astro:content';
+import { PAGINAS_DA_SECAO } from '../lib/secoes.mjs';
+
+interface Props {
+  lang: 'pt' | 'en' | 'es';
+  secao: 'guias' | 'fundamentos' | 'temas';
+}
+const { lang, secao } = Astro.props;
+const prefixo = { pt: '', en: 'en/', es: 'es/' }[lang];
+const paginas = await getCollection('docs');
+const itens = PAGINAS_DA_SECAO[secao].map((slug) => {
+  const pagina = paginas.find((p) => p.id === `${prefixo}${slug}`);
+  if (!pagina) throw new Error(`ListaDaSecao: falta a página ${prefixo}${slug}`);
+  return { href: `/${prefixo}${slug}/`, titulo: pagina.data.title, descricao: pagina.data.description };
+});
+---
+
+<ul class="tg-cartoes tg-cartoes-lista" role="list" data-secao={secao}>
+  {
+    itens.map((i) => (
+      <li class="tg-cartao">
+        <h2><a href={i.href}>{i.titulo}</a></h2>
+        {i.descricao && <p class="tg-cartao-texto">{i.descricao}</p>}
+      </li>
+    ))
+  }
+</ul>
