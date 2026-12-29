@@ -232,3 +232,13 @@ test('HIST-39: o catálogo en/es cobre toda propriedade, part e variável CSS do
     assert.deepEqual(Object.keys(DESCRICOES['tg-chip'][idioma]).sort(), [...itens].sort(), `catálogo ${idioma} fora do manifesto`);
   }
 });
+
+test('QA (#93): o exemplo do Button traz o rótulo no idioma da página, no componente ao vivo e nos três códigos', async () => {
+  for (const [caminho, rotulo, ausente] of [['componentes/button', 'Salvar', null], ['en/componentes/button', 'Save', 'Salvar'], ['es/componentes/button', 'Guardar', 'Salvar']]) {
+    const html = await ler(`../dist/${caminho}/exemplos/index.html`);
+    assert.match(html, new RegExp(`<div class="tg-exemplo-vivo"[^>]*><tg-button color="primary" variant="filled" label="${rotulo}">`), `${caminho}: exemplo ao vivo`);
+    assert.equal(html.includes(`label="${rotulo}"`), true);
+    assert.equal((html.match(new RegExp(rotulo, 'g')) ?? []).length >= 4, true, `${caminho}: o rótulo aparece no vivo e nos três códigos`);
+    if (ausente) assert.equal(html.includes(ausente), false, `${caminho}: sobrou "${ausente}"`);
+  }
+});
