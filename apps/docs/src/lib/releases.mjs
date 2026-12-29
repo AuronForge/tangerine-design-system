@@ -1,4 +1,4 @@
-// Lê as releases do repositório na API do GitHub, no build da docs (HIST-27, X3). O CHANGELOG.md da raiz é o resumo escrito à mão e não entra aqui.
+// Lê as releases do repositório na API do GitHub, no build da docs (HIST-27, X3). O CHANGELOG.md da raiz sai das mesmas releases, por gerar-changelog.mjs.
 import { readFile } from 'node:fs/promises';
 import { Marked } from 'marked';
 
@@ -67,6 +67,16 @@ export async function lerReleases({ buscar = fetch, arquivo = process.env.TG_REL
   return brutas
     .filter((r) => !r.draft)
     .map((r) => ({ tag: String(r.tag_name), corpo: typeof r.body === 'string' ? r.body : '', url: String(r.html_url ?? '') }));
+}
+
+let leituraDoBuild;
+/** As releases do build, lidas uma só vez: as três páginas do Changelog (pt, en, es) dividem a mesma leitura, em vez de pedir à API três vezes. */
+export function lerReleasesDoBuild() {
+  leituraDoBuild ??= lerReleases().catch((erro) => {
+    leituraDoBuild = undefined;
+    throw erro;
+  });
+  return leituraDoBuild;
 }
 
 /** Markdown do corpo de uma release em HTML, com os títulos um nível abaixo do título da release. */

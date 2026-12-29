@@ -40,7 +40,8 @@
       "inputs": [
         "default",
         "^default",
-        "{workspaceRoot}/CHANGELOG.md"
+        "{workspaceRoot}/CHANGELOG.md",
+        "{projectRoot}/src/lib/gerar-changelog.mjs"
       ],
       "dependsOn": [
         "build"

@@ -22,7 +22,7 @@ El Switch es un interruptor para activar o desactivar un ajuste con efecto inmed
 - **Etiqueta (`label`):** es obligatoria y siempre visible. Describe el control, no el estado: escribe "Notificaciones", no "Activar notificaciones". El estado viene del texto "Activado" o "Desactivado" junto al riel, que el componente traduce y que queda fuera del nombre accesible.
 - **Ayuda (`hint`):** texto de ayuda debajo del campo. El lector de pantalla lo anuncia junto con el campo.
 - **Etiqueta oculta (`labelHidden`):** oculta la etiqueta solo visualmente y la mantiene en el nombre accesible. Úsala solo en la selección de filas de tabla. En los demás casos, mantén la etiqueta visible.
-- **Activado (`checked`):** el estado actual. El atributo `checked` es el estado inicial, usado al restablecer el formulario. Cambiar `checked` por código no dispara evento.
+- **Estado (`checked`):** el estado actual. El atributo `checked` es el estado inicial, usado al restablecer el formulario. Cambiar `checked` por código no dispara evento.
 - **`value`:** el valor enviado, solo cuando está activado. El valor predeterminado es `on`.
 - **Sin validación.** El Switch aplica el efecto al instante y no es un campo que se valide: no tiene `required`, `invalid` ni mensaje de error. Para "acepto los términos", usa el [Checkbox](/es/componentes/checkbox/).
 

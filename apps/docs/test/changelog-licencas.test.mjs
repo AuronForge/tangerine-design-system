@@ -64,8 +64,7 @@ test('CT-27.01/03: a página Changelog lista uma seção por release, com a mesm
 
 test('CT-27.04: o CHANGELOG.md fica só na raiz, com as versões da mais nova para a mais antiga, datadas e com link', async () => {
   const texto = await readFile(new URL('CHANGELOG.md', raiz), 'utf8');
-  const [topo, ...versoes] = [...texto.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
-  assert.equal(topo, '[Não publicado]');
+  const versoes = [...texto.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
   assert.ok(versoes.length >= 1);
   const numeros = versoes.map((titulo, i) => {
     const m = titulo.match(/^\[(\d+)\.(\d+)\.(\d+)\] - (\d{4}-\d{2}-\d{2}|em validação)$/);
