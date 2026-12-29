@@ -22,8 +22,9 @@ test('é idempotente: processar de novo não muda nada', () => {
   assert.equal(posProcessarHtml(uma, opcoes), uma);
 });
 
-test('a faixa é uma região nomeada e não tem script', () => {
+test('a faixa é uma região nomeada, sem script, logo no início do body', () => {
   const saida = posProcessarHtml(pagina('en'), opcoes);
+  assert.match(saida, /<body><section data-versao-congelada/);
   assert.match(saida, /<section data-versao-congelada aria-label="Documentation version"/);
   assert.doesNotMatch(saida, /<script/i);
   assert.match(saida, /You are viewing version 0\.2\./);

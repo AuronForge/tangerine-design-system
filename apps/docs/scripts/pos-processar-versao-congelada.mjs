@@ -1,5 +1,5 @@
 // HIST-46 (PR B, ADR-0020 item 7): pós-processamento do dist de uma versão congelada.
-// Injeta uma faixa fixa e acessível (sem script) antes de </body> e <meta name="robots" content="noindex">
+// Injeta uma faixa fixa e acessível (sem script) logo após <body> e <meta name="robots" content="noindex">
 // antes de </head>. É idempotente: um HTML já processado sai igual.
 // Uso: node apps/docs/scripts/pos-processar-versao-congelada.mjs <pasta-dist> --versao 0.2 --url https://tangerine-docs.pages.dev
 // TEXTOS: pendentes de aprovação da UX Writer (pt, en e es). Não publicar sem aprovação.
@@ -37,7 +37,8 @@ export function posProcessarHtml(html, { versao, url }) {
   }
   const faixa = `<section ${MARCA} aria-label="${escapar(t.titulo)}" style="padding:.75rem 1rem;background:#fff4e5;color:#1f1f1f;border-top:2px solid #d9480f;font:14px/1.4 system-ui,sans-serif">` +
     `<p style="margin:0">${escapar(t.aviso(versao))} <a href="${escapar(url)}">${escapar(t.ir)}</a></p></section>`;
-  saida = saida.replace(/<\/body>/i, `${faixa}</body>`);
+  // A faixa vai logo no início do body, antes do cabeçalho (pedido da Acessibilidade, 29/12).
+  saida = /<body[^>]*>/i.test(saida) ? saida.replace(/<body[^>]*>/i, (abre) => `${abre}${faixa}`) : `${faixa}${saida}`;
   return saida;
 }
 
