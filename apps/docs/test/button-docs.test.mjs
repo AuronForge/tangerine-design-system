@@ -207,3 +207,14 @@ test('HIST-35: o catálogo en/es cobre toda propriedade e part do tg-switch', as
     assert.deepEqual(Object.keys(DESCRICOES['tg-switch'][idioma]).sort(), [...itens].sort(), `catálogo ${idioma} fora do manifesto`);
   }
 });
+
+test('HIST-34: o catálogo en/es cobre toda propriedade e part do tg-radio-group e do tg-radio', async () => {
+  const { DESCRICOES } = await import('../src/api-textos.ts');
+  for (const tag of ['tg-radio-group', 'tg-radio']) {
+    const el = manifesto.modules.flatMap((m) => m.declarations ?? []).find((d) => d.tagName === tag);
+    const itens = [...el.attributes.map((a) => a.fieldName), ...el.cssParts.map((p) => `part:${p.name}`), ...(el.cssProperties ?? []).map((c) => c.name)];
+    for (const idioma of ['en', 'es']) {
+      assert.deepEqual(Object.keys(DESCRICOES[tag][idioma]).sort(), [...itens].sort(), `${tag}: catálogo ${idioma} fora do manifesto`);
+    }
+  }
+});
