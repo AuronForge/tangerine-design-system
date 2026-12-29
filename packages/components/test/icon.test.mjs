@@ -84,7 +84,7 @@ test('DA-42a/b: o bundle de CDN leva só os 15 ícones internos, todos do estilo
   assert.equal(desenhos(bundle).length, 15);
   const { ICONES_INTERNOS } = await import('../dist/icon/icones-internos.js');
   assert.deepEqual(ICONES_INTERNOS.filter((i) => /^(regular|brands|tg)-/.test(i.name)), []);
-  // Medido: 22,9 KB com gzip (21,0 KB antes da HIST-34, que acrescentou o Radio Group e o Radio; 20,2 KB antes da HIST-35, que acrescentou o Switch e o texto de estado; 19,0 KB antes da HIST-33, que acrescentou a divisão da base, o mixin marcável, o Checkbox e o ícone minus; 16,4 KB antes da HIST-32; 12,7 KB antes da E06), teto de 23,5 KB (DA-42d, DA-43b). Um componente novo atualiza o limite na sua história.
+  // Orçamento fixo de 50 KB com gzip para o bundle de CDN (DA-42g, decisão do Mantenedor em 28/12/2026): substitui o teto que subia a cada componente. Cada PR registra aqui a medida (22,9 KB com o Switch e o Radio Group); o Arquiteto volta a revisar quando o total passar de 45 KB.
   const tamanho = gzipSync(bundle).length;
-  assert.ok(tamanho <= 23_500, `${tamanho} bytes com gzip`);
+  assert.ok(tamanho <= 50_000, `${tamanho} bytes com gzip`);
 });
