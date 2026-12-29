@@ -162,12 +162,14 @@ test('PD: as grades de estados existem em public e a página tem a mesma figura 
   for (const arquivo of ['grade-primaria-claro', 'grade-primaria-escuro', 'grade-secundaria-claro', 'grade-secundaria-escuro', 'grade-terciaria-claro', 'grade-terciaria-escuro', 'grade-tema-b-primaria-claro', 'grade-tema-b-primaria-escuro', 'grade-tema-b-secundaria-claro', 'grade-tema-b-secundaria-escuro', 'grade-tema-b-terciaria-claro', 'grade-tema-b-terciaria-escuro']) await ler(`../dist/componentes/button/${arquivo}.png`);
 });
 
-test('a figura da anatomia em inglês usa a versão com "Label" e as outras mantêm "Rótulo" (Product Designer)', async () => {
+test('a figura da anatomia tem uma versão por idioma: "Rótulo" em pt, "Label" em en e "Etiqueta" em es (Product Designer, UX Writer)', async () => {
   const en = await ler('../dist/en/componentes/button/index.html');
   assert.match(en, /<img[^>]*src="\/componentes\/button\/anatomia-en\.png"/);
   const es = await ler('../dist/es/componentes/button/index.html');
-  assert.match(es, /<img[^>]*src="\/componentes\/button\/anatomia\.png"/);
-  await ler('../dist/componentes/button/anatomia-en.png');
+  assert.match(es, /<img[^>]*src="\/componentes\/button\/anatomia-es\.png"/);
+  const pt = await ler('../dist/componentes/button/index.html');
+  assert.match(pt, /<img[^>]*src="\/componentes\/button\/anatomia\.png"/);
+  for (const arquivo of ['anatomia', 'anatomia-en', 'anatomia-es']) await ler(`../dist/componentes/button/${arquivo}.png`);
 });
 
 test('HIST-31: o catálogo en/es cobre toda propriedade, part e variável CSS do tg-icon-button', async () => {

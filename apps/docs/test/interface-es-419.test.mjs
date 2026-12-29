@@ -12,10 +12,19 @@ const es419 = JSON.parse(await readFile(new URL('../src/content/i18n/es-419.json
 const dist = (rota) => readFile(new URL(`../dist${rota}index.html`, import.meta.url), 'utf8');
 
 // Ajustes de redação da UX Writer sobre o dicionário do Starlight. Toda diferença precisa estar aqui.
-const AJUSTES = { 'tableOfContents.overview': 'Resumen' };
+const AJUSTES = {
+  'tableOfContents.overview': 'Resumen',
+  'sidebarNav.accessibleLabel': 'Principal',
+  'page.editLink': 'Editar esta página',
+  'search.devWarning': esDoStarlight['search.devWarning'].replace('construir', 'compilar'),
+};
 
 test('es-419 traz o dicionário em espanhol do Starlight, sem chave a mais nem a menos, só com os ajustes da UX Writer', () => {
   assert.deepEqual(es419, { ...esDoStarlight, ...AJUSTES });
+});
+
+test('os ajustes de redação mudam mesmo o texto do Starlight', () => {
+  for (const chave of ['sidebarNav.accessibleLabel', 'page.editLink', 'search.devWarning']) assert.notEqual(es419[chave], esDoStarlight[chave], chave);
 });
 
 test('a interface da /es/ está em espanhol e a da /en/ em inglês, não em português', async () => {
