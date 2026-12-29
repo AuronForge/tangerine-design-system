@@ -1,0 +1,36 @@
+---
+title: Heading
+description: "The Tangerine heading: semantic level (h1 to h6) and visual size are independent. Experimental maturity."
+---
+
+import ApiDoComponente from '../../../../components/ApiDoComponente.astro';
+
+**Maturity:** Experimental
+
+## Overview
+
+Choose the level by the structure of the page, not by the size of the text. Start at level 1 and do not skip levels. The visual size comes from the `size` property, so you can use a large level with a smaller look, or the other way around.
+
+## Use
+
+- Start at level 1 and follow the order of the page.
+- Use `size` for the visual size, without changing the level.
+
+## Default levels and sizes
+
+Without `size`, the level sets the look: level 1 uses 5xl, level 2 uses 4xl, level 3 uses 3xl, level 4 uses 2xl, level 5 uses xl, and level 6 uses lg.
+
+## Accessibility
+
+- The heading is a native `h1` to `h6` inside the component. Screen readers use it to navigate the page.
+
+## Example
+
+```html
+<tg-heading level="2">Section title</tg-heading>
+<tg-heading level="1" size="3xl" tone="secondary">Title with a smaller look</tg-heading>
+```
+
+## Code API
+
+<ApiDoComponente tag="tg-heading" lang="en" />

@@ -1,0 +1,31 @@
+---
+title: Text
+description: "The Tangerine text, with independent size, weight, font, and tone. Experimental maturity."
+---
+
+import ApiDoComponente from '../../../../components/ApiDoComponente.astro';
+
+**Maturity:** Experimental
+
+## Overview
+
+Use `size` for running text and captions. Use `weight` only to add emphasis, not for titles, which belong to `tg-heading`. Use `font="mono"` for code, values, and identifiers. Use `tone="secondary"` for supporting information, such as a hint or the author's name. Do not use `size="xs"` for instructions or error messages, which need careful reading.
+
+## Do
+
+- Use `size` for running text and captions.
+- Use `font="mono"` for code, values, and identifiers.
+
+## Don't
+
+- Use `size="xs"` for instructions or error messages.
+
+## Example
+
+```html
+<tg-text>Text</tg-text>
+```
+
+## Code API
+
+<ApiDoComponente tag="tg-text" lang="en" />

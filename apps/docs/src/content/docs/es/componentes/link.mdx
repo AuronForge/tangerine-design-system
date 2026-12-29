@@ -1,0 +1,63 @@
+---
+title: Enlace
+description: "El enlace de Tangerine, con aviso de pestaña nueva para lectores de pantalla. Madurez experimental."
+---
+
+import ApiDoComponente from '../../../../components/ApiDoComponente.astro';
+
+**Madurez:** Experimental
+
+## Descripción general
+
+Abre en una pestaña nueva solo cuando el usuario necesita seguir en la página actual, como en una ayuda o un documento de referencia. En los enlaces comunes, mantén la misma pestaña. Si el enlace abre en una pestaña nueva, el texto debe nombrar el destino, no solo "haz clic aquí".
+
+Cuando el enlace abre en una pestaña nueva, el componente muestra un ícono y un texto oculto, "se abre en una pestaña nueva", que entra en el nombre accesible.
+
+## Hacer
+
+- Nombra el destino en el texto del enlace, como "Política de versiones".
+
+## Evitar
+
+- Texto genérico, como "haz clic aquí".
+- Abrir en una pestaña nueva los enlaces comunes.
+
+## Ejemplo
+
+```html
+<tg-link href="/licencas">Licencias</tg-link>
+<tg-link href="https://ejemplo.com" target="_blank">Ayuda de Tangerine</tg-link>
+```
+
+## Destinos de enlace aceptados
+
+El `tg-link` solo crea un enlace para `http`, `https`, `mailto`, `tel`, rutas relativas y anclas. Otros esquemas, como `javascript:`, `data:` o esquemas propios del producto, aparecen como texto simple, sin enlace.
+
+## En aplicaciones con enrutador
+
+El `tg-link` no acepta `routerLink`, porque el clic recargaría la página. Maneja el clic: impide el comportamiento predeterminado y navega con el enrutador de tu aplicación.
+
+En React:
+
+```jsx
+<TgLink href="/licencas" onClick={(e) => { e.preventDefault(); navigate('/licencas'); }}>
+  Licencias
+</TgLink>
+```
+
+En Angular:
+
+```html
+<tg-link href="/licencas" (click)="ir($event, '/licencas')">Licencias</tg-link>
+```
+
+```ts
+ir(evento: Event, destino: string) {
+  evento.preventDefault();
+  this.router.navigateByUrl(destino);
+}
+```
+
+## API de código
+
+<ApiDoComponente tag="tg-link" lang="es-419" />

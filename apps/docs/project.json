@@ -37,14 +37,32 @@
         "command": "node --test",
         "cwd": "{projectRoot}"
       },
+      "inputs": [
+        "default",
+        "^default",
+        "{workspaceRoot}/CHANGELOG.md"
+      ],
       "dependsOn": [
         "build"
       ]
+    },
+    "test-instalacao": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "dependsOn": [
+        "^build"
+      ],
+      "options": {
+        "command": "node ../../tools/testar-instalacao.mjs",
+        "cwd": "{projectRoot}"
+      }
     }
   },
   "implicitDependencies": [
     "tangerine-tokens",
     "tangerine-icons",
-    "tangerine-components"
+    "tangerine-components",
+    "tangerine-react",
+    "tangerine-angular"
   ]
 }

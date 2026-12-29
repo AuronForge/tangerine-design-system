@@ -23,6 +23,10 @@ export const textos = {
       sobreAcao: 'sobre a ação primária:', sobreAcaoSecundaria: 'sobre a ação secundária:', sobreAcaoTerciaria: 'sobre a ação terciária:', secundarioHover: 'texto sobre esta cor:', secundarioPressionado: 'texto sobre esta cor:',
       desabilitado: 'texto desabilitado sobre esta cor:', acaoPrimaria: 'texto sobre esta cor:', sobreSuperficie: 'sobre a superfície:',
     },
+    icones: {
+      rotulo: 'Buscar ícones', dica: 'Digite um nome em inglês, como "user" ou "arrow".', contagem: '{n} ícones encontrados', contagemUm: '1 ícone encontrado',
+      nenhum: 'Nenhum ícone encontrado para "{termo}". Tente outro nome.', mostrarMais: 'Mostrar mais', estilos: { solid: 'Sólido', regular: 'Regular', brands: 'Marcas' },
+    },
     separadorDecimal: ',',
   },
   en: {
@@ -40,6 +44,10 @@ export const textos = {
       sobreAcao: 'on the primary action:', sobreAcaoSecundaria: 'on the secondary action:', sobreAcaoTerciaria: 'on the tertiary action:', secundarioHover: 'text on this color:', secundarioPressionado: 'text on this color:',
       desabilitado: 'disabled text on this color:', acaoPrimaria: 'text on this color:', sobreSuperficie: 'on the surface:',
     },
+    icones: {
+      rotulo: 'Search icons', dica: 'Type an English name, such as "user" or "arrow".', contagem: '{n} icons found', contagemUm: '1 icon found',
+      nenhum: 'No icons found for "{termo}". Try another name.', mostrarMais: 'Show more', estilos: { solid: 'Solid', regular: 'Regular', brands: 'Brands' },
+    },
     separadorDecimal: '.',
   },
   es: {
@@ -56,6 +64,10 @@ export const textos = {
       divisor: 'divisor: no lo uses para texto', marca: 'texto sobre este color:', superficie: 'texto principal sobre este color:',
       sobreAcao: 'sobre la acción primaria:', sobreAcaoSecundaria: 'sobre la acción secundaria:', sobreAcaoTerciaria: 'sobre la acción terciaria:', secundarioHover: 'texto sobre este color:', secundarioPressionado: 'texto sobre este color:',
       desabilitado: 'texto deshabilitado sobre este color:', acaoPrimaria: 'texto sobre este color:', sobreSuperficie: 'sobre la superficie:',
+    },
+    icones: {
+      rotulo: 'Buscar íconos', dica: 'Escribe un nombre en inglés, como "user" o "arrow".', contagem: '{n} íconos encontrados', contagemUm: '1 ícono encontrado',
+      nenhum: 'No se encontraron íconos para "{termo}". Prueba con otro nombre.', mostrarMais: 'Mostrar más', estilos: { solid: 'Sólido', regular: 'Regular', brands: 'Marcas' },
     },
     separadorDecimal: '.',
   },

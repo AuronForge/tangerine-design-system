@@ -5,6 +5,8 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
+// O pacote sai em compilação parcial: no Node, sem o linker do Angular, o JIT do compilador liga as diretivas.
+import '@angular/compiler';
 import * as pacoteAngular from '../dist/index.js';
 import { ELEMENTOS_TANGERINE } from '../dist/generated/elementos.js';
 
@@ -32,12 +34,19 @@ test('CT-20.02: a API do adaptador bate com o manifesto', () => {
   assert.deepEqual([...meta.partes], classe.cssParts.map((x) => x.name));
 });
 
-test('CT-20.04: formato menor (DA-39/39a): sem constante de schemas, peer só @angular/core, sem ng-packagr nem forms', () => {
-  assert.deepEqual(Object.keys(pacoteAngular), [], 'o pacote só registra; sem constante de schemas (DA-39a) e sem metadados públicos');
-  assert.deepEqual(Object.keys(pacote.peerDependencies), ['@angular/core']);
+test('DA-39 e DA-47c: o pacote exporta só as diretivas dos campos; peers @angular/core e @angular/forms; sem ng-packagr', () => {
+  assert.deepEqual(Object.keys(pacoteAngular).sort(), ['TgValueAccessor'], 'sem constante de schemas (DA-39a); só as diretivas geradas');
+  assert.deepEqual(Object.keys(pacote.peerDependencies).sort(), ['@angular/core', '@angular/forms']);
   assert.equal(pacote.peerDependencies['@angular/core'], '>=21 <23');
-  const todas = JSON.stringify({ ...pacote.dependencies, ...pacote.devDependencies, ...pacote.peerDependencies });
-  assert.doesNotMatch(todas, /ng-packagr|@angular\/forms/);
+  assert.equal(pacote.peerDependencies['@angular/forms'], '>=21 <23');
+  assert.doesNotMatch(JSON.stringify({ ...pacote.dependencies, ...pacote.devDependencies }), /ng-packagr/);
+});
+
+test('DA-47c: a diretiva sai em compilação parcial (consumidor liga com o linker do Angular) e tem a saída valueChange', async () => {
+  const js = await readFile(path.join(pasta, 'dist/generated/acessores.js'), 'utf8');
+  assert.match(js, /ɵɵngDeclareDirective/);
+  assert.match(js, /outputs: \{ valueChange: "valueChange" \}/);
+  assert.match(js, /tg-text-input\[formControlName\], tg-text-input\[formControl\], tg-text-input\[ngModel\], tg-text-input\[value\]/);
 });
 
 function ngc(tsconfig) {

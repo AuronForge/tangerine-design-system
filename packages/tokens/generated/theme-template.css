@@ -102,6 +102,9 @@
 :root {
   /* --tg-button-radius: var(--tg-radius-md); */
   /* --tg-button-font-weight: var(--tg-font-weight-medium); */
+  /* --tg-icon-size-sm: 1rem; */
+  /* --tg-icon-size-md: 1.5rem; */
+  /* --tg-icon-size-lg: 2rem; */
 }
 [data-tg-mode="dark"] {
   /* Atenção: ao trocar uma cor, confira o contraste. Texto sobre fundo precisa de 4,5:1 e foco, bordas e

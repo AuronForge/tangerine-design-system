@@ -1,0 +1,98 @@
+---
+title: Text Input
+description: "Campo de texto de una línea, con etiqueta, ayuda y error, que participa del formulario. Madurez: experimental."
+---
+
+import { Code } from '@astrojs/starlight/components';
+import ApiDoComponente from '../../../../components/ApiDoComponente.astro';
+import exemploHtml from '../../../../../exemplos-instalacao/html-campo/index.html?raw';
+import exemploReact from '../../../../../exemplos-instalacao/react-formulario/src/App.jsx?raw';
+import exemploAngular from '../../../../../exemplos-instalacao/angular-formulario/src/app/app.component.ts?raw';
+
+**Madurez:** Experimental
+
+## Visión general
+
+El Text Input es un campo de texto de una línea. Muestra la etiqueta, el campo, una ayuda y el mensaje de error, y participa del formulario como un campo nativo: el valor se envía, la validación nativa funciona y el botón de restablecer vuelve al valor inicial.
+
+<div class="tg-exemplo-vivo" style="max-width: 20rem;">
+  <tg-text-input label="Nombre" name="nome" autocomplete="name" hint="Como en el documento"></tg-text-input>
+</div>
+
+## Uso
+
+- **Etiqueta (`label`):** obligatoria y siempre visible. Es el nombre del campo para el lector de pantalla. El texto de ejemplo (`placeholder`) nunca reemplaza la etiqueta.
+- **Ayuda (`hint`):** texto de ayuda debajo del campo, como el formato esperado. El lector de pantalla lo anuncia junto con el campo.
+- **Obligatorio (`required`):** la etiqueta muestra el texto "obligatorio", visible, y no solo un asterisco.
+- **Error:** el campo muestra el error con un ícono, el texto y el borde de error. Pasa `invalid` y `errorMessage` cuando tu producto valida el campo. Sin `errorMessage`, vale el mensaje nativo del navegador.
+- **Etiqueta oculta (`labelHidden`):** oculta la etiqueta solo visualmente y la mantiene en el nombre accesible. Úsalo solo en búsqueda con ícono y en campos de fila de tabla. En los demás casos, mantén la etiqueta visible.
+- **Autocompletado (`autocomplete`):** indica el valor correcto en datos personales, como `name`, `email` y `tel`. Ayuda a quien usa el autocompletado del navegador y cumple el criterio 1.3.5 de las WCAG.
+
+### Tipos
+
+`type` acepta `text` (predeterminado), `email`, `password`, `search`, `tel` y `url`. No existe el tipo `number`. Mostrar y ocultar la contraseña es de un componente propio, que llega después.
+
+### Tamaño
+
+El campo mide 40 px de alto, igual que el Button `md`, con 12 px de espacio dentro del borde en los lados.
+
+## Formulario y validación
+
+- **Valor:** la propiedad `value` es el valor actual. El atributo `value` es el valor inicial, usado al restablecer el formulario. Cambiar `value` por código no dispara evento.
+- **Validación nativa:** `required`, `minlength`, `maxlength`, `pattern` y `type` validan como en `<input>`. El host expone `validity`, `validationMessage`, `checkValidity()`, `reportValidity()` y `setCustomValidity()`.
+- **Cuándo aparece el error:** con `invalid`, de inmediato. Con la validación nativa, solo después de que el usuario salga del campo con un valor cambiado, confirme o intente enviar el formulario. Puedes dar estilo a estos estados con `:state(invalid)` y `:state(user-invalid)`.
+- **Solo lectura (`readonly`):** no se valida y sigue enviando el valor.
+- **Deshabilitado (`disabled`):** el valor no se envía. Un `<fieldset disabled>` alrededor también deshabilita el campo.
+
+## Eventos
+
+El campo dispara dos eventos, como el `<input>` nativo:
+
+- **`input`:** en cada cambio del texto, una vez por tecla.
+- **`change`:** en la confirmación, cuando el usuario sale del campo o pulsa Enter.
+
+No hay eventos `tg-*`. Ambos son eventos comunes del DOM y llegan al host.
+
+## HTML
+
+El ejemplo siguiente se ejecuta en la prueba de instalación de Tangerine. El campo va en el `FormData`, con su `name`.
+
+<Code code={exemploHtml} lang="html" title="index.html" />
+
+## React
+
+Usa los adaptadores de `@auronforge/tangerine-react` (`TgTextInput`), y no la etiqueta directa. Solo los adaptadores mapean los eventos y hacen que el campo sea controlado.
+
+1. **Usa los adaptadores.** Importa `TgTextInput` de `@auronforge/tangerine-react`.
+2. **Campo controlado.** Pasa `value` y actualiza el estado en `onInput`:
+
+   ```jsx
+   <TgTextInput label="Nombre" value={nombre} onInput={(e) => setNombre(e.currentTarget.value)} />
+   ```
+
+   Con `value`, el campo muestra siempre el estado de React. Si el estado no cambia, el campo vuelve al valor del estado. Sin `value`, el campo no es controlado, como un `<input>` sin `value`.
+3. **`onChange` no es el `onChange` de React.** Aquí se dispara en la confirmación (salir del campo o Enter), como en la web. Si vienes del `<input>` de React, cambia `onChange` por `onInput`.
+4. **Bibliotecas de formulario.** Con React Hook Form, usa `Controller`, con `onInput`, `onBlur` y `ref`. El ejemplo siguiente se ejecuta en la prueba de instalación de Tangerine.
+
+<Code code={exemploReact} lang="jsx" title="App.jsx" />
+
+## Angular
+
+En Angular, el componente que usa el campo importa `TgValueAccessor` de `@auronforge/tangerine-angular`, además de `CUSTOM_ELEMENTS_SCHEMA`. Sin la directiva, `[formControl]` y `[(value)]` no funcionan.
+
+El ejemplo siguiente se ejecuta en la prueba de instalación de Tangerine. Sin control de formulario, `[(value)]` enlaza el valor en ambos sentidos: `<tg-text-input label="Ciudad" [(value)]="ciudad">`.
+
+<Code code={exemploAngular.replaceAll('Informe o nome', 'Informa el nombre').replaceAll('Nome', 'Nombre').replaceAll('Salvar', 'Guardar').replaceAll('Cidade', 'Ciudad').replaceAll('cidade', 'ciudad')} lang="ts" title="app.component.ts" />
+
+Con un control, el control decide el error: la directiva escribe `invalid` (inválido y tocado, o formulario enviado) en cada ciclo. Tu producto pasa solo el `errorMessage`.
+
+## Accesibilidad
+
+- El campo usa un `<input>` nativo, así que teclado, foco y lector de pantalla funcionan como en HTML. Hacer clic en la etiqueta lleva el foco al campo.
+- La etiqueta es visible y es el nombre accesible. La ayuda, el error y la descripción extra (`accessibleDescription`) quedan ligados al campo por `aria-describedby`.
+- El error no depende solo del color: tiene ícono, texto y borde más grueso.
+- No pongas `aria-label` ni `aria-describedby` en el elemento. Usa `label`, `hint` y `accessibleDescription`.
+
+## API de código
+
+<ApiDoComponente tag="tg-text-input" lang="es" />

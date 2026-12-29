@@ -1,0 +1,54 @@
+---
+title: Icon Button
+description: "Button that shows only an icon, with a required accessible label. Maturity: experimental."
+---
+
+import ApiDoComponente from '../../../../components/ApiDoComponente.astro';
+
+**Maturity:** Experimental
+
+## Overview
+
+A button that shows only an icon. Every icon button needs a label (`label`). It is the name screen readers announce, and the only information about the button when there is no visible text. Use clear actions, such as "Close" or "Open menu". Do not use generic labels, such as "Icon" or "Button".
+
+The Icon Button has the same colors (`color`), variants (`variant`) and sizes (`size`) as the [Button](/en/componentes/button/). The default variant is `text` (the Button's is `filled`). The button is square, with the Button's height: sm 32 px, md 40 px, lg 48 px, and icons of 16, 24 and 32 px.
+
+## Usage
+
+- Always give a `label` with the action, such as "Close" or "Open menu".
+- To toggle an action, such as showing and hiding a password, change the `label` and the `icon` together. "Show password" becomes "Hide password", and the icon changes with it.
+
+### Spacing
+
+Leave at least 8 px between `sm` icon buttons, so their touch targets do not overlap. The `sm` is 32 px visible with a 40 px touch area, with no change to the look or the focus ring.
+
+### Do and don't
+
+**Do**
+
+- Use a label that names the action.
+
+**Don't**
+
+- Use generic labels, such as "Icon" or "Button".
+- Change only the icon and keep the label.
+
+## Example
+
+```html
+<tg-icon-button icon="xmark" label="Close"></tg-icon-button>
+```
+
+`icon` takes the name of a registered icon (see the [Icons](/en/componentes/icones/) page).
+
+## Accessibility
+
+- The button uses the native `button` element, so it works with a keyboard and with a screen reader. Enter and Space activate it.
+- The label becomes the accessible name of the button. It must describe the action and be meaningful to someone using a screen reader.
+- The icon is decorative and hidden from screen readers.
+- Do not put `aria-label` on the element. Use `label`.
+- A disabled button does not receive focus and does not trigger an action.
+
+## Code API
+
+<ApiDoComponente tag="tg-icon-button" lang="en" />

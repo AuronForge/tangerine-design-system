@@ -6,7 +6,7 @@ import importX from 'eslint-plugin-import-x';
 export default [
   ...nx.configs['flat/base'],
   ...nx.configs['flat/typescript'],
-  { ignores: ['**/dist', '**/node_modules', '**/.nx', '**/.astro', '**/test/fixture-aot'] },
+  { ignores: ['**/dist', '**/node_modules', '**/.nx', '**/.astro', '**/public/exemplos/icones', '**/test/fixture-aot', 'apps/docs/exemplos-instalacao'] },
   {
     files: ['**/*.ts', '**/*.tsx', '**/*.js', '**/*.mjs'],
     rules: {
@@ -38,7 +38,7 @@ export default [
     // Imports `./x.js` apontam para `./x.ts` (ESM com extensão): o resolvedor lê o tsconfig do projeto.
     settings: { 'import-x/resolver-next': [createTypeScriptImportResolver({ project: ['packages/*/tsconfig.json', 'apps/*/tsconfig.json', 'tools/*/tsconfig.json'] })] },
     rules: {
-      'import-x/no-unresolved': ['error', { ignore: ['^astro:', '\\?inline$', '\\?url$', '^@auronforge/tangerine-components(/|$)', '^@auronforge/tangerine-tokens/.+\\.css$'] }],
+      'import-x/no-unresolved': ['error', { ignore: ['^astro:', '\\?inline$', '\\?url$', '^@auronforge/tangerine-(components|icons)(/|$)', '^@auronforge/tangerine-tokens/.+\\.css$'] }],
       'import-x/no-extraneous-dependencies': ['error', { devDependencies: false, includeInternal: true }],
     },
   },
@@ -50,7 +50,7 @@ export default [
   {
     files: ['**/package.json'],
     rules: {
-      '@nx/dependency-checks': ['error', { ignoredFiles: ['{projectRoot}/eslint.config.{js,cjs,mjs,ts}', '{projectRoot}/scripts/**', '{projectRoot}/test/**', '{projectRoot}/test-browser/**', '{projectRoot}/vitest.config.mjs', '{projectRoot}/vite.config.mjs'], checkObsoleteDependencies: false }],
+      '@nx/dependency-checks': ['error', { ignoredFiles: ['{projectRoot}/eslint.config.{js,cjs,mjs,ts}', '{projectRoot}/scripts/**', '{projectRoot}/test/**', '{projectRoot}/test-browser/**', '{projectRoot}/exemplos-instalacao/**', '{projectRoot}/vitest.config.mjs', '{projectRoot}/vite.config.mjs'], checkObsoleteDependencies: false }],
     },
     languageOptions: { parser: await import('jsonc-eslint-parser') },
   },

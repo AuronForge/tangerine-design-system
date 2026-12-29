@@ -1,0 +1,24 @@
+---
+// Lista de um estilo de ícone: nome, exportação e módulo, vindos do índice gerado (HIST-28, CA6).
+// Sem JavaScript, a lista aparece inteira. Com JavaScript, BuscaDeIcones mostra em lotes e desenha só o que está na tela.
+// As marcas aparecem só como texto: a documentação não desenha logotipos de terceiros.
+import { idiomaDaPagina, textos } from '../i18n/textos';
+import { lerIcones } from '../lib/icones.mjs';
+
+interface Props {
+  estilo: 'solid' | 'regular' | 'brands';
+}
+const { estilo } = Astro.props;
+const t = textos[idiomaDaPagina(Astro.url)].icones;
+const icones = await lerIcones(estilo);
+---
+
+<div class="tg-icones not-content" data-icones={estilo}>
+  <p class="tg-icones__contagem" data-contagem hidden></p>
+  <ul role="list" aria-label={t.estilos[estilo]}>
+    {icones.map((i) => (
+      <li data-nome={i.nome} data-modulo={i.modulo} data-aliases={i.aliases.join(' ') || undefined}><strong>{i.nome}</strong><code>{i.exportacao}</code><code>{i.modulo}</code></li>
+    ))}
+  </ul>
+  <div class="tg-icones__mais" data-mais hidden><tg-button variant="outlined" label={`${t.mostrarMais} (${t.estilos[estilo]})`}></tg-button></div>
+</div>

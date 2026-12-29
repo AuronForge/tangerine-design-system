@@ -34,3 +34,22 @@ table.tg-api td:last-child { min-inline-size: 16rem; }
 .tg-par-fazer-evitar { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
 .tg-par-fazer-evitar figure { margin: 0; }
 .tg-par-fazer-evitar figcaption { margin-block-end: 0.5rem; }
+
+/* Página de Ícones (HIST-28). O espaço do desenho é reservado antes de ele carregar, para a lista não pular. */
+.tg-busca-icones { margin-block: 1rem; }
+.tg-busca-icones label { display: block; font-weight: 600; }
+.tg-busca-icones input { box-sizing: border-box; inline-size: 100%; max-inline-size: 30rem; min-block-size: 2.5rem; margin-block: 0.25rem; padding-inline: 0.75rem; border: 1px solid var(--tg-color-border-field); border-radius: var(--tg-radius-md); background: var(--tg-color-surface); color: var(--tg-color-text-primary); font: inherit; }
+.tg-busca-icones input:focus-visible { outline: 2px solid var(--tg-color-focus-ring); outline-offset: 2px; }
+.tg-busca-icones p { margin: 0; font-size: 0.875rem; }
+.tg-busca-icones [data-status] { min-block-size: 1.75rem; }
+.tg-icones { margin-block: 1rem 2rem; }
+.tg-icones ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.tg-icones li { position: relative; min-inline-size: 0; padding: 0.75rem; border: 1px solid var(--tg-color-border-divider); border-radius: var(--tg-radius-md); overflow-wrap: anywhere; font-size: 0.875rem; line-height: 1.4; }
+.tg-icones li[hidden] { display: none; }
+.tg-icones li:focus { outline: 2px solid var(--tg-color-focus-ring); outline-offset: 2px; }
+.tg-icones li > strong, .tg-icones li > code { display: block; }
+.tg-icones li > code { font-size: 0.75rem; }
+.tg-icones:not([data-icones='brands']) li { padding-block-start: 2.75rem; }
+.tg-icones li > tg-icon { position: absolute; inset-block-start: 0.75rem; inset-inline-start: 0.75rem; }
+.tg-icones__contagem { margin: 0 0 0.75rem; }
+.tg-icones__mais { margin-block-start: 1rem; }
