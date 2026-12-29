@@ -18,6 +18,10 @@
       "raised": {
         "$type": "color",
         "$value": "{color.graphite.0}"
+      },
+      "placeholder": {
+        "$type": "color",
+        "$value": "#E6E8EB"
       }
     },
     "text": {

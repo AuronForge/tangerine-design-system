@@ -73,6 +73,10 @@
       "types": "./dist/progress.d.ts",
       "default": "./dist/progress.js"
     },
+    "./skeleton.js": {
+      "types": "./dist/skeleton.d.ts",
+      "default": "./dist/skeleton.js"
+    },
     "./radio.js": {
       "types": "./dist/radio.d.ts",
       "default": "./dist/radio.js"
