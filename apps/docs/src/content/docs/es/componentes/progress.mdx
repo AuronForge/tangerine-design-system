@@ -65,6 +65,7 @@ Usa el `CUSTOM_ELEMENTS_SCHEMA` y enlaza las propiedades en la plantilla:
 ## Accesibilidad
 
 - **Rol y valor:** el elemento es un `progressbar`, con el nombre de `label` y el rango de 0 a 100. El valor actual solo existe en el determinado.
+- **Texto al lado:** el "40 %" escrito al lado del anillo es solo un apoyo visual y no sustituye a `value`, que es lo que recibe el lector de pantalla. No pongas `aria-live` en el porcentaje, para que no se lea cada cambio.
 - **Quien anuncia es el producto:** el componente no crea una región viva, porque solo el producto sabe qué momentos importan. Anuncia el comienzo y el final, por ejemplo, en un elemento con `role="status"` que ya esté en la página:
 
 ```html

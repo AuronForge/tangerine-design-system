@@ -65,6 +65,7 @@ Use the `CUSTOM_ELEMENTS_SCHEMA` and bind the properties in the template:
 ## Accessibility
 
 - **Role and value:** the element is a `progressbar`, named by `label`, with a range from 0 to 100. The current value exists only when it is determinate.
+- **Text next to it:** the "40%" written next to the ring is only a visual aid and does not replace `value`, which is what screen readers receive. Do not put `aria-live` on the percentage, so that every change is not read out.
 - **The product makes the announcements:** the component creates no live region, because only the product knows which moments matter. Announce the start and the end, for example, in an element with `role="status"` that is already on the page:
 
 ```html

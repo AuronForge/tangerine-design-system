@@ -15,15 +15,16 @@ test('CT-40.13: o catálogo en/es do tg-progress cobre todo atributo e part do m
 });
 
 const PAGINAS = {
-  pt: ['componentes/progress', /Quem anuncia é o produto/, /mostre o valor em texto ao lado/, /Fazer e evitar/],
-  en: ['en/componentes/progress', /The product makes the announcements/, /show the value as text next to it/, /Do and don’t/],
-  es: ['es/componentes/progress', /Quien anuncia es el producto/, /muestra el valor en texto al lado/, /Qué hacer y qué evitar/],
+  pt: ['componentes/progress', /Quem anuncia é o produto/, /mostre o valor em texto ao lado/, /só um apoio visual e não substitui/, /Fazer e evitar/],
+  en: ['en/componentes/progress', /The product makes the announcements/, /show the value as text next to it/, /only a visual aid and does not replace/, /Do and don’t/],
+  es: ['es/componentes/progress', /Quien anuncia es el producto/, /muestra el valor en texto al lado/, /solo un apoyo visual y no sustituye/, /Qué hacer y qué evitar/],
 };
-for (const [idioma, [rota, anuncio, valor, fazer]] of Object.entries(PAGINAS)) {
+for (const [idioma, [rota, anuncio, valor, apoio, fazer]] of Object.entries(PAGINAS)) {
   test(`CT-40.13: a página do Progress em ${idioma} traz API, exemplo com o valor ao lado, quem anuncia e fazer e evitar`, async () => {
     const html = await ler(`../dist/${rota}/index.html`);
     assert.match(html, /data-api="atributos"|data-api="propriedades"/);
     assert.match(html, /<tg-progress[^>]*value="40"[^>]*><\/tg-progress>\s*40\s?%/);
-    for (const trecho of [anuncio, valor, fazer]) assert.match(html, trecho);
+    for (const trecho of [anuncio, valor, apoio, fazer]) assert.match(html, trecho);
+    assert.match(html, /<code[^>]*>aria-live<\/code>/);
   });
 }
