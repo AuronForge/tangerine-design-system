@@ -4,7 +4,7 @@ import type { Locale } from './playground';
 
 type Textos = Record<string, string>;
 
-export const DESCRICOES: Record<'tg-button' | 'tg-icon-button' | 'tg-icon' | 'tg-heading' | 'tg-text' | 'tg-link' | 'tg-text-input' | 'tg-checkbox' | 'tg-switch' | 'tg-radio-group' | 'tg-radio' | 'tg-chip' | 'tg-badge', Record<Exclude<Locale, 'pt'>, Textos>> = {
+export const DESCRICOES: Record<'tg-button' | 'tg-icon-button' | 'tg-icon' | 'tg-heading' | 'tg-text' | 'tg-link' | 'tg-text-input' | 'tg-checkbox' | 'tg-switch' | 'tg-radio-group' | 'tg-radio' | 'tg-chip' | 'tg-badge' | 'tg-skeleton', Record<Exclude<Locale, 'pt'>, Textos>> = {
   'tg-button': {
     en: {
       color: 'Action color.',
@@ -365,6 +365,20 @@ export const DESCRICOES: Record<'tg-button' | 'tg-icon-button' | 'tg-icon' | 'tg
       accessibleLabel: 'Texto que leen los lectores de pantalla en lugar del contenido, como "3 mensajes sin leer". Necesario cuando el punto informa algo.',
       'part:base': 'El contenedor del badge (la píldora o el punto).',
       '--tg-badge-radius': 'Radio del borde del badge.',
+    },
+  },
+  'tg-skeleton': {
+    en: {
+      variant: 'Shape: `text` (lines of text), `rect` (rectangle) or `circle` (circle).',
+      lines: 'Number of lines of `text`, from 1 to 20. With more than one, the last line is 60% wide.',
+      'part:base': 'Each drawn shape: one per line in `text`, and a single one in `rect` and `circle`.',
+      '--tg-skeleton-radius': 'Border radius, only in `rect`.',
+    },
+    es: {
+      variant: 'Forma: `text` (líneas de texto), `rect` (rectángulo) o `circle` (círculo).',
+      lines: 'Número de líneas de `text`, de 1 a 20. Con más de una, la última tiene el 60 % del ancho.',
+      'part:base': 'Cada forma dibujada: una por línea en `text`, y una sola en `rect` y `circle`.',
+      '--tg-skeleton-radius': 'Radio del borde, solo en `rect`.',
     },
   },
 };

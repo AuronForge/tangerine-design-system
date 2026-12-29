@@ -8,6 +8,7 @@ export * from './checkbox.js';
 export * from './switch.js';
 export * from './chip.js';
 export * from './badge.js';
+export * from './skeleton.js';
 export * from './radio.js';
 export * from './radio-group.js';
 export * from './text.js';

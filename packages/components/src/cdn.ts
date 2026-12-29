@@ -5,5 +5,6 @@ export { TgCheckbox } from './checkbox/checkbox.js';
 export { TgSwitch } from './switch/switch.js';
 export { TgChip } from './chip/chip.js';
 export { TgBadge } from './badge/badge.js';
+export { TgSkeleton } from './skeleton/skeleton.js';
 export { TgRadio } from './radio/radio.js';
 export { TgRadioGroup } from './radio-group/radio-group.js';

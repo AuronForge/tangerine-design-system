@@ -9,6 +9,7 @@ export { TgIconButton } from './tg-icon-button.js';
 export { TgLink } from './tg-link.js';
 export { TgRadio } from './tg-radio.js';
 export { TgRadioGroup } from './tg-radio-group.js';
+export { TgSkeleton } from './tg-skeleton.js';
 export { TgSwitch } from './tg-switch.js';
 export { TgText } from './tg-text.js';
 export { TgTextInput } from './tg-text-input.js';

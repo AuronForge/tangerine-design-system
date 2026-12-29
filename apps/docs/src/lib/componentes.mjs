@@ -111,6 +111,13 @@ export const COMPONENTES = [
     en: { nome: 'Badge', descricao: 'Short indicator of a count, status or news.', rotulo: 'New' },
     es: { nome: 'Badge', descricao: 'Indicador corto de cantidad, estado o novedad.', rotulo: 'Nuevo' },
   },
+  {
+    slug: 'skeleton', tags: ['tg-skeleton'], grupo: 'exibicao', estado: 'experimental', destaque: false,
+    previa: () => '<tg-skeleton lines="2" style="width: 8rem"></tg-skeleton>',
+    pt: { nome: 'Skeleton', descricao: 'Espaço reservado para conteúdo que está carregando.', rotulo: '' },
+    en: { nome: 'Skeleton', descricao: 'Placeholder for content that is still loading.', rotulo: '' },
+    es: { nome: 'Skeleton', descricao: 'Espacio reservado para contenido que se está cargando.', rotulo: '' },
+  },
 ];
 
 /** Componentes de um grupo, na ordem do registro. */
