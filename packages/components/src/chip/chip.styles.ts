@@ -144,6 +144,9 @@ export const estilos = css`
       border-color: ButtonText;
       forced-color-adjust: auto;
     }
+    .marca tg-icon {
+      color: currentColor;
+    }
     :host([selectable][selected]:not([removable])) .chip {
       forced-color-adjust: none;
       border-color: Highlight;

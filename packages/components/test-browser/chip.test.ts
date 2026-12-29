@@ -223,6 +223,8 @@ describe('modo de remoção', () => {
         const estilo = getComputedStyle(base);
         expect(estilo.forcedColorAdjust, variante).toBe('none');
         expect(estilo.color, variante).not.toBe(estilo.backgroundColor);
+        const icone = base.querySelector<HTMLElement>('.marca tg-icon')!;
+        expect(getComputedStyle(icone).color, `${variante}: o check usa a cor do texto`).toBe(estilo.color);
       }
     } finally {
       await coresForcadas(false);
