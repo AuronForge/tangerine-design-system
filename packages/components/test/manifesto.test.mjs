@@ -208,6 +208,17 @@ test('HIST-38: o manifesto do tg-badge traz atributos, part e variável CSS do c
   assert.deepEqual(badge.cssProperties.map((c) => c.name), ['--tg-badge-radius']);
 });
 
+// HIST-40: contrato público do tg-progress (DA-49).
+test('HIST-40: o manifesto do tg-progress traz atributos e parts do contrato, sem eventos nem variável CSS', async () => {
+  const manifesto = JSON.parse(await readFile(new URL('../dist/custom-elements.json', import.meta.url), 'utf8'));
+  const progress = manifesto.modules.flatMap((m) => m.declarations ?? []).find((d) => d.tagName === 'tg-progress');
+  assert.ok(progress, 'tg-progress ausente do manifesto');
+  assert.deepEqual(progress.attributes.map((a) => a.name).sort(), ['label', 'size', 'value']);
+  assert.deepEqual(progress.cssParts.map((p) => p.name).sort(), ['indicator', 'track']);
+  assert.deepEqual(progress.events ?? [], []);
+  assert.deepEqual(progress.cssProperties ?? [], []);
+});
+
 // HIST-41: contrato público do tg-skeleton (DA-49/49a).
 test('HIST-41: o manifesto do tg-skeleton traz atributos, part e variável CSS do contrato, sem eventos', async () => {
   const manifesto = JSON.parse(await readFile(new URL('../dist/custom-elements.json', import.meta.url), 'utf8'));

@@ -69,6 +69,10 @@
       "types": "./dist/badge.d.ts",
       "default": "./dist/badge.js"
     },
+    "./progress.js": {
+      "types": "./dist/progress.d.ts",
+      "default": "./dist/progress.js"
+    },
     "./skeleton.js": {
       "types": "./dist/skeleton.d.ts",
       "default": "./dist/skeleton.js"

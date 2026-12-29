@@ -4,7 +4,7 @@ import type { Locale } from './playground';
 
 type Textos = Record<string, string>;
 
-export const DESCRICOES: Record<'tg-button' | 'tg-icon-button' | 'tg-icon' | 'tg-heading' | 'tg-text' | 'tg-link' | 'tg-text-input' | 'tg-checkbox' | 'tg-switch' | 'tg-radio-group' | 'tg-radio' | 'tg-chip' | 'tg-badge' | 'tg-skeleton', Record<Exclude<Locale, 'pt'>, Textos>> = {
+export const DESCRICOES: Record<'tg-button' | 'tg-icon-button' | 'tg-icon' | 'tg-heading' | 'tg-text' | 'tg-link' | 'tg-text-input' | 'tg-checkbox' | 'tg-switch' | 'tg-radio-group' | 'tg-radio' | 'tg-chip' | 'tg-badge' | 'tg-progress' | 'tg-skeleton', Record<Exclude<Locale, 'pt'>, Textos>> = {
   'tg-button': {
     en: {
       color: 'Action color.',
@@ -365,6 +365,22 @@ export const DESCRICOES: Record<'tg-button' | 'tg-icon-button' | 'tg-icon' | 'tg
       accessibleLabel: 'Texto que leen los lectores de pantalla en lugar del contenido, como "3 mensajes sin leer". Necesario cuando el punto informa algo.',
       'part:base': 'El contenedor del badge (la píldora o el punto).',
       '--tg-badge-radius': 'Radio del borde del badge.',
+    },
+  },
+  'tg-progress': {
+    en: {
+      value: 'Progress from 0 to 100. Without it, the Progress is indeterminate. Outside the range, the nearest limit is used.',
+      label: 'Accessible name, such as "Uploading file". Required: it is not shown on screen, and without it there is a warning in development.',
+      size: 'Diameter: `sm` (16 px), `md` (24 px) or `lg` (32 px).',
+      'part:track': 'The track of the ring.',
+      'part:indicator': 'The arc that shows the progress.',
+    },
+    es: {
+      value: 'Progreso de 0 a 100. Sin él, el Progress es indeterminado. Fuera del rango, vale el límite más cercano.',
+      label: 'Nombre accesible, como "Enviando archivo". Obligatorio: no aparece en la pantalla, y sin él hay un aviso en desarrollo.',
+      size: 'Diámetro: `sm` (16 px), `md` (24 px) o `lg` (32 px).',
+      'part:track': 'El riel del anillo.',
+      'part:indicator': 'El arco que muestra el progreso.',
     },
   },
   'tg-skeleton': {

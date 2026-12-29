@@ -112,6 +112,13 @@ export const COMPONENTES = [
     es: { nome: 'Badge', descricao: 'Indicador corto de cantidad, estado o novedad.', rotulo: 'Nuevo' },
   },
   {
+    slug: 'progress', tags: ['tg-progress'], grupo: 'exibicao', estado: 'experimental', destaque: false,
+    previa: (r) => `<tg-progress label="${r}" value="65" size="lg"></tg-progress>`,
+    pt: { nome: 'Progresso circular', descricao: 'Operação em andamento, com ou sem valor.', rotulo: 'Enviando' },
+    en: { nome: 'Circular Progress', descricao: 'Operation under way, with or without a value.', rotulo: 'Uploading' },
+    es: { nome: 'Progreso circular', descricao: 'Operación en curso, con o sin valor.', rotulo: 'Enviando' },
+  },
+  {
     slug: 'skeleton', tags: ['tg-skeleton'], grupo: 'exibicao', estado: 'experimental', destaque: false,
     previa: () => '<tg-skeleton lines="2" style="width: 8rem"></tg-skeleton>',
     pt: { nome: 'Skeleton', descricao: 'Espaço reservado para conteúdo que está carregando.', rotulo: '' },
