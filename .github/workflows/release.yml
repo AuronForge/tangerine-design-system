@@ -29,6 +29,11 @@ on:
           - ensaio
           - publicar
           - registrar-tag
+      ensaio_congelamento:
+        description: "Ensaio do congelamento da minor anterior (build e pós-processamento; não cria projeto nem envia nada)"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -279,13 +284,16 @@ jobs:
     with:
       versao: ${{ needs.versao.outputs.versao }}
 
+
   # HIST-46 PR B (ADR-0020, item 2): congela a minor anterior depois da publicação da x.y.0 final.
   # Não publica nada no npm e não pede aprovação nova: roda só depois de `publicar` ter passado pelo
-  # `npm-publish` que o Mantenedor aprovou. Só age na x.y.0 com y ≥ 3, porque a 0.2 é o primeiro congelamento (P6).
+  # `npm-publish` que o Mantenedor aprovou. Só age na x.y.0 com y ≥ 3 (a 0.2 é o primeiro congelamento, P6).
+  # Falha aqui não derruba o Release: o erro é anotado e o changelog.yml continua (continue-on-error).
   congelar-versao-anterior:
     name: congelar-versao-anterior
     needs: [versao, publicar]
-    if: ${{ !cancelled() && needs.versao.outputs.acao == 'publicar' && needs.publicar.result == 'success' }}
+    if: ${{ !cancelled() && ((needs.versao.outputs.acao == 'publicar' && needs.publicar.result == 'success') || (needs.versao.outputs.acao == 'ensaio' && inputs.ensaio_congelamento)) }}
+    continue-on-error: true
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
@@ -295,6 +303,8 @@ jobs:
         with:
           fetch-depth: 0
           fetch-tags: true
+      - name: guardar o script de pós-processamento fora da árvore (o checkout da tag pode não tê-lo)
+        run: cp tools/pos-processar-versao-congelada.mjs "$RUNNER_TEMP/pos-processar-versao-congelada.mjs"
       - name: calcular a minor a congelar
         id: alvo
         env:
@@ -308,9 +318,10 @@ jobs:
             exit 0
           fi
           anterior=$((menor - 1))
-          tag=$(git tag -l "v$maior.$anterior.*" --sort=-v:refname | head -n 1)
+          # Só versões finais: v0.2.0-rc.1 não entra. A última patch da minor é a que se congela.
+          tag=$(git tag -l "v$maior.$anterior.*" | grep -E "^v$maior\.$anterior\.[0-9]+$" | sort -V | tail -n 1 || true)
           if [ -z "$tag" ]; then
-            echo "::error::Não há tag v$maior.$anterior.* para congelar."
+            echo "::error::Não há tag final v$maior.$anterior.* para congelar."
             exit 1
           fi
           {
@@ -337,7 +348,6 @@ jobs:
         env:
           MINOR: ${{ steps.alvo.outputs.minor }}
           SLUG: ${{ steps.alvo.outputs.slug }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           PUBLIC_VERSAO_DOCS="$MINOR" PUBLIC_STORYBOOK_URL="https://tangerine-storybook-$SLUG.pages.dev" \
@@ -347,9 +357,9 @@ jobs:
         if: steps.alvo.outputs.congelar == 'true'
         env:
           MINOR: ${{ steps.alvo.outputs.minor }}
-        run: node tools/pos-processar-versao-congelada.mjs apps/docs/dist --versao "$MINOR" --url https://tangerine-docs.pages.dev/
+        run: node "$RUNNER_TEMP/pos-processar-versao-congelada.mjs" apps/docs/dist --versao "$MINOR" --url https://tangerine-docs.pages.dev/
       - name: criar os projetos do par congelado, se não existirem
-        if: steps.alvo.outputs.congelar == 'true'
+        if: steps.alvo.outputs.congelar == 'true' && !inputs.ensaio_congelamento
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -367,7 +377,7 @@ jobs:
             echo "$projeto pronto."
           done
       - name: enviar a documentação e o Storybook congelados
-        if: steps.alvo.outputs.congelar == 'true'
+        if: steps.alvo.outputs.congelar == 'true' && !inputs.ensaio_congelamento
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -381,4 +391,10 @@ jobs:
         env:
           MINOR: ${{ steps.alvo.outputs.minor }}
           SLUG: ${{ steps.alvo.outputs.slug }}
-        run: echo "### Versão $MINOR congelada em tangerine-docs-$SLUG.pages.dev e tangerine-storybook-$SLUG.pages.dev" >> "$GITHUB_STEP_SUMMARY"
+          ENSAIO: ${{ inputs.ensaio_congelamento }}
+        run: |
+          if [ "$ENSAIO" = "true" ]; then
+            echo "### Ensaio do congelamento de $MINOR: build e pós-processamento feitos, nada enviado." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "### Versão $MINOR congelada em tangerine-docs-$SLUG.pages.dev e tangerine-storybook-$SLUG.pages.dev" >> "$GITHUB_STEP_SUMMARY"
+          fi
