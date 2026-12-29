@@ -1,0 +1,5 @@
+import { TgCheckbox } from '@auronforge/tangerine-react';
+
+export function Exemplo() {
+  return <TgCheckbox label="Receber novidades" name="novidades" hint="No máximo uma por semana" />;
+}

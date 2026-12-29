@@ -1,0 +1,5 @@
+import { TgHeading } from '@auronforge/tangerine-react';
+
+export function Exemplo() {
+  return <TgHeading level={2} size="lg">Título da seção</TgHeading>;
+}

@@ -1,0 +1,5 @@
+import { TgBadge } from '@auronforge/tangerine-react';
+
+export function Exemplo() {
+  return <TgBadge color="primary" count={3} accessibleLabel="3 mensagens não lidas" />;
+}

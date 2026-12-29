@@ -1,0 +1,10 @@
+import { CUSTOM_ELEMENTS_SCHEMA, Component } from '@angular/core';
+import '@auronforge/tangerine-components/text-input.js';
+
+@Component({
+  selector: 'app-exemplo',
+  standalone: true,
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  template: `<tg-text-input label="Nome" name="nome" hint="Como está no documento"></tg-text-input>`,
+})
+export class ExemploComponent {}

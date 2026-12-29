@@ -15,9 +15,9 @@ const conteudo = (caminho) => fileURLToPath(new URL(`../src/content/docs${caminh
 const lerHtml = (rota) => readFile(dist(`${rota}index.html`), 'utf8');
 const PREFIXOS = { pt: '', en: '/en', es: '/es' };
 const ROTULOS = {
-  pt: { nav: 'Abas do componente', visao: 'Visão geral', exemplos: 'Exemplos', api: 'API', acessibilidade: 'Acessibilidade' },
-  en: { nav: 'Component tabs', visao: 'Overview', exemplos: 'Examples', api: 'API', acessibilidade: 'Accessibility' },
-  es: { nav: 'Pestañas del componente', visao: 'Resumen', exemplos: 'Ejemplos', api: 'API', acessibilidade: 'Accesibilidad' },
+  pt: { nav: 'Abas do componente', visao: 'Visão geral', exemplos: 'Exemplos', api: 'API', acessibilidade: 'Acessibilidade', exemplo: 'Exemplo' },
+  en: { nav: 'Component tabs', visao: 'Overview', exemplos: 'Examples', api: 'API', acessibilidade: 'Accessibility', exemplo: 'Example' },
+  es: { nav: 'Pestañas del componente', visao: 'Resumen', exemplos: 'Ejemplos', api: 'API', acessibilidade: 'Accesibilidad', exemplo: 'Ejemplo' },
 };
 // Títulos de nível 2 das páginas de antes da divisão, por componente e idioma (escritos uma vez, da develop de 29/12): nenhum pode se perder nas abas.
 const TITULOS = {
@@ -131,6 +131,8 @@ for (const slug of COM_ABAS()) {
       const esperados = [...TITULOS[slug][idioma]];
       // Text e Link não tinham seção de acessibilidade: a aba nova traz o título dela.
       if (slug === 'text' || slug === 'link') esperados.push(t.acessibilidade);
+      // A aba Exemplos ganhou o exemplo real (CA 3) sob o título de exemplo, onde a página antiga não tinha um.
+      if (!esperados.some((x) => /^(Exemplo|Example|Ejemplo)$/.test(x)) && slug !== 'button' && slug !== 'text') esperados.push(t.exemplo);
       assert.deepEqual([...achados].sort(), esperados.sort());
     });
 
@@ -258,3 +260,32 @@ test('HIST-45 (QA, CA 3): a aba Exemplos do Text tem o componente real, HTML, Re
     assert.match(html, /data-story="components-text--playground"/, `${idioma}: sem o link do playground`);
   }
 });
+
+// Exemplos reais da aba Exemplos de cada componente (CA 3): o componente renderizado, o trio HTML, React e Angular e o link do playground.
+const EXEMPLOS_REAIS = {
+  'icon-button': { tag: 'tg-icon-button', react: 'TgIconButton', modulo: 'icon-button' },
+  'text-input': { tag: 'tg-text-input', react: 'TgTextInput', modulo: 'text-input' },
+  checkbox: { tag: 'tg-checkbox', react: 'TgCheckbox', modulo: 'checkbox' },
+  switch: { tag: 'tg-switch', react: 'TgSwitch', modulo: 'switch' },
+  'radio-group': { tag: 'tg-radio-group', react: 'TgRadioGroup', modulo: 'radio-group' },
+  heading: { tag: 'tg-heading', react: 'TgHeading', modulo: 'heading' },
+  link: { tag: 'tg-link', react: 'TgLink', modulo: 'link' },
+  chip: { tag: 'tg-chip', react: 'TgChip', modulo: 'chip' },
+  badge: { tag: 'tg-badge', react: 'TgBadge', modulo: 'badge' },
+};
+for (const [slug, e] of Object.entries(EXEMPLOS_REAIS)) {
+  for (const [idioma, prefixo] of Object.entries(PREFIXOS)) {
+    test(`HIST-45 (CA 3): a aba Exemplos de ${slug} em ${idioma} tem o componente real, HTML, React, Angular e o link do playground`, async () => {
+      const html = await lerHtml(rotaDaAba(prefixo, slug, 'exemplos'));
+      assert.match(html, new RegExp(`<div class="tg-exemplo-vivo"[^>]*data-exemplo="${slug}"[^>]*><${e.tag}[ >]`), 'sem o exemplo real');
+      for (const aba of ['HTML', 'React', 'Angular']) assert.ok(html.includes(`>${aba}</a>`) || html.includes(`>${aba}<`), `sem a aba ${aba}`);
+      assert.ok(html.includes(e.react), 'sem o código React');
+      assert.match(html, new RegExp(`tangerine-components/${e.modulo}\\.js`), 'sem o código Angular');
+      assert.match(html, new RegExp(`data-story="components-${slug}--playground"`), 'sem o link do playground');
+      // O texto do exemplo vem no idioma da página (o arquivo-fonte é em português).
+      const vivo = /<div class="tg-exemplo-vivo"[\s\S]*?<\/div>/.exec(html)?.[0] ?? '';
+      const PORTUGUES = { en: /Fechar|Nome|Receber novidades|Avisos|Plano|Básico|Empresa|Título da seção|Licenças|Filtro|mensagens não lidas/, es: /Fechar|Nome|Receber novidades|Plano|Título da seção|Licenças|mensagens não lidas/ };
+      if (idioma !== 'pt') assert.ok(!PORTUGUES[idioma].test(vivo), `texto em português no exemplo: ${vivo}`);
+    });
+  }
+}

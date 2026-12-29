@@ -1,0 +1,5 @@
+import { TgSwitch } from '@auronforge/tangerine-react';
+
+export function Exemplo() {
+  return <TgSwitch label="Avisos" name="avisos" checked />;
+}
