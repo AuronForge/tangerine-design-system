@@ -27,7 +27,13 @@ const EXEMPLOS = {
   text: { html: textHtml, react: textReact, angular: textAngular },
   box: { html: boxHtml, react: boxReact, angular: boxAngular },
 };
-const { html, react, angular } = EXEMPLOS[componente];
+// O rótulo do exemplo do Button acompanha o idioma da página, como nos guias de instalação ("Salvar", "Save", "Guardar").
+const ROTULO_POR_IDIOMA = { en: 'Save', es: 'Guardar' } as const;
+const rotulo = ROTULO_POR_IDIOMA[lang.slice(0, 2) as keyof typeof ROTULO_POR_IDIOMA];
+const localizar = (codigo: string) => (rotulo ? codigo.replaceAll('Salvar', rotulo) : codigo);
+const html = localizar(EXEMPLOS[componente].html);
+const react = localizar(EXEMPLOS[componente].react);
+const angular = localizar(EXEMPLOS[componente].angular);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const htmlComScript = `<script type="module" src="https://cdn.jsdelivr.net/npm/@auronforge/tangerine-components/dist/tangerine.js"></script>\n\n${html.trim()}`;
 ---
