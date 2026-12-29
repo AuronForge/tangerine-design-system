@@ -102,7 +102,7 @@ export const COMPONENTES = [
     previa: (r) => `<tg-chip label="${r}"></tg-chip>`,
     pt: { nome: 'Chip', descricao: 'Etiqueta de filtro, seleção ou remoção.', rotulo: 'Filtro' },
     en: { nome: 'Chip', descricao: 'Filter, selection or removal tag.', rotulo: 'Filter' },
-    es: { nome: 'Chip', descricao: 'Etiqueta de filtro, selección o eliminación.', rotulo: 'Filtro' },
+    es: { nome: 'Chip', descricao: 'Etiqueta para filtrar, seleccionar o quitar.', rotulo: 'Filtro' },
   },
 ];
 
