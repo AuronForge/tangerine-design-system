@@ -57,7 +57,7 @@ describe('estados e valores', () => {
     for (const v of [0, 40, 33.5, 100]) {
       const el = await progress(`<tg-progress label="Enviando" value="${v}"></tg-progress>`);
       expect(aria(el).agora).toBe(String(v));
-      expect(arco(el)).toBe(`${v} 100`);
+      expect(arco(el)).toBe(`${v === 100 ? 101 : v} 100`); // 101 fecha o anel sem emenda
       expect(animacoes(el)).toHaveLength(0);
       // rotate(-90deg): o começo do círculo (3 horas) vai para o topo.
       const m = new DOMMatrix(getComputedStyle(el.shadowRoot!.querySelector('svg')!).transform);

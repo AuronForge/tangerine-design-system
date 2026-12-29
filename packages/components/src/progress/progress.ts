@@ -87,8 +87,8 @@ export class TgProgress extends LitElement {
     const centro = diametro / 2;
     const raio = (diametro - traco) / 2;
     const indeterminado = this.value === undefined;
-    // Com pathLength 100, o traço é a própria porcentagem da volta.
-    const arco = `${this.value ?? ARCO_INDETERMINADO} 100`;
+    // Com pathLength 100, o traço é a própria porcentagem da volta. Em 100, ele passa um pouco do fim para fechar o anel sem emenda no topo.
+    const arco = `${this.value === 100 ? 101 : (this.value ?? ARCO_INDETERMINADO)} 100`;
     return html`<svg class=${indeterminado ? 'indeterminado' : 'determinado'} viewBox="0 0 ${diametro} ${diametro}" aria-hidden="true">
       ${svg`<circle part="track" class="trilho" cx=${centro} cy=${centro} r=${raio} stroke-width=${traco}></circle>
       <circle part="indicator" class="indicador" cx=${centro} cy=${centro} r=${raio} stroke-width=${traco} pathLength="100" stroke-dasharray=${arco}></circle>`}
