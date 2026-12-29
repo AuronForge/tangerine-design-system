@@ -112,6 +112,9 @@ table.tg-api td:last-child { min-inline-size: 16rem; }
 
 /* Rodapé (HIST-42, CA 1a). */
 .tg-rodape-links ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-block: 1rem 0; padding: 0; list-style: none; font-size: 0.85rem; }
+.tg-rodape-links a { color: var(--tg-color-link); text-decoration: underline; text-underline-offset: 0.2em; }
+.tg-rodape-links a:hover { color: var(--tg-color-link-hover); }
+.tg-rodape-links a:focus-visible { outline: 2px solid var(--tg-color-focus-ring); outline-offset: 2px; border-radius: 2px; }
 .tg-cab starlight-lang-select select { min-inline-size: 9rem; }
 @media (max-width: 59.99rem) {
   .tg-painel button[data-open-modal] { inline-size: 100%; justify-content: flex-start; gap: 0.5rem; padding-inline: 0.75rem; min-block-size: 2.75rem; border: 1px solid var(--tg-color-border-field); border-radius: var(--tg-radius-md, 8px); background: var(--tg-color-surface-subtle); color: var(--tg-color-text-secondary); }

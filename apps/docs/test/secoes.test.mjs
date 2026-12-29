@@ -173,3 +173,16 @@ for (const idioma of IDIOMAS) {
     }
   }
 }
+
+// Ajuste da PD no #90: os links do rodapé usam a cor de link do tema (claro #B3560A, escuro #FDB06B), por token, e não o azul padrão do navegador.
+for (const [modo, esperada] of [['light', 'rgb(179, 86, 10)'], ['dark', 'rgb(253, 176, 107)']]) {
+  test(`o rodapé usa a cor de link do tema no modo ${modo}`, async () => {
+    const pagina = await navegador.newPage();
+    await pagina.goto(`${origem}/componentes/`);
+    await pagina.evaluate((m) => { document.documentElement.dataset.theme = m; document.documentElement.dataset.tgMode = m; }, modo);
+    const cores = await pagina.$$eval('.tg-rodape-links a', (as) => as.map((a) => getComputedStyle(a).color));
+    assert.equal(cores.length, 4);
+    for (const cor of cores) assert.equal(cor, esperada);
+    await pagina.close();
+  });
+}
