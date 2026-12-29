@@ -1,0 +1,13 @@
+---
+title: Checkbox
+head:
+  - tag: title
+    content: "Checkbox, Accesibilidad | Tangerine"
+---
+
+## Accesibilidad
+
+- El campo usa un `<input type="checkbox">` nativo, así que teclado, foco y lector de pantalla funcionan como en HTML. **Espacio** alterna; **Enter** no alterna. Hacer clic en la etiqueta alterna el campo.
+- La marca (`check` o `minus`) es una pista de forma además del color, y la casilla y la marca tienen un contraste de al menos 3:1 en los dos temas y modos.
+- La ayuda, el error y la descripción extra (`accessibleDescription`) quedan ligados al campo por `aria-describedby`. El error no depende solo del color: tiene ícono, texto y borde más grueso.
+- No pongas `aria-label` ni `aria-describedby` en el elemento. Usa `label`, `hint` y `accessibleDescription`.

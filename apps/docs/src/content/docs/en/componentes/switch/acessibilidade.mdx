@@ -1,0 +1,14 @@
+---
+title: Switch
+head:
+  - tag: title
+    content: "Switch, Accessibility | Tangerine"
+---
+
+## Accessibility
+
+- The field uses a native `<input type="checkbox" role="switch">`, so keyboard, focus and screen readers work as in HTML. **Space** toggles; **Enter** does not. Clicking the label toggles the field.
+- The state shows through the thumb position and the "On" or "Off" text, besides color. The text sits outside the label and is hidden from screen readers, which already announce the `switch` state once.
+- The track and the thumb have a contrast of at least 3:1 in both themes and modes, and so does the focus ring.
+- The hint and the extra description (`accessibleDescription`) are tied to the field by `aria-describedby`.
+- Do not put `aria-label` or `aria-describedby` on the element. Use `label`, `hint` and `accessibleDescription`.

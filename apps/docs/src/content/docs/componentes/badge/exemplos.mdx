@@ -1,0 +1,23 @@
+---
+title: Badge
+head:
+  - tag: title
+    content: "Badge, Exemplos | Tangerine"
+---
+
+## React
+
+Use `TgBadge` de `@auronforge/tangerine-react`. As props são as mesmas, em camelCase:
+
+```jsx
+<TgBadge label="Novo" />
+<TgBadge count={mensagens} accessibleLabel={`${mensagens} mensagens não lidas`} />
+```
+
+## Angular
+
+Use o `CUSTOM_ELEMENTS_SCHEMA` e ligue as propriedades no template:
+
+```html
+<tg-badge [count]="mensagens" [accessibleLabel]="mensagens + ' mensagens não lidas'"></tg-badge>
+```

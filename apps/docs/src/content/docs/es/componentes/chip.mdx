@@ -3,9 +3,6 @@ title: Chip
 description: "Etiqueta de filtro, de selección o de eliminación, con botón de eliminar accesible y foco visible. Madurez: experimental."
 ---
 
-import { Code } from '@astrojs/starlight/components';
-import ApiDoComponente from '../../../../components/ApiDoComponente.astro';
-
 **Madurez:** Experimental
 
 ## Visión general
@@ -52,45 +49,3 @@ lista.addEventListener('tg-remove', (e) => {
 ```
 
 Para que el contenedor reciba foco, dale `tabindex="-1"`.
-
-## React
-
-Usa `TgChip` de `@auronforge/tangerine-react`. Los eventos llegan como `onChange` y `onRemove`, y `selected` es una prop común:
-
-```jsx
-<TgChip label="Design" selectable selected={activo} onChange={(e) => setActivo(e.currentTarget.selected)} />
-
-{filtros.map((f) => (
-  <TgChip key={f} label={f} removable onRemove={() => setFiltros((actuales) => actuales.filter((x) => x !== f))} />
-))}
-```
-
-El ejemplo de eliminación se ejecuta en la prueba de instalación de Tangerine, junto con el de la [guía de React](/es/guias/instalacao-react/).
-
-## Angular
-
-No hay directiva de formulario. Usa el `CUSTOM_ELEMENTS_SCHEMA` y los eventos en la plantilla:
-
-```html
-<tg-chip label="Design" selectable [selected]="activo" (change)="activo = $any($event.target).selected"></tg-chip>
-
-@for (filtro of filtros; track filtro) {
-  <tg-chip [label]="filtro" removable (tg-remove)="quitar(filtro)"></tg-chip>
-}
-```
-
-El ejemplo de eliminación se ejecuta en la prueba de instalación de la [guía de Angular](/es/guias/instalacao-angular/).
-
-## Accesibilidad
-
-- **Estático:** es solo texto, sin foco ni rol.
-- **Selección:** es un `<button>` nativo con `aria-pressed`, así que el lector de pantalla anuncia "botón, presionado" o "no presionado". Deshabilitado, sale del orden de foco.
-- **Eliminación:** el botón de eliminar es un `<button>` nativo separado, y no queda dentro de otro botón. El nombre viene del catálogo ("Quitar Design") y el ícono es decorativo.
-- **Foco:** anillo de 2 px con separación de 2 px, en los dos temas, en el botón que recibe el foco.
-- **Contraste:** el texto pasa 4,5:1 y el borde y el ícono, 3:1, en los dos temas y modos.
-- **Dentro de un formulario,** el chip no envía ni restablece el formulario.
-- No pongas `aria-label` ni `aria-pressed` en el elemento. Usa `label`, `selectable` y `selected`.
-
-## API de código
-
-<ApiDoComponente tag="tg-chip" lang="es" />

@@ -1,0 +1,44 @@
+---
+title: Text Input
+head:
+  - tag: title
+    content: "Text Input, Examples | Tangerine"
+---
+
+import { Code } from '@astrojs/starlight/components';
+import exemploHtml from '../../../../../../exemplos-instalacao/html-campo/index.html?raw';
+import exemploReact from '../../../../../../exemplos-instalacao/react-formulario/src/App.jsx?raw';
+import exemploAngular from '../../../../../../exemplos-instalacao/angular-formulario/src/app/app.component.ts?raw';
+
+## HTML
+
+The example below runs in Tangerine's installation test. The field goes into the `FormData` under its `name`.
+
+<Code code={exemploHtml.replaceAll('Salvar', 'Save')} lang="html" title="index.html" />
+
+## React
+
+Use the adapters from `@auronforge/tangerine-react` (`TgTextInput`), not the bare tag. Only the adapters map the events and make the field controlled.
+
+1. **Use the adapters.** Import `TgTextInput` from `@auronforge/tangerine-react`.
+2. **Controlled field.** Pass `value` and update the state in `onInput`:
+
+   ```jsx
+   <TgTextInput label="Name" value={name} onInput={(e) => setName(e.currentTarget.value)} />
+   ```
+
+   With `value`, the field always shows the React state. If the state does not change, the field goes back to the state's value. Without `value`, the field is uncontrolled, like an `<input>` without `value`.
+3. **`onChange` is not React's `onChange`.** Here it fires on confirmation (leaving the field or Enter), as on the web. If you come from React's `<input>`, replace `onChange` with `onInput`.
+4. **Form libraries.** With React Hook Form, use `Controller`, with `onInput`, `onBlur` and `ref`. The example below runs in Tangerine's installation test.
+
+<Code code={exemploReact.replaceAll('Salvar', 'Save')} lang="jsx" title="App.jsx" />
+
+## Angular
+
+In Angular, the component that uses the field imports `TgValueAccessor` from `@auronforge/tangerine-angular`, besides `CUSTOM_ELEMENTS_SCHEMA`. Without the directive, `[formControl]` and `[(value)]` do not work.
+
+The example below runs in the Tangerine installation test. Without a form control, `[(value)]` binds the value both ways: `<tg-text-input label="City" [(value)]="city">`.
+
+<Code code={exemploAngular.replaceAll('Informe o nome', 'Enter the name').replaceAll('Nome', 'Name').replaceAll('Salvar', 'Save').replaceAll('Cidade', 'City').replaceAll('cidade', 'city').replaceAll('Enviado', 'Submitted')} lang="ts" title="app.component.ts" />
+
+With a control, the control decides the error: the directive writes `invalid` (invalid and touched, or form submitted) on every cycle. Your product passes only the `errorMessage`.

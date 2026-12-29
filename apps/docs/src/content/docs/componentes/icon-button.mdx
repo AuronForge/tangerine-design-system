@@ -3,8 +3,6 @@ title: Icon Button
 description: Botão que mostra só um ícone, com rótulo acessível obrigatório. Maturidade experimental.
 ---
 
-import ApiDoComponente from '../../../components/ApiDoComponente.astro';
-
 **Maturidade:** Experimental
 
 ## Visão geral
@@ -32,23 +30,3 @@ Deixe pelo menos 8 px entre botões de ícone de tamanho `sm`, para que o alvo d
 
 - Rótulos genéricos, como "Ícone" ou "Botão".
 - Trocar só o ícone sem trocar o rótulo.
-
-## Exemplo
-
-```html
-<tg-icon-button icon="xmark" label="Fechar"></tg-icon-button>
-```
-
-O `icon` recebe o nome de um ícone registrado (veja a página de [Ícones](/componentes/icones/)).
-
-## Acessibilidade
-
-- O botão usa o elemento `button` nativo, então funciona com teclado e com leitor de tela. Enter e Espaço o ativam.
-- O rótulo vira o nome acessível do botão. Ele precisa descrever a ação e fazer sentido para quem usa o leitor de tela.
-- O ícone é decorativo e fica escondido do leitor de tela.
-- Não coloque `aria-label` no elemento. Use `label`.
-- Um botão desabilitado não recebe foco nem dispara ação.
-
-## API de código
-
-<ApiDoComponente tag="tg-icon-button" lang="pt-BR" />

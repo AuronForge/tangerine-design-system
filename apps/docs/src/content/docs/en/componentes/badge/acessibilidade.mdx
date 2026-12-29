@@ -1,0 +1,14 @@
+---
+title: Badge
+head:
+  - tag: title
+    content: "Badge, Accessibility | Tangerine"
+---
+
+## Accessibility
+
+- The visible text is hidden from screen readers (`aria-hidden`), and a visually hidden text carries what should be read: the `accessible-label`, or the full number, or the `label`. So "99+" is read as the real number and nothing is read twice.
+- **Dot:** without an `accessible-label`, the dot is decorative and leaves the reading. If it carries information, such as "there is news", give it an `accessible-label` or write the meaning as text next to it.
+- **No focus:** the Badge is not in the Tab order and has no interactive role.
+- **Contrast:** the text passes 4.5:1 in every color, in both themes and modes.
+- **High contrast and enlarged text:** with forced colors, the text and the dot stay visible. With text at 200%, the Badge grows with its content and does not clip the number.

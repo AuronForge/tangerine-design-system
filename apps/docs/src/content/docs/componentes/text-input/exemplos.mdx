@@ -1,0 +1,44 @@
+---
+title: Text Input
+head:
+  - tag: title
+    content: "Text Input, Exemplos | Tangerine"
+---
+
+import { Code } from '@astrojs/starlight/components';
+import exemploHtml from '../../../../../exemplos-instalacao/html-campo/index.html?raw';
+import exemploReact from '../../../../../exemplos-instalacao/react-formulario/src/App.jsx?raw';
+import exemploAngular from '../../../../../exemplos-instalacao/angular-formulario/src/app/app.component.ts?raw';
+
+## HTML
+
+O exemplo abaixo é executado no teste de instalação do Tangerine. O campo vai no `FormData`, com o `name` dele.
+
+<Code code={exemploHtml} lang="html" title="index.html" />
+
+## React
+
+Use os adaptadores de `@auronforge/tangerine-react` (`TgTextInput`), e não a tag direta. Só os adaptadores mapeiam os eventos e deixam o campo controlado.
+
+1. **Use os adaptadores.** Importe `TgTextInput` de `@auronforge/tangerine-react`.
+2. **Campo controlado.** Passe `value` e atualize o estado no `onInput`:
+
+   ```jsx
+   <TgTextInput label="Nome" value={nome} onInput={(e) => setNome(e.currentTarget.value)} />
+   ```
+
+   Com `value`, o campo mostra sempre o estado do React. Se o estado não muda, o campo volta ao valor do estado. Sem `value`, o campo é não controlado, como um `<input>` sem `value`.
+3. **`onChange` não é o `onChange` do React.** Aqui ele dispara na confirmação (sair do campo ou Enter), como na web. Se você vem do `<input>` do React, troque o `onChange` por `onInput` para reagir a cada tecla.
+4. **Bibliotecas de formulário.** Com o React Hook Form, use o `Controller`, com `onInput`, `onBlur` e `ref`. O exemplo abaixo é executado no teste de instalação do Tangerine.
+
+<Code code={exemploReact} lang="jsx" title="App.jsx" />
+
+## Angular
+
+No Angular, o componente que usa o campo importa `TgValueAccessor` de `@auronforge/tangerine-angular`, além do `CUSTOM_ELEMENTS_SCHEMA`. Sem a diretiva, `[formControl]` e `[(value)]` não funcionam.
+
+O exemplo abaixo é executado no teste de instalação do Tangerine. Sem controle de formulário, `[(value)]` liga o valor em duas vias: `<tg-text-input label="Cidade" [(value)]="cidade">`.
+
+<Code code={exemploAngular} lang="ts" title="app.component.ts" />
+
+Com um controle, quem decide o erro é o controle: a diretiva escreve `invalid` (campo inválido e tocado, ou formulário enviado) a cada ciclo. O seu produto passa só o `errorMessage`.

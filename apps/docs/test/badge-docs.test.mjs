@@ -21,7 +21,8 @@ const PAGINAS = {
 };
 for (const [idioma, [rota, quando, fazer, ponto]] of Object.entries(PAGINAS)) {
   test(`CT-38.15: a página do Badge em ${idioma} traz API, exemplos, quando usar, fazer e evitar e o aviso do ponto`, async () => {
-    const html = await ler(`../dist/${rota}/index.html`);
+    // A página tem quatro abas (HIST-45): a soma delas é a página de antes.
+    const html = (await Promise.all(['', 'exemplos/', 'api/', 'acessibilidade/'].map((aba) => ler(`../dist/${rota}/${aba}index.html`)))).join('\n');
     assert.match(html, /data-api="atributos"|data-api="propriedades"/);
     assert.match(html, /<tg-badge[^>]*count=/);
     assert.match(html, quando);

@@ -1,0 +1,16 @@
+---
+title: Chip
+head:
+  - tag: title
+    content: "Chip, Accessibility | Tangerine"
+---
+
+## Accessibility
+
+- **Static:** plain text, with no focus or role.
+- **Selection:** a native `<button>` with `aria-pressed`, so the screen reader announces "button, pressed" or "not pressed". When disabled, it leaves the focus order.
+- **Removal:** the remove button is a separate native `<button>`, not nested inside another button. Its name comes from the catalog ("Remove Design") and the icon is decorative.
+- **Focus:** a 2 px ring with a 2 px offset, in both themes, on the button that receives focus.
+- **Contrast:** the text passes 4.5:1 and the border and icon, 3:1, in both themes and modes.
+- **Inside a form,** the chip neither submits nor resets the form.
+- Do not put `aria-label` or `aria-pressed` on the element. Use `label`, `selectable` and `selected`.

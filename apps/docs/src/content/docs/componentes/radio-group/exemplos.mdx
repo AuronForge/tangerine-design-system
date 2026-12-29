@@ -1,0 +1,51 @@
+---
+title: Radio Group
+head:
+  - tag: title
+    content: "Radio Group, Exemplos | Tangerine"
+---
+
+import { Code } from '@astrojs/starlight/components';
+import exemploHtml from '../../../../../exemplos-instalacao/html-campo/index.html?raw';
+
+## HTML
+
+O exemplo abaixo é executado no teste de instalação do Tangerine. O grupo envia no `FormData` o `value` da opção marcada.
+
+<Code code={exemploHtml} lang="html" title="index.html" />
+
+## React
+
+Use os adaptadores de `@auronforge/tangerine-react` (`TgRadioGroup` e `TgRadio`), e não a tag direta. Só os adaptadores mapeiam os eventos e deixam o grupo controlado.
+
+1. **Use os adaptadores.** Importe `TgRadioGroup` e `TgRadio` de `@auronforge/tangerine-react`.
+2. **Grupo controlado.** Passe `value` e atualize o estado no `onInput`:
+
+   ```jsx
+   <TgRadioGroup label="Plano" value={plano} onInput={(e) => setPlano(e.currentTarget.value)}>
+     <TgRadio value="basico">Básico</TgRadio>
+     <TgRadio value="pro">Pro</TgRadio>
+   </TgRadioGroup>
+   ```
+
+   Com `value`, o grupo mostra sempre o estado do React. Se o estado não muda, o grupo volta ao valor do estado. Sem `value`, o grupo é não controlado.
+3. **`onChange` não é o `onChange` do React.** Aqui ele dispara logo depois do `onInput`, uma vez por escolha, como na web. Use `onInput` para ler `e.currentTarget.value`.
+4. **Bibliotecas de formulário.** Com o React Hook Form, use o `Controller`, com `onInput`, `onBlur` e `ref`, como no exemplo do [Checkbox](/componentes/checkbox/).
+
+## Angular
+
+No Angular, o componente que usa o grupo importa `TgValueAccessor` de `@auronforge/tangerine-angular`, além do `CUSTOM_ELEMENTS_SCHEMA`. A mesma diretiva atende o Text Input e o Radio Group. Sem ela, `[formControl]`, `ngModel` e `[(value)]` não funcionam.
+
+```html
+<tg-radio-group label="Plano" [formControl]="plano" errorMessage="Escolha um plano">
+  <tg-radio value="basico">Básico</tg-radio>
+  <tg-radio value="pro">Pro</tg-radio>
+</tg-radio-group>
+
+<tg-radio-group label="Ciclo" [(value)]="ciclo">
+  <tg-radio value="mensal">Mensal</tg-radio>
+  <tg-radio value="anual">Anual</tg-radio>
+</tg-radio-group>
+```
+
+No Radio Group a diretiva escuta o `change` (no Text Input, o `input`) e emite `valueChange` uma vez por escolha. Com um controle, quem decide o erro é o controle: a diretiva escreve `invalid` (grupo inválido e tocado, ou formulário enviado).

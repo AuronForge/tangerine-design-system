@@ -31,6 +31,51 @@ const TITULOS = {
     en: ['Overview', 'Do', 'Don’t', 'Example', 'Code API'],
     es: ['Descripción general', 'Hacer', 'Evitar', 'Ejemplo', 'API de código'],
   },
+  'icon-button': {
+    pt: ['Visão geral', 'Uso', 'Exemplo', 'Acessibilidade', 'API de código'],
+    en: ['Overview', 'Usage', 'Example', 'Accessibility', 'Code API'],
+    es: ['Descripción general', 'Uso', 'Ejemplo', 'Accesibilidad', 'API de código'],
+  },
+  'text-input': {
+    pt: ['Visão geral', 'Uso', 'Formulário e validação', 'Eventos', 'HTML', 'React', 'Angular', 'Acessibilidade', 'API de código'],
+    en: ['Overview', 'Usage', 'Form and validation', 'Events', 'HTML', 'React', 'Angular', 'Accessibility', 'Code API'],
+    es: ['Visión general', 'Uso', 'Formulario y validación', 'Eventos', 'HTML', 'React', 'Angular', 'Accesibilidad', 'API de código'],
+  },
+  checkbox: {
+    pt: ['Visão geral', 'Uso', 'Formulário e validação', 'Eventos', 'HTML', 'React', 'Angular', 'Acessibilidade', 'API de código'],
+    en: ['Overview', 'Usage', 'Form and validation', 'Events', 'HTML', 'React', 'Angular', 'Accessibility', 'Code API'],
+    es: ['Visión general', 'Uso', 'Formulario y validación', 'Eventos', 'HTML', 'React', 'Angular', 'Accesibilidad', 'API de código'],
+  },
+  switch: {
+    pt: ['Visão geral', 'Uso', 'Formulário', 'Eventos', 'HTML', 'React', 'Angular', 'Acessibilidade', 'API de código'],
+    en: ['Overview', 'Usage', 'Form', 'Events', 'HTML', 'React', 'Angular', 'Accessibility', 'Code API'],
+    es: ['Visión general', 'Uso', 'Formulario', 'Eventos', 'HTML', 'React', 'Angular', 'Accesibilidad', 'API de código'],
+  },
+  'radio-group': {
+    pt: ['Visão geral', 'Uso', 'Teclado', 'Eventos', 'HTML', 'React', 'Angular', 'Acessibilidade', 'API de código'],
+    en: ['Overview', 'Usage', 'Keyboard', 'Events', 'HTML', 'React', 'Angular', 'Accessibility', 'Code API'],
+    es: ['Visión general', 'Uso', 'Teclado', 'Eventos', 'HTML', 'React', 'Angular', 'Accesibilidad', 'API de código'],
+  },
+  heading: {
+    pt: ['Visão geral', 'Uso', 'Níveis e tamanhos padrão', 'Acessibilidade', 'Exemplo', 'API de código'],
+    en: ['Overview', 'Use', 'Default levels and sizes', 'Accessibility', 'Example', 'Code API'],
+    es: ['Descripción general', 'Uso', 'Niveles y tamaños predeterminados', 'Accesibilidad', 'Ejemplo', 'API de código'],
+  },
+  link: {
+    pt: ['Visão geral', 'Fazer', 'Evitar', 'Exemplo', 'Links para destinos aceitos', 'Em aplicações com roteador', 'API de código'],
+    en: ['Overview', 'Do', 'Don’t', 'Example', 'Accepted link destinations', 'In router-based applications', 'Code API'],
+    es: ['Descripción general', 'Hacer', 'Evitar', 'Ejemplo', 'Destinos de enlace aceptados', 'En aplicaciones con enrutador', 'API de código'],
+  },
+  chip: {
+    pt: ['Visão geral', 'Uso', 'Eventos', 'Foco depois de remover', 'React', 'Angular', 'Acessibilidade', 'API de código'],
+    en: ['Overview', 'Usage', 'Events', 'Focus after removing', 'React', 'Angular', 'Accessibility', 'Code API'],
+    es: ['Visión general', 'Uso', 'Eventos', 'Foco después de quitar', 'React', 'Angular', 'Accesibilidad', 'API de código'],
+  },
+  badge: {
+    pt: ['Visão geral', 'Uso', 'Quando usar Badge ou Chip', 'Fazer e evitar', 'React', 'Angular', 'Acessibilidade', 'API de código'],
+    en: ['Overview', 'Usage', 'When to use Badge or Chip', 'Do and don’t', 'React', 'Angular', 'Accessibility', 'Code API'],
+    es: ['Resumen', 'Uso', 'Cuándo usar Badge o Chip', 'Qué hacer y qué evitar', 'React', 'Angular', 'Accesibilidad', 'API de código'],
+  },
 };
 // O "Nesta página" do índice (Starlight) também é um h2: sai da conta.
 const h2 = (html) => [...html.matchAll(/<h2 id="[^"]*"[^>]*>([^<]*)<\/h2>/g)].map((m) => m[1].replace(/&#(?:39|x27);/g, "'")).filter((t) => !/^(Nesta página|On this page|En esta página)$/.test(t));
@@ -41,7 +86,7 @@ test('HIST-45: abaDaRota reconhece as rotas das abas nos três idiomas e ignora 
   assert.deepEqual(abaDaRota('/es/componentes/text/acessibilidade/'), { slug: 'text', aba: 'acessibilidade' });
   assert.equal(abaDaRota('/componentes/button/anatomia.png'), null);
   assert.equal(abaDaRota('/componentes/button/outra/'), null);
-  assert.equal(abaDaRota('/componentes/chip/'), null, 'componente sem as abas ainda');
+  assert.equal(abaDaRota('/componentes/progress/'), null, 'componente sem as abas ainda');
   assert.equal(abaDaRota('/componentes/'), null);
   assert.equal(rotaDaAba('/en', 'button', 'visao'), '/en/componentes/button/');
   assert.equal(rotaDaAba('', 'button', 'exemplos'), '/componentes/button/exemplos/');
@@ -84,8 +129,8 @@ for (const slug of COM_ABAS()) {
       const achados = [];
       for (const aba of ABAS) achados.push(...h2(await lerHtml(rotaDaAba(prefixo, slug, aba))));
       const esperados = [...TITULOS[slug][idioma]];
-      // Text não tinha seção de acessibilidade: a aba nova traz o título dela.
-      if (slug === 'text') esperados.push(t.acessibilidade);
+      // Text e Link não tinham seção de acessibilidade: a aba nova traz o título dela.
+      if (slug === 'text' || slug === 'link') esperados.push(t.acessibilidade);
       assert.deepEqual([...achados].sort(), esperados.sort());
     });
 

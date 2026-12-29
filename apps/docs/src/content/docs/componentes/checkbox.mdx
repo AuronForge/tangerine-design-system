@@ -3,11 +3,6 @@ title: Checkbox
 description: "Caixa de seleção com rótulo, dica e erro, que participa do formulário. Maturidade experimental."
 ---
 
-import { Code } from '@astrojs/starlight/components';
-import ApiDoComponente from '../../../components/ApiDoComponente.astro';
-import exemploHtml from '../../../../exemplos-instalacao/html-campo/index.html?raw';
-import exemploReact from '../../../../exemplos-instalacao/react-checkbox/src/App.jsx?raw';
-
 **Maturidade:** Experimental
 
 ## Visão geral
@@ -60,49 +55,3 @@ O campo dispara dois eventos, como o `<input type="checkbox">` nativo, **um de c
 - **`change`:** logo depois do `input`.
 
 Não há eventos `tg-*`. Os dois são eventos comuns do DOM e chegam ao host.
-
-## HTML
-
-O exemplo abaixo é executado no teste de instalação do Tangerine. O Checkbox vai no `FormData` só quando marcado.
-
-<Code code={exemploHtml} lang="html" title="index.html" />
-
-## React
-
-Use os adaptadores de `@auronforge/tangerine-react` (`TgCheckbox`), e não a tag direta. Só os adaptadores mapeiam os eventos e deixam o campo controlado.
-
-1. **Use os adaptadores.** Importe `TgCheckbox` de `@auronforge/tangerine-react`.
-2. **Campo controlado.** Passe `checked` e atualize o estado no `onInput`:
-
-   ```jsx
-   <TgCheckbox label="Aceito" checked={aceito} onInput={(e) => setAceito(e.currentTarget.checked)} />
-   ```
-
-   Com `checked`, o campo mostra sempre o estado do React. Se o estado não muda, o campo volta ao valor do estado. Sem `checked`, o campo é não controlado, como um `<input type="checkbox">` sem `checked`.
-3. **`onChange` não é o `onChange` do React.** Aqui ele dispara logo depois do `onInput`, uma vez por clique, como na web. Se você vem do `<input>` do React, use `onInput` para ler `e.currentTarget.checked`.
-4. **Bibliotecas de formulário.** Com o React Hook Form, use o `Controller`, com `onInput`, `onBlur` e `ref`. O exemplo abaixo é executado no teste de instalação do Tangerine.
-
-<Code code={exemploReact} lang="jsx" title="App.jsx" />
-
-## Angular
-
-No Angular, o componente que usa o campo importa `TgCheckedAccessor` de `@auronforge/tangerine-angular`, além do `CUSTOM_ELEMENTS_SCHEMA`. Sem a diretiva, `[formControl]`, `ngModel` e `[(checked)]` não funcionam.
-
-```html
-<tg-checkbox label="Aceito os termos" [formControl]="aceito" errorMessage="Aceite os termos para continuar"></tg-checkbox>
-
-<tg-checkbox label="Receber novidades" [(checked)]="novidades"></tg-checkbox>
-```
-
-Com um controle, quem decide o erro é o controle: a diretiva escreve `invalid` (campo inválido e tocado, ou formulário enviado) a cada ciclo. O seu produto passa só o `errorMessage`.
-
-## Acessibilidade
-
-- O campo usa um `<input type="checkbox">` nativo, então teclado, foco e leitor de tela funcionam como no HTML. **Espaço** alterna; **Enter** não alterna. Clicar no rótulo alterna o campo.
-- A marca (`check` ou `minus`) é a pista de forma além da cor, e a caixa e a marca têm contraste de pelo menos 3:1 nos dois temas e modos.
-- A dica, o erro e a descrição extra (`accessibleDescription`) ficam ligados ao campo por `aria-describedby`. O erro não depende só da cor: tem ícone, texto e borda mais grossa.
-- Não coloque `aria-label` nem `aria-describedby` no elemento. Use `label`, `hint` e `accessibleDescription`.
-
-## API de código
-
-<ApiDoComponente tag="tg-checkbox" lang="pt-BR" />

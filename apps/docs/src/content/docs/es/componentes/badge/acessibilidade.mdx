@@ -1,0 +1,14 @@
+---
+title: Badge
+head:
+  - tag: title
+    content: "Badge, Accesibilidad | Tangerine"
+---
+
+## Accesibilidad
+
+- El texto visible queda oculto para el lector de pantalla (`aria-hidden`), y un texto oculto visualmente trae lo que se debe leer: el `accessible-label`, o el número completo, o el `label`. Así "99+" se lee como el número real y nada se lee dos veces.
+- **Punto:** sin `accessible-label`, el punto es decorativo y sale de la lectura. Si informa algo, como "hay novedades", dale un `accessible-label` o escribe el sentido como texto al lado.
+- **Sin foco:** el Badge no entra en el orden de Tab y no tiene rol interactivo.
+- **Contraste:** el texto pasa 4,5:1 en todos los colores, en los dos temas y modos.
+- **Alto contraste y texto ampliado:** con colores forzados, el texto y el punto siguen visibles. Con el texto al 200 %, el Badge crece con el contenido y no recorta el número.

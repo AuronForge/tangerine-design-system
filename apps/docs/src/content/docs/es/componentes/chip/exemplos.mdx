@@ -1,0 +1,34 @@
+---
+title: Chip
+head:
+  - tag: title
+    content: "Chip, Ejemplos | Tangerine"
+---
+
+## React
+
+Usa `TgChip` de `@auronforge/tangerine-react`. Los eventos llegan como `onChange` y `onRemove`, y `selected` es una prop común:
+
+```jsx
+<TgChip label="Design" selectable selected={activo} onChange={(e) => setActivo(e.currentTarget.selected)} />
+
+{filtros.map((f) => (
+  <TgChip key={f} label={f} removable onRemove={() => setFiltros((actuales) => actuales.filter((x) => x !== f))} />
+))}
+```
+
+El ejemplo de eliminación se ejecuta en la prueba de instalación de Tangerine, junto con el de la [guía de React](/es/guias/instalacao-react/).
+
+## Angular
+
+No hay directiva de formulario. Usa el `CUSTOM_ELEMENTS_SCHEMA` y los eventos en la plantilla:
+
+```html
+<tg-chip label="Design" selectable [selected]="activo" (change)="activo = $any($event.target).selected"></tg-chip>
+
+@for (filtro of filtros; track filtro) {
+  <tg-chip [label]="filtro" removable (tg-remove)="quitar(filtro)"></tg-chip>
+}
+```
+
+El ejemplo de eliminación se ejecuta en la prueba de instalación de la [guía de Angular](/es/guias/instalacao-angular/).

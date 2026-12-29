@@ -1,0 +1,42 @@
+---
+title: Switch
+head:
+  - tag: title
+    content: "Switch, Ejemplos | Tangerine"
+---
+
+import { Code } from '@astrojs/starlight/components';
+import exemploHtml from '../../../../../../exemplos-instalacao/html-campo/index.html?raw';
+
+## HTML
+
+El ejemplo siguiente se ejecuta en la prueba de instalación de Tangerine. El Switch va en el `FormData` solo cuando está activado.
+
+<Code code={exemploHtml.replaceAll('Salvar', 'Guardar')} lang="html" title="index.html" />
+
+## React
+
+Usa los adaptadores de `@auronforge/tangerine-react` (`TgSwitch`), y no la etiqueta directa. Solo los adaptadores mapean los eventos y hacen que el campo sea controlado.
+
+1. **Usa los adaptadores.** Importa `TgSwitch` de `@auronforge/tangerine-react`.
+2. **Campo controlado.** Pasa `checked` y actualiza el estado en `onInput`:
+
+   ```jsx
+   <TgSwitch label="Notificaciones" checked={activado} onInput={(e) => setActivado(e.currentTarget.checked)} />
+   ```
+
+   Con `checked`, el campo muestra siempre el estado de React. Si el estado no cambia, el campo vuelve al valor del estado. Sin `checked`, el campo no es controlado.
+3. **`onChange` no es el `onChange` de React.** Aquí se dispara justo después de `onInput`, una vez por alternancia, como en la web. Usa `onInput` para leer `e.currentTarget.checked`.
+4. **Bibliotecas de formulario.** Con React Hook Form, usa `Controller`, con `onInput`, `onBlur` y `ref`, como en el ejemplo del [Checkbox](/es/componentes/checkbox/).
+
+## Angular
+
+En Angular, el componente que usa el campo importa `TgCheckedAccessor` de `@auronforge/tangerine-angular`, además de `CUSTOM_ELEMENTS_SCHEMA`. La misma directiva atiende al Checkbox y al Switch. Sin ella, `[formControl]`, `ngModel` y `[(checked)]` no funcionan.
+
+```html
+<tg-switch label="Notificaciones" [formControl]="notificaciones"></tg-switch>
+
+<tg-switch label="Alertas" [(checked)]="alertas"></tg-switch>
+```
+
+Como el Switch no valida, la directiva no escribe `invalid` en él.

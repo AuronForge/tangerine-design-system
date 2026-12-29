@@ -3,8 +3,6 @@ title: Badge
 description: "Marca de estado o de conteo, solo de visualización, con color, tamaño y nombre accesible. Madurez: experimental."
 ---
 
-import ApiDoComponente from '../../../../components/ApiDoComponente.astro';
-
 **Madurez:** Experimental
 
 ## Resumen
@@ -50,32 +48,3 @@ El Badge es una marca pequeña con forma de píldora, solo de visualización. Mu
 - No pongas `aria-label` en el elemento. Usa `accessible-label`.
 - No uses el Badge como botón ni como filtro.
 - No escribas frases: el Badge es para una o dos palabras.
-
-## React
-
-Usa `TgBadge` de `@auronforge/tangerine-react`. Las props son las mismas, en camelCase:
-
-```jsx
-<TgBadge label="Nuevo" />
-<TgBadge count={mensajes} accessibleLabel={`${mensajes} mensajes sin leer`} />
-```
-
-## Angular
-
-Usa el `CUSTOM_ELEMENTS_SCHEMA` y enlaza las propiedades en la plantilla:
-
-```html
-<tg-badge [count]="mensajes" [accessibleLabel]="mensajes + ' mensajes sin leer'"></tg-badge>
-```
-
-## Accesibilidad
-
-- El texto visible queda oculto para el lector de pantalla (`aria-hidden`), y un texto oculto visualmente trae lo que se debe leer: el `accessible-label`, o el número completo, o el `label`. Así "99+" se lee como el número real y nada se lee dos veces.
-- **Punto:** sin `accessible-label`, el punto es decorativo y sale de la lectura. Si informa algo, como "hay novedades", dale un `accessible-label` o escribe el sentido como texto al lado.
-- **Sin foco:** el Badge no entra en el orden de Tab y no tiene rol interactivo.
-- **Contraste:** el texto pasa 4,5:1 en todos los colores, en los dos temas y modos.
-- **Alto contraste y texto ampliado:** con colores forzados, el texto y el punto siguen visibles. Con el texto al 200 %, el Badge crece con el contenido y no recorta el número.
-
-## API de código
-
-<ApiDoComponente tag="tg-badge" lang="es" />

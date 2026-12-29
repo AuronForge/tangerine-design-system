@@ -3,10 +3,6 @@ title: Switch
 description: "On/off switch with label and hint that takes part in the form. Maturity: experimental."
 ---
 
-import { Code } from '@astrojs/starlight/components';
-import ApiDoComponente from '../../../../components/ApiDoComponente.astro';
-import exemploHtml from '../../../../../exemplos-instalacao/html-campo/index.html?raw';
-
 **Maturity:** Experimental
 
 ## Overview
@@ -40,48 +36,3 @@ The field fires two events, **one of each per toggle**:
 - **`change`:** right after `input`.
 
 There are no `tg-*` events. Both are plain DOM events and reach the host.
-
-## HTML
-
-The example below runs in Tangerine's installation test. The Switch goes into the `FormData` only when it is on.
-
-<Code code={exemploHtml} lang="html" title="index.html" />
-
-## React
-
-Use the adapters from `@auronforge/tangerine-react` (`TgSwitch`), not the bare tag. Only the adapters map the events and make the field controlled.
-
-1. **Use the adapters.** Import `TgSwitch` from `@auronforge/tangerine-react`.
-2. **Controlled field.** Pass `checked` and update the state in `onInput`:
-
-   ```jsx
-   <TgSwitch label="Notifications" checked={on} onInput={(e) => setOn(e.currentTarget.checked)} />
-   ```
-
-   With `checked`, the field always shows the React state. If the state does not change, the field goes back to the state's value. Without `checked`, the field is uncontrolled.
-3. **`onChange` is not React's `onChange`.** Here it fires right after `onInput`, once per toggle, as on the web. Use `onInput` to read `e.currentTarget.checked`.
-4. **Form libraries.** With React Hook Form, use `Controller`, with `onInput`, `onBlur` and `ref`, as in the [Checkbox](/en/componentes/checkbox/) example.
-
-## Angular
-
-In Angular, the component that uses the field imports `TgCheckedAccessor` from `@auronforge/tangerine-angular`, besides `CUSTOM_ELEMENTS_SCHEMA`. The same directive serves the Checkbox and the Switch. Without it, `[formControl]`, `ngModel` and `[(checked)]` do not work.
-
-```html
-<tg-switch label="Notifications" [formControl]="notifications"></tg-switch>
-
-<tg-switch label="Alerts" [(checked)]="alerts"></tg-switch>
-```
-
-Since the Switch does not validate, the directive does not write `invalid` on it.
-
-## Accessibility
-
-- The field uses a native `<input type="checkbox" role="switch">`, so keyboard, focus and screen readers work as in HTML. **Space** toggles; **Enter** does not. Clicking the label toggles the field.
-- The state shows through the thumb position and the "On" or "Off" text, besides color. The text sits outside the label and is hidden from screen readers, which already announce the `switch` state once.
-- The track and the thumb have a contrast of at least 3:1 in both themes and modes, and so does the focus ring.
-- The hint and the extra description (`accessibleDescription`) are tied to the field by `aria-describedby`.
-- Do not put `aria-label` or `aria-describedby` on the element. Use `label`, `hint` and `accessibleDescription`.
-
-## Code API
-
-<ApiDoComponente tag="tg-switch" lang="en" />

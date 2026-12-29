@@ -1,0 +1,38 @@
+---
+title: Link
+head:
+  - tag: title
+    content: "Link, Exemplos | Tangerine"
+---
+
+## Exemplo
+
+```html
+<tg-link href="/licencas">Licenças</tg-link>
+<tg-link href="https://exemplo.com" target="_blank">Ajuda do Tangerine</tg-link>
+```
+
+## Em aplicações com roteador
+
+O `tg-link` não aceita `routerLink`, porque o clique recarregaria a página. Trate o clique: impeça o comportamento padrão e navegue com o roteador da sua aplicação.
+
+No React:
+
+```jsx
+<TgLink href="/licencas" onClick={(e) => { e.preventDefault(); navigate('/licencas'); }}>
+  Licenças
+</TgLink>
+```
+
+No Angular:
+
+```html
+<tg-link href="/licencas" (click)="ir($event, '/licencas')">Licenças</tg-link>
+```
+
+```ts
+ir(evento: Event, destino: string) {
+  evento.preventDefault();
+  this.router.navigateByUrl(destino);
+}
+```

@@ -1,0 +1,44 @@
+---
+title: Text Input
+head:
+  - tag: title
+    content: "Text Input, Ejemplos | Tangerine"
+---
+
+import { Code } from '@astrojs/starlight/components';
+import exemploHtml from '../../../../../../exemplos-instalacao/html-campo/index.html?raw';
+import exemploReact from '../../../../../../exemplos-instalacao/react-formulario/src/App.jsx?raw';
+import exemploAngular from '../../../../../../exemplos-instalacao/angular-formulario/src/app/app.component.ts?raw';
+
+## HTML
+
+El ejemplo siguiente se ejecuta en la prueba de instalación de Tangerine. El campo va en el `FormData`, con su `name`.
+
+<Code code={exemploHtml.replaceAll('Salvar', 'Guardar')} lang="html" title="index.html" />
+
+## React
+
+Usa los adaptadores de `@auronforge/tangerine-react` (`TgTextInput`), y no la etiqueta directa. Solo los adaptadores mapean los eventos y hacen que el campo sea controlado.
+
+1. **Usa los adaptadores.** Importa `TgTextInput` de `@auronforge/tangerine-react`.
+2. **Campo controlado.** Pasa `value` y actualiza el estado en `onInput`:
+
+   ```jsx
+   <TgTextInput label="Nombre" value={nombre} onInput={(e) => setNombre(e.currentTarget.value)} />
+   ```
+
+   Con `value`, el campo muestra siempre el estado de React. Si el estado no cambia, el campo vuelve al valor del estado. Sin `value`, el campo no es controlado, como un `<input>` sin `value`.
+3. **`onChange` no es el `onChange` de React.** Aquí se dispara en la confirmación (salir del campo o Enter), como en la web. Si vienes del `<input>` de React, cambia `onChange` por `onInput`.
+4. **Bibliotecas de formulario.** Con React Hook Form, usa `Controller`, con `onInput`, `onBlur` y `ref`. El ejemplo siguiente se ejecuta en la prueba de instalación de Tangerine.
+
+<Code code={exemploReact.replaceAll('Salvar', 'Guardar')} lang="jsx" title="App.jsx" />
+
+## Angular
+
+En Angular, el componente que usa el campo importa `TgValueAccessor` de `@auronforge/tangerine-angular`, además de `CUSTOM_ELEMENTS_SCHEMA`. Sin la directiva, `[formControl]` y `[(value)]` no funcionan.
+
+El ejemplo siguiente se ejecuta en la prueba de instalación de Tangerine. Sin control de formulario, `[(value)]` enlaza el valor en ambos sentidos: `<tg-text-input label="Ciudad" [(value)]="ciudad">`.
+
+<Code code={exemploAngular.replaceAll('Informe o nome', 'Informa el nombre').replaceAll('Nome', 'Nombre').replaceAll('Salvar', 'Guardar').replaceAll('Cidade', 'Ciudad').replaceAll('cidade', 'ciudad')} lang="ts" title="app.component.ts" />
+
+Con un control, el control decide el error: la directiva escribe `invalid` (inválido y tocado, o formulario enviado) en cada ciclo. Tu producto pasa solo el `errorMessage`.
