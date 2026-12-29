@@ -1,0 +1,82 @@
+---
+title: Progress
+description: "Indicador circular de progreso, indeterminado o con valor, con tres tamaños y nombre accesible. Madurez: experimental."
+---
+
+import ApiDoComponente from '../../../../components/ApiDoComponente.astro';
+
+**Madurez:** Experimental
+
+## Resumen
+
+El Progress muestra que una operación está en curso. Sin `value`, es **indeterminado**: un arco que gira. Con `value`, de 0 a 100, es **determinado**: el arco muestra cuánto se ha hecho. Es solo de visualización, no recibe foco y no dispara eventos.
+
+<div class="tg-exemplo-vivo" style="display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center;">
+  <tg-progress label="Cargando pedidos"></tg-progress>
+  <span style="display: inline-flex; gap: 0.5rem; align-items: center;"><tg-progress label="Enviando archivo" value="40"></tg-progress> 40 %</span>
+  <tg-progress size="sm" label="Guardando"></tg-progress>
+  <tg-progress size="lg" style="margin: 0;" label="Procesando"></tg-progress>
+</div>
+
+```html
+<tg-progress label="Cargando pedidos"></tg-progress>
+<tg-progress label="Enviando archivo" value="40"></tg-progress> 40 %
+```
+
+## Uso
+
+- **Nombre (`label`):** obligatorio. Dice qué está en curso, como "Enviando archivo". Lo lee el lector de pantalla y no aparece en la pantalla. Sin él, hay un aviso en desarrollo.
+- **Indeterminado:** no informes `value` cuando no se pueda saber cuánto falta.
+- **Determinado (`value`):** un número de 0 a 100. Fuera del rango, vale el límite más cercano, con un aviso en desarrollo. Lo que no es un número deja el Progress indeterminado, también con aviso.
+- **Volver al indeterminado:** quita el atributo `value` o asigna `undefined`.
+- **Tamaño (`size`):** `sm` (16 px), `md` (24 px, predeterminado) o `lg` (32 px).
+- **Valor en texto:** el componente no escribe el número. En el determinado, muestra el valor en texto al lado, como "40 %".
+
+## Qué hacer y qué evitar
+
+**Hacer**
+
+- Escribe el `label` con la operación, y no solo "Cargando".
+- Muestra el valor en texto al lado del Progress determinado.
+- Cambia el Progress por el contenido o por el mensaje de resultado cuando la operación termine.
+
+**Evitar**
+
+- No inventes un `value` cuando no se conoce el progreso real. Usa el indeterminado.
+- No uses el Progress para mostrar una cantidad fija, como el espacio usado en el disco.
+- No anuncies cada cambio de `value` en el lector de pantalla.
+
+## React
+
+Usa `TgProgress` de `@auronforge/tangerine-react`:
+
+```jsx
+<TgProgress label="Enviando archivo" value={progreso} />
+```
+
+## Angular
+
+Usa el `CUSTOM_ELEMENTS_SCHEMA` y enlaza las propiedades en la plantilla:
+
+```html
+<tg-progress label="Enviando archivo" [value]="progreso"></tg-progress>
+```
+
+## Accesibilidad
+
+- **Rol y valor:** el elemento es un `progressbar`, con el nombre de `label` y el rango de 0 a 100. El valor actual solo existe en el determinado.
+- **Texto al lado:** el "40 %" escrito al lado del anillo es solo un apoyo visual y no sustituye a `value`, que es lo que recibe el lector de pantalla. No pongas `aria-live` en el porcentaje, para que no se lea cada cambio.
+- **Quien anuncia es el producto:** el componente no crea una región viva, porque solo el producto sabe qué momentos importan. Anuncia el comienzo y el final, por ejemplo, en un elemento con `role="status"` que ya esté en la página:
+
+```html
+<tg-progress label="Enviando archivo" value="40"></tg-progress> 40 %
+<p role="status">Envío iniciado.</p>
+```
+
+- **Movimiento reducido:** con `prefers-reduced-motion`, no hay animación ni transición. El indeterminado muestra un arco quieto, así que deja un texto cerca que diga que la operación continúa.
+- **Contraste:** el arco pasa 3:1 contra la superficie y contra el riel, en los dos temas y modos.
+- **Alto contraste:** con colores forzados, el arco usa el color de resaltado del sistema y es más grueso que el riel.
+
+## API de código
+
+<ApiDoComponente tag="tg-progress" lang="es" />
