@@ -37,13 +37,16 @@ export function posProcessarHtml(html, { versao, url }) {
   // ao topo ao rolar (decisão da PD e da Acessibilidade, 29/12). Assim nada cobre o título, a pesquisa nem o menu.
   // scroll-padding-top = altura do cabeçalho com folga (3,75 rem no celular, 4,25 rem a partir de 800 px): âncora e foco
   // por Tab não ficam cobertos pelo cabeçalho colado (WCAG 2.4.11, pedido da Acessibilidade).
-  const estilo = '<style>header{position:sticky!important;top:0!important}html{scroll-padding-top:3.75rem}@media (min-width:50rem){html{scroll-padding-top:4.25rem}nav.sidebar{position:sticky!important;top:var(--sl-nav-height);height:calc(100vh - var(--sl-nav-height));align-self:flex-start;width:auto!important}.sidebar-pane{position:static!important;height:100%!important;max-height:none!important;top:auto!important}.right-sidebar{position:sticky!important;top:var(--sl-nav-height);height:calc(100vh - var(--sl-nav-height))}}body>section:first-child{position:relative;z-index:1}@media (max-width:49.99rem){body>section:first-child p{padding-right:3.5rem}}</style>';
+  const estilo = '<style>header{position:sticky!important;top:0!important}html{scroll-padding-top:3.75rem}@media (min-width:50rem){html{scroll-padding-top:4.25rem}nav.sidebar{position:sticky!important;top:var(--sl-nav-height);height:calc(100vh - var(--sl-nav-height));align-self:flex-start;width:auto!important;margin-bottom:calc(var(--sl-nav-height) - 100vh)!important}.sidebar-pane{position:static!important;height:100%!important;max-height:none!important;top:auto!important}.right-sidebar{position:sticky!important;top:var(--sl-nav-height);height:calc(100vh - var(--sl-nav-height));margin-bottom:calc(var(--sl-nav-height) - 100vh)!important}}body>section:first-child{position:relative;z-index:1}@media (max-width:49.99rem){body>section:first-child p{padding-right:3.5rem}}</style>';
   const cabeca = `${/<meta[^>]+name="robots"/i.test(saida) ? '' : '<meta name="robots" content="noindex">'}${estilo}`;
   saida = saida.replace(/<\/head>/i, `${cabeca}</head>`);
   const faixa = `<section ${MARCA} aria-label="${escapar(t.titulo)}" style="padding:.75rem 1rem;background:#fff4e5;color:#1f1f1f;border-top:2px solid #d9480f;font:14px/1.4 system-ui,sans-serif">` +
     `<p style="margin:0">${escapar(t.aviso(versao))} <a href="${escapar(url)}" style="color:#b3560a;text-decoration:underline">${escapar(t.ir)}</a></p></section>`;
   // A faixa vai logo no início do body, antes do cabeçalho (pedido da Acessibilidade, 29/12).
   saida = /<body[^>]*>/i.test(saida) ? saida.replace(/<body[^>]*>/i, (abre) => `${abre}${faixa}`) : `${faixa}${saida}`;
+  // Gaveta da navegação em telas estreitas (popover do Starlight): ao abrir, o foco vai ao primeiro item (WCAG 2.4.3).
+  const foco = '<script>document.getElementById("starlight__sidebar")?.addEventListener("toggle",(e)=>{if(e.newState==="open")e.currentTarget.querySelector("a[href]")?.focus()});</script>';
+  saida = saida.replace(/<\/body>/i, `${foco}</body>`);
   return saida;
 }
 
