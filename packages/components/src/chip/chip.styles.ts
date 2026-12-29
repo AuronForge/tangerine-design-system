@@ -103,7 +103,7 @@ export const estilos = css`
     --tg-icon-size-sm: 1.25rem;
   }
   :host([variant='filled']:not([selected])) button.chip:hover:not(:disabled) {
-    background-color: var(--tg-color-surface-chip-hover);
+    background-color: var(--tg-color-surface-subtle-hover);
   }
   .remover:hover {
     background-color: var(--tg-color-surface-subtle);

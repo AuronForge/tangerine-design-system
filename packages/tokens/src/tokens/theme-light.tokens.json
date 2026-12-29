@@ -6,12 +6,14 @@
         "$value": "{color.graphite.0}"
       },
       "subtle": {
-        "$type": "color",
-        "$value": "{color.graphite.50}"
-      },
-      "chip-hover": {
-        "$type": "color",
-        "$value": "#E6E8EB"
+        "$root": {
+          "$type": "color",
+          "$value": "{color.graphite.50}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "#E6E8EB"
+        }
       },
       "raised": {
         "$type": "color",

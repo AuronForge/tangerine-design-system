@@ -8,7 +8,7 @@
   color-scheme: light;
   --tg-color-surface: #ffffff;
   --tg-color-surface-subtle: #f5f6f7;
-  --tg-color-surface-chip-hover: #e6e8eb;
+  --tg-color-surface-subtle-hover: #e6e8eb;
   --tg-color-surface-raised: #ffffff;
   --tg-color-text-primary: #121619;
   --tg-color-text-secondary: #4a5057;
@@ -102,7 +102,7 @@
   color-scheme: dark;
   --tg-color-surface: #121619;
   --tg-color-surface-subtle: #181c20;
-  --tg-color-surface-chip-hover: #2a3036;
+  --tg-color-surface-subtle-hover: #2a3036;
   --tg-color-surface-raised: #22272c;
   --tg-color-text-primary: #f5f6f7;
   --tg-color-text-secondary: #aeb4ba;
@@ -156,7 +156,7 @@
     color-scheme: dark;
     --tg-color-surface: #121619;
     --tg-color-surface-subtle: #181c20;
-    --tg-color-surface-chip-hover: #2a3036;
+    --tg-color-surface-subtle-hover: #2a3036;
     --tg-color-surface-raised: #22272c;
     --tg-color-text-primary: #f5f6f7;
     --tg-color-text-secondary: #aeb4ba;

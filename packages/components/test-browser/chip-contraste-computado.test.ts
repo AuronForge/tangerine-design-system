@@ -107,7 +107,7 @@ for (const [tema, css] of Object.entries(TEMAS)) {
         const repouso = estiloDe(c).backgroundColor;
         await userEvent.hover(base(c));
         await new Promise((r) => setTimeout(r, 250)); // a transição de cor dura 100 ms
-        expect(estiloDe(c).backgroundColor).toBe(token('--tg-color-surface-chip-hover'));
+        expect(estiloDe(c).backgroundColor).toBe(token('--tg-color-surface-subtle-hover'));
         expect(estiloDe(c).backgroundColor).not.toBe(repouso);
         expect(estiloDe(c).borderTopColor).toBe('rgba(0, 0, 0, 0)');
         expect(razao(estiloDe(c).color, estiloDe(c).backgroundColor)).toBeGreaterThanOrEqual(4.5);

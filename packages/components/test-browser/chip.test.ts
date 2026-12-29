@@ -212,7 +212,9 @@ describe('modo de remoção', () => {
       }
     }
   });
-  it('forced-colors: o selecionado desliga o ajuste automático e o texto não some sobre o fundo', async () => {
+  it('forced-colors: o selecionado desliga o ajuste automático e o texto não some sobre o fundo', async (contexto) => {
+    // O WebKit não expõe `forced-color-adjust` no estilo computado: o caso só vale nos motores que o suportam.
+    if (!CSS.supports('forced-color-adjust', 'none') || !('forcedColorAdjust' in document.body.style)) return contexto.skip();
     await coresForcadas(true);
     try {
       for (const variante of ['outlined', 'filled']) {
