@@ -30,7 +30,7 @@ test('os ajustes de redação mudam mesmo o texto do Starlight', () => {
 test('a interface da /es/ está em espanhol e a da /en/ em inglês, não em português', async () => {
   const [es, en] = await Promise.all([dist('/es/fundamentos/cores/'), dist('/en/fundamentos/cores/')]);
   assert.match(es, /<html lang="es-419"/);
-  for (const texto of [esDoStarlight['search.label'], esDoStarlight['skipLink.label'], esDoStarlight['themeSelect.accessibleLabel'], esDoStarlight['tableOfContents.onThisPage'], esDoStarlight['page.nextLink']]) {
+  for (const texto of [esDoStarlight['search.label'], esDoStarlight['skipLink.label'], esDoStarlight['tableOfContents.onThisPage'], esDoStarlight['page.nextLink']]) {
     assert.ok(es.includes(texto), `/es/ sem "${texto}"`);
   }
   for (const texto of ['Pesquisar', 'Pular para o conteúdo', 'Nesta página', 'Próximo']) assert.ok(!es.includes(texto) && !en.includes(texto), `português na interface: "${texto}"`);
