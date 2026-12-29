@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { MARCA, posProcessarHtml, posProcessarPasta } from '../../../tools/pos-processar-versao-congelada.mjs';
+import { MARCA, posProcessarHtml, posProcessarPasta } from '../scripts/pos-processar-versao-congelada.mjs';
 
 const pagina = (lang) => `<!doctype html><html lang="${lang}"><head><title>Button</title></head><body><main>Conteúdo</main></body></html>`;
 const opcoes = { versao: '0.2', url: 'https://tangerine-docs.pages.dev/' };

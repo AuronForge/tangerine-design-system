@@ -1,7 +1,7 @@
 // HIST-46 (PR B, ADR-0020 item 7): pós-processamento do dist de uma versão congelada.
 // Injeta uma faixa fixa e acessível (sem script) antes de </body> e <meta name="robots" content="noindex">
 // antes de </head>. É idempotente: um HTML já processado sai igual.
-// Uso: node tools/pos-processar-versao-congelada.mjs <pasta-dist> --versao 0.2 --url https://tangerine-docs.pages.dev
+// Uso: node apps/docs/scripts/pos-processar-versao-congelada.mjs <pasta-dist> --versao 0.2 --url https://tangerine-docs.pages.dev
 // TEXTOS: pendentes de aprovação da UX Writer (pt, en e es). Não publicar sem aprovação.
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
@@ -70,7 +70,7 @@ async function main(argv) {
   const versao = argv[argv.indexOf('--versao') + 1];
   const url = argv[argv.indexOf('--url') + 1];
   if (!pasta || !versao || !url || versao.startsWith('--') || url.startsWith('--')) {
-    console.error('Uso: node tools/pos-processar-versao-congelada.mjs <pasta-dist> --versao 0.2 --url <https://...>');
+    console.error('Uso: node apps/docs/scripts/pos-processar-versao-congelada.mjs <pasta-dist> --versao 0.2 --url <https://...>');
     process.exit(2);
   }
   const mudados = await posProcessarPasta(resolve(pasta), { versao, url });
