@@ -65,6 +65,10 @@
       "types": "./dist/chip.d.ts",
       "default": "./dist/chip.js"
     },
+    "./badge.js": {
+      "types": "./dist/badge.d.ts",
+      "default": "./dist/badge.js"
+    },
     "./radio.js": {
       "types": "./dist/radio.d.ts",
       "default": "./dist/radio.js"

@@ -1,0 +1,81 @@
+---
+title: Badge
+description: "Status or count mark, display only, with color, size and an accessible name. Maturity: experimental."
+---
+
+import ApiDoComponente from '../../../../components/ApiDoComponente.astro';
+
+**Maturity:** Experimental
+
+## Overview
+
+The Badge is a small pill-shaped mark, display only. It shows a **short text** (`label`, such as "New"), a **number** (`count`) or, with neither, a **dot**. It takes no focus, cannot be clicked and fires no events.
+
+<div class="tg-exemplo-vivo" style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
+  <tg-badge label="New"></tg-badge>
+  <tg-badge color="primary" count="3" accessible-label="3 unread messages"></tg-badge>
+  <tg-badge color="secondary" count="120"></tg-badge>
+  <tg-badge color="tertiary" size="sm" label="Beta"></tg-badge>
+  <tg-badge color="primary" accessible-label="There is news"></tg-badge>
+</div>
+
+## Usage
+
+- **Text (`label`):** a short text, one or two words.
+- **Count (`count`):** an integer greater than or equal to 0. `0` shows "0" and does not become a dot. A negative, decimal or non-numeric value is treated as 0 and warns in development.
+- **Limit (`max`):** the default is 99. Above it the Badge shows `{max}+`, such as "99+". Screen reader users still get the full number.
+- **Text and count together:** the count wins, with a warning in development. Use one or the other.
+- **Dot:** with no `label` and no `count`, the Badge is a small circle. See Accessibility for its name.
+- **Color (`color`):** `neutral` (default), `primary`, `secondary` or `tertiary`. The Badge is always filled, so it is not mistaken for the [Chip](/en/componentes/chip/) or the [Button](/en/componentes/button/).
+- **Size (`size`):** `md` (24 px, default) or `sm` (20 px).
+- **Radius:** the `--tg-badge-radius` variable changes the radius (the default is a pill).
+
+## When to use Badge or Chip
+
+- Use the **Badge** to **show** a status or a count that people only read: "New", "3", "99+".
+- Use the [Chip](/en/componentes/chip/) when people **act** on the tag: filter (selection) or remove it (removal).
+- If the mark must be clickable, it is not a Badge: use a [Button](/en/componentes/button/) or a [Link](/en/componentes/link/).
+
+## Do and don't
+
+**Do**
+
+- Show the count with `count` and let `max` handle the "99+".
+- Give the number and the dot an `accessible-label` when they carry information, such as "3 unread messages".
+- Pair the Badge with text next to it when color alone would carry the meaning.
+
+**Don't**
+
+- Do not use the dot as the only cue for an important state. Color and shape are not enough for people who cannot see them.
+- Do not put `aria-label` on the element. Use `accessible-label`.
+- Do not use the Badge as a button or a filter.
+- Do not write sentences: the Badge is for one or two words.
+
+## React
+
+Use `TgBadge` from `@auronforge/tangerine-react`. The props are the same, in camelCase:
+
+```jsx
+<TgBadge label="New" />
+<TgBadge count={messages} accessibleLabel={`${messages} unread messages`} />
+```
+
+## Angular
+
+Use the `CUSTOM_ELEMENTS_SCHEMA` and bind the properties in the template:
+
+```html
+<tg-badge [count]="messages" [accessibleLabel]="messages + ' unread messages'"></tg-badge>
+```
+
+## Accessibility
+
+- The visible text is hidden from screen readers (`aria-hidden`), and a visually hidden text carries what should be read: the `accessible-label`, or the full number, or the `label`. So "99+" is read as the real number and nothing is read twice.
+- **Dot:** without an `accessible-label`, the dot is decorative and leaves the reading. If it carries information, such as "there is news", give it an `accessible-label` or write the meaning as text next to it.
+- **No focus:** the Badge is not in the Tab order and has no interactive role.
+- **Contrast:** the text passes 4.5:1 in every color, in both themes and modes.
+- **High contrast and enlarged text:** with forced colors, the text and the dot stay visible. With text at 200%, the Badge grows with its content and does not clip the number.
+
+## Code API
+
+<ApiDoComponente tag="tg-badge" lang="en" />

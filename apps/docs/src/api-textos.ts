@@ -4,7 +4,7 @@ import type { Locale } from './playground';
 
 type Textos = Record<string, string>;
 
-export const DESCRICOES: Record<'tg-button' | 'tg-icon-button' | 'tg-icon' | 'tg-heading' | 'tg-text' | 'tg-link' | 'tg-text-input' | 'tg-checkbox' | 'tg-switch' | 'tg-radio-group' | 'tg-radio' | 'tg-chip', Record<Exclude<Locale, 'pt'>, Textos>> = {
+export const DESCRICOES: Record<'tg-button' | 'tg-icon-button' | 'tg-icon' | 'tg-heading' | 'tg-text' | 'tg-link' | 'tg-text-input' | 'tg-checkbox' | 'tg-switch' | 'tg-radio-group' | 'tg-radio' | 'tg-chip' | 'tg-badge', Record<Exclude<Locale, 'pt'>, Textos>> = {
   'tg-button': {
     en: {
       color: 'Action color.',
@@ -343,6 +343,28 @@ export const DESCRICOES: Record<'tg-button' | 'tg-icon-button' | 'tg-icon' | 'tg
       'part:label': 'El texto del chip.',
       'part:remove': 'El botón de eliminar (solo en el modo de eliminación).',
       '--tg-chip-radius': 'Radio del borde del chip.',
+    },
+  },
+  'tg-badge': {
+    en: {
+      label: 'Short text of the badge, such as "New". Use `label` or `count`; with both, `count` wins.',
+      count: 'Count, an integer greater than or equal to 0. Zero shows "0".',
+      max: 'Count limit: above it the badge shows `{max}+`. Default 99.',
+      color: 'Color: `primary`, `secondary`, `tertiary` or `neutral`.',
+      size: 'Height: `sm` (20 px) or `md` (24 px).',
+      accessibleLabel: 'Text read by screen readers instead of the content, such as "3 unread messages". Needed when the dot carries information.',
+      'part:base': 'The badge container (the pill or the dot).',
+      '--tg-badge-radius': 'Border radius of the badge.',
+    },
+    es: {
+      label: 'Texto corto del badge, como "Nuevo". Usa `label` o `count`; con ambos, vale `count`.',
+      count: 'Conteo, un entero mayor o igual a 0. Cero muestra "0".',
+      max: 'Límite del conteo: por encima de él el badge muestra `{max}+`. Predeterminado 99.',
+      color: 'Color: `primary`, `secondary`, `tertiary` o `neutral`.',
+      size: 'Altura: `sm` (20 px) o `md` (24 px).',
+      accessibleLabel: 'Texto que leen los lectores de pantalla en lugar del contenido, como "3 mensajes sin leer". Necesario cuando el punto informa algo.',
+      'part:base': 'El contenedor del badge (la píldora o el punto).',
+      '--tg-badge-radius': 'Radio del borde del badge.',
     },
   },
 };
