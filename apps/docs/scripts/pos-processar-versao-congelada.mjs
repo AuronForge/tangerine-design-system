@@ -3,9 +3,10 @@
 // antes de </head>. É idempotente: um HTML já processado sai igual.
 // Uso: node apps/docs/scripts/pos-processar-versao-congelada.mjs <pasta-dist> --versao 0.2 --url https://tangerine-docs.pages.dev
 // TEXTOS: pendentes de aprovação da UX Writer (pt, en e es). Não publicar sem aprovação.
-import { readdir, readFile, writeFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { copyFile, readdir, readFile, writeFile } from 'node:fs/promises';
+import { join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { rotasDasPaginas } from '../src/lib/versoes.mjs';
 
 export const MARCA = 'data-versao-congelada';
 
@@ -35,7 +36,7 @@ export function posProcessarHtml(html, { versao, url }) {
   if (!/<meta[^>]+name="robots"/i.test(saida)) {
     saida = saida.replace(/<\/head>/i, '<meta name="robots" content="noindex"></head>');
   }
-  const faixa = `<section ${MARCA} aria-label="${escapar(t.titulo)}" style="padding:.75rem 1rem;background:#fff4e5;color:#1f1f1f;border-top:2px solid #d9480f;font:14px/1.4 system-ui,sans-serif">` +
+  const faixa = `<section ${MARCA} aria-label="${escapar(t.titulo)}" style="position:relative;z-index:2147483000;padding:.75rem 1rem;background:#fff4e5;color:#1f1f1f;border-top:2px solid #d9480f;font:14px/1.4 system-ui,sans-serif">` +
     `<p style="margin:0">${escapar(t.aviso(versao))} <a href="${escapar(url)}" style="color:#b3560a;text-decoration:underline">${escapar(t.ir)}</a></p></section>`;
   // A faixa vai logo no início do body, antes do cabeçalho (pedido da Acessibilidade, 29/12).
   saida = /<body[^>]*>/i.test(saida) ? saida.replace(/<body[^>]*>/i, (abre) => `${abre}${faixa}`) : `${faixa}${saida}`;
@@ -66,6 +67,28 @@ export async function posProcessarPasta(pasta, opcoes) {
   return mudados;
 }
 
+/**
+ * Pós-processamento completo de uma versão congelada: HTML (faixa e noindex), rotas.json (para o seletor
+ * de outra versão saber se a página existe aqui) e _headers (CORS de leitura para rotas.json).
+ * A tag antiga não tem nenhum dos dois (HIST-46 PR A veio depois), então eles são gerados aqui.
+ */
+export async function posProcessarDist(dist, { versao, url, cabecalhos }) {
+  const mudados = await posProcessarPasta(dist, { versao, url });
+  const arquivos = (await listarArquivos(dist)).map((a) => relative(dist, a).split(sep).join('/'));
+  await writeFile(join(dist, 'rotas.json'), `${JSON.stringify(rotasDasPaginas(arquivos))}\n`);
+  if (cabecalhos) await copyFile(cabecalhos, join(dist, '_headers'));
+  return mudados;
+}
+
+async function listarArquivos(pasta) {
+  const itens = await readdir(pasta, { withFileTypes: true });
+  const achados = await Promise.all(itens.map((i) => {
+    const caminho = join(pasta, i.name);
+    return i.isDirectory() ? listarArquivos(caminho) : [caminho];
+  }));
+  return achados.flat();
+}
+
 async function main(argv) {
   const pasta = argv[0];
   const versao = argv[argv.indexOf('--versao') + 1];
@@ -74,8 +97,9 @@ async function main(argv) {
     console.error('Uso: node apps/docs/scripts/pos-processar-versao-congelada.mjs <pasta-dist> --versao 0.2 --url <https://...>');
     process.exit(2);
   }
-  const mudados = await posProcessarPasta(resolve(pasta), { versao, url });
-  console.log(`Versão ${versao}: ${mudados} página(s) processada(s).`);
+  const cabecalhos = argv.includes('--cabecalhos') ? argv[argv.indexOf('--cabecalhos') + 1] : undefined;
+  const mudados = await posProcessarDist(resolve(pasta), { versao, url, cabecalhos: cabecalhos && resolve(cabecalhos) });
+  console.log(`Versão ${versao}: ${mudados} página(s) processada(s), rotas.json gerado${cabecalhos ? ' e _headers copiado' : ''}.`);
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {

@@ -303,8 +303,13 @@ jobs:
         with:
           fetch-depth: 0
           fetch-tags: true
-      - name: guardar o script de pós-processamento fora da árvore (o checkout da tag pode não tê-lo)
-        run: cp apps/docs/scripts/pos-processar-versao-congelada.mjs "$RUNNER_TEMP/pos-processar-versao-congelada.mjs"
+      - name: guardar as ferramentas fora da árvore (o checkout da tag não as tem)
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/tooling/scripts" "$RUNNER_TEMP/tooling/src/lib"
+          cp apps/docs/scripts/pos-processar-versao-congelada.mjs "$RUNNER_TEMP/tooling/scripts/"
+          cp apps/docs/src/lib/versoes.mjs "$RUNNER_TEMP/tooling/src/lib/"
+          cp apps/docs/public/_headers "$RUNNER_TEMP/tooling/_headers"
       - name: calcular a minor a congelar
         id: alvo
         env:
@@ -344,11 +349,11 @@ jobs:
           PUBLIC_VERSAO_DOCS="$MINOR" PUBLIC_STORYBOOK_URL="https://tangerine-storybook-$SLUG.pages.dev" \
             npx nx run docs:build --skip-nx-cache
           npx nx run storybook:build --skip-nx-cache
-      - name: pós-processar o dist da documentação (faixa e noindex)
+      - name: pós-processar o dist da documentação (faixa, noindex, rotas.json e _headers)
         if: steps.alvo.outputs.congelar == 'true'
         env:
           MINOR: ${{ steps.alvo.outputs.minor }}
-        run: node "$RUNNER_TEMP/pos-processar-versao-congelada.mjs" apps/docs/dist --versao "$MINOR" --url https://tangerine-docs.pages.dev/
+        run: node "$RUNNER_TEMP/tooling/scripts/pos-processar-versao-congelada.mjs" apps/docs/dist --versao "$MINOR" --url https://tangerine-docs.pages.dev/ --cabecalhos "$RUNNER_TEMP/tooling/_headers"
       - name: criar os projetos do par congelado, se não existirem
         if: steps.alvo.outputs.congelar == 'true' && !inputs.ensaio_congelamento
         env:

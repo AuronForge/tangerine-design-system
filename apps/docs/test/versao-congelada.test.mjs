@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { MARCA, posProcessarHtml, posProcessarPasta } from '../scripts/pos-processar-versao-congelada.mjs';
+import { MARCA, posProcessarDist, posProcessarHtml, posProcessarPasta } from '../scripts/pos-processar-versao-congelada.mjs';
 
 const pagina = (lang) => `<!doctype html><html lang="${lang}"><head><title>Button</title></head><body><main>Conteúdo</main></body></html>`;
 const opcoes = { versao: '0.2', url: 'https://tangerine-docs.pages.dev/' };
@@ -85,4 +85,17 @@ test('2.0.0 congela a última minor da 1.x', () => {
 
 test('sem tag final para congelar, falha com mensagem clara', () => {
   assert.throws(() => alvoDoCongelamento('0.3.0', ['v0.2.0-rc.1']), /Não há tag final v0\.2\.\*/);
+});
+
+test('o dist congelado ganha rotas.json e _headers (a tag antiga não tem nenhum dos dois)', async () => {
+  const dist = await mkdtemp(join(tmpdir(), 'congelado-'));
+  await mkdir(join(dist, 'componentes', 'button'), { recursive: true });
+  await writeFile(join(dist, 'index.html'), pagina('pt'));
+  await writeFile(join(dist, 'componentes', 'button', 'index.html'), pagina('pt'));
+  await writeFile(join(dist, 'sobre.txt'), 'x');
+  const cabecalhos = join(dist, '..', `cabecalhos-${Date.now()}`);
+  await writeFile(cabecalhos, '/rotas.json\n  Access-Control-Allow-Origin: *\n');
+  await posProcessarDist(dist, { ...opcoes, cabecalhos });
+  assert.deepEqual(JSON.parse(await readFile(join(dist, 'rotas.json'), 'utf8')), ['/', '/componentes/button/']);
+  assert.match(await readFile(join(dist, '_headers'), 'utf8'), /Access-Control-Allow-Origin/);
 });
