@@ -198,3 +198,28 @@ for (const modo of ['light', 'dark']) {
     });
   }
 }
+
+test('HIST-46 (PD): a versão da página tem o check, e no painel estreito versão, idioma e GitHub têm a mesma largura e altura', async () => {
+  const { contexto, pagina } = await abrir('/componentes/button/', 420);
+  await pagina.click('.tg-menu-botao');
+  const caixas = await pagina.evaluate(() => ['.tg-versoes > button', '.tg-opcoes starlight-lang-select select', '.tg-github-painel'].map((s) => { const r = document.querySelector(s).getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; }));
+  assert.equal(new Set(caixas.map((c) => c.join('x'))).size, 1, JSON.stringify(caixas));
+  await pagina.locator('button.tg-versao').click();
+  const check = await pagina.evaluate(() => { const a = document.querySelector('.tg-versoes-lista a[aria-current="true"]'); const e = getComputedStyle(a, '::before'); return { conteudo: e.content, mascara: e.maskImage || e.webkitMaskImage }; });
+  assert.notEqual(check.conteudo, 'none');
+  assert.match(check.mascara, /svg/);
+  await contexto.close();
+});
+
+test('HIST-46 (PD): hover e foco do botão e dos itens têm desenho próprio', async () => {
+  const { contexto, pagina } = await abrir('/componentes/button/');
+  const botao = pagina.locator('button.tg-versao');
+  const antes = await botao.evaluate((e) => getComputedStyle(e).borderColor);
+  await botao.hover();
+  assert.notEqual(await botao.evaluate((e) => getComputedStyle(e).borderColor), antes);
+  await botao.click();
+  await pagina.keyboard.press('Tab');
+  const foco = await pagina.evaluate(() => { const e = getComputedStyle(document.activeElement); return { contorno: e.outlineStyle, largura: e.outlineWidth }; });
+  assert.deepEqual(foco, { contorno: 'solid', largura: '2px' });
+  await contexto.close();
+});
