@@ -37,7 +37,7 @@ export function posProcessarHtml(html, { versao, url }) {
   // ao topo ao rolar (decisão da PD e da Acessibilidade, 29/12). Assim nada cobre o título, a pesquisa nem o menu.
   // scroll-padding-top = altura do cabeçalho com folga (3,75 rem no celular, 4,25 rem a partir de 800 px): âncora e foco
   // por Tab não ficam cobertos pelo cabeçalho colado (WCAG 2.4.11, pedido da Acessibilidade).
-  const estilo = '<style>header{position:sticky!important;top:0!important}html{scroll-padding-top:3.75rem}@media (min-width:50rem){html{scroll-padding-top:4.25rem}nav.sidebar{position:sticky!important;top:var(--sl-nav-height);height:calc(100vh - var(--sl-nav-height));align-self:flex-start;width:auto!important}.sidebar-pane{position:static!important;height:100%!important;max-height:none!important;top:auto!important}}</style>';
+  const estilo = '<style>header{position:sticky!important;top:0!important}html{scroll-padding-top:3.75rem}@media (min-width:50rem){html{scroll-padding-top:4.25rem}nav.sidebar{position:sticky!important;top:var(--sl-nav-height);height:calc(100vh - var(--sl-nav-height));align-self:flex-start;width:auto!important}.sidebar-pane{position:static!important;height:100%!important;max-height:none!important;top:auto!important}}body>section:first-child{position:relative;z-index:1}</style>';
   const cabeca = `${/<meta[^>]+name="robots"/i.test(saida) ? '' : '<meta name="robots" content="noindex">'}${estilo}`;
   saida = saida.replace(/<\/head>/i, `${cabeca}</head>`);
   const faixa = `<section ${MARCA} aria-label="${escapar(t.titulo)}" style="padding:.75rem 1rem;background:#fff4e5;color:#1f1f1f;border-top:2px solid #d9480f;font:14px/1.4 system-ui,sans-serif">` +
