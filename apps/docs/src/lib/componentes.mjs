@@ -28,7 +28,7 @@ export const VISAO_GERAL = { pt: 'Visão geral', en: 'Overview', es: 'Resumen' }
  */
 export const COMPONENTES = [
   {
-    slug: 'button', tags: ['tg-button'], grupo: 'acoes', estado: 'experimental', destaque: true,
+    slug: 'button', tags: ['tg-button'], grupo: 'acoes', estado: 'experimental', destaque: true, abas: true,
     previa: (r) => `<tg-button color="primary" variant="filled" label="${r}"></tg-button>`,
     pt: { nome: 'Botão', descricao: 'Ação primária, secundária e terciária.', rotulo: 'Confirmar' },
     en: { nome: 'Button', descricao: 'Primary, secondary and tertiary action.', rotulo: 'Confirm' },
@@ -77,7 +77,7 @@ export const COMPONENTES = [
     es: { nome: 'Título', descricao: 'Nivel semántico y tamaño visual por separado.', rotulo: 'Título' },
   },
   {
-    slug: 'text', tags: ['tg-text'], grupo: 'texto', estado: 'experimental', destaque: false,
+    slug: 'text', tags: ['tg-text'], grupo: 'texto', estado: 'experimental', destaque: false, abas: true,
     previa: (r) => `<tg-text>${r}</tg-text>`,
     pt: { nome: 'Texto', descricao: 'Escala tipográfica do tema.', rotulo: 'Texto do tema' },
     en: { nome: 'Text', descricao: 'The theme type scale.', rotulo: 'Theme text' },
