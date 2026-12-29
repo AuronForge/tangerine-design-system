@@ -1,0 +1,82 @@
+---
+title: Progress
+description: "Circular progress indicator, indeterminate or with a value, in three sizes and with an accessible name. Maturity: experimental."
+---
+
+import ApiDoComponente from '../../../../components/ApiDoComponente.astro';
+
+**Maturity:** Experimental
+
+## Overview
+
+The Progress shows that an operation is under way. Without `value`, it is **indeterminate**: a spinning arc. With `value`, from 0 to 100, it is **determinate**: the arc shows how much is done. It is display only, takes no focus and fires no events.
+
+<div class="tg-exemplo-vivo" style="display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center;">
+  <tg-progress label="Loading orders"></tg-progress>
+  <span style="display: inline-flex; gap: 0.5rem; align-items: center;"><tg-progress label="Uploading file" value="40"></tg-progress> 40%</span>
+  <tg-progress size="sm" label="Saving"></tg-progress>
+  <tg-progress size="lg" style="margin: 0;" label="Processing"></tg-progress>
+</div>
+
+```html
+<tg-progress label="Loading orders"></tg-progress>
+<tg-progress label="Uploading file" value="40"></tg-progress> 40%
+```
+
+## Usage
+
+- **Name (`label`):** required. It says what is under way, such as "Uploading file". Screen readers read it, and it is not shown on screen. Without it, there is a warning in development.
+- **Indeterminate:** leave `value` out when there is no way to know how much is left.
+- **Determinate (`value`):** a number from 0 to 100. Outside the range, the nearest limit is used, with a warning in development. Anything that is not a number makes the Progress indeterminate, also with a warning.
+- **Back to indeterminate:** remove the `value` attribute or set it to `undefined`.
+- **Size (`size`):** `sm` (16 px), `md` (24 px, default) or `lg` (32 px).
+- **Value as text:** the component does not write the number. When it is determinate, show the value as text next to it, such as "40%".
+
+## Do and don't
+
+**Do**
+
+- Write the `label` with the operation, not just "Loading".
+- Show the value as text next to a determinate Progress.
+- Replace the Progress with the content or the result message when the operation ends.
+
+**Don't**
+
+- Do not make up a `value` when the real progress is unknown. Use the indeterminate state.
+- Do not use the Progress to show a fixed amount, such as used disk space.
+- Do not announce every change of `value` to screen readers.
+
+## React
+
+Use `TgProgress` from `@auronforge/tangerine-react`:
+
+```jsx
+<TgProgress label="Uploading file" value={progress} />
+```
+
+## Angular
+
+Use the `CUSTOM_ELEMENTS_SCHEMA` and bind the properties in the template:
+
+```html
+<tg-progress label="Uploading file" [value]="progress"></tg-progress>
+```
+
+## Accessibility
+
+- **Role and value:** the element is a `progressbar`, named by `label`, with a range from 0 to 100. The current value exists only when it is determinate.
+- **Text next to it:** the "40%" written next to the ring is only a visual aid and does not replace `value`, which is what screen readers receive. Do not put `aria-live` on the percentage, so that every change is not read out.
+- **The product makes the announcements:** the component creates no live region, because only the product knows which moments matter. Announce the start and the end, for example, in an element with `role="status"` that is already on the page:
+
+```html
+<tg-progress label="Uploading file" value="40"></tg-progress> 40%
+<p role="status">Upload started.</p>
+```
+
+- **Reduced motion:** with `prefers-reduced-motion`, there is no animation and no transition. The indeterminate state shows a still arc, so keep a text nearby saying that the operation is still running.
+- **Contrast:** the arc passes 3:1 against the surface and against the track, in both themes and modes.
+- **High contrast:** with forced colors, the arc uses the system highlight color and is thicker than the track.
+
+## Code API
+
+<ApiDoComponente tag="tg-progress" lang="en" />
