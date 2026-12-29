@@ -110,8 +110,13 @@ const estados: Record<string, string> = { atual: t.versoes.atual, proxima: t.ver
       }),
     );
   }
+  // Só troca a lista se todo item tem rótulo e endereço https: resposta malformada deixa a lista da build como está.
+  const valido = (v: unknown): v is { rotulo: string; url: string; estado: string } => {
+    const i = v as Record<string, unknown> | null;
+    return typeof i?.rotulo === 'string' && i.rotulo !== '' && typeof i.estado === 'string' && typeof i.url === 'string' && /^https:\/\/[^/\s]+$/.test(i.url);
+  };
   fetch('https://tangerine-docs.pages.dev/versoes.json', { signal: AbortSignal.timeout(3000) })
     .then((r) => (r.ok ? r.json() : null))
-    .then((v) => Array.isArray(v) && v.length > 0 && desenhar(v))
+    .then((v: unknown) => Array.isArray(v) && v.length > 0 && v.every(valido) && desenhar(v))
     .catch(() => {});
 </script>

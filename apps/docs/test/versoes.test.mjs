@@ -231,3 +231,14 @@ test('HIST-46 (PD): no painel estreito o seletor de idioma alinha à esquerda e 
   assert.equal(new Set(bordas.map((b) => b.join('-'))).size, 1, JSON.stringify(bordas));
   await contexto.close();
 });
+
+test('HIST-46 (QA): versoes.json malformado não troca a lista da build', async () => {
+  const { contexto, pagina } = await abrir('/componentes/button/');
+  await contexto.route('https://tangerine-docs.pages.dev/versoes.json', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify([{ rotulo: '0.9' }, { url: 'javascript:alert(1)', rotulo: 'x', estado: 'atual' }]) }));
+  await pagina.reload();
+  await pagina.waitForLoadState('networkidle');
+  const hrefs = await pagina.locator('#tg-versoes-lista a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+  assert.equal(hrefs.length, versoes.length);
+  assert.ok(hrefs.every((h) => h.startsWith('https://') && !h.includes('undefined')), hrefs.join());
+  await contexto.close();
+});
