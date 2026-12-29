@@ -1,0 +1,12 @@
+[
+  {
+    "rotulo": "0.2",
+    "url": "https://tangerine-docs.pages.dev",
+    "estado": "atual"
+  },
+  {
+    "rotulo": "next",
+    "url": "https://release.tangerine-docs.pages.dev",
+    "estado": "proxima"
+  }
+]

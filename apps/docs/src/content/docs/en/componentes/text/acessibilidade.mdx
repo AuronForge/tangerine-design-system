@@ -1,0 +1,13 @@
+---
+title: Text
+head:
+  - tag: title
+    content: "Text, Accessibility | Tangerine"
+---
+
+## Accessibility
+
+- The text is a native `p` or `span` inside the component. It has no ARIA role of its own, does not receive focus, and fires no events.
+- Both tones, `primary` and `secondary`, have a 4.5:1 contrast ratio against the surface.
+- Semantics are up to the product: use `as="p"` for a paragraph and `as="span"` for inline text. Use `tg-heading` for headings.
+- Do not use `size="xs"` for instructions or error messages, which need careful reading.

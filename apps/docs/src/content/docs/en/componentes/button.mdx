@@ -3,8 +3,6 @@ title: Button
 description: "Button that triggers an action on the screen. Maturity: experimental."
 ---
 
-import ApiDoComponente from '../../../../components/ApiDoComponente.astro';
-import ExemploEmAbas from '../../../../components/ExemploEmAbas.astro';
 import ExemplosDoButton from '../../../../components/ExemplosDoButton.astro';
 
 **Maturity:** Experimental
@@ -50,11 +48,15 @@ Color and variant are independent: any color can use any variant. The default is
 
 <ExemplosDoButton tipo="matriz" />
 
+<div class="tg-rolagem" role="region" tabindex="0" aria-label="Button color and type properties">
+
 | Property | Values | Default | Description |
 | --- | --- | --- | --- |
 | `color` | `primary`, `secondary`, `tertiary` | `primary` | Action color. |
 | `variant` | `filled`, `outlined`, `text` | `filled` | Button appearance. |
 | `type` (HTML attribute) | `button`, `submit`, `reset` | `button` | Native button type. It does not set the appearance. |
+
+</div>
 
 Sizes: small (`sm`), medium (`md`, default), and large (`lg`). Choose based on space and context, and use the same size for neighboring buttons.
 
@@ -137,20 +139,3 @@ The Theme B grids use a serif font (Georgia, with a fallback font). Theme B also
 <div class="tg-rolagem" role="region" tabindex="0" aria-label="State grid, tertiary color, Theme B, dark mode">
   <img src="/componentes/button/grade-tema-b-terciaria-escuro.png" alt="Button state grid in the tertiary color, Theme B, dark mode: rows by size (sm, md, lg) and columns by state (default, hover, pressed, focus, disabled), for the filled, outlined, and text variants. The sample uses a serif font (Georgia, with a fallback font)." />
 </div>
-
-## Accessibility
-
-- The button uses the native `button` element, so it works with the keyboard and screen readers.
-- It follows the [APG](https://www.w3.org/WAI/ARIA/apg/patterns/button/) button pattern (WAI-ARIA Authoring Practices). Tab moves focus to the button. Enter and Space activate it, as with a regular button.
-- A disabled button does not receive focus or trigger an action. Explain nearby why it is unavailable.
-- Do not put `aria-label` or `aria-describedby` on the element. Use `accessibleLabel` and `accessibleDescription`.
-
-## Code API
-
-<ApiDoComponente tag="tg-button" lang="en" />
-
-## Examples
-
-<ExemploEmAbas story="button-playground" lang="en" />
-
-**Form limitation:** the Button does not send `name` or `value` on submit, and `event.submitter` is not set. The `submit` and `reset` types work by calling `form.requestSubmit()` and `form.reset()`.

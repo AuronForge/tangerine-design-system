@@ -1,0 +1,13 @@
+---
+title: Button
+head:
+  - tag: title
+    content: "Button, Accesibilidad | Tangerine"
+---
+
+## Accesibilidad
+
+- El botón usa el elemento `button` nativo, así que funciona con el teclado y con lectores de pantalla.
+- Sigue el patrón de botón de [APG](https://www.w3.org/WAI/ARIA/apg/patterns/button/) (WAI-ARIA Authoring Practices). Tab lleva el foco hasta el botón. Enter y Espacio lo activan, como en un botón común.
+- Un botón deshabilitado no recibe foco ni activa una acción. Explica cerca por qué no está disponible.
+- No pongas `aria-label` ni `aria-describedby` en el elemento. Usa `accessibleLabel` y `accessibleDescription`.

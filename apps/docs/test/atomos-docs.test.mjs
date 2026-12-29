@@ -9,6 +9,8 @@ const manifesto = JSON.parse(await ler('../../../packages/components/dist/custom
 const declaracao = (tag) => manifesto.modules.flatMap((m) => m.declarations ?? []).find((d) => d.tagName === tag);
 const PAGINAS = { 'tg-heading': 'heading', 'tg-text': 'text', 'tg-link': 'link' };
 const ROTAS = { pt: 'componentes', en: 'en/componentes', es: 'es/componentes' };
+// Páginas já em quatro abas (HIST-45): a tabela da API fica em `<nome>/api/`.
+const COM_ABAS = new Set(['text']);
 
 for (const [tag, pagina] of Object.entries(PAGINAS)) {
   test(`CT-22.04: o catálogo en/es de ${tag} cobre toda propriedade, slot, part e variável CSS do manifesto`, async () => {
@@ -22,7 +24,7 @@ for (const [tag, pagina] of Object.entries(PAGINAS)) {
 
   test(`a página de ${tag} existe nos três idiomas e traz a tabela de propriedades do manifesto`, async () => {
     for (const rota of Object.values(ROTAS)) {
-      const html = await ler(`../dist/${rota}/${pagina}/index.html`);
+      const html = await ler(`../dist/${rota}/${pagina}/${COM_ABAS.has(pagina) ? 'api/' : ''}index.html`);
       assert.match(html, /data-api="atributos"|data-api="propriedades"/, `${rota}/${pagina} sem a API`);
     }
   });

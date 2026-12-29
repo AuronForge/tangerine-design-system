@@ -9,6 +9,7 @@ export function idiomaDaPagina(url: URL): Idioma {
 
 export const textos = {
   pt: {
+    abas: { nav: 'Abas do componente', visao: 'Visão geral', exemplos: 'Exemplos', api: 'API', acessibilidade: 'Acessibilidade' },
     cabecalho: {
       marca: 'Tangerine, início', menu: { guias: 'Guias', fundamentos: 'Fundamentos', componentes: 'Componentes', temas: 'Temas' },
       ferramentas: 'Ferramentas do site', menuSecoes: 'Seções do site', versao: (v: string) => `Versão ${v.replace(/^v/, '')}`,
@@ -37,6 +38,7 @@ export const textos = {
     separadorDecimal: ',',
   },
   en: {
+    abas: { nav: 'Component tabs', visao: 'Overview', exemplos: 'Examples', api: 'API', acessibilidade: 'Accessibility' },
     cabecalho: {
       marca: 'Tangerine, home', menu: { guias: 'Guides', fundamentos: 'Fundamentals', componentes: 'Components', temas: 'Themes' },
       ferramentas: 'Site tools', menuSecoes: 'Site sections', versao: (v: string) => `Version ${v.replace(/^v/, '')}`,
@@ -65,6 +67,7 @@ export const textos = {
     separadorDecimal: '.',
   },
   es: {
+    abas: { nav: 'Pestañas del componente', visao: 'Descripción general', exemplos: 'Ejemplos', api: 'API', acessibilidade: 'Accesibilidad' },
     cabecalho: {
       marca: 'Tangerine, inicio', menu: { guias: 'Guías', fundamentos: 'Fundamentos', componentes: 'Componentes', temas: 'Temas' },
       ferramentas: 'Herramientas del sitio', menuSecoes: 'Secciones del sitio', versao: (v: string) => `Versión ${v.replace(/^v/, '')}`,
