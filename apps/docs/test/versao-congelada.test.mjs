@@ -12,7 +12,7 @@ const opcoes = { versao: '0.2', url: 'https://tangerine-docs.pages.dev/' };
 test('injeta a faixa e o noindex uma vez', () => {
   const saida = posProcessarHtml(pagina('pt-BR'), opcoes);
   assert.equal(saida.split(MARCA).length - 1, 1);
-  assert.match(saida, /<meta name="robots" content="noindex"><style>header\{position:static!important\}<\/style><\/head>/);
+  assert.match(saida, /<meta name="robots" content="noindex"><style>header\{position:sticky!important;top:0!important\}<\/style><\/head>/);
   assert.match(saida, /Você está vendo a versão 0\.2\./);
   assert.match(saida, /<a href="https:\/\/tangerine-docs\.pages\.dev\/" style="color:#b3560a;text-decoration:underline">Ir para a versão atual<\/a>/);
 });
@@ -100,8 +100,8 @@ test('o dist congelado ganha rotas.json e _headers (a tag antiga não tem nenhum
   assert.match(await readFile(join(dist, '_headers'), 'utf8'), /Access-Control-Allow-Origin/);
 });
 
-test('a página congelada deixa o cabeçalho sem fixação, para a faixa não ficar atrás dele', () => {
+test('a página congelada prende o cabeçalho ao topo ao rolar, sem fixação sobre a faixa', () => {
   const saida = posProcessarHtml(pagina('pt'), opcoes);
-  assert.match(saida, /<style>header\{position:static!important\}<\/style>/);
+  assert.match(saida, /<style>header\{position:sticky!important;top:0!important\}<\/style>/);
   assert.doesNotMatch(saida, /z-index/);
 });

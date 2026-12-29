@@ -33,9 +33,9 @@ export function posProcessarHtml(html, { versao, url }) {
   if (html.includes(MARCA)) return html;
   const t = TEXTOS[idioma(html)];
   let saida = html;
-  // Na página congelada o cabeçalho deixa de ser fixo: a faixa fica no fluxo, no topo, e não é coberta
-  // nem cobre o seletor e o menu (WCAG 2.4.11 e 1.4.10, pedido da Acessibilidade, 29/12).
-  const estilo = '<style>header{position:static!important}</style>';
+  // Faixa no fluxo, no topo; cabeçalho sticky com top 0, logo abaixo da faixa no topo da página e colado
+  // ao topo ao rolar (decisão da PD e da Acessibilidade, 29/12). Assim nada cobre o título, a pesquisa nem o menu.
+  const estilo = '<style>header{position:sticky!important;top:0!important}</style>';
   const cabeca = `${/<meta[^>]+name="robots"/i.test(saida) ? '' : '<meta name="robots" content="noindex">'}${estilo}`;
   saida = saida.replace(/<\/head>/i, `${cabeca}</head>`);
   const faixa = `<section ${MARCA} aria-label="${escapar(t.titulo)}" style="padding:.75rem 1rem;background:#fff4e5;color:#1f1f1f;border-top:2px solid #d9480f;font:14px/1.4 system-ui,sans-serif">` +
