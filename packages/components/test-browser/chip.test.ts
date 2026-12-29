@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { userEvent } from 'vitest/browser';
+import { commands as comandos, userEvent } from 'vitest/browser';
 import '../src/chip.js';
 import { TgChip } from '../src/chip.js';
 import { TgChip as TgChipDoAgregado } from '../src/index.js';
@@ -14,6 +14,8 @@ function criar(html: string): HTMLElement {
   criados.push(contêiner);
   return contêiner.firstElementChild as HTMLElement;
 }
+// Comando do vitest.config.mjs (roda no Node e emula `forced-colors`).
+const coresForcadas = (ativo: boolean): Promise<void> => (comandos as unknown as Record<string, (a: boolean) => Promise<void>>)['coresForcadas']!(ativo);
 async function chip(html: string): Promise<TgChip> {
   const el = criar(html) as TgChip;
   await el.updateComplete;
@@ -177,6 +179,28 @@ describe('modo de remoção', () => {
     const caixa = remover(el)!.getBoundingClientRect();
     expect(caixa.width).toBeGreaterThanOrEqual(24);
     expect(caixa.height).toBeGreaterThanOrEqual(24);
+  });
+  it('a altura do chip é de 32 px em md e de 24 px em sm, também no modo de remoção', async () => {
+    for (const [tamanho, altura] of [['md', 32], ['sm', 24]] as const) {
+      for (const modo of ['', 'selectable', 'removable']) {
+        const el = await chip(`<tg-chip label="Design" size="${tamanho}" ${modo}></tg-chip>`);
+        expect(el.getBoundingClientRect().height, `${tamanho} ${modo}`).toBe(altura);
+      }
+    }
+  });
+  it('forced-colors: o selecionado desliga o ajuste automático e o texto não some sobre o fundo', async () => {
+    await coresForcadas(true);
+    try {
+      for (const variante of ['outlined', 'filled']) {
+        const el = await chip(`<tg-chip label="Design" variant="${variante}" selectable selected></tg-chip>`);
+        const base = el.shadowRoot!.querySelector<HTMLElement>('[part=base]')!;
+        const estilo = getComputedStyle(base);
+        expect(estilo.forcedColorAdjust, variante).toBe('none');
+        expect(estilo.color, variante).not.toBe(estilo.backgroundColor);
+      }
+    } finally {
+      await coresForcadas(false);
+    }
   });
   it('tg-remove dispara uma vez por ativação, com bubbles e composed, sem detail e não cancelável, e o chip fica no DOM', async () => {
     const el = await chip('<tg-chip label="Design" removable></tg-chip>');

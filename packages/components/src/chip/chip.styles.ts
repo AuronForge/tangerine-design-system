@@ -2,7 +2,7 @@ import { css } from 'lit';
 
 // Pílula de 24 px (sm) e 32 px (md), texto de 14 e 16 px com peso 500 (PD, HIST-39). Só tokens semânticos existentes (contrato 1.6).
 // outlined: fundo da superfície e borda do campo; filled: fundo suave, sem borda. A cor de ação entra só no selecionado (primária).
-// O hover do filled aguarda o valor medido da PD (um degrau acima do fundo suave); por ora o filled não muda no hover.
+// Hover do filled (PD, 29/12): um degrau mais escuro que o repouso, com token próprio e sem trocar a borda.
 export const estilos = css`
   :host {
     display: inline-flex;
@@ -73,7 +73,7 @@ export const estilos = css`
     justify-content: center;
     inline-size: 1.5rem;
     block-size: 1.5rem;
-    margin: 0 -0.25rem 0 0;
+    margin: -1px -0.25rem -1px 0;
     padding: 0;
     border: 0;
     border-radius: 50%;
@@ -83,6 +83,9 @@ export const estilos = css`
   }
   .remover tg-icon {
     --tg-icon-size-sm: 1.25rem;
+  }
+  :host([variant='filled']:not([selected])) button.chip:hover:not(:disabled) {
+    background-color: var(--tg-color-surface-chip-hover);
   }
   .remover:hover {
     background-color: var(--tg-color-surface-subtle);
@@ -124,6 +127,7 @@ export const estilos = css`
       forced-color-adjust: auto;
     }
     :host([selectable][selected]:not([removable])) .chip {
+      forced-color-adjust: none;
       border-color: Highlight;
       background-color: Highlight;
       color: HighlightText;

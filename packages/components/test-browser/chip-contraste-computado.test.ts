@@ -102,6 +102,17 @@ for (const [tema, css] of Object.entries(TEMAS)) {
         expect(razao(estiloDe(c).borderTopColor, superficie())).toBeGreaterThanOrEqual(3);
         await userEvent.unhover(document.body);
       });
+      it('hover do filled: o fundo escurece um degrau (token próprio), a borda não muda e o texto mantém 4,5:1', async () => {
+        const c = await montar('<tg-chip label="Design" selectable variant="filled"></tg-chip>');
+        const repouso = estiloDe(c).backgroundColor;
+        await userEvent.hover(base(c));
+        await new Promise((r) => setTimeout(r, 250)); // a transição de cor dura 100 ms
+        expect(estiloDe(c).backgroundColor).toBe(token('--tg-color-surface-chip-hover'));
+        expect(estiloDe(c).backgroundColor).not.toBe(repouso);
+        expect(estiloDe(c).borderTopColor).toBe('rgba(0, 0, 0, 0)');
+        expect(razao(estiloDe(c).color, estiloDe(c).backgroundColor)).toBeGreaterThanOrEqual(4.5);
+        await userEvent.unhover(document.body);
+      });
       it('desabilitado: a borda é tracejada', async () => {
         const c = await montar('<tg-chip label="Design" disabled></tg-chip>');
         expect(estiloDe(c).borderTopStyle).toBe('dashed');

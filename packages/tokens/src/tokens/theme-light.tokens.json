@@ -9,6 +9,10 @@
         "$type": "color",
         "$value": "{color.graphite.50}"
       },
+      "chip-hover": {
+        "$type": "color",
+        "$value": "#E6E8EB"
+      },
       "raised": {
         "$type": "color",
         "$value": "{color.graphite.0}"
