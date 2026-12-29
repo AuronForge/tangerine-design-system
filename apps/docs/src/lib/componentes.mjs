@@ -118,6 +118,13 @@ export const COMPONENTES = [
     en: { nome: 'Circular Progress', descricao: 'Operation under way, with or without a value.', rotulo: 'Uploading' },
     es: { nome: 'Progreso circular', descricao: 'Operación en curso, con o sin valor.', rotulo: 'Enviando' },
   },
+  {
+    slug: 'skeleton', tags: ['tg-skeleton'], grupo: 'exibicao', estado: 'experimental', destaque: false,
+    previa: () => '<tg-skeleton lines="2" style="width: 8rem"></tg-skeleton>',
+    pt: { nome: 'Skeleton', descricao: 'Espaço reservado para conteúdo que está carregando.', rotulo: '' },
+    en: { nome: 'Skeleton', descricao: 'Placeholder for content that is still loading.', rotulo: '' },
+    es: { nome: 'Skeleton', descricao: 'Espacio reservado para contenido que se está cargando.', rotulo: '' },
+  },
 ];
 
 /** Componentes de um grupo, na ordem do registro. */
