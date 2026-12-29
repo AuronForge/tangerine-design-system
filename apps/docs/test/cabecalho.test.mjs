@@ -49,7 +49,8 @@ for (const [rota, itens, rotuloRodape, linksRodape, palavraVersao] of IDIOMAS) {
   test(`HIST-42: a versão no cabeçalho de ${rota} é a da última release estável, como rótulo sem controle`, async () => {
     const esperado = versaoDoCabecalho(await lerReleases());
     const html = await ler(rota);
-    assert.match(html, new RegExp(`<span class="tg-pilula tg-versao" aria-label="${palavraVersao} ${esperado.slice(1)}">${esperado}</span>`));
+    assert.match(html, new RegExp(`<span class="tg-pilula tg-versao"><span aria-hidden="true">${esperado}</span><span class="tg-so-leitor">${palavraVersao} ${esperado.slice(1)}</span></span>`));
+    assert.ok(!/<span[^>]*tg-versao[^>]*aria-label/.test(html), 'aria-label em span sem papel');
   });
 }
 
@@ -57,6 +58,14 @@ test('HIST-42: a versão ignora pré-lançamentos e devolve vazio sem release es
   assert.equal(versaoDoCabecalho([{ tag: 'v0.3.0-rc.1' }, { tag: 'v0.2.1' }, { tag: 'v0.1.0' }]), 'v0.2');
   assert.equal(versaoDoCabecalho([{ tag: 'v0.3.0-rc.1' }]), '');
   assert.equal(versaoDoCabecalho([]), '');
+});
+
+test('HIST-42: PUBLIC_VERSAO_DOCS vence a leitura das releases (build congelado de versão antiga) e valor inválido é ignorado', () => {
+  const releases = [{ tag: 'v0.3.0' }, { tag: 'v0.2.1' }];
+  assert.equal(versaoDoCabecalho(releases, '0.2'), 'v0.2');
+  assert.equal(versaoDoCabecalho(releases, 'v0.1.4'), 'v0.1');
+  assert.equal(versaoDoCabecalho([], '0.2'), 'v0.2');
+  for (const ruim of ['', '  ', 'latest', 'next', '0', undefined]) assert.equal(versaoDoCabecalho(releases, ruim), 'v0.3', String(ruim));
 });
 
 test('HIST-42: "Temas" marca a página tema-a-mao, e não "Guias"', async () => {
@@ -124,15 +133,41 @@ test('HIST-42 (CA 6): em tela estreita o menu recolhe num botão; Esc fecha e de
   assert.equal(await pagina.locator('.tg-menu a').first().isVisible(), false, 'menu visível antes de abrir');
   assert.equal(await botao.getAttribute('aria-expanded'), 'false');
   assert.equal(await botao.getAttribute('aria-controls'), 'tg-painel');
+  const nome = await botao.getAttribute('aria-label');
+  assert.equal(nome, 'Seções do site');
+  assert.equal(await pagina.locator('#tg-painel').getAttribute('hidden') !== null, true, 'painel fechado precisa estar hidden (fora da árvore de acessibilidade)');
   await botao.focus();
   await pagina.keyboard.press('Enter');
   assert.equal(await botao.getAttribute('aria-expanded'), 'true');
+  assert.equal(await botao.getAttribute('aria-label'), nome, 'o nome do botão não muda com o estado');
+  assert.equal(await pagina.locator('#tg-painel').getAttribute('hidden'), null);
   assert.equal(await pagina.evaluate(() => document.activeElement?.textContent?.trim()), 'Guias');
   assert.equal(await pagina.locator('.tg-menu a').first().isVisible(), true);
   await pagina.keyboard.press('Escape');
   assert.equal(await botao.getAttribute('aria-expanded'), 'false');
   assert.equal(await pagina.evaluate(() => document.activeElement?.classList.contains('tg-menu-botao')), true);
   assert.equal(await pagina.locator('.tg-menu a').first().isVisible(), false);
+  assert.equal(await pagina.locator('#tg-painel').getAttribute('hidden') !== null, true);
+  await contexto.close();
+});
+
+test('HIST-42 (A11y): no painel estreito a ordem de Tab é a ordem visual (menu, busca, versão, idioma, GitHub)', async () => {
+  const { contexto, pagina } = await abrir('/componentes/button/', 420);
+  await pagina.click('.tg-menu-botao');
+  const caixas = await pagina.evaluate(() => {
+    const y = (seletor) => document.querySelector(seletor).getBoundingClientRect().top;
+    return { menu: y('.tg-menu'), busca: y('.tg-busca'), opcoes: y('.tg-opcoes') };
+  });
+  assert.ok(caixas.menu < caixas.busca && caixas.busca < caixas.opcoes, JSON.stringify(caixas));
+  const ordem = await pagina.evaluate(() => [...document.querySelectorAll('#tg-painel a, #tg-painel button, #tg-painel select')].filter((e) => e.offsetParent).map((e) => e.matches('[data-open-modal]') ? 'busca' : e.tagName.toLowerCase()));
+  assert.equal(ordem.indexOf('busca') > ordem.indexOf('a'), true, 'a busca vem depois dos links no DOM');
+  await contexto.close();
+});
+
+test('HIST-42 (A11y): o selo de versão não usa aria-label em span e a versão não aparece duas vezes para o leitor de tela', async () => {
+  const { contexto, pagina } = await abrir('/componentes/button/', 1280);
+  const r = await pagina.evaluate(() => { const e = document.querySelector('.tg-versao'); return { aria: e.hasAttribute('aria-label'), oculto: e.firstElementChild.getAttribute('aria-hidden'), leitor: e.lastElementChild.textContent }; });
+  assert.deepEqual(r, { aria: false, oculto: 'true', leitor: 'Versão 0.2' });
   await contexto.close();
 });
 
