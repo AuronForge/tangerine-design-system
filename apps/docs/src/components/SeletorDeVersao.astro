@@ -1,0 +1,117 @@
+---
+// Seletor de versão da documentação (HIST-46, PR A): botão com lista de links, no padrão de disclosure (sem role="menu", DA-51 e Acessibilidade).
+// Sem script, cada link leva à mesma rota na outra versão. Com script, o clique confere em /rotas.json da outra versão se a página existe lá
+// e, se não existe, vai à entrada da seção com um aviso (CA 3). A lista vem da build e é trocada por /versoes.json da documentação mais nova.
+import type { Versao } from '../lib/versoes.mjs';
+
+interface Props {
+  versao: string;
+  versoes: Versao[];
+  textos: { versoes: { escolher: (v: string) => string; lista: string; atual: string; proxima: string; proximaAviso: string; congelada: string } };
+  caminho: string;
+  entrada: string;
+}
+const { versao, versoes, textos: t, caminho, entrada } = Astro.props;
+const rotuloDaPagina = versao.replace(/^v/, '');
+const estados: Record<string, string> = { atual: t.versoes.atual, proxima: t.versoes.proxima, congelada: t.versoes.congelada };
+---
+
+<div class="tg-versoes" data-tg-versoes data-caminho={caminho} data-entrada={entrada} data-pagina={rotuloDaPagina}
+  data-textos={JSON.stringify({ ...estados, proximaAviso: t.versoes.proximaAviso })}>
+  <button type="button" class="tg-pilula tg-versao" aria-expanded="false" aria-controls="tg-versoes-lista">
+    <span aria-hidden="true">{versao}</span><span class="tg-so-leitor">{t.versoes.escolher(versao)}</span>
+    <svg class="tg-versao-seta" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="m2 3.5 3 3 3-3" /></svg>
+  </button>
+  <ul id="tg-versoes-lista" class="tg-versoes-lista" aria-label={t.versoes.lista} hidden>
+    {versoes.map((v) => (
+      <li>
+        <a href={`${v.url}${caminho}`} data-base={v.url} data-rotulo={v.rotulo} aria-current={v.rotulo === rotuloDaPagina ? 'true' : undefined}>
+          <span>{v.rotulo}</span> <span class="tg-versoes-estado">{estados[v.estado]}</span>
+          {v.estado === 'proxima' && <span class="tg-versoes-aviso">{t.versoes.proximaAviso}</span>}
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<script>
+  const raiz = document.querySelector<HTMLElement>('[data-tg-versoes]')!;
+  const botao = raiz.querySelector<HTMLButtonElement>('button')!;
+  const lista = raiz.querySelector<HTMLUListElement>('ul')!;
+  const { caminho = '/', entrada = '/', pagina = '' } = raiz.dataset;
+  const textos = JSON.parse(raiz.dataset.textos ?? '{}') as Record<string, string>;
+  const aberto = () => botao.getAttribute('aria-expanded') === 'true';
+
+  function definir(abrir: boolean, devolverFoco = false) {
+    botao.setAttribute('aria-expanded', String(abrir));
+    lista.hidden = !abrir;
+    if (!abrir && devolverFoco) botao.focus();
+  }
+  botao.addEventListener('click', () => definir(!aberto()));
+  raiz.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && aberto()) {
+      e.preventDefault();
+      e.stopPropagation();
+      definir(false, true);
+    }
+  });
+  raiz.addEventListener('focusout', (e) => {
+    if (aberto() && !raiz.contains(e.relatedTarget as Node | null)) definir(false);
+  });
+  document.addEventListener('click', (e) => {
+    if (aberto() && !raiz.contains(e.target as Node)) definir(false);
+  });
+
+  // Link de uma versão: a mesma página se ela existe lá; senão a entrada da seção, com ?aviso-versao=1.
+  // Sem rotas.json (versão antiga, sem seletor) ou sem resposta em 3 s, segue o link como está.
+  async function destinoDe(base: string): Promise<string> {
+    const mesma = `${base}${caminho}`;
+    try {
+      const resposta = await fetch(`${base}/rotas.json`, { signal: AbortSignal.timeout(3000) });
+      if (!resposta.ok) return mesma;
+      const rotas = (await resposta.json()) as string[];
+      return rotas.includes(caminho) ? mesma : `${base}${entrada}?aviso-versao=1`;
+    } catch {
+      return mesma;
+    }
+  }
+  raiz.addEventListener('click', async (e) => {
+    const link = (e.target as Element).closest<HTMLAnchorElement>('a[data-base]');
+    if (!link || link.getAttribute('aria-current') === 'true' || e.defaultPrevented) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    location.assign(await destinoDe(link.dataset.base!));
+  });
+
+  // Lista da documentação mais nova (CORS liberado em /versoes.json): troca a lista da build, que pode estar velha numa versão congelada.
+  function desenhar(versoes: { rotulo: string; url: string; estado: string }[]) {
+    lista.replaceChildren(
+      ...versoes.map((v) => {
+        const item = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = `${v.url}${caminho}`;
+        a.dataset.base = v.url;
+        a.dataset.rotulo = v.rotulo;
+        if (v.rotulo === pagina) a.setAttribute('aria-current', 'true');
+        const nome = document.createElement('span');
+        nome.textContent = v.rotulo;
+        const estado = document.createElement('span');
+        estado.className = 'tg-versoes-estado';
+        estado.textContent = textos[v.estado] ?? '';
+        a.append(nome, ' ', estado);
+        if (v.estado === 'proxima') {
+          const aviso = document.createElement('span');
+          aviso.className = 'tg-versoes-aviso';
+          aviso.textContent = textos.proximaAviso ?? '';
+          a.append(aviso);
+        }
+        item.append(a);
+        return item;
+      }),
+    );
+  }
+  fetch('https://tangerine-docs.pages.dev/versoes.json', { signal: AbortSignal.timeout(3000) })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((v) => Array.isArray(v) && v.length > 0 && desenhar(v))
+    .catch(() => {});
+</script>

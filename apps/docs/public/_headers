@@ -1,0 +1,7 @@
+# Só leitura entre domínios (HIST-46, ADR-0020): o seletor de versão de qualquer versão do site lê estes dois arquivos.
+/versoes.json
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET
+/rotas.json
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET

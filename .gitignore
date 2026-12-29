@@ -8,5 +8,6 @@ graph.json
 .vitest/
 apps/docs/public/exemplos/tangerine.js
 apps/docs/public/exemplos/icones/
+apps/docs/public/versoes.json
 packages/icons/indice/
 coverage/
