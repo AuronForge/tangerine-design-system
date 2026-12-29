@@ -6,5 +6,6 @@ export { TgSwitch } from './switch/switch.js';
 export { TgChip } from './chip/chip.js';
 export { TgBadge } from './badge/badge.js';
 export { TgProgress } from './progress/progress.js';
+export { TgSkeleton } from './skeleton/skeleton.js';
 export { TgRadio } from './radio/radio.js';
 export { TgRadioGroup } from './radio-group/radio-group.js';

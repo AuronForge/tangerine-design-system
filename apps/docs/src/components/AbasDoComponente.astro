@@ -1,0 +1,20 @@
+---
+// Abas da página de componente (HIST-45, DA-51): quatro links de navegação, com aria-current="page" na aba aberta e sem role="tab".
+import { ABAS, rotaDaAba } from '../lib/abas.mjs';
+import { textos, type Idioma } from '../i18n/textos';
+
+interface Props {
+  idioma: Idioma;
+  slug: string;
+  aba: string;
+}
+const { idioma, slug, aba } = Astro.props;
+const t = textos[idioma].abas as Record<string, string>;
+const prefixo = idioma === 'pt' ? '' : `/${idioma}`;
+---
+
+<nav class="tg-abas" aria-label={t.nav}>
+  <ul>
+    {ABAS.map((a) => <li><a href={rotaDaAba(prefixo, slug, a)} aria-current={a === aba ? 'page' : undefined}>{t[a]}</a></li>)}
+  </ul>
+</nav>
