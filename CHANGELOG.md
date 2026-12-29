@@ -4,7 +4,7 @@ O que muda em cada versão do Tangerine para quem usa os pacotes. O formato segu
 
 Os cinco pacotes (`tokens`, `icons`, `components`, `react` e `angular`) têm sempre a mesma versão. Enquanto a versão for 0.x, uma quebra sobe o `minor`. A lista completa de commits de cada versão está nas [GitHub Releases](https://github.com/AuronForge/tangerine-design-system/releases).
 
-## [0.2.0] - em validação
+## [0.2.0] - 2026-12-29
 
 ### Adicionado
 
@@ -56,7 +56,7 @@ Primeira publicação pelo fluxo automático de release, com a origem do pacote 
 
 Primeira publicação dos cinco pacotes no npm, ainda sem componentes.
 
-[0.2.0]: https://github.com/AuronForge/tangerine-design-system/compare/v0.1.0...release
+[0.2.0]: https://github.com/AuronForge/tangerine-design-system/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/AuronForge/tangerine-design-system/compare/v0.0.3...v0.1.0
 [0.0.3]: https://github.com/AuronForge/tangerine-design-system/compare/v0.0.2...v0.0.3
 [0.0.2]: https://github.com/AuronForge/tangerine-design-system/compare/v0.0.1...v0.0.2
