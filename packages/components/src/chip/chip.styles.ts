@@ -65,6 +65,24 @@ export const estilos = css`
     --_borda: var(--tg-color-action-primary-border);
     --_borda-hover: var(--tg-color-action-primary-border);
   }
+  /* Modo de seleção: a segunda pista do selecionado (PD e Acessibilidade, 29/12) é o check de 16 px antes do rótulo, decorativo (o estado vai em aria-pressed).
+     O espaço do check é reservado também sem seleção, e o padding inicial encolhe na mesma medida, então o chip não muda de tamanho ao alternar. */
+  :host([selectable]:not([removable])) .chip {
+    padding-inline-start: calc(var(--_padding) - 0.25rem);
+  }
+  .marca {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+  .marca tg-icon {
+    --tg-icon-size-sm: 1.25rem;
+    margin: -0.125rem;
+    color: var(--_fg);
+  }
   /* Botão de remoção: área de toque de 24 px com o ícone de 16 px (o ícone tem 2 px de respiro, então a caixa dele é de 20 px). */
   .remover {
     box-sizing: border-box;

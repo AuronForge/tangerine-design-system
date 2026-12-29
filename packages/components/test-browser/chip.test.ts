@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { commands as comandos, userEvent } from 'vitest/browser';
+import tokensCss from '@auronforge/tangerine-tokens/tangerine.css?inline';
 import '../src/chip.js';
 import { TgChip } from '../src/chip.js';
 import { TgChip as TgChipDoAgregado } from '../src/index.js';
@@ -179,6 +180,29 @@ describe('modo de remoção', () => {
     const caixa = remover(el)!.getBoundingClientRect();
     expect(caixa.width).toBeGreaterThanOrEqual(24);
     expect(caixa.height).toBeGreaterThanOrEqual(24);
+  });
+  it('selecionado mostra o check decorativo antes do rótulo, sem mudar o tamanho do chip', async () => {
+    // Com os tokens carregados, a borda existe nos dois estados; sem eles a borda some e a medida não vale.
+    const tokens = document.createElement('style');
+    tokens.textContent = tokensCss;
+    document.head.append(tokens);
+    for (const variante of ['outlined', 'filled']) {
+      const el = await chip(`<tg-chip label="Design" variant="${variante}" selectable></tg-chip>`);
+      const base = el.shadowRoot!.querySelector<HTMLElement>('[part=base]')!;
+      const marca = () => base.querySelector('.marca')!;
+      expect(marca().querySelector('tg-icon'), variante).toBeNull();
+      await document.fonts.ready;
+      const antes = el.getBoundingClientRect();
+      el.selected = true;
+      await el.updateComplete;
+      const icone = marca().querySelector('tg-icon');
+      expect(icone?.getAttribute('name'), variante).toBe('check');
+      expect(marca().getAttribute('aria-hidden')).toBe('true');
+      const depois = el.getBoundingClientRect();
+      expect([depois.width, depois.height], variante).toEqual([antes.width, antes.height]);
+      expect(base.getAttribute('aria-label')).toBeNull();
+    }
+    tokens.remove();
   });
   it('a altura do chip é de 32 px em md e de 24 px em sm, também no modo de remoção', async () => {
     for (const [tamanho, altura] of [['md', 32], ['sm', 24]] as const) {

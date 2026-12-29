@@ -114,7 +114,7 @@ export class TgChip extends LitElement {
         ?disabled=${this.disabled}
         @click=${this.#aoSelecionar}
       >
-        ${rotulo}
+        <span class="marca" aria-hidden="true">${this.selected ? html`<tg-icon name="check" size="sm"></tg-icon>` : nothing}</span>${rotulo}
       </button>`;
     }
     return html`<span part="base" class="chip" aria-disabled=${this.disabled ? 'true' : nothing}>${rotulo}</span>`;

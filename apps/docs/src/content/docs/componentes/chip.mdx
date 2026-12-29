@@ -25,7 +25,7 @@ O Chip é uma etiqueta curta em forma de pílula. Ele tem três modos: **estáti
 - **Tipo (`variant`):** `outlined` (padrão, com borda) ou `filled` (fundo suave, sem borda).
 - **Tamanho (`size`):** `md` (32 px, padrão) ou `sm` (24 px).
 - **Estático (padrão):** só exibe. Não recebe foco e não tem papel interativo.
-- **Seleção (`selectable`):** o chip vira um botão que alterna `selected`. Clique, **Enter** e **Espaço** alternam. Só o chip selecionado usa a cor de ação (a primária).
+- **Seleção (`selectable`):** o chip vira um botão que alterna `selected`. Clique, **Enter** e **Espaço** alternam. Só o chip selecionado usa a cor de ação (a primária) e mostra um ícone de marca (✓) antes do rótulo, para o estado não depender só da cor. O ícone é decorativo: o estado vai em `aria-pressed`.
 - **Remoção (`removable`):** o rótulo continua estático e um botão de remoção aparece ao lado, com área de toque de 24 px. O nome do botão é `Remover {rótulo}`, traduzido pelo catálogo de textos.
 - **`selectable` e `removable` não se combinam.** Com os dois, vale `removable` e há aviso em desenvolvimento.
 - **Desabilitado (`disabled`):** nos modos de seleção e de remoção, o botão fica desabilitado. No estático, só muda a aparência (borda tracejada).
