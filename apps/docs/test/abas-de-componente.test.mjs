@@ -28,7 +28,7 @@ const TITULOS = {
   },
   text: {
     pt: ['Visão geral', 'Fazer', 'Evitar', 'Exemplo', 'API de código'],
-    en: ['Overview', 'Do', "Don't", 'Example', 'Code API'],
+    en: ['Overview', 'Do', 'Don’t', 'Example', 'Code API'],
     es: ['Descripción general', 'Hacer', 'Evitar', 'Ejemplo', 'API de código'],
   },
 };
