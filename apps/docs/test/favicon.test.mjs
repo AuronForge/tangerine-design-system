@@ -20,3 +20,10 @@ test('o favicon é um SVG sem metadados embutidos', async () => {
   assert.match(svg, /^<svg\b[^>]*viewBox="0 0 100 100"/);
   assert.doesNotMatch(svg, /<metadata|c2pa/);
 });
+
+test('o favicon muda com o esquema de cor do sistema: claro com placa grafite, escuro sem placa (PD, contraste 3:1 com a aba)', async () => {
+  const svg = await readFile(dist('/favicon.svg'), 'utf8');
+  assert.match(svg, /\.placa\{fill:#121619\}/, 'placa grafite no esquema claro');
+  assert.match(svg, /\.simbolo\{fill:#F28C28\}/, 'símbolo laranja');
+  assert.match(svg, /@media \(prefers-color-scheme:dark\)\{\.placa\{display:none\}\}/, 'sem placa no esquema escuro');
+});
