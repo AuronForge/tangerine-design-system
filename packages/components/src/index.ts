@@ -6,6 +6,7 @@ export * from './link.js';
 export * from './text-input.js';
 export * from './checkbox.js';
 export * from './switch.js';
+export * from './chip.js';
 export * from './radio.js';
 export * from './radio-group.js';
 export * from './text.js';

@@ -174,6 +174,13 @@ async function conferir(guia, pasta, navegador) {
       throw new Error(
         `erros de página: ${erros.join("; ") || "tg-button não registrado"}`,
       );
+    if (guia === "react" || guia === "angular") {
+      // O Chip removível: o evento tg-remove chega como onRemove (React) e como (tg-remove) (Angular), uma vez por clique, e quem remove é a lista.
+      await pagina.getByRole("button", { name: "Remover Design" }).waitFor({ timeout: 10_000 });
+      await pagina.getByRole("button", { name: "Remover Design" }).click();
+      await pagina.getByRole("button", { name: "Remover Design" }).waitFor({ state: "detached", timeout: 10_000 });
+      await pagina.getByRole("button", { name: "Remover Código" }).waitFor({ timeout: 10_000 });
+    }
     if (guia.endsWith("-formulario") || guia === "html-campo") {
       // Os exemplos de formulário também rodam: digita no TgTextInput e envia pelo tg-button (type="submit").
       // No html-campo o valor sai do FormData, o que prova que o campo participa do formulário.

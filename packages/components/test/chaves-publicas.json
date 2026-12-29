@@ -1,5 +1,6 @@
 {
   "chaves": [
+    "chip.remove",
     "field.required",
     "field.selectOne",
     "link.newTab",

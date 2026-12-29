@@ -125,6 +125,27 @@ test('DA-47d: o manifesto do tg-text-input é idêntico ao anterior à divisão 
   assert.deepEqual(JSON.parse(JSON.stringify(atual)), esperado);
 });
 
+// HIST-39 (DA-49a, condição 1): a extração do conversor de atributos para `src/atributos.ts` não muda a API pública do tg-text.
+// `fixtures/text-api.json` é a API do manifesto antes da extração (mesma forma da fixture do tg-text-input).
+test('DA-49a: o manifesto do tg-text é idêntico ao anterior à extração do conversor', async () => {
+  const esperado = JSON.parse(await readFile(new URL('./fixtures/text-api.json', import.meta.url), 'utf8'));
+  const el = manifesto.modules.flatMap((m) => m.declarations ?? []).find((d) => d.tagName === 'tg-text');
+  const por = (a, b) => a.name.localeCompare(b.name);
+  const atual = {
+    atributos: (el.attributes ?? []).map((a) => ({ name: a.name, fieldName: a.fieldName, tipo: a.type?.text, padrao: a.default, descricao: a.description })).sort(por),
+    membrosPublicos: el.members
+      .filter((x) => x.privacy !== 'private' && x.privacy !== 'protected')
+      .map((x) => ({ kind: x.kind, name: x.name, static: !!x.static, tipo: x.type?.text, padrao: x.default, descricao: x.description }))
+      .sort(por),
+    eventos: (el.events ?? []).map((e) => ({ name: e.name, descricao: e.description })).sort(por),
+    parts: (el.cssParts ?? []).map((p) => ({ name: p.name, descricao: p.description })).sort(por),
+    propriedadesCss: (el.cssProperties ?? []).map((p) => ({ name: p.name, padrao: p.default, descricao: p.description })).sort(por),
+    formulario: el.formulario,
+    slots: el.slots ?? null,
+  };
+  assert.deepEqual(JSON.parse(JSON.stringify(atual)), esperado);
+});
+
 // HIST-33 (Arquiteto): `properties` e `styles` do Lit são detalhe de implementação; nenhum elemento os expõe na API (tabela, adaptadores).
 test('nenhum elemento expõe properties nem styles como membro público no manifesto', () => {
   const elementos = manifesto.modules.flatMap((m) => m.declarations ?? []).filter((d) => d.customElement);
@@ -163,4 +184,15 @@ test('HIST-34: o manifesto do tg-radio-group e do tg-radio traz a API do contrat
   const campos = radio.members.filter((m) => m.kind === 'field' && m.privacy !== 'private' && m.privacy !== 'protected' && !m.static).map((m) => m.name);
   assert.equal(campos.includes('name'), false, 'o tg-radio não tem name (é do grupo)');
   assert.deepEqual([...campos].sort(), ['checked', 'disabled', 'label', 'value']);
+});
+
+// HIST-39: contrato público do tg-chip (DA-49a).
+test('HIST-39: o manifesto do tg-chip traz atributos, parts, eventos e variável CSS do contrato', async () => {
+  const manifesto = JSON.parse(await readFile(new URL('../dist/custom-elements.json', import.meta.url), 'utf8'));
+  const chip = manifesto.modules.flatMap((m) => m.declarations ?? []).find((d) => d.tagName === 'tg-chip');
+  assert.ok(chip, 'tg-chip ausente do manifesto');
+  assert.deepEqual(chip.attributes.map((a) => a.name).sort(), ['disabled', 'label', 'removable', 'selectable', 'selected', 'size', 'variant']);
+  assert.deepEqual(chip.cssParts.map((p) => p.name).sort(), ['base', 'label', 'remove']);
+  assert.deepEqual(chip.events.map((e) => e.name).sort(), ['change', 'tg-remove']);
+  assert.deepEqual(chip.cssProperties.map((c) => c.name), ['--tg-chip-radius']);
 });

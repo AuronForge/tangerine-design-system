@@ -1,0 +1,96 @@
+---
+title: Chip
+description: "Etiqueta de filtro, de selección o de eliminación, con botón de eliminar accesible y foco visible. Madurez: experimental."
+---
+
+import { Code } from '@astrojs/starlight/components';
+import ApiDoComponente from '../../../../components/ApiDoComponente.astro';
+
+**Madurez:** Experimental
+
+## Visión general
+
+El Chip es una etiqueta corta con forma de píldora. Tiene tres modos: **estático** (solo muestra), de **selección** (se activa y desactiva, como un filtro) y de **eliminación** (muestra un botón para quitar la etiqueta). No participa de formularios: usa el [Checkbox](/es/componentes/checkbox/) para un valor que el formulario envía.
+
+<div class="tg-exemplo-vivo" style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
+  <tg-chip label="Estático"></tg-chip>
+  <tg-chip label="Selección" selectable></tg-chip>
+  <tg-chip label="Seleccionado" selectable selected></tg-chip>
+  <tg-chip label="Eliminación" removable></tg-chip>
+</div>
+
+## Uso
+
+- **Etiqueta (`label`):** es obligatoria. Sin ella el chip queda vacío y el componente avisa en desarrollo.
+- **Tipo (`variant`):** `outlined` (predeterminado, con borde) o `filled` (fondo suave, sin borde).
+- **Tamaño (`size`):** `md` (32 px, predeterminado) o `sm` (24 px).
+- **Estático (predeterminado):** solo muestra. No recibe foco y no tiene rol interactivo.
+- **Selección (`selectable`):** el chip pasa a ser un botón que alterna `selected`. Clic, **Enter** y **Espacio** lo alternan. Solo el chip seleccionado usa el color de acción (el primario).
+- **Eliminación (`removable`):** la etiqueta sigue estática y aparece un botón de eliminar al lado, con área táctil de 24 px. El nombre del botón es `Quitar {etiqueta}`, traducido por el catálogo de textos.
+- **`selectable` y `removable` no se combinan.** Con los dos, vale `removable` y hay aviso en desarrollo.
+- **Deshabilitado (`disabled`):** en los modos de selección y de eliminación, el botón queda deshabilitado. En el estático, solo cambia la apariencia (borde punteado).
+- **Un chip que solo dispara una acción** es un [Button](/es/componentes/button/) o un [Link](/es/componentes/link/), no un Chip.
+
+## Eventos
+
+- **`change`:** en el modo de selección, después de que `selected` cambia por acción de la persona. Sube por el árbol (`bubbles`), sin atravesar el shadow DOM (`composed` falso). No lleva datos: lee `selected` en el elemento. Cambiar `selected` por código cambia la apariencia, pero no dispara el evento.
+- **`tg-remove`:** en el modo de eliminación, una vez por cada activación del botón de eliminar. Sube por el árbol y atraviesa el shadow DOM, sin `detail` y sin poder cancelarse.
+
+**El chip no sale del DOM por sí solo.** Quien lo quita es el producto, escuchando `tg-remove`.
+
+## Foco después de quitar
+
+Cuando el producto saca el chip de la pantalla, el foco que estaba en el botón de eliminar se pierde. Lleva el foco a un lugar previsible: el botón de eliminar del chip siguiente, el anterior si no hay siguiente, o el contenedor de la lista cuando queda vacía.
+
+```js
+lista.addEventListener('tg-remove', (e) => {
+  const chip = e.target;
+  const destino = chip.nextElementSibling ?? chip.previousElementSibling ?? lista;
+  chip.remove();
+  (destino.shadowRoot?.querySelector('[part="remove"]') ?? destino).focus();
+});
+```
+
+Para que el contenedor reciba foco, dale `tabindex="-1"`.
+
+## React
+
+Usa `TgChip` de `@auronforge/tangerine-react`. Los eventos llegan como `onChange` y `onRemove`, y `selected` es una prop común:
+
+```jsx
+<TgChip label="Design" selectable selected={activo} onChange={(e) => setActivo(e.currentTarget.selected)} />
+
+{filtros.map((f) => (
+  <TgChip key={f} label={f} removable onRemove={() => setFiltros((actuales) => actuales.filter((x) => x !== f))} />
+))}
+```
+
+El ejemplo de eliminación se ejecuta en la prueba de instalación de Tangerine, junto con el de la [guía de React](/es/guias/instalacao-react/).
+
+## Angular
+
+No hay directiva de formulario. Usa el `CUSTOM_ELEMENTS_SCHEMA` y los eventos en la plantilla:
+
+```html
+<tg-chip label="Design" selectable [selected]="activo" (change)="activo = $any($event.target).selected"></tg-chip>
+
+@for (filtro of filtros; track filtro) {
+  <tg-chip [label]="filtro" removable (tg-remove)="quitar(filtro)"></tg-chip>
+}
+```
+
+El ejemplo de eliminación se ejecuta en la prueba de instalación de la [guía de Angular](/es/guias/instalacao-angular/).
+
+## Accesibilidad
+
+- **Estático:** es solo texto, sin foco ni rol.
+- **Selección:** es un `<button>` nativo con `aria-pressed`, así que el lector de pantalla anuncia "botón, presionado" o "no presionado". Deshabilitado, sale del orden de foco.
+- **Eliminación:** el botón de eliminar es un `<button>` nativo separado, y no queda dentro de otro botón. El nombre viene del catálogo ("Quitar Design") y el ícono es decorativo.
+- **Foco:** anillo de 2 px con separación de 2 px, en los dos temas, en el botón que recibe el foco.
+- **Contraste:** el texto pasa 4,5:1 y el borde y el ícono, 3:1, en los dos temas y modos.
+- **Dentro de un formulario,** el chip no envía ni restablece el formulario.
+- No pongas `aria-label` ni `aria-pressed` en el elemento. Usa `label`, `selectable` y `selected`.
+
+## API de código
+
+<ApiDoComponente tag="tg-chip" lang="es" />

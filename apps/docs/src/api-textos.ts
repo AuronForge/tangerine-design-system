@@ -4,7 +4,7 @@ import type { Locale } from './playground';
 
 type Textos = Record<string, string>;
 
-export const DESCRICOES: Record<'tg-button' | 'tg-icon-button' | 'tg-icon' | 'tg-heading' | 'tg-text' | 'tg-link' | 'tg-text-input' | 'tg-checkbox' | 'tg-switch' | 'tg-radio-group' | 'tg-radio', Record<Exclude<Locale, 'pt'>, Textos>> = {
+export const DESCRICOES: Record<'tg-button' | 'tg-icon-button' | 'tg-icon' | 'tg-heading' | 'tg-text' | 'tg-link' | 'tg-text-input' | 'tg-checkbox' | 'tg-switch' | 'tg-radio-group' | 'tg-radio' | 'tg-chip', Record<Exclude<Locale, 'pt'>, Textos>> = {
   'tg-button': {
     en: {
       color: 'Action color.',
@@ -315,6 +315,34 @@ export const DESCRICOES: Record<'tg-button' | 'tg-icon-button' | 'tg-icon' | 'tg
       label: 'Texto de la opción. El slot predeterminado tiene prioridad.',
       'part:control': 'El círculo dibujado, con el punto.',
       'part:label': 'El texto de la opción.',
+    },
+  },
+  'tg-chip': {
+    en: {
+      label: 'Text of the chip. Required.',
+      variant: 'Appearance: `outlined` (with a border) or `filled` (soft background).',
+      size: 'Height: `sm` (24 px) or `md` (32 px).',
+      selectable: 'Selection mode: the chip is a button that toggles `selected`.',
+      selected: 'Selected state of the selection mode. Changing it from code fires no event.',
+      removable: 'Removal mode: shows a remove button that fires `tg-remove`. It wins over `selectable`.',
+      disabled: 'Disables the chip. In static mode only the appearance changes.',
+      'part:base': 'The chip container: the `<button>` in selection mode, a `<span>` in the other modes.',
+      'part:label': 'The text of the chip.',
+      'part:remove': 'The remove button (removal mode only).',
+      '--tg-chip-radius': 'Border radius of the chip.',
+    },
+    es: {
+      label: 'Texto del chip. Obligatorio.',
+      variant: 'Apariencia: `outlined` (con borde) o `filled` (fondo suave).',
+      size: 'Altura: `sm` (24 px) o `md` (32 px).',
+      selectable: 'Modo de selección: el chip es un botón que alterna `selected`.',
+      selected: 'Estado seleccionado del modo de selección. Cambiarlo por código no dispara evento.',
+      removable: 'Modo de eliminación: muestra un botón de eliminar que dispara `tg-remove`. Tiene prioridad sobre `selectable`.',
+      disabled: 'Deshabilita el chip. En el modo estático solo cambia la apariencia.',
+      'part:base': 'El contenedor del chip: el `<button>` en el modo de selección, un `<span>` en los otros modos.',
+      'part:label': 'El texto del chip.',
+      'part:remove': 'El botón de eliminar (solo en el modo de eliminación).',
+      '--tg-chip-radius': 'Radio del borde del chip.',
     },
   },
 };

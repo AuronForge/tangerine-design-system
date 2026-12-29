@@ -9,14 +9,21 @@ import { fileURLToPath } from 'node:url';
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CABECALHO = '// Arquivo gerado por tools/gerar-adaptadores.mjs a partir do custom-elements.json. Não edite à mão.\n';
 
+/** Eventos `tg-*` aceitos, por contrato: `tg-remove` do `tg-chip` (DA-49, HIST-39). */
+const EVENTOS_TG_PERMITIDOS = ['tg-remove'];
+
+/** Nome da propriedade React de um evento: `change` vira `onChange` e `tg-remove` vira `onRemove`. */
+const propriedadeDeEvento = (nome) => `on${nome.replace(/^tg-/, '').replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase())}`;
+
 /** Lê o manifesto e devolve os elementos personalizados: tag, classe e API pública (propriedades e atributos). */
 export function lerElementos(manifesto) {
   const elementos = [];
   for (const modulo of manifesto.modules ?? []) {
     for (const declaracao of modulo.declarations ?? []) {
       if (declaracao.kind !== 'class' || !declaracao.customElement || !declaracao.tagName) continue;
-      // DA-08: evento `tg-*` (customizado) segue proibido. Os eventos nativos (`input`, `change`) dos campos são documentados com `@fires`.
-      const proprio = (declaracao.events ?? []).find((ev) => ev.name.startsWith('tg-'));
+      // DA-08: evento `tg-*` (customizado) segue proibido, com a única exceção do `tg-remove` do Chip (DA-49). Os eventos nativos
+      // (`input`, `change`) dos campos e do Chip são documentados com `@fires`.
+      const proprio = (declaracao.events ?? []).find((ev) => ev.name.startsWith('tg-') && !EVENTOS_TG_PERMITIDOS.includes(ev.name));
       if (proprio) throw new Error(`${declaracao.name} declara o evento ${proprio.name}; eventos tg-* são proibidos (DA-08).`);
       const propriedades = (declaracao.members ?? [])
         .filter((m) => m.kind === 'field' && m.privacy === 'public' && !m.static && m.attribute)
@@ -26,6 +33,7 @@ export function lerElementos(manifesto) {
         tag: declaracao.tagName,
         propriedades,
         formulario: declaracao.formulario,
+        eventos: (declaracao.events ?? []).map((ev) => ev.name).sort(),
         slots: (declaracao.slots ?? []).map((s) => s.name),
         partes: (declaracao.cssParts ?? []).map((p) => p.name),
       });
@@ -50,6 +58,16 @@ export function gerarArquivos(elementos) {
         `const ${e.classe}Base = createComponent({\n  tagName: '${e.tag}',\n  elementClass: ${e.classe}Elemento,\n  react: React,\n  events: { onInput: 'input' as EventName<EventoDoCampo>, onChange: 'change' as EventName<EventoDoCampo> },\n});\n\n` +
         `/**\n * Adaptador React de <${e.tag}>. \`onInput\` dispara a cada alteração e \`onChange\`, na confirmação (como na web, não como o \`onChange\` do React).\n * Com \`${valor}\`, o campo é controlado: mostra sempre o estado do React (atualize-o no \`onInput\`). Sem \`${valor}\`, é não controlado.\n */\n` +
         `export const ${e.classe} = controlarCampo(${e.classe}Base, '${valor}', ['input', 'change']);\n`;
+      continue;
+    }
+    if (e.eventos.length) {
+      // Elemento com eventos que não é campo (o Chip): cada evento do manifesto vira uma propriedade `on<Nome>`.
+      const mapa = e.eventos.map((ev) => `${propriedadeDeEvento(ev)}: '${ev}' as EventName<EventoDe${e.classe}>`).join(', ');
+      arquivos[`packages/react/src/generated/${arquivoDe(e.tag)}.ts`] =
+        `${CABECALHO}import { createComponent, type EventName } from '@lit/react';\nimport React from 'react';\nimport { ${e.classe} as ${e.classe}Elemento } from '@auronforge/tangerine-components';\n\n` +
+        `/** Evento do elemento: \`currentTarget\` é o elemento. */\ntype EventoDe${e.classe} = Event & { currentTarget: ${e.classe}Elemento };\n\n` +
+        `/** Adaptador React de <${e.tag}>. Eventos: ${e.eventos.map((ev) => `\`${propriedadeDeEvento(ev)}\` (${ev})`).join(', ')}. */\n` +
+        `export const ${e.classe} = createComponent({ tagName: '${e.tag}', elementClass: ${e.classe}Elemento, react: React, events: { ${mapa} } });\n`;
       continue;
     }
     arquivos[`packages/react/src/generated/${arquivoDe(e.tag)}.ts`] =

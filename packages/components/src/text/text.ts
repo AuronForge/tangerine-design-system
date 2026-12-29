@@ -1,4 +1,5 @@
 import { LitElement, html, type TemplateResult } from 'lit';
+import { converterLista } from '../atributos.js';
 import { avisar, registrar } from '../registro.js';
 import { estilos } from './text.styles.js';
 
@@ -15,16 +16,7 @@ const ELEMENTOS: readonly TgTextAs[] = ['p', 'span'];
 const TONS: readonly TgTextTone[] = ['primary', 'secondary'];
 
 /** Valor inválido cai no padrão e avisa (só em desenvolvimento). */
-function converter<T extends string>(nome: string, validos: readonly T[], padrao: T) {
-  return {
-    fromAttribute(valor: string | null): T {
-      if (valor === null) return padrao;
-      if ((validos as readonly string[]).includes(valor)) return valor as T;
-      avisar(`<tg-text> ${nome}="${valor}" é inválido; usando "${padrao}". Valores aceitos: ${validos.join(', ')}.`);
-      return padrao;
-    },
-  };
-}
+const converter = <T extends string>(nome: string, validos: readonly T[], padrao: T) => converterLista('tg-text', nome, validos, padrao);
 
 /**
  * Texto do Tangerine: tipografia do corpo, com tamanho, peso, fonte e tom independentes. O texto fica no light DOM, por slot.
