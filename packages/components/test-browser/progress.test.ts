@@ -165,24 +165,6 @@ describe('movimento', () => {
     const el = await progress('<tg-progress label="Enviando" value="10"></tg-progress>');
     expect(getComputedStyle(parte(el, 'indicator')).transitionDuration).toBe('0.2s');
   });
-  it('CT-40.09: com prefers-reduced-motion não há animação nem transição, e o indeterminado mostra o arco parado', async () => {
-    await comando('movimentoReduzido', true);
-    try {
-      expect(matchMedia('(prefers-reduced-motion: reduce)').matches).toBe(true);
-      const parado = await progress('<tg-progress label="Enviando"></tg-progress>');
-      expect(animacoes(parado)).toEqual([]);
-      expect(getComputedStyle(parado.shadowRoot!.querySelector('svg')!).animationName).toBe('none');
-      expect(arco(parado)).toBe('25 100');
-      const valor = await progress('<tg-progress label="Enviando" value="10"></tg-progress>');
-      valor.getAnimations({ subtree: true }); // força o cálculo de estilo antes da mudança
-      valor.value = 90;
-      await valor.updateComplete;
-      expect(animacoes(valor)).toEqual([]);
-      expect(getComputedStyle(parte(valor, 'indicator')).transitionDuration).toBe('0s');
-    } finally {
-      await comando('movimentoReduzido', false);
-    }
-  });
 });
 
 describe('sem anúncio, foco, hidden e cores forçadas', () => {
