@@ -83,10 +83,25 @@ const repo = 'https://github.com/AuronForge/tangerine-design-system';
     else if (devolverFoco) botao.focus();
   }
   botao.addEventListener('click', () => definir(!aberto()));
+  // Com a gaveta aberta em tela estreita, o Tab circula só entre os itens dela e o botão que a fecha (WCAG 2.4.3, HIST-59):
+  // sem isto, depois do último item o foco saía para o botão de modo e para o conteúdo atrás da gaveta.
+  const FOCAVEIS = 'a[href], button:not([disabled]), select:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  function ciclo(): HTMLElement[] {
+    const itens = [...painel.querySelectorAll<HTMLElement>(FOCAVEIS)].filter((el) => el.getClientRects().length > 0);
+    return [...itens, botao];
+  }
   raiz.addEventListener('keydown', (e) => {
+    // Teclas dentro do diálogo de busca (que é filho da gaveta) são dele: o Esc fecha só o diálogo e o Tab circula nele (QA, #99).
+    if ((e.target as Element).closest('dialog')) return;
     if (e.key === 'Escape' && aberto()) {
       e.preventDefault();
       definir(false, true);
+    } else if (e.key === 'Tab' && aberto() && !largo.matches) {
+      const lista = ciclo();
+      const atual = lista.indexOf(document.activeElement as HTMLElement);
+      const proximo = atual === -1 ? 0 : (atual + (e.shiftKey ? -1 : 1) + lista.length) % lista.length;
+      e.preventDefault();
+      lista[proximo]?.focus();
     }
   });
   largo.addEventListener('change', () => (largo.matches ? definir(false) : sincronizar()));

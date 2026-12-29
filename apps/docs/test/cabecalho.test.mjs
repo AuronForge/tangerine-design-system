@@ -189,3 +189,55 @@ test('HIST-42 (CA 4): o seletor de idioma continua levando à mesma página no o
   assert.match(html, /<starlight-lang-select>[\s\S]*?<option value="\/en\/componentes\/button\/"/);
   assert.match(html, /<option value="\/es\/componentes\/button\/"/);
 });
+
+// HIST-59 (Acessibilidade, WCAG 2.4.3): o foco vai ao primeiro item ao abrir a gaveta, volta ao botão ao fechar e não escapa para o conteúdo atrás dela.
+for (const [rota, primeiro] of [['/componentes/button/', 'Guias'], ['/en/componentes/button/', 'Guides'], ['/es/componentes/button/', 'Guías']]) {
+  for (const [como, opcoes] of [['teclado', {}], ['toque no celular', { isMobile: true, hasTouch: true }]]) {
+    test(`HIST-59: a 375 px (${como}), ${rota.split('/')[1] === 'en' ? 'en' : rota.split('/')[1] === 'es' ? 'es' : 'pt'}: o foco vai ao primeiro item ao abrir, fica na gaveta e volta ao botão ao fechar`, async () => {
+      const contexto = await navegador.newContext({ viewport: { width: 375, height: 700 }, ...opcoes });
+      const pagina = await contexto.newPage();
+      await pagina.goto(`${origem}${rota}`);
+      const botao = pagina.locator('.tg-menu-botao');
+      const ativo = () => pagina.evaluate(() => { const e = document.activeElement; return e?.textContent?.trim() || e?.className || e?.tagName; });
+      if (como === 'teclado') { await botao.focus(); await pagina.keyboard.press('Enter'); } else await botao.tap();
+      assert.equal(await ativo(), primeiro, 'ao abrir, o foco vai ao primeiro item');
+      // Tab repetido não sai da gaveta (CA 3): cada foco fica dentro de #tg-painel ou do botão que a controla.
+      for (let i = 0; i < 12; i += 1) {
+        await pagina.keyboard.press('Tab');
+        const dentro = await pagina.evaluate(() => !!document.activeElement?.closest('#tg-painel, .tg-menu-botao'));
+        assert.ok(dentro, `Tab ${i + 1} saiu da gaveta para ${await ativo()}`);
+      }
+      for (let i = 0; i < 12; i += 1) {
+        await pagina.keyboard.press('Shift+Tab');
+        const dentro = await pagina.evaluate(() => !!document.activeElement?.closest('#tg-painel, .tg-menu-botao'));
+        assert.ok(dentro, `Shift+Tab ${i + 1} saiu da gaveta para ${await ativo()}`);
+      }
+      await pagina.keyboard.press('Escape');
+      assert.equal(await pagina.evaluate(() => document.activeElement?.classList.contains('tg-menu-botao')), true, 'Esc devolve o foco ao botão');
+      if (como === 'teclado') await pagina.keyboard.press('Enter'); else await botao.tap();
+      assert.equal(await ativo(), primeiro, 'reabrir leva o foco ao primeiro item de novo');
+      await botao.focus();
+      await pagina.keyboard.press('Enter');
+      assert.equal(await botao.getAttribute('aria-expanded'), 'false', 'o botão fecha a gaveta');
+      assert.equal(await pagina.evaluate(() => document.activeElement?.classList.contains('tg-menu-botao')), true, 'fechar pelo botão deixa o foco nele');
+      await contexto.close();
+    });
+  }
+}
+
+test('HIST-59 (QA): com a gaveta aberta, o Esc na busca fecha só o diálogo e a gaveta continua aberta e utilizável', async () => {
+  const contexto = await navegador.newContext({ viewport: { width: 375, height: 700 } });
+  const pagina = await contexto.newPage();
+  await pagina.goto(`${origem}/componentes/button/`);
+  await pagina.click('.tg-menu-botao');
+  await pagina.click('.tg-painel button[data-open-modal]');
+  await pagina.waitForSelector('dialog[open]');
+  await pagina.keyboard.press('Escape');
+  await pagina.waitForSelector('dialog[open]', { state: 'detached' }).catch(() => {});
+  assert.equal(await pagina.locator('dialog[open]').count(), 0, 'o diálogo fecha com Esc');
+  assert.equal(await pagina.locator('.tg-menu-botao').getAttribute('aria-expanded'), 'true', 'a gaveta continua aberta');
+  assert.equal(await pagina.evaluate(() => getComputedStyle(document.body).overflow !== 'hidden' || !document.documentElement.hasAttribute('data-scroll-locked')), true, 'a página não fica travada');
+  await pagina.keyboard.press('Escape');
+  assert.equal(await pagina.locator('.tg-menu-botao').getAttribute('aria-expanded'), 'false', 'um segundo Esc fecha a gaveta');
+  await contexto.close();
+});
