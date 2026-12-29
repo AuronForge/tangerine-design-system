@@ -9,6 +9,13 @@ export function idiomaDaPagina(url: URL): Idioma {
 
 export const textos = {
   pt: {
+    cabecalho: {
+      marca: 'Tangerine, início', navegacao: 'Principal', menu: { guias: 'Guias', fundamentos: 'Fundamentos', componentes: 'Componentes', temas: 'Temas' },
+      ferramentas: 'Ferramentas do site', menuSecoes: 'Seções do site', versao: (v: string) => `Versão ${v.replace(/^v/, '')}`,
+      modoEscuro: 'Mudar para o tema escuro', modoClaro: 'Mudar para o tema claro', github: 'Tangerine no GitHub',
+      rodape: 'Rodapé', changelog: 'Changelog', contribuicao: 'Contribuição', licencas: 'Licenças', playground: 'Playground',
+      rotas: { guias: '/guias/instalacao/', fundamentos: '/fundamentos/cores/', componentes: '/componentes/button/', temas: '/guias/tema-a-mao/', changelog: '/changelog/', contribuicao: '/contribuicao/', licencas: '/licencas/' },
+    },
     semReleases: 'Ainda não há releases publicadas.', licenca: 'Licença', avisos: 'Avisos de componentes de terceiros', rodapeLicencas: 'Licenças', rotaLicencas: '/licencas/',
     variavel: 'Variável', claro: 'Claro', escuro: 'Escuro', amostra: 'Amostra', token: 'Token', valor: 'Valor', medida: 'Medida',
     padraoClaro: 'Padrão (claro)',
@@ -30,6 +37,13 @@ export const textos = {
     separadorDecimal: ',',
   },
   en: {
+    cabecalho: {
+      marca: 'Tangerine, home', navegacao: 'Main', menu: { guias: 'Guides', fundamentos: 'Fundamentals', componentes: 'Components', temas: 'Themes' },
+      ferramentas: 'Site tools', menuSecoes: 'Site sections', versao: (v: string) => `Version ${v.replace(/^v/, '')}`,
+      modoEscuro: 'Switch to dark theme', modoClaro: 'Switch to light theme', github: 'Tangerine on GitHub',
+      rodape: 'Footer', changelog: 'Changelog', contribuicao: 'Contributing', licencas: 'Licenses', playground: 'Playground',
+      rotas: { guias: '/en/guias/instalacao/', fundamentos: '/en/fundamentos/cores/', componentes: '/en/componentes/button/', temas: '/en/guias/tema-a-mao/', changelog: '/en/changelog/', contribuicao: '/en/contribuicao/', licencas: '/en/licencas/' },
+    },
     semReleases: 'There are no published releases yet.', licenca: 'License', avisos: 'Notices for third-party components', rodapeLicencas: 'Licenses', rotaLicencas: '/en/licencas/',
     variavel: 'Variable', claro: 'Light', escuro: 'Dark', amostra: 'Sample', token: 'Token', valor: 'Value', medida: 'Size',
     padraoClaro: 'Default (light)',
@@ -51,6 +65,13 @@ export const textos = {
     separadorDecimal: '.',
   },
   es: {
+    cabecalho: {
+      marca: 'Tangerine, inicio', navegacao: 'Principal', menu: { guias: 'Guías', fundamentos: 'Fundamentos', componentes: 'Componentes', temas: 'Temas' },
+      ferramentas: 'Herramientas del sitio', menuSecoes: 'Secciones del sitio', versao: (v: string) => `Versión ${v.replace(/^v/, '')}`,
+      modoEscuro: 'Cambiar al tema oscuro', modoClaro: 'Cambiar al tema claro', github: 'Tangerine en GitHub',
+      rodape: 'Pie de página', changelog: 'Changelog', contribuicao: 'Contribución', licencas: 'Licencias', playground: 'Playground',
+      rotas: { guias: '/es/guias/instalacao/', fundamentos: '/es/fundamentos/cores/', componentes: '/es/componentes/button/', temas: '/es/guias/tema-a-mao/', changelog: '/es/changelog/', contribuicao: '/es/contribuicao/', licencas: '/es/licencas/' },
+    },
     semReleases: 'Aún no hay versiones publicadas.', licenca: 'Licencia', avisos: 'Avisos de componentes de terceros', rodapeLicencas: 'Licencias', rotaLicencas: '/es/licencas/',
     variavel: 'Variable', claro: 'Claro', escuro: 'Oscuro', amostra: 'Muestra', token: 'Token', valor: 'Valor', medida: 'Medida',
     padraoClaro: 'Predeterminado (claro)',

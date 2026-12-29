@@ -122,7 +122,7 @@ test('CT-27.08: a Contribuição não expõe nomes de papéis internos', async (
 test('CT-27.15: toda página tem o link Licenças no rodapé e a navegação lista as três páginas', async () => {
   for (const rota of ['changelog', 'contribuicao', 'licencas', 'fundamentos/cores', 'guias/tema-a-mao']) {
     const html = await dist(rota);
-    assert.match(html, /<p class="tg-rodape-licencas[^"]*"[^>]*><a href="\/licencas\/">Licenças<\/a><\/p>/, `rodapé de ${rota}`);
+    assert.match(html, /<nav class="tg-rodape-links"[^>]*>[\s\S]*?<a href="\/licencas\/">Licenças<\/a>/, `rodapé de ${rota}`);
   }
   const html = await dist('changelog');
   for (const href of ['/changelog/', '/contribuicao/', '/licencas/']) assert.ok(html.includes(`href="${href}"`), `navegação: ${href}`);
