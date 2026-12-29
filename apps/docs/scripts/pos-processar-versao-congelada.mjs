@@ -41,9 +41,11 @@ export function posProcessarHtml(html, { versao, url }) {
   const cabeca = `${/<meta[^>]+name="robots"/i.test(saida) ? '' : '<meta name="robots" content="noindex">'}${estilo}`;
   saida = saida.replace(/<\/head>/i, `${cabeca}</head>`);
   const faixa = `<section ${MARCA} aria-label="${escapar(t.titulo)}" style="padding:.75rem 1rem;background:#fff4e5;color:#1f1f1f;border-top:2px solid #d9480f;font:14px/1.4 system-ui,sans-serif">` +
-    `<p style="margin:0">${escapar(t.aviso(versao))} <a href="${escapar(url)}" style="color:#b3560a;text-decoration:underline">${escapar(t.ir)}</a></p>` +
-    `<p data-indice-oculto style="margin:.5rem 0 0">${escapar(t.indice)} <a href="${escapar(url)}" style="color:#b3560a;text-decoration:underline">${escapar(t.ver)}</a>.</p></section>`;
+    `<p style="margin:0">${escapar(t.aviso(versao))} <a href="${escapar(url)}" style="color:#b3560a;text-decoration:underline">${escapar(t.ir)}</a></p></section>`;
   // A faixa vai logo no início do body, antes do cabeçalho (pedido da Acessibilidade, 29/12).
+  // Nota do índice oculto em telas estreitas: texto comum logo abaixo do título (decisão da PD, 29/12).
+  const nota = `<p data-indice-oculto style="margin:1rem 0 0">${escapar(t.indice)} <a href="${escapar(url)}" style="color:#b3560a;text-decoration:underline">${escapar(t.ver)}</a>.</p>`;
+  saida = /<\/h1>/i.test(saida) ? saida.replace(/<\/h1>/i, (fim) => `${fim}${nota}`) : saida;
   saida = /<body[^>]*>/i.test(saida) ? saida.replace(/<body[^>]*>/i, (abre) => `${abre}${faixa}`) : `${faixa}${saida}`;
   // Gaveta da navegação em telas estreitas (popover do Starlight): ao abrir, o foco vai ao primeiro item (WCAG 2.4.3).
   const foco = '<script>document.getElementById("starlight__sidebar")?.addEventListener("toggle",(e)=>{if(e.newState==="open")e.currentTarget.querySelector("a[href]")?.focus()});</script>';
