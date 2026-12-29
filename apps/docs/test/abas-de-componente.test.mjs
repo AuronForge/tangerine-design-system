@@ -289,3 +289,20 @@ for (const [slug, e] of Object.entries(EXEMPLOS_REAIS)) {
     });
   }
 }
+
+test('HIST-45 (PD): o foco do link "Abrir no playground" usa o token de foco, como as abas (laranja no escuro)', async () => {
+  const css = await readFile(fileURLToPath(new URL('../src/styles/docs.css', import.meta.url)), 'utf8');
+  assert.match(css, /\.tg-playground-link:focus-visible \{ outline: 2px solid var\(--tg-color-focus-ring\)/);
+  const contexto = await navegador.newContext({ colorScheme: 'dark' });
+  const pagina = await contexto.newPage();
+  await pagina.goto(`${origem}/componentes/checkbox/exemplos/`);
+  await pagina.evaluate(() => { document.documentElement.dataset.theme = 'dark'; });
+  await pagina.locator('a.tg-playground-link').first().focus();
+  await pagina.keyboard.press('Shift+Tab');
+  await pagina.keyboard.press('Tab');
+  const [ativo, anel] = await pagina.evaluate(() => [document.activeElement?.className, [getComputedStyle(document.activeElement).outlineColor, getComputedStyle(document.documentElement).getPropertyValue('--tg-color-focus-ring').trim()]]);
+  assert.equal(ativo, 'tg-playground-link');
+  assert.notEqual(anel[0], 'rgb(255, 255, 255)');
+  assert.ok(anel[1].length > 0);
+  await contexto.close();
+});
