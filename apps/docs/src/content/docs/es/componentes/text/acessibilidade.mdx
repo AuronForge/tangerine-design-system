@@ -1,0 +1,15 @@
+---
+title: Texto
+head:
+  - tag: title
+    content: "Texto, Accesibilidad | Tangerine"
+---
+
+## Accesibilidad
+
+- El texto es un `p` o un `span` nativo, dentro del componente. No tiene rol ARIA propio, no recibe foco y no dispara eventos.
+- Los dos tonos, `primary` y `secondary`, tienen un contraste de al menos 4,5:1 con la superficie predeterminada (blanca en modo claro) y con la superficie sutil, en los modos claro y oscuro.
+- No uses solo el color del tono para indicar un estado, como un error o un campo obligatorio: añade texto o un ícono con nombre accesible.
+- Si el texto está en un idioma distinto al de la página, marca `tg-text` con el atributo `lang`, para que el lector de pantalla use la pronunciación correcta.
+- La semántica queda en manos del producto: usa `as="p"` para un párrafo y `as="span"` para texto en línea. Para títulos, usa `tg-heading`.
+- No uses `size="xs"` para instrucciones ni mensajes de error, que requieren una lectura atenta.

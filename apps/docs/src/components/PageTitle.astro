@@ -1,0 +1,12 @@
+---
+// Título da página (Starlight) com as abas logo abaixo, nas páginas de componente que têm as quatro abas (HIST-45).
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+import { abaDaRota } from '../lib/abas.mjs';
+import { idiomaDaPagina } from '../i18n/textos';
+import AbasDoComponente from './AbasDoComponente.astro';
+
+const abas = abaDaRota(Astro.url.pathname);
+---
+
+<Default {...Astro.props}><slot /></Default>
+{abas && <AbasDoComponente idioma={idiomaDaPagina(Astro.url)} slug={abas.slug} aba={abas.aba} />}
