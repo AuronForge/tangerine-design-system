@@ -9,7 +9,7 @@ const badges = [
   ...cores.flatMap((c) => [`<tg-badge color="${c}" label="Novo"></tg-badge>`, `<tg-badge color="${c}" size="sm" count="7"></tg-badge>`, `<tg-badge color="${c}" count="120"></tg-badge>`]),
   '<tg-badge accessible-label="Há novidades"></tg-badge>',
   '<tg-badge></tg-badge>',
-  '<button type="button">Mensagens <tg-badge count="3" accessible-label="3 não lidas"></tg-badge></button>',
+  '<button type="button" style="color:inherit;background:transparent;border:1px solid currentColor">Mensagens <tg-badge count="3" accessible-label="3 não lidas"></tg-badge></button>',
 ];
 const html = badges.map((b) => `<div style="margin-bottom:12px">${b}</div>`).join('');
 
