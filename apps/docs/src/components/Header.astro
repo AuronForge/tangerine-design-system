@@ -91,6 +91,8 @@ const repo = 'https://github.com/AuronForge/tangerine-design-system';
     return [...itens, botao];
   }
   raiz.addEventListener('keydown', (e) => {
+    // Teclas dentro do diálogo de busca (que é filho da gaveta) são dele: o Esc fecha só o diálogo e o Tab circula nele (QA, #99).
+    if ((e.target as Element).closest('dialog')) return;
     if (e.key === 'Escape' && aberto()) {
       e.preventDefault();
       definir(false, true);

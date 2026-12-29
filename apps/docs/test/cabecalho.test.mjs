@@ -224,3 +224,20 @@ for (const [rota, primeiro] of [['/componentes/button/', 'Guias'], ['/en/compone
     });
   }
 }
+
+test('HIST-59 (QA): com a gaveta aberta, o Esc na busca fecha só o diálogo e a gaveta continua aberta e utilizável', async () => {
+  const contexto = await navegador.newContext({ viewport: { width: 375, height: 700 } });
+  const pagina = await contexto.newPage();
+  await pagina.goto(`${origem}/componentes/button/`);
+  await pagina.click('.tg-menu-botao');
+  await pagina.click('.tg-painel button[data-open-modal]');
+  await pagina.waitForSelector('dialog[open]');
+  await pagina.keyboard.press('Escape');
+  await pagina.waitForSelector('dialog[open]', { state: 'detached' }).catch(() => {});
+  assert.equal(await pagina.locator('dialog[open]').count(), 0, 'o diálogo fecha com Esc');
+  assert.equal(await pagina.locator('.tg-menu-botao').getAttribute('aria-expanded'), 'true', 'a gaveta continua aberta');
+  assert.equal(await pagina.evaluate(() => getComputedStyle(document.body).overflow !== 'hidden' || !document.documentElement.hasAttribute('data-scroll-locked')), true, 'a página não fica travada');
+  await pagina.keyboard.press('Escape');
+  assert.equal(await pagina.locator('.tg-menu-botao').getAttribute('aria-expanded'), 'false', 'um segundo Esc fecha a gaveta');
+  await contexto.close();
+});
