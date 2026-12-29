@@ -14,7 +14,7 @@ test('injeta a faixa e o noindex uma vez', () => {
   assert.equal(saida.split(MARCA).length - 1, 1);
   assert.match(saida, /<meta name="robots" content="noindex"><\/head>/);
   assert.match(saida, /Você está vendo a versão 0\.2\./);
-  assert.match(saida, /<a href="https:\/\/tangerine-docs\.pages\.dev\/">Ir para a versão atual<\/a>/);
+  assert.match(saida, /<a href="https:\/\/tangerine-docs\.pages\.dev\/" style="color:#b3560a;text-decoration:underline">Ir para a versão atual<\/a>/);
 });
 
 test('é idempotente: processar de novo não muda nada', () => {

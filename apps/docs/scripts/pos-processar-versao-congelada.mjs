@@ -36,7 +36,7 @@ export function posProcessarHtml(html, { versao, url }) {
     saida = saida.replace(/<\/head>/i, '<meta name="robots" content="noindex"></head>');
   }
   const faixa = `<section ${MARCA} aria-label="${escapar(t.titulo)}" style="padding:.75rem 1rem;background:#fff4e5;color:#1f1f1f;border-top:2px solid #d9480f;font:14px/1.4 system-ui,sans-serif">` +
-    `<p style="margin:0">${escapar(t.aviso(versao))} <a href="${escapar(url)}">${escapar(t.ir)}</a></p></section>`;
+    `<p style="margin:0">${escapar(t.aviso(versao))} <a href="${escapar(url)}" style="color:#b3560a;text-decoration:underline">${escapar(t.ir)}</a></p></section>`;
   // A faixa vai logo no início do body, antes do cabeçalho (pedido da Acessibilidade, 29/12).
   saida = /<body[^>]*>/i.test(saida) ? saida.replace(/<body[^>]*>/i, (abre) => `${abre}${faixa}`) : `${faixa}${saida}`;
   return saida;
