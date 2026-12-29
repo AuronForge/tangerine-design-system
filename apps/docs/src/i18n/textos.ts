@@ -13,6 +13,7 @@ export const textos = {
     cabecalho: {
       marca: 'Tangerine, início', menu: { guias: 'Guias', fundamentos: 'Fundamentos', componentes: 'Componentes', temas: 'Temas' },
       ferramentas: 'Ferramentas do site', menuSecoes: 'Seções do site', versao: (v: string) => `Versão ${v.replace(/^v/, '')}`,
+      versoes: { escolher: (v: string) => `Versão ${v.replace(/^v/, '')}, escolher versão`, lista: 'Versões da documentação', atual: 'atual', proxima: 'validação', proximaAviso: 'Versão de validação, pode mudar até ser publicada.', congelada: 'congelada', semPagina: (v: string) => `Esta página não existe na versão ${v.replace(/^v/, '')}. Você está na página de entrada da seção.` },
       modoEscuro: 'Mudar para o tema escuro', modoClaro: 'Mudar para o tema claro', github: 'Tangerine no GitHub',
       rodape: 'Rodapé', changelog: 'Changelog', contribuicao: 'Contribuição', licencas: 'Licenças', playground: 'Playground',
       rotas: { guias: '/guias/', fundamentos: '/fundamentos/', componentes: '/componentes/', temas: '/temas/', changelog: '/changelog/', contribuicao: '/contribuicao/', licencas: '/licencas/' },
@@ -42,6 +43,7 @@ export const textos = {
     cabecalho: {
       marca: 'Tangerine, home', menu: { guias: 'Guides', fundamentos: 'Fundamentals', componentes: 'Components', temas: 'Themes' },
       ferramentas: 'Site tools', menuSecoes: 'Site sections', versao: (v: string) => `Version ${v.replace(/^v/, '')}`,
+      versoes: { escolher: (v: string) => `Version ${v.replace(/^v/, '')}, choose version`, lista: 'Documentation versions', atual: 'current', proxima: 'preview', proximaAviso: 'Preview version, it may change until it is published.', congelada: 'frozen', semPagina: (v: string) => `This page does not exist in version ${v.replace(/^v/, '')}. You are on the section entry page.` },
       modoEscuro: 'Switch to dark theme', modoClaro: 'Switch to light theme', github: 'Tangerine on GitHub',
       rodape: 'Footer', changelog: 'Changelog', contribuicao: 'Contributing', licencas: 'Licenses', playground: 'Playground',
       rotas: { guias: '/en/guias/', fundamentos: '/en/fundamentos/', componentes: '/en/componentes/', temas: '/en/temas/', changelog: '/en/changelog/', contribuicao: '/en/contribuicao/', licencas: '/en/licencas/' },
@@ -71,6 +73,7 @@ export const textos = {
     cabecalho: {
       marca: 'Tangerine, inicio', menu: { guias: 'Guías', fundamentos: 'Fundamentos', componentes: 'Componentes', temas: 'Temas' },
       ferramentas: 'Herramientas del sitio', menuSecoes: 'Secciones del sitio', versao: (v: string) => `Versión ${v.replace(/^v/, '')}`,
+      versoes: { escolher: (v: string) => `Versión ${v.replace(/^v/, '')}, elegir versión`, lista: 'Versiones de la documentación', atual: 'actual', proxima: 'validación', proximaAviso: 'Versión de validación, puede cambiar hasta que se publique.', congelada: 'congelada', semPagina: (v: string) => `Esta página no existe en la versión ${v.replace(/^v/, '')}. Estás en la página de entrada de la sección.` },
       modoEscuro: 'Cambiar al tema oscuro', modoClaro: 'Cambiar al tema claro', github: 'Tangerine en GitHub',
       rodape: 'Pie de página', changelog: 'Changelog', contribuicao: 'Contribución', licencas: 'Licencias', playground: 'Playground',
       rotas: { guias: '/es/guias/', fundamentos: '/es/fundamentos/', componentes: '/es/componentes/', temas: '/es/temas/', changelog: '/es/changelog/', contribuicao: '/es/contribuicao/', licencas: '/es/licencas/' },

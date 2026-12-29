@@ -46,11 +46,11 @@ for (const [rota, itens, rotuloRodape, linksRodape, palavraVersao] of IDIOMAS) {
     assert.deepEqual([...nav.matchAll(/<a [^>]*>([\s\S]*?)<\/a>/g)].map((m) => textoDe(m[1])), linksRodape);
   });
 
-  test(`HIST-42: a versão no cabeçalho de ${rota} é a da última release estável, como rótulo sem controle`, async () => {
+  test(`HIST-42: a versão no cabeçalho de ${rota} é a da última release estável, no botão do seletor de versão`, async () => {
     const esperado = versaoDoCabecalho(await lerReleases());
     const html = await ler(rota);
-    assert.match(html, new RegExp(`<span class="tg-pilula tg-versao"><span aria-hidden="true">${esperado}</span><span class="tg-so-leitor">${palavraVersao} ${esperado.slice(1)}</span></span>`));
-    assert.ok(!/<span[^>]*tg-versao[^>]*aria-label/.test(html), 'aria-label em span sem papel');
+    assert.match(html, new RegExp(`<button [^>]*class="tg-pilula tg-versao"[^>]*><span aria-hidden="true">${esperado}</span><span class="tg-so-leitor">${palavraVersao} ${esperado.slice(1)}, `));
+    assert.ok(!/<(span|button)[^>]*tg-versao[^>]*aria-label/.test(html), 'aria-label no seletor de versão (o nome vem do texto)');
   });
 }
 
@@ -164,10 +164,10 @@ test('HIST-42 (A11y): no painel estreito a ordem de Tab é a ordem visual (menu,
   await contexto.close();
 });
 
-test('HIST-42 (A11y): o selo de versão não usa aria-label em span e a versão não aparece duas vezes para o leitor de tela', async () => {
+test('HIST-42 (A11y): o botão de versão não usa aria-label e a versão não aparece duas vezes para o leitor de tela', async () => {
   const { contexto, pagina } = await abrir('/componentes/button/', 1280);
-  const r = await pagina.evaluate(() => { const e = document.querySelector('.tg-versao'); return { aria: e.hasAttribute('aria-label'), oculto: e.firstElementChild.getAttribute('aria-hidden'), leitor: e.lastElementChild.textContent }; });
-  assert.deepEqual(r, { aria: false, oculto: 'true', leitor: 'Versão 0.2' });
+  const r = await pagina.evaluate(() => { const e = document.querySelector('.tg-versao'); return { aria: e.hasAttribute('aria-label'), oculto: e.firstElementChild.getAttribute('aria-hidden'), leitor: e.querySelector('.tg-so-leitor').textContent }; });
+  assert.deepEqual(r, { aria: false, oculto: 'true', leitor: 'Versão 0.2, escolher versão' });
   await contexto.close();
 });
 

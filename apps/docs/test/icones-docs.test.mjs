@@ -191,7 +191,8 @@ test('orçamento: HTML e JavaScript da página, com os desenhos do primeiro lote
   const contexto = await navegador.newContext({ viewport: { width: 1280, height: 800 } });
   const pagina = await contexto.newPage();
   const corpos = [];
-  pagina.on('response', (r) => /html|javascript/.test(r.headers()['content-type'] ?? '') && corpos.push(r.body()));
+  // Só o que a página serve: a lista de versões do cabeçalho (HIST-46) vem de outro domínio e não conta no orçamento.
+  pagina.on('response', (r) => r.url().startsWith(origem) && /html|javascript/.test(r.headers()['content-type'] ?? '') && corpos.push(r.body()));
   await pagina.goto(`${origem}${ROTAS.pt}`);
   for (const estilo of ['solid', 'regular', 'brands']) await pagina.locator(`[data-icones="${estilo}"] [data-mais]`).scrollIntoViewIfNeeded();
   await pagina.waitForLoadState('networkidle');

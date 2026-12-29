@@ -9,14 +9,19 @@ import SiteTitle from 'virtual:starlight/components/SiteTitle';
 import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
 import { idiomaDaPagina, textos } from '../i18n/textos';
 import { lerReleasesDoBuild } from '../lib/releases.mjs';
-import { secaoDaRota } from '../lib/secoes.mjs';
+import { rotaDaSecao, secaoDaRota } from '../lib/secoes.mjs';
+import { listaDeVersoes } from '../lib/versoes.mjs';
+import SeletorDeVersao from './SeletorDeVersao.astro';
 import { versaoDoCabecalho } from '../lib/versao.mjs';
 
 const idioma = idiomaDaPagina(Astro.url);
 const t = textos[idioma].cabecalho;
-const versao = versaoDoCabecalho(await lerReleasesDoBuild(), import.meta.env.PUBLIC_VERSAO_DOCS);
+const releases = await lerReleasesDoBuild();
+const versao = versaoDoCabecalho(releases, import.meta.env.PUBLIC_VERSAO_DOCS);
+const versoes = listaDeVersoes(releases);
 // Seção da página atual (src/lib/secoes.mjs, o mesmo mapa do menu lateral). "Temas" inclui a página guias/tema-a-mao.
 const secao = secaoDaRota(Astro.url.pathname);
+const entrada = (secao && rotaDaSecao(secao, idioma)) || t.rotas.guias;
 const itens = (['guias', 'fundamentos', 'componentes', 'temas'] as const).map((id) => ({ id, texto: t.menu[id], href: t.rotas[id] }));
 const repo = 'https://github.com/AuronForge/tangerine-design-system';
 ---
@@ -31,7 +36,7 @@ const repo = 'https://github.com/AuronForge/tangerine-design-system';
     </nav>
     <div class="tg-busca" role="search"><Search {...Astro.props} /></div>
     <div class="tg-opcoes">
-      {versao && <span class="tg-pilula tg-versao"><span aria-hidden="true">{versao}</span><span class="tg-so-leitor">{t.versao(versao)}</span></span>}
+      {versao && <SeletorDeVersao versao={versao} versoes={versoes} textos={t} caminho={Astro.url.pathname} entrada={entrada} />}
       <LanguageSelect {...Astro.props} />
       <a class="tg-pilula tg-github-painel" href={repo} rel="noopener">GitHub</a>
     </div>
@@ -45,6 +50,19 @@ const repo = 'https://github.com/AuronForge/tangerine-design-system';
     <svg class="tg-icone-fechar" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m6 6 12 12M18 6 6 18" /></svg>
   </button>
 </div>
+<p class="tg-aviso-versao" role="status" data-aviso-versao data-texto={t.versoes.semPagina(versao)} hidden></p>
+
+<script>
+  // Aviso de página inexistente na versão (HIST-46): o seletor de outra versão manda para a entrada da seção com ?aviso-versao=1.
+  const aviso = document.querySelector<HTMLElement>('[data-aviso-versao]');
+  const enderecoAtual = new URL(location.href);
+  if (aviso && enderecoAtual.searchParams.has('aviso-versao')) {
+    aviso.textContent = aviso.dataset.texto ?? '';
+    aviso.hidden = false;
+    enderecoAtual.searchParams.delete('aviso-versao');
+    history.replaceState(null, '', enderecoAtual);
+  }
+</script>
 
 <script>
   // Painel de seções no ponto de corte de 960 px (P3): aberto/fechado por aria-expanded (o nome do botão é fixo), Esc fecha e devolve o foco ao botão,

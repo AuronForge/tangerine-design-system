@@ -16,7 +16,7 @@
         "{projectRoot}/dist"
       ],
       "options": {
-        "command": "node scripts/copiar-bundle.mjs && astro build",
+        "command": "node scripts/copiar-bundle.mjs && node scripts/gerar-versoes.mjs && astro build && node scripts/gerar-rotas.mjs",
         "cwd": "{projectRoot}"
       },
       "inputs": [
