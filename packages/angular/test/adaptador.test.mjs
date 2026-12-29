@@ -28,7 +28,7 @@ test('CT-20.01: os arquivos gerados estão em dia com o manifesto', async () => 
 });
 
 test('CT-20.02: a API do adaptador bate com o manifesto', () => {
-  const [meta] = ELEMENTOS_TANGERINE;
+  const meta = ELEMENTOS_TANGERINE.find((e) => e.tag === 'tg-button');
   assert.equal(meta.tag, 'tg-button');
   assert.deepEqual([...meta.propriedades], esperadas.map((p) => p.name));
   assert.deepEqual([...meta.partes], classe.cssParts.map((x) => x.name));
