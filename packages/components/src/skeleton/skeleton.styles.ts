@@ -45,9 +45,10 @@ export const estilos = css`
     block-size: min(100cqi, 100cqb);
     border-radius: 50%;
   }
+  /* O pico do brilho se afasta da superfície, nunca chega a ela: a forma fica visível em todos os quadros (PD). */
   @media (prefers-reduced-motion: no-preference) {
     .forma {
-      background-image: linear-gradient(90deg, transparent 25%, var(--tg-color-surface) 50%, transparent 75%);
+      background-image: linear-gradient(90deg, transparent 25%, var(--tg-color-border-divider) 50%, transparent 75%);
       background-size: 200% 100%;
       animation: brilhar 1.5s linear infinite;
     }

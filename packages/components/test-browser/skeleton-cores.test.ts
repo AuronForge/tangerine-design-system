@@ -7,6 +7,8 @@ import type { TgSkeleton } from '../src/skeleton.js';
 
 // HIST-41 (CT-41.08): a forma usa --tg-color-surface-placeholder e se separa da superfície nos temas A e B, claro e escuro.
 // É decorativa, então não há exigência de 3:1: o teste só garante que a cor nunca iguala a da superfície.
+const canais = (cor: string) => cor.match(/[\d.]+/g)!.slice(0, 3).map(Number);
+const distancia = (a: string, b: string) => Math.hypot(...canais(a).map((c, i) => c - canais(b)[i]!));
 const criados: HTMLElement[] = [];
 afterEach(() => {
   criados.splice(0).forEach((c) => c.remove());
@@ -30,7 +32,12 @@ for (const [tema, css] of Object.entries({ A: '', B: temaB })) {
         await el.updateComplete;
         const cor = getComputedStyle(el.shadowRoot!.querySelector('[part=base]')!).backgroundColor;
         expect(cor).toBe(esperada);
-        expect(cor).not.toBe(getComputedStyle(fundo).backgroundColor);
+        const superficie = getComputedStyle(fundo).backgroundColor;
+        expect(cor).not.toBe(superficie);
+        // O pico do brilho fica ao menos tão longe da superfície quanto a cor da forma: ela não some em nenhum quadro.
+        const picos = getComputedStyle(el.shadowRoot!.querySelector('[part=base]')!).backgroundImage.match(/rgb\([^)]+\)/g) ?? [];
+        expect(picos).toHaveLength(1);
+        expect(distancia(picos[0]!, superficie)).toBeGreaterThanOrEqual(distancia(cor, superficie));
       });
     });
   }
