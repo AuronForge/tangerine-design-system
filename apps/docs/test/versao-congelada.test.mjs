@@ -12,7 +12,7 @@ const opcoes = { versao: '0.2', url: 'https://tangerine-docs.pages.dev/' };
 test('injeta a faixa e o noindex uma vez', () => {
   const saida = posProcessarHtml(pagina('pt-BR'), opcoes);
   assert.equal(saida.split(MARCA).length - 1, 1);
-  assert.match(saida, /<meta name="robots" content="noindex"><style>header\{position:sticky!important;top:0!important\}html\{scroll-padding-top:3\.75rem\}@media \(min-width:50rem\)\{html\{scroll-padding-top:4\.25rem\}nav\.sidebar\{position:sticky!important;top:var\(--sl-nav-height\);height:calc\(100vh - var\(--sl-nav-height\)\);align-self:flex-start;width:auto!important\}\.sidebar-pane\{position:static!important;height:100%!important;max-height:none!important;top:auto!important\}\}body>section:first-child\{position:relative;z-index:1\}<\/style><\/head>/);
+  assert.match(saida, /<meta name="robots" content="noindex"><style>header\{position:sticky!important;top:0!important\}html\{scroll-padding-top:3\.75rem\}@media \(min-width:50rem\)\{html\{scroll-padding-top:4\.25rem\}nav\.sidebar\{position:sticky!important;top:var\(--sl-nav-height\);height:calc\(100vh - var\(--sl-nav-height\)\);align-self:flex-start;width:auto!important\}\.sidebar-pane\{position:static!important;height:100%!important;max-height:none!important;top:auto!important\}\.right-sidebar\{position:sticky!important;top:var\(--sl-nav-height\);height:calc\(100vh - var\(--sl-nav-height\)\)\}\}body>section:first-child\{position:relative;z-index:1\}@media \(max-width:49\.99rem\)\{body>section:first-child p\{padding-right:3\.5rem\}\}<\/style><\/head>/);
   assert.match(saida, /Você está vendo a versão 0\.2\./);
   assert.match(saida, /<a href="https:\/\/tangerine-docs\.pages\.dev\/" style="color:#b3560a;text-decoration:underline">Ir para a versão atual<\/a>/);
 });
@@ -102,6 +102,6 @@ test('o dist congelado ganha rotas.json e _headers (a tag antiga não tem nenhum
 
 test('a página congelada prende o cabeçalho ao topo ao rolar, sem fixação sobre a faixa', () => {
   const saida = posProcessarHtml(pagina('pt'), opcoes);
-  assert.match(saida, /<style>header\{position:sticky!important;top:0!important\}html\{scroll-padding-top:3\.75rem\}@media \(min-width:50rem\)\{html\{scroll-padding-top:4\.25rem\}nav\.sidebar\{position:sticky!important;top:var\(--sl-nav-height\);height:calc\(100vh - var\(--sl-nav-height\)\);align-self:flex-start;width:auto!important\}\.sidebar-pane\{position:static!important;height:100%!important;max-height:none!important;top:auto!important\}\}body>section:first-child\{position:relative;z-index:1\}<\/style>/);
+  assert.match(saida, /<style>header\{position:sticky!important;top:0!important\}html\{scroll-padding-top:3\.75rem\}@media \(min-width:50rem\)\{html\{scroll-padding-top:4\.25rem\}nav\.sidebar\{position:sticky!important;top:var\(--sl-nav-height\);height:calc\(100vh - var\(--sl-nav-height\)\);align-self:flex-start;width:auto!important\}\.sidebar-pane\{position:static!important;height:100%!important;max-height:none!important;top:auto!important\}\.right-sidebar\{position:sticky!important;top:var\(--sl-nav-height\);height:calc\(100vh - var\(--sl-nav-height\)\)\}\}body>section:first-child\{position:relative;z-index:1\}@media \(max-width:49\.99rem\)\{body>section:first-child p\{padding-right:3\.5rem\}\}<\/style>/);
   assert.doesNotMatch(saida, /header\{[^}]*z-index/);
 });
