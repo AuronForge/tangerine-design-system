@@ -24,7 +24,7 @@ const repo = 'https://github.com/AuronForge/tangerine-design-system';
 <div class="tg-cab" data-tg-cabecalho>
   <SiteTitle />
   <div class="tg-painel" id="tg-painel" data-painel hidden>
-    <nav class="tg-menu" aria-label={t.navegacao}>
+    <nav class="tg-menu" aria-label={t.menuSecoes}>
       <ul>
         {itens.map((i) => <li><a href={i.href} aria-current={secao === i.id ? 'page' : undefined}>{i.texto}</a></li>)}
       </ul>

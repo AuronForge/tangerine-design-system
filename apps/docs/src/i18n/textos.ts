@@ -10,7 +10,7 @@ export function idiomaDaPagina(url: URL): Idioma {
 export const textos = {
   pt: {
     cabecalho: {
-      marca: 'Tangerine, início', navegacao: 'Seções', menu: { guias: 'Guias', fundamentos: 'Fundamentos', componentes: 'Componentes', temas: 'Temas' },
+      marca: 'Tangerine, início', menu: { guias: 'Guias', fundamentos: 'Fundamentos', componentes: 'Componentes', temas: 'Temas' },
       ferramentas: 'Ferramentas do site', menuSecoes: 'Seções do site', versao: (v: string) => `Versão ${v.replace(/^v/, '')}`,
       modoEscuro: 'Mudar para o tema escuro', modoClaro: 'Mudar para o tema claro', github: 'Tangerine no GitHub',
       rodape: 'Rodapé', changelog: 'Changelog', contribuicao: 'Contribuição', licencas: 'Licenças', playground: 'Playground',
@@ -38,7 +38,7 @@ export const textos = {
   },
   en: {
     cabecalho: {
-      marca: 'Tangerine, home', navegacao: 'Sections', menu: { guias: 'Guides', fundamentos: 'Fundamentals', componentes: 'Components', temas: 'Themes' },
+      marca: 'Tangerine, home', menu: { guias: 'Guides', fundamentos: 'Fundamentals', componentes: 'Components', temas: 'Themes' },
       ferramentas: 'Site tools', menuSecoes: 'Site sections', versao: (v: string) => `Version ${v.replace(/^v/, '')}`,
       modoEscuro: 'Switch to dark theme', modoClaro: 'Switch to light theme', github: 'Tangerine on GitHub',
       rodape: 'Footer', changelog: 'Changelog', contribuicao: 'Contributing', licencas: 'Licenses', playground: 'Playground',
@@ -66,7 +66,7 @@ export const textos = {
   },
   es: {
     cabecalho: {
-      marca: 'Tangerine, inicio', navegacao: 'Secciones', menu: { guias: 'Guías', fundamentos: 'Fundamentos', componentes: 'Componentes', temas: 'Temas' },
+      marca: 'Tangerine, inicio', menu: { guias: 'Guías', fundamentos: 'Fundamentos', componentes: 'Componentes', temas: 'Temas' },
       ferramentas: 'Herramientas del sitio', menuSecoes: 'Secciones del sitio', versao: (v: string) => `Versión ${v.replace(/^v/, '')}`,
       modoEscuro: 'Cambiar al tema oscuro', modoClaro: 'Cambiar al tema claro', github: 'Tangerine en GitHub',
       rodape: 'Pie de página', changelog: 'Changelog', contribuicao: 'Contribución', licencas: 'Licencias', playground: 'Playground',

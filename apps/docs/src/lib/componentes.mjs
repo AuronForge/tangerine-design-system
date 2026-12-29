@@ -65,9 +65,9 @@ export const COMPONENTES = [
   {
     slug: 'radio-group', tags: ['tg-radio-group', 'tg-radio'], grupo: 'formulario', estado: 'experimental', destaque: false,
     previa: (r) => `<tg-radio-group label="${r}" value="a"><tg-radio value="a">A</tg-radio><tg-radio value="b">B</tg-radio></tg-radio-group>`,
-    pt: { nome: 'Grupo de opções', descricao: 'Escolha única entre opções, com legenda.', rotulo: 'Plano' },
-    en: { nome: 'Radio Group', descricao: 'Single choice among options, with a legend.', rotulo: 'Plan' },
-    es: { nome: 'Grupo de opciones', descricao: 'Elección única entre opciones, con leyenda.', rotulo: 'Plan' },
+    pt: { nome: 'Grupo de opções', descricao: 'Escolha única entre opções, com rótulo.', rotulo: 'Plano' },
+    en: { nome: 'Radio Group', descricao: 'Single choice among options, with a label.', rotulo: 'Plan' },
+    es: { nome: 'Grupo de opciones', descricao: 'Elección única entre opciones, con etiqueta.', rotulo: 'Plan' },
   },
   {
     slug: 'heading', tags: ['tg-heading'], grupo: 'texto', estado: 'experimental', destaque: false,
@@ -86,7 +86,7 @@ export const COMPONENTES = [
   {
     slug: 'link', tags: ['tg-link'], grupo: 'texto', estado: 'experimental', destaque: true,
     previa: (r) => `<tg-link href="#">${r}</tg-link>`,
-    pt: { nome: 'Link', descricao: 'Texto com destino, com hover e foco.', rotulo: 'Leia a documentação' },
+    pt: { nome: 'Link', descricao: 'Texto com destino, com estados de foco e de passagem do mouse.', rotulo: 'Leia a documentação' },
     en: { nome: 'Link', descricao: 'Text with a destination, with hover and focus.', rotulo: 'Read the docs' },
     es: { nome: 'Enlace', descricao: 'Texto con destino, con hover y foco.', rotulo: 'Lee la documentación' },
   },
@@ -100,9 +100,9 @@ export const COMPONENTES = [
   {
     slug: 'chip', tags: ['tg-chip'], grupo: 'exibicao', estado: 'experimental', destaque: false,
     previa: (r) => `<tg-chip label="${r}"></tg-chip>`,
-    pt: { nome: 'Chip', descricao: 'Etiqueta de filtro, seleção ou remoção.', rotulo: 'Design' },
-    en: { nome: 'Chip', descricao: 'Filter, selection or removal tag.', rotulo: 'Design' },
-    es: { nome: 'Chip', descricao: 'Etiqueta de filtro, selección o eliminación.', rotulo: 'Diseño' },
+    pt: { nome: 'Chip', descricao: 'Etiqueta de filtro, seleção ou remoção.', rotulo: 'Filtro' },
+    en: { nome: 'Chip', descricao: 'Filter, selection or removal tag.', rotulo: 'Filter' },
+    es: { nome: 'Chip', descricao: 'Etiqueta de filtro, selección o eliminación.', rotulo: 'Filtro' },
   },
 ];
 
