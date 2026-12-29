@@ -32,6 +32,8 @@ export default defineConfig({
       // Comandos que rodam no Node e controlam a página: o teste chama `commands.coresForcadas(true)` para emular `forced-colors: active`.
       commands: {
         coresForcadas: async (contexto, ativo) => contexto.page.emulateMedia({ forcedColors: ativo ? 'active' : 'none' }),
+        // `commands.movimentoReduzido(true)` emula `prefers-reduced-motion: reduce`; com `false`, volta a `no-preference`.
+        movimentoReduzido: async (contexto, ativo) => contexto.page.emulateMedia({ reducedMotion: ativo ? 'reduce' : 'no-preference' }),
       },
     },
     coverage: {

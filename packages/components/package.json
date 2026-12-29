@@ -69,6 +69,10 @@
       "types": "./dist/badge.d.ts",
       "default": "./dist/badge.js"
     },
+    "./progress.js": {
+      "types": "./dist/progress.d.ts",
+      "default": "./dist/progress.js"
+    },
     "./radio.js": {
       "types": "./dist/radio.d.ts",
       "default": "./dist/radio.js"
