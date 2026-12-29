@@ -223,3 +223,11 @@ test('HIST-46 (PD): hover e foco do botão e dos itens têm desenho próprio', a
   assert.deepEqual(foco, { contorno: 'solid', largura: '2px' });
   await contexto.close();
 });
+
+test('HIST-46 (PD): no painel estreito o seletor de idioma alinha à esquerda e à direita com as outras linhas', async () => {
+  const { contexto, pagina } = await abrir('/componentes/button/', 420);
+  await pagina.click('.tg-menu-botao');
+  const bordas = await pagina.evaluate(() => ['.tg-versoes > button', '.tg-opcoes starlight-lang-select select', '.tg-github-painel'].map((s) => { const r = document.querySelector(s).getBoundingClientRect(); return [Math.round(r.left), Math.round(r.right)]; }));
+  assert.equal(new Set(bordas.map((b) => b.join('-'))).size, 1, JSON.stringify(bordas));
+  await contexto.close();
+});

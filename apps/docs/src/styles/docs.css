@@ -161,6 +161,10 @@ button.tg-versao[aria-expanded='true'] .tg-versao-seta { transform: rotate(180de
   .tg-opcoes > *, .tg-versoes > button.tg-versao { inline-size: 100%; }
   .tg-opcoes .tg-pilula { min-block-size: 2.75rem; padding-inline: 0.75rem; font-size: 1rem; justify-content: space-between; box-sizing: border-box; }
   .tg-opcoes .tg-github-painel { justify-content: flex-start; }
-  .tg-cab .tg-opcoes starlight-lang-select select { inline-size: 100%; block-size: 2.75rem; min-block-size: 2.75rem; padding-block: 0; box-sizing: border-box; font-size: 1rem; }
+  /* O select do Starlight usa margem negativa e largura calculada; aqui ele ocupa a linha inteira e o ícone e a seta ficam por dentro. */
+  .tg-cab .tg-opcoes starlight-lang-select label { inline-size: 100%; }
+  .tg-cab .tg-opcoes starlight-lang-select .label-icon { inset-inline-start: 0.75rem; }
+  .tg-cab .tg-opcoes starlight-lang-select .caret { inset-inline-end: 0.5rem; }
+  .tg-cab .tg-opcoes starlight-lang-select select { margin-inline: 0; padding-inline: 2.5rem 2rem; inline-size: 100%; block-size: 2.75rem; min-block-size: 2.75rem; padding-block: 0; box-sizing: border-box; font-size: 1rem; }
   .tg-versoes-lista { position: static; min-inline-size: 0; max-inline-size: none; box-shadow: none; margin-block-start: 0.25rem; }
 }
