@@ -1,9 +1,20 @@
 ---
-// Rodapé do Starlight com o link para a página Licenças em todas as páginas, no idioma da página (HIST-27, CA5; HIST-15).
+// Rodapé do Starlight com os links Changelog, Contribuição, Licenças e Playground, no idioma da página (HIST-42 CA 1a; HIST-27 CA5; HIST-15).
 import Padrao from '@astrojs/starlight/components/Footer.astro';
 import { idiomaDaPagina, textos } from '../i18n/textos';
-const t = textos[idiomaDaPagina(Astro.url)];
+const t = textos[idiomaDaPagina(Astro.url)].cabecalho;
+const base = import.meta.env.PUBLIC_STORYBOOK_URL ?? 'https://tangerine-storybook.pages.dev';
+const links = [
+  { texto: t.changelog, href: t.rotas.changelog },
+  { texto: t.contribuicao, href: t.rotas.contribuicao },
+  { texto: t.licencas, href: t.rotas.licencas },
+];
 ---
 
 <Padrao><slot /></Padrao>
-<p class="tg-rodape-licencas"><a href={t.rotaLicencas}>{t.rodapeLicencas}</a></p>
+<nav class="tg-rodape-links" aria-label={t.rodape}>
+  <ul>
+    {links.map((l) => <li><a href={l.href}>{l.texto}</a></li>)}
+    <li><a href={base} target="_blank" rel="noopener">{t.playground}</a></li>
+  </ul>
+</nav>

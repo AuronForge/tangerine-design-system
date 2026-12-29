@@ -53,3 +53,67 @@ table.tg-api td:last-child { min-inline-size: 16rem; }
 .tg-icones li > tg-icon { position: absolute; inset-block-start: 0.75rem; inset-inline-start: 0.75rem; }
 .tg-icones__contagem { margin: 0 0 0.75rem; }
 .tg-icones__mais { margin-block-start: 1rem; }
+
+/* Tema do Starlight ligado aos tokens do Tangerine (HIST-42, P5): o resto do site herda as cores e a fonte daqui. */
+:root {
+  --sl-font: var(--tg-font-family-text);
+  --sl-font-mono: var(--tg-font-family-mono);
+  --sl-color-bg: var(--tg-color-surface);
+  --sl-color-bg-nav: var(--tg-color-surface);
+  --sl-color-bg-sidebar: var(--tg-color-surface);
+  --sl-color-hairline: var(--tg-color-border-divider);
+  --sl-color-text: var(--tg-color-text-primary);
+  --sl-color-text-accent: var(--tg-color-link);
+  --sl-color-white: var(--tg-color-text-primary);
+}
+
+/* Cabeçalho (HIST-42). Ponto de corte de 960 px; o menu lateral do Starlight recolhe no dele (800 px). */
+.tg-cab { display: flex; align-items: center; gap: 0.75rem; block-size: 100%; font-family: var(--tg-font-family-text); }
+.tg-titulo { display: inline-flex; align-items: center; gap: 0.5rem; flex: none; color: var(--tg-color-text-primary); font-size: 1rem; font-weight: 600; text-decoration: none; }
+.tg-marca-logo { color: var(--tg-color-action-primary); }
+.tg-painel { display: contents; }
+@media (min-width: 60rem) { .tg-painel[hidden] { display: contents; } }
+.tg-so-leitor { position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tg-menu ul { display: flex; gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
+.tg-menu a { display: inline-flex; align-items: center; min-block-size: 2.5rem; padding-inline: 0.75rem; border-block-end: 2px solid transparent; color: var(--tg-color-text-secondary); font-size: 0.9375rem; text-decoration: none; }
+.tg-menu a:hover { color: var(--tg-color-text-primary); }
+.tg-menu a[aria-current='page'] { border-block-end-color: var(--tg-color-action-primary); color: var(--tg-color-text-primary); }
+.tg-busca { margin-inline-start: auto; }
+.tg-opcoes { display: flex; align-items: center; gap: 0.5rem; }
+.tg-pilula { display: inline-flex; align-items: center; min-block-size: 2rem; padding-inline: 0.625rem; border: 1px solid var(--tg-color-border-field); border-radius: var(--tg-radius-md, 8px); background: var(--tg-color-surface); color: var(--tg-color-text-primary); font-size: 0.8125rem; text-decoration: none; }
+.tg-botao-icone { display: inline-flex; align-items: center; justify-content: center; inline-size: 2.25rem; block-size: 2.25rem; padding: 0; border: 0; border-radius: var(--tg-radius-md, 8px); background: transparent; color: var(--tg-color-text-secondary); cursor: pointer; }
+.tg-botao-icone:hover { background: var(--tg-color-surface-subtle); color: var(--tg-color-text-primary); }
+.tg-cab a:focus-visible, .tg-cab button:focus-visible, .tg-cab select:focus-visible { outline: 2px solid var(--tg-color-focus-ring); outline-offset: 2px; }
+.tg-cab starlight-lang-select select { min-block-size: 2rem; border: 1px solid var(--tg-color-border-field); border-radius: var(--tg-radius-md, 8px); background-color: var(--tg-color-surface); color: var(--tg-color-text-primary); font-size: 0.8125rem; }
+.tg-icone-sol, .tg-icone-fechar, .tg-github-painel, .tg-menu-botao { display: none; }
+:root[data-theme='light'] .tg-icone-lua, :root:not([data-theme='dark']) .tg-icone-lua { display: block; }
+:root[data-theme='dark'] .tg-icone-lua { display: none; }
+:root[data-theme='dark'] .tg-icone-sol { display: block; }
+.tg-cab starlight-lang-select { display: block; }
+
+/* Abaixo de 960 px: o menu vira um botão que abre o painel (links, busca, versão, idioma e GitHub). */
+@media (max-width: 59.99rem) {
+  .tg-cab { justify-content: space-between; }
+  .tg-cab > tg-modo-botao { margin-inline-start: auto; }
+  .tg-github { display: none; }
+  .tg-menu-botao { display: inline-flex; }
+  .tg-menu-botao[aria-expanded='true'] .tg-icone-abrir { display: none; }
+  .tg-menu-botao[aria-expanded='true'] .tg-icone-fechar { display: block; }
+  .tg-painel { display: none; position: fixed; inset-inline: 0.75rem; inset-block-start: calc(var(--sl-nav-height) + 0.25rem); z-index: var(--sl-z-index-navbar); flex-direction: column; gap: 0.75rem; max-block-size: calc(100dvh - var(--sl-nav-height) - 1rem); overflow-y: auto; padding: 1rem; border: 1px solid var(--tg-color-border-divider); border-radius: var(--tg-radius-lg, 12px); background: var(--tg-color-surface); box-shadow: 0 8px 24px #1216191f; }
+  .tg-painel[hidden] { display: none; }
+  [data-aberto] .tg-painel { display: flex; }
+  .tg-busca { margin: 0; }
+  .tg-menu ul { flex-direction: column; gap: 0; }
+  .tg-menu a { inline-size: 100%; min-block-size: 2.75rem; border-block-end: 0; border-radius: var(--tg-radius-md, 8px); font-size: 1rem; }
+  .tg-menu a[aria-current='page'] { background: var(--tg-color-surface-subtle); font-weight: 600; }
+  .tg-opcoes { flex-wrap: wrap; }
+  .tg-github-painel { display: inline-flex; }
+}
+
+/* Rodapé (HIST-42, CA 1a). */
+.tg-rodape-links ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-block: 1rem 0; padding: 0; list-style: none; font-size: 0.85rem; }
+.tg-cab starlight-lang-select select { min-inline-size: 9rem; }
+@media (max-width: 59.99rem) {
+  .tg-painel button[data-open-modal] { inline-size: 100%; justify-content: flex-start; gap: 0.5rem; padding-inline: 0.75rem; min-block-size: 2.75rem; border: 1px solid var(--tg-color-border-field); border-radius: var(--tg-radius-md, 8px); background: var(--tg-color-surface-subtle); color: var(--tg-color-text-secondary); }
+  .tg-painel button[data-open-modal] > span { display: block; }
+}

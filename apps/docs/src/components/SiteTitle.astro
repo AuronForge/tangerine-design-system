@@ -1,0 +1,8 @@
+---
+// Marca e nome no cabeçalho (HIST-42): link para a home do idioma da página.
+import Marca from './Marca.astro';
+import { idiomaDaPagina, textos } from '../i18n/textos';
+const t = textos[idiomaDaPagina(Astro.url)];
+const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
+---
+<a href={siteTitleHref} class="tg-titulo" aria-label={t.cabecalho.marca}><Marca /><span translate="no">{siteTitle}</span></a>
