@@ -144,3 +144,23 @@ test('HIST-35: o manifesto do tg-switch tem checked, value, name, disabled, labe
   for (const proibido of ['required', 'invalid', 'errorMessage']) assert.equal(campos.includes(proibido), false, proibido);
   assert.deepEqual(sw.cssParts.map((p) => p.name).sort(), ['hint', 'label', 'state', 'thumb', 'track']);
 });
+
+// HIST-34 (contrato, seção 4): API do grupo e da opção.
+test('HIST-34: o manifesto do tg-radio-group e do tg-radio traz a API do contrato', () => {
+  const todos = manifesto.modules.flatMap((m) => m.declarations ?? []);
+  const grupo = todos.find((d) => d.tagName === 'tg-radio-group');
+  const radio = todos.find((d) => d.tagName === 'tg-radio');
+  assert.ok(grupo && radio, 'tg-radio-group e tg-radio no manifesto');
+  assert.deepEqual(
+    grupo.attributes.map((a) => a.name).sort(),
+    ['accessible-description', 'disabled', 'error-message', 'hint', 'invalid', 'label', 'label-hidden', 'name', 'orientation', 'required', 'value'],
+  );
+  assert.deepEqual(grupo.cssParts.map((p) => p.name).sort(), ['error', 'group', 'hint', 'label']);
+  assert.deepEqual(grupo.formulario, { valor: 'value', evento: 'change' });
+  assert.deepEqual(radio.attributes.map((a) => a.name).sort(), ['checked', 'disabled', 'label', 'value']);
+  assert.deepEqual(radio.cssParts.map((p) => p.name).sort(), ['control', 'label']);
+  assert.deepEqual(radio.slots.map((s) => s.name), ['']);
+  const campos = radio.members.filter((m) => m.kind === 'field' && m.privacy !== 'private' && m.privacy !== 'protected' && !m.static).map((m) => m.name);
+  assert.equal(campos.includes('name'), false, 'o tg-radio não tem name (é do grupo)');
+  assert.deepEqual([...campos].sort(), ['checked', 'disabled', 'label', 'value']);
+});

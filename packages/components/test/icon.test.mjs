@@ -84,7 +84,7 @@ test('DA-42a/b: o bundle de CDN leva só os 15 ícones internos, todos do estilo
   assert.equal(desenhos(bundle).length, 15);
   const { ICONES_INTERNOS } = await import('../dist/icon/icones-internos.js');
   assert.deepEqual(ICONES_INTERNOS.filter((i) => /^(regular|brands|tg)-/.test(i.name)), []);
-  // Orçamento fixo de 50 KB com gzip para o bundle de CDN (DA-42g, decisão do Mantenedor em 28/12/2026): substitui o teto que subia a cada componente. Cada PR registra aqui a medida (21,0 KB com o Switch); o Arquiteto volta a revisar quando o total passar de 45 KB.
+  // Orçamento fixo de 50 KB com gzip para o bundle de CDN (DA-42g, decisão do Mantenedor em 28/12/2026): substitui o teto que subia a cada componente. Cada PR registra aqui a medida (22,9 KB com o Switch e o Radio Group); o Arquiteto volta a revisar quando o total passar de 45 KB.
   const tamanho = gzipSync(bundle).length;
   assert.ok(tamanho <= 50_000, `${tamanho} bytes com gzip`);
 });
