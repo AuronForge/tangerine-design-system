@@ -117,3 +117,19 @@ table.tg-api td:last-child { min-inline-size: 16rem; }
   .tg-painel button[data-open-modal] { inline-size: 100%; justify-content: flex-start; gap: 0.5rem; padding-inline: 0.75rem; min-block-size: 2.75rem; border: 1px solid var(--tg-color-border-field); border-radius: var(--tg-radius-md, 8px); background: var(--tg-color-surface-subtle); color: var(--tg-color-text-secondary); }
   .tg-painel button[data-open-modal] > span { display: block; }
 }
+
+/* Cartões das páginas de entrada (HIST-43): componentes agrupados, e listas de páginas das seções. */
+.tg-cartoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 1rem 0 0; }
+.tg-cartoes > li { margin: 0; }
+.tg-cartao { position: relative; display: flex; flex-direction: column; gap: 0.25rem; padding: 0.75rem; border: 1px solid var(--tg-color-border-field); border-radius: var(--tg-radius-md, 0.5rem); background: var(--tg-color-surface); color: var(--tg-color-text-primary); }
+.tg-cartao:hover { border-color: var(--tg-color-action-primary-border); }
+.tg-cartao:focus-within { outline: 2px solid var(--tg-color-focus-ring, currentColor); outline-offset: 2px; }
+.tg-cartao :is(h2, h3) { margin: 0.5rem 0 0; font-size: 1rem; line-height: 1.3; }
+.tg-cartao :is(h2, h3) a { color: inherit; text-decoration: none; }
+.tg-cartao :is(h2, h3) a:focus-visible { outline: none; }
+.tg-cartao :is(h2, h3) a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.tg-cartao-texto { margin: 0; font-size: 0.875rem; color: var(--tg-color-text-secondary); }
+.tg-estado { margin: auto 0 0; padding-top: 0.25rem; font-size: 0.75rem; color: var(--tg-color-text-secondary); }
+.tg-grupo-de-cartoes h2 { margin-top: 1.5rem; }
+.tg-previa { display: flex; align-items: center; justify-content: center; min-height: 4.5rem; padding: 0.75rem; border-radius: 0.375rem; background: var(--tg-color-surface-subtle); overflow: hidden; pointer-events: none; }
+.tg-previa :not(:defined) { visibility: hidden; }

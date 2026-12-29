@@ -9,14 +9,14 @@ import SiteTitle from 'virtual:starlight/components/SiteTitle';
 import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
 import { idiomaDaPagina, textos } from '../i18n/textos';
 import { lerReleasesDoBuild } from '../lib/releases.mjs';
+import { secaoDaRota } from '../lib/secoes.mjs';
 import { versaoDoCabecalho } from '../lib/versao.mjs';
 
 const idioma = idiomaDaPagina(Astro.url);
 const t = textos[idioma].cabecalho;
 const versao = versaoDoCabecalho(await lerReleasesDoBuild(), import.meta.env.PUBLIC_VERSAO_DOCS);
-// Seção da página atual, pelo caminho sem o prefixo do idioma. "Temas" é a página tema-a-mao, que vive em guias/.
-const caminho = Astro.url.pathname.replace(/^\/(en|es)(?=\/)/, '');
-const secao = caminho.startsWith('/guias/tema-a-mao') ? 'temas' : caminho.startsWith('/guias/') ? 'guias' : caminho.startsWith('/fundamentos/') ? 'fundamentos' : caminho.startsWith('/componentes/') ? 'componentes' : '';
+// Seção da página atual (src/lib/secoes.mjs, o mesmo mapa do menu lateral). "Temas" inclui a página guias/tema-a-mao.
+const secao = secaoDaRota(Astro.url.pathname);
 const itens = (['guias', 'fundamentos', 'componentes', 'temas'] as const).map((id) => ({ id, texto: t.menu[id], href: t.rotas[id] }));
 const repo = 'https://github.com/AuronForge/tangerine-design-system';
 ---
