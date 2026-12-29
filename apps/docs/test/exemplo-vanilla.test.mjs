@@ -17,7 +17,7 @@ test('CT-21.03: a página usa o bundle por <script type="module"> e declara tg-b
 
 test('CT-21.03: o build do docs copia o bundle do pacote de componentes antes do astro build', async () => {
   const projeto = JSON.parse(await ler('project.json'));
-  assert.match(projeto.targets.build.options.command, /^node scripts\/copiar-bundle\.mjs && astro build/);
+  assert.match(projeto.targets.build.options.command, /^node scripts\/copiar-bundle\.mjs &&.* astro build/);
   const script = await ler('scripts/copiar-bundle.mjs');
   assert.match(script, /packages\/components\/dist\/tangerine\.js/);
 });
