@@ -1,10 +1,10 @@
 ---
 // Uma seção por release, na ordem da API, com o corpo em Markdown renderizado no build (HIST-27).
 import { idiomaDaPagina, textos } from '../i18n/textos';
-import { lerReleases, renderizarCorpo } from '../lib/releases.mjs';
+import { lerReleasesDoBuild, renderizarCorpo } from '../lib/releases.mjs';
 
 const t = textos[idiomaDaPagina(Astro.url)];
-const releases = await lerReleases();
+const releases = await lerReleasesDoBuild();
 const itens = releases.map((r) => ({ ...r, html: renderizarCorpo(r.corpo) }));
 ---
 {itens.length === 0 && <p>{t.semReleases}</p>}

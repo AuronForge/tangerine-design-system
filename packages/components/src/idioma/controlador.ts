@@ -35,6 +35,7 @@ function observarLangDoHtml(html: Element, ouvinte: Ouvinte): () => void {
  */
 export class ControladorDeIdioma implements ReactiveController {
   readonly #host: ReactiveControllerHost & Element;
+  /** O último idioma resolvido: o `hostConnected` e o observador do `lang` o comparam com o atual e só pedem nova renderização se mudou (pt-BR → pt-PT não muda nada). */
   #ultimo: Idioma | undefined;
   #cancelar: (() => void) | undefined;
 
