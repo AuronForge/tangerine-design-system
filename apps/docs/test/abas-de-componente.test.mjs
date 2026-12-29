@@ -191,6 +191,8 @@ test('HIST-45 (PD): na aba API, em tela larga a tabela cabe sem rolar, e quando 
     await pagina.goto(`${origem}${rotaDaAba(prefixo, 'button', 'api')}`);
     const estouros = await pagina.locator('.tg-rolagem').evaluateAll((rs) => rs.map((r) => r.scrollWidth - r.clientWidth));
     assert.ok(estouros.length >= 4 && estouros.every((e) => e <= 1), `${idioma}: tabela corta a coluna em 1280 px (${estouros})`);
+    const quebrados = await pagina.locator('table.tg-api td:first-child code').evaluateAll((cs) => cs.filter((c) => c.getClientRects().length > 1).map((c) => c.textContent));
+    assert.deepEqual(quebrados, [], `${idioma}: nome quebrado em duas linhas em 1280 px`);
     await larga.close();
     const estreita = await navegador.newContext({ viewport: { width: 420, height: 900 } });
     const pagina2 = await estreita.newPage();

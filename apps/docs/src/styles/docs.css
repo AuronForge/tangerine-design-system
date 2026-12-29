@@ -31,12 +31,12 @@ table.tg-api :is(th, td):not(:last-child) { overflow-wrap: break-word; }
     radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--tg-color-text-primary) 22%, #0000), #0000) 100% 0 / 0.75rem 100% no-repeat scroll; }
 .tg-rolagem:focus-visible { outline: 2px solid var(--tg-color-focus-ring); outline-offset: 2px; }
 .tg-rolagem table { display: table; margin-block: 0; min-inline-size: 100%; overflow: visible; }
-table.tg-api td:last-child { min-inline-size: 8rem; }
-table.tg-api :is(th, td) { padding-inline: 0.5rem; }
-table.tg-api code { font-size: 0.8125rem; }
-/* Só o nome (camelCase longo, sem ponto de quebra) quebra em qualquer lugar; os demais ficam inteiros. */
-table.tg-api td:first-child code { overflow-wrap: anywhere; }
-table.tg-api td:first-child { min-inline-size: 6rem; }
+table.tg-api td:last-child { min-inline-size: 6rem; }
+table.tg-api :is(th, td) { padding-inline: 0.25rem; }
+table.tg-api code { font-size: 0.75rem; }
+table.tg-api th { font-size: 0.75rem; }
+/* O nome do código nunca quebra no meio (PD); a coluna ganha a largura do nome mais longo. */
+table.tg-api td:first-child code { white-space: nowrap; }
 .tg-rolagem img { display: block; margin: 0; inline-size: 100%; }
 @media (max-width: 50rem) { .tg-rolagem img { min-inline-size: 50rem; } }
 .tg-rodape-licencas { margin-block-start: 1rem; font-size: 0.85rem; }
