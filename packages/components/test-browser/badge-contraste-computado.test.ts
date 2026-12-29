@@ -58,6 +58,22 @@ for (const [tema, css] of Object.entries(TEMAS)) {
           expect(razao(e.color, e.backgroundColor)).toBeGreaterThanOrEqual(4.5);
         });
       }
+      for (const cor of Object.keys(COR)) {
+        it(`ponto ${cor}: passa em 3:1 contra a superfície (WCAG 1.4.11)`, async () => {
+          const estilo = document.createElement('style');
+          estilo.textContent = tokensCss + css;
+          document.head.append(estilo);
+          document.documentElement.setAttribute('data-tg-mode', modo);
+          const el = document.createElement('tg-badge') as TgBadge;
+          el.setAttribute('color', cor);
+          el.setAttribute('accessible-label', 'Há novidades');
+          document.body.append(el);
+          criados.push(estilo, el);
+          await el.updateComplete;
+          const e = getComputedStyle(el.shadowRoot!.querySelector<HTMLElement>('[part=base]')!);
+          expect(razao(e.backgroundColor, token('--tg-color-surface'))).toBeGreaterThanOrEqual(3);
+        });
+      }
     });
   }
 }

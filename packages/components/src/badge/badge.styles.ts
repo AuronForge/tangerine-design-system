@@ -14,6 +14,8 @@ export const estilos = css`
     --_ponto: 0.625rem;
     --_bg: var(--tg-color-surface-subtle);
     --_fg: var(--tg-color-text-primary);
+    /* Ponto neutro: surface-subtle some no fundo (1,08:1), então o ponto usa text-secondary (decisão da PD, 7,4:1 no claro e 7,8:1 no escuro; WCAG 1.4.11 pede 3:1). */
+    --_bg-ponto: var(--tg-color-text-secondary);
   }
   :host([size='sm']) {
     --_altura: 1.25rem;
@@ -23,14 +25,17 @@ export const estilos = css`
   }
   :host([color='primary']) {
     --_bg: var(--tg-color-action-primary);
+    --_bg-ponto: var(--tg-color-action-primary);
     --_fg: var(--tg-color-text-on-action-primary);
   }
   :host([color='secondary']) {
     --_bg: var(--tg-color-action-secondary);
+    --_bg-ponto: var(--tg-color-action-secondary);
     --_fg: var(--tg-color-text-on-action-secondary);
   }
   :host([color='tertiary']) {
     --_bg: var(--tg-color-action-tertiary);
+    --_bg-ponto: var(--tg-color-action-tertiary);
     --_fg: var(--tg-color-text-on-action-tertiary);
   }
   :host([hidden]) {
@@ -64,6 +69,7 @@ export const estilos = css`
     padding: 0;
     block-size: var(--_ponto);
     inline-size: var(--_ponto);
+    background-color: var(--_bg-ponto);
   }
   /* Texto só para leitor de tela: fica dentro do badge e entra na árvore de acessibilidade. */
   .so-leitor {
