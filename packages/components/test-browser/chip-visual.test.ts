@@ -88,7 +88,7 @@ describe.skipIf(!ligado)('HIST-39 regressão visual do <tg-chip>', () => {
 
   it('tema A, modo claro: foco (anel de 2 px)', async () => {
     const quadro = await montar('', 'light', ESTADOS);
-    quadro.querySelectorAll<TgChip>('tg-chip')[4]!.focus();
+    quadro.querySelectorAll<TgChip>('tg-chip')[4]!.shadowRoot!.querySelector<HTMLElement>('[part=base]')!.focus({ focusVisible: true }); // o foco vai para o botão interno, não para o host
     await userEvent.unhover(document.body); // o ponteiro vai para o canto (0, 0), fora do quadro
     await expect(quadro).toMatchScreenshot('chip-tema-a-light-foco');
   });
