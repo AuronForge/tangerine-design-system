@@ -19,7 +19,9 @@ import { TgCheckedAccessor, TgValueAccessor } from '@auronforge/tangerine-angula
     <tg-switch label="Notificações" [formControl]="notificacoes"></tg-switch>
     <tg-switch label="Alertas" [(checked)]="alertas"></tg-switch>
     <tg-radio-group label="Plano" [formControl]="plano"><tg-radio value="a">Básico</tg-radio><tg-radio value="b">Pro</tg-radio></tg-radio-group>
-    <tg-radio-group label="Ciclo" [(value)]="ciclo"><tg-radio value="m">Mensal</tg-radio><tg-radio value="a">Anual</tg-radio></tg-radio-group>`,
+    <tg-radio-group label="Ciclo" [(value)]="ciclo"><tg-radio value="m">Mensal</tg-radio><tg-radio value="a">Anual</tg-radio></tg-radio-group>
+    <tg-chip label="Design" removable (tg-remove)="clicou()"></tg-chip>
+    <tg-chip label="Filtro" selectable [selected]="true" (change)="clicou()"></tg-chip>`,
 })
 export class Exemplo {
   nome = new FormControl('');

@@ -29,6 +29,10 @@ export default defineConfig({
       // TG_CHROMIUM permite apontar para um Chromium já instalado (útil em máquinas sem `playwright install`); só vale para o Chromium.
       provider: playwright(process.env.TG_CHROMIUM && motor === 'chromium' ? { launchOptions: { executablePath: process.env.TG_CHROMIUM } } : {}),
       instances: [{ browser: motor }],
+      // Comandos que rodam no Node e controlam a página: o teste chama `commands.coresForcadas(true)` para emular `forced-colors: active`.
+      commands: {
+        coresForcadas: async (contexto, ativo) => contexto.page.emulateMedia({ forcedColors: ativo ? 'active' : 'none' }),
+      },
     },
     coverage: {
       enabled: comCobertura,

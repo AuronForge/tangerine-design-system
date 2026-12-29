@@ -21,6 +21,9 @@ export const pt = {
     required: 'obrigatório',
     selectOne: 'Selecione uma opção',
   },
+  chip: {
+    remove: (label: string) => `Remover ${label}`,
+  },
   switch: {
     on: 'Ligado',
     off: 'Desligado',
@@ -49,6 +52,9 @@ export const en: TangerineMessages = {
     required: 'required',
     selectOne: 'Select an option',
   },
+  chip: {
+    remove: (label) => `Remove ${label}`,
+  },
   switch: {
     on: 'On',
     off: 'Off',
@@ -69,6 +75,9 @@ export const es: TangerineMessages = {
   field: {
     required: 'obligatorio',
     selectOne: 'Selecciona una opción',
+  },
+  chip: {
+    remove: (label) => `Quitar ${label}`,
   },
   switch: {
     on: 'Activado',

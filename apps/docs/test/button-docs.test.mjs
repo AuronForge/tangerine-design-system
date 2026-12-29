@@ -218,3 +218,12 @@ test('HIST-34: o catálogo en/es cobre toda propriedade e part do tg-radio-group
     }
   }
 });
+
+test('HIST-39: o catálogo en/es cobre toda propriedade, part e variável CSS do tg-chip', async () => {
+  const { DESCRICOES } = await import('../src/api-textos.ts');
+  const chip = manifesto.modules.flatMap((m) => m.declarations ?? []).find((d) => d.tagName === 'tg-chip');
+  const itens = [...chip.attributes.map((a) => a.fieldName), ...chip.cssParts.map((p) => `part:${p.name}`), ...(chip.cssProperties ?? []).map((c) => c.name)];
+  for (const idioma of ['en', 'es']) {
+    assert.deepEqual(Object.keys(DESCRICOES['tg-chip'][idioma]).sort(), [...itens].sort(), `catálogo ${idioma} fora do manifesto`);
+  }
+});

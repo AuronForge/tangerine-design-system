@@ -1,0 +1,95 @@
+{
+  "atributos": [
+    {
+      "name": "as",
+      "fieldName": "as",
+      "tipo": "TgTextAs",
+      "padrao": "'p'",
+      "descricao": "Elemento interno: `p` para parágrafo, `span` para texto em linha. O produto escolhe a semântica."
+    },
+    {
+      "name": "font",
+      "fieldName": "font",
+      "tipo": "TgTextFont",
+      "padrao": "'text'",
+      "descricao": "Família: `text` (Geist) ou `mono` (Geist Mono)."
+    },
+    {
+      "name": "size",
+      "fieldName": "size",
+      "tipo": "TgTextSize",
+      "padrao": "'md'",
+      "descricao": "Tamanho do texto, da escala `--tg-font-size-*`."
+    },
+    {
+      "name": "tone",
+      "fieldName": "tone",
+      "tipo": "TgTextTone",
+      "padrao": "'primary'",
+      "descricao": "Cor do texto: `primary` ou `secondary`, as duas com contraste de 4,5:1."
+    },
+    {
+      "name": "weight",
+      "fieldName": "weight",
+      "tipo": "TgTextWeight",
+      "padrao": "'regular'",
+      "descricao": "Peso da fonte."
+    }
+  ],
+  "membrosPublicos": [
+    {
+      "kind": "field",
+      "name": "as",
+      "static": false,
+      "tipo": "TgTextAs",
+      "padrao": "'p'",
+      "descricao": "Elemento interno: `p` para parágrafo, `span` para texto em linha. O produto escolhe a semântica."
+    },
+    {
+      "kind": "field",
+      "name": "font",
+      "static": false,
+      "tipo": "TgTextFont",
+      "padrao": "'text'",
+      "descricao": "Família: `text` (Geist) ou `mono` (Geist Mono)."
+    },
+    {
+      "kind": "field",
+      "name": "size",
+      "static": false,
+      "tipo": "TgTextSize",
+      "padrao": "'md'",
+      "descricao": "Tamanho do texto, da escala `--tg-font-size-*`."
+    },
+    {
+      "kind": "field",
+      "name": "tone",
+      "static": false,
+      "tipo": "TgTextTone",
+      "padrao": "'primary'",
+      "descricao": "Cor do texto: `primary` ou `secondary`, as duas com contraste de 4,5:1."
+    },
+    {
+      "kind": "field",
+      "name": "weight",
+      "static": false,
+      "tipo": "TgTextWeight",
+      "padrao": "'regular'",
+      "descricao": "Peso da fonte."
+    }
+  ],
+  "eventos": [],
+  "parts": [
+    {
+      "name": "text",
+      "descricao": "O `<p>` ou `<span>` interno."
+    }
+  ],
+  "propriedadesCss": [],
+  "slots": [
+    {
+      "description": "O texto.",
+      "name": ""
+    }
+  ]
+}

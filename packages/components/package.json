@@ -61,6 +61,10 @@
       "types": "./dist/switch.d.ts",
       "default": "./dist/switch.js"
     },
+    "./chip.js": {
+      "types": "./dist/chip.d.ts",
+      "default": "./dist/chip.js"
+    },
     "./radio.js": {
       "types": "./dist/radio.d.ts",
       "default": "./dist/radio.js"
