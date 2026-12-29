@@ -49,7 +49,7 @@ export default defineConfig({
         ThemeSelect: './src/components/ThemeSelect.astro',
       },
       customCss: ['@auronforge/tangerine-tokens/tangerine.css', '@auronforge/tangerine-tokens/fonts.css', './src/styles/docs.css'],
-      head: [{ tag: 'script', content: sincronizarModo }],
+      head: [{ tag: 'link', attrs: { rel: 'icon', type: 'image/svg+xml', sizes: '16x16', href: '/favicon-16.svg' } }, { tag: 'script', content: sincronizarModo }],
       routeMiddleware: './src/route-data.ts',
       sidebar: montarMenu(),
     }),

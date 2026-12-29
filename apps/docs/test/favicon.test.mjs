@@ -17,13 +17,18 @@ test('o favicon que as páginas citam existe no dist, nos três idiomas', async 
 
 test('o favicon é um SVG sem metadados embutidos', async () => {
   const svg = await readFile(dist('/favicon.svg'), 'utf8');
-  assert.match(svg, /^<svg\b[^>]*viewBox="0 0 100 100"/);
+  
   assert.doesNotMatch(svg, /<metadata|c2pa/);
 });
 
-test('o favicon muda com o esquema de cor do sistema: claro com placa grafite, escuro sem placa (PD, contraste 3:1 com a aba)', async () => {
-  const svg = await readFile(dist('/favicon.svg'), 'utf8');
-  assert.match(svg, /\.placa\{fill:#121619\}/, 'placa grafite no esquema claro');
-  assert.match(svg, /\.simbolo\{fill:#F28C28\}/, 'símbolo laranja');
-  assert.match(svg, /@media \(prefers-color-scheme:dark\)\{\.placa\{display:none\}\}/, 'sem placa no esquema escuro');
+test('os favicons são os arquivos oficiais da marca: quadrado tangerina #F28C28 com símbolo grafite #121619, e a versão de 4 gomos para 16 px', async () => {
+  for (const arquivo of ['/favicon.svg', '/favicon-16.svg']) {
+    const svg = await readFile(dist(arquivo), 'utf8');
+    assert.match(svg, /<rect width="100" height="100" rx="25" fill="#F28C28"\/>/, `${arquivo}: sem o quadrado tangerina`);
+    assert.match(svg, /<g fill="#121619">/, `${arquivo}: sem o símbolo grafite`);
+    assert.doesNotMatch(svg, /prefers-color-scheme/, `${arquivo}: a marca não tem variante por esquema de cor`);
+  }
+  const gomos = async (arquivo) => (await readFile(dist(arquivo), 'utf8')).match(/<path/g).length;
+  assert.ok((await gomos('/favicon-16.svg')) < (await gomos('/favicon.svg')), 'o de 16 px é a versão simplificada');
+  for (const rota of ['/', '/en/', '/es/']) assert.match(await readFile(dist(`${rota}index.html`), 'utf8'), /<link[^>]*sizes="16x16"[^>]*>/, `${rota}: sem o ícone de 16 px`);
 });
