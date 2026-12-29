@@ -50,7 +50,13 @@ export default defineConfig({
         ThemeSelect: './src/components/ThemeSelect.astro',
       },
       customCss: ['@auronforge/tangerine-tokens/tangerine.css', '@auronforge/tangerine-tokens/fonts.css', './src/styles/docs.css'],
-      head: [{ tag: 'link', attrs: { rel: 'icon', type: 'image/svg+xml', sizes: '16x16', href: '/favicon-16.svg' } }, { tag: 'script', content: sincronizarModo }],
+      // O bundle do Tangerine em todas as páginas: qualquer exemplo ao vivo (<tg-...> no meio do texto) precisa do elemento definido.
+      // Páginas que esqueciam o <script> mostravam o exemplo vazio (Text Input, Checkbox, Switch, Radio Group, Chip e Badge). Módulo repetido carrega uma vez.
+      head: [
+        { tag: 'link', attrs: { rel: 'icon', type: 'image/svg+xml', sizes: '16x16', href: '/favicon-16.svg' } },
+        { tag: 'script', content: sincronizarModo },
+        { tag: 'script', attrs: { type: 'module', src: '/exemplos/tangerine.js' } },
+      ],
       routeMiddleware: './src/route-data.ts',
       sidebar: montarMenu(),
     }),
