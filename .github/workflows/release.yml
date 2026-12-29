@@ -311,25 +311,16 @@ jobs:
           VERSAO: ${{ needs.versao.outputs.versao }}
         run: |
           set -euo pipefail
-          IFS=. read -r maior menor correcao <<< "$VERSAO"
-          if [ "$correcao" != "0" ] || [ "$menor" -lt 3 ]; then
+          # Regra no alvo-congelamento.mjs (ADR-0020, DA-50): 0.3.0 congela 0.2; 1.0.0 congela a última 0.x; 1.1.0 congela 1.0.
+          git tag -l 'v*' | node apps/docs/scripts/alvo-congelamento.mjs "$VERSAO" > alvo.txt
+          cat alvo.txt
+          if grep -q '^congelar=true$' alvo.txt; then
+            grep -E '^(minor|tag|slug)=' alvo.txt >> "$GITHUB_OUTPUT"
+            echo "congelar=true" >> "$GITHUB_OUTPUT"
+          else
             echo "congelar=false" >> "$GITHUB_OUTPUT"
-            echo "Nada a congelar: $VERSAO não é x.y.0 com y ≥ 3 (ADR-0020, HIST-46 P6)." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
+            echo "Nada a congelar em $VERSAO: $(grep '^motivo=' alvo.txt | cut -d= -f2-)" >> "$GITHUB_STEP_SUMMARY"
           fi
-          anterior=$((menor - 1))
-          # Só versões finais: v0.2.0-rc.1 não entra. A última patch da minor é a que se congela.
-          tag=$(git tag -l "v$maior.$anterior.*" | grep -E "^v$maior\.$anterior\.[0-9]+$" | sort -V | tail -n 1 || true)
-          if [ -z "$tag" ]; then
-            echo "::error::Não há tag final v$maior.$anterior.* para congelar."
-            exit 1
-          fi
-          {
-            echo "congelar=true"
-            echo "minor=$maior.$anterior"
-            echo "slug=v$maior-$anterior"
-            echo "tag=$tag"
-          } >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: steps.alvo.outputs.congelar == 'true'
         with:

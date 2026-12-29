@@ -50,3 +50,38 @@ test('percorre a pasta do dist e devolve quantas páginas mudaram', async () => 
   assert.equal(await posProcessarPasta(dist, opcoes), 0);
   assert.match(await readFile(join(dist, 'index.html'), 'utf8'), new RegExp(MARCA));
 });
+
+// Regra de qual versão congelar (proposta do Arquiteto, 29/12): ver apps/docs/scripts/alvo-congelamento.mjs
+import { alvoDoCongelamento } from '../scripts/alvo-congelamento.mjs';
+
+const tags = ['v0.1.0', 'v0.2.0-rc.1', 'v0.2.0', 'v0.2.1', 'v0.3.0-rc.1', 'v0.3.0', 'v0.4.0', 'v0.4.1', 'v0.5.0'];
+
+test('0.2.0 não congela nada (a 0.2 é a primeira congelada, na 0.3.0)', () => {
+  assert.equal(alvoDoCongelamento('0.2.0', tags.slice(0, 3)).congelar, false);
+});
+
+test('0.3.0 congela 0.2, na última patch final', () => {
+  assert.deepEqual(alvoDoCongelamento('0.3.0', tags), { congelar: true, minor: '0.2', tag: 'v0.2.1', slug: 'v0-2' });
+});
+
+test('0.x.1 e 0.x.y com z ≠ 0 não congelam', () => {
+  assert.equal(alvoDoCongelamento('0.3.1', tags).congelar, false);
+});
+
+test('1.0.0 congela a última minor da 0.x (0.5, sem o rc)', () => {
+  assert.deepEqual(alvoDoCongelamento('1.0.0', tags), { congelar: true, minor: '0.5', tag: 'v0.5.0', slug: 'v0-5' });
+});
+
+test('1.1.0 congela a 1.0, sem tocar nas 0.x', () => {
+  const com1 = [...tags, 'v1.0.0', 'v1.0.1'];
+  assert.deepEqual(alvoDoCongelamento('1.1.0', com1), { congelar: true, minor: '1.0', tag: 'v1.0.1', slug: 'v1-0' });
+});
+
+test('2.0.0 congela a última minor da 1.x', () => {
+  const com1 = [...tags, 'v1.0.0', 'v1.1.0', 'v1.1.2'];
+  assert.deepEqual(alvoDoCongelamento('2.0.0', com1), { congelar: true, minor: '1.1', tag: 'v1.1.2', slug: 'v1-1' });
+});
+
+test('sem tag final para congelar, falha com mensagem clara', () => {
+  assert.throws(() => alvoDoCongelamento('0.3.0', ['v0.2.0-rc.1']), /Não há tag final v0\.2\.\*/);
+});
