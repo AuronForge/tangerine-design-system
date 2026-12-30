@@ -1,0 +1,5 @@
+import { TgBox } from '@auronforge/tangerine-react';
+
+export function Exemplo() {
+  return <TgBox padding="md" surface="subtle">Tangerine</TgBox>;
+}

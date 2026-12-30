@@ -68,6 +68,11 @@
   --tg-space-10: 40px;
   --tg-space-12: 48px;
   --tg-space-16: 64px;
+  --tg-space-xs: 4px;
+  --tg-space-sm: 8px;
+  --tg-space-md: 16px;
+  --tg-space-lg: 24px;
+  --tg-space-xl: 32px;
   --tg-size-control-sm: 32px;
   --tg-size-control-md: 40px;
   --tg-size-control-lg: 48px;

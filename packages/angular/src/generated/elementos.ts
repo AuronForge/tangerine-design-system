@@ -2,6 +2,7 @@
 /** API pública de cada elemento, como declarada no manifesto. */
 export const ELEMENTOS_TANGERINE = [
   { classe: "TgBadge", tag: "tg-badge", propriedades: ["label", "count", "max", "color", "size", "accessibleLabel"], atributos: ["label", "count", "max", "color", "size", "accessible-label"], slots: [], partes: ["base"] },
+  { classe: "TgBox", tag: "tg-box", propriedades: ["padding", "surface"], atributos: ["padding", "surface"], slots: [""], partes: [] },
   { classe: "TgButton", tag: "tg-button", propriedades: ["label", "accessibleLabel", "color", "variant", "size", "type", "disabled", "accessibleDescription"], atributos: ["label", "accessible-label", "color", "variant", "size", "type", "disabled", "accessible-description"], slots: [""], partes: ["base", "label"] },
   { classe: "TgCheckbox", tag: "tg-checkbox", propriedades: ["indeterminate", "checked", "value", "errorMessage", "invalid", "required", "name", "label", "labelHidden", "hint", "accessibleDescription", "disabled"], atributos: ["indeterminate", "checked", "value", "error-message", "invalid", "required", "name", "label", "label-hidden", "hint", "accessible-description", "disabled"], slots: [], partes: ["control", "label", "hint", "error"] },
   { classe: "TgChip", tag: "tg-chip", propriedades: ["label", "variant", "size", "selectable", "selected", "removable", "disabled"], atributos: ["label", "variant", "size", "selectable", "selected", "removable", "disabled"], slots: [], partes: ["base", "label", "remove"] },
