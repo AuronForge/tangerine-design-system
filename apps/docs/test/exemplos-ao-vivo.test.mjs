@@ -84,6 +84,25 @@ for (const caminho of ['/componentes/stack/exemplos/', '/en/componentes/stack/ex
   });
 }
 
+for (const caminho of ['/componentes/container/exemplos/', '/en/componentes/container/exemplos/', '/es/componentes/container/exemplos/']) {
+  test(`o exemplo ao vivo do Container ocupa a moldura com 16 px de margem: ${caminho}`, async () => {
+    const pagina = await navegador.newPage();
+    try {
+      await pagina.goto(`${origem}${caminho}`, { waitUntil: 'networkidle' });
+      await pagina.waitForFunction(() => customElements.get('tg-container'));
+      const r = await pagina.locator('.tg-exemplo-vivo tg-container').evaluate((c) => {
+        const fora = c.getBoundingClientRect();
+        const dentro = c.firstElementChild.getBoundingClientRect();
+        return [dentro.left - fora.left, fora.right - dentro.right, dentro.height];
+      });
+      assert.deepEqual(r.slice(0, 2).map(Math.round), [16, 16]);
+      assert.ok(r[2] > 0);
+    } finally {
+      await pagina.close();
+    }
+  });
+}
+
 for (const caminho of ['/componentes/grid/exemplos/', '/en/componentes/grid/exemplos/', '/es/componentes/grid/exemplos/']) {
   test(`o exemplo ao vivo do Grid tem 3 colunas com 8 px de vão: ${caminho}`, async () => {
     const pagina = await navegador.newPage();

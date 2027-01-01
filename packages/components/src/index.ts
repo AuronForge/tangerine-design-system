@@ -14,6 +14,7 @@ export * from './box.js';
 export * from './stack.js';
 export * from './surface.js';
 export * from './grid.js';
+export * from './container.js';
 export * from './radio.js';
 export * from './radio-group.js';
 export * from './text.js';
