@@ -3,8 +3,6 @@ title: Badge
 description: "Status or count mark, display only, with color, size and an accessible name. Maturity: experimental."
 ---
 
-import ApiDoComponente from '../../../../components/ApiDoComponente.astro';
-
 **Maturity:** Experimental
 
 ## Overview
@@ -50,32 +48,3 @@ The Badge is a small pill-shaped mark, display only. It shows a **short text** (
 - Do not put `aria-label` on the element. Use `accessible-label`.
 - Do not use the Badge as a button or a filter.
 - Do not write sentences: the Badge is for one or two words.
-
-## React
-
-Use `TgBadge` from `@auronforge/tangerine-react`. The props are the same, in camelCase:
-
-```jsx
-<TgBadge label="New" />
-<TgBadge count={messages} accessibleLabel={`${messages} unread messages`} />
-```
-
-## Angular
-
-Use the `CUSTOM_ELEMENTS_SCHEMA` and bind the properties in the template:
-
-```html
-<tg-badge [count]="messages" [accessibleLabel]="messages + ' unread messages'"></tg-badge>
-```
-
-## Accessibility
-
-- The visible text is hidden from screen readers (`aria-hidden`), and a visually hidden text carries what should be read: the `accessible-label`, or the full number, or the `label`. So "99+" is read as the real number and nothing is read twice.
-- **Dot:** without an `accessible-label`, the dot is decorative and leaves the reading. If it carries information, such as "there is news", give it an `accessible-label` or write the meaning as text next to it.
-- **No focus:** the Badge is not in the Tab order and has no interactive role.
-- **Contrast:** the text passes 4.5:1 in every color, in both themes and modes.
-- **High contrast and enlarged text:** with forced colors, the text and the dot stay visible. With text at 200%, the Badge grows with its content and does not clip the number.
-
-## Code API
-
-<ApiDoComponente tag="tg-badge" lang="en" />

@@ -1,0 +1,13 @@
+---
+title: Link
+head:
+  - tag: title
+    content: "Link, Accessibility | Tangerine"
+---
+
+## Accessibility
+
+- The component uses a native `<a href>`, so keyboard and screen reader behave as in an ordinary link: **Tab** moves focus to the link and **Enter** activates it.
+- The link shows an underline, not just color, so it can be recognized. The focus ring appears with the keyboard and the component respects forced colors mode.
+- When the link opens in a new tab, the icon is decorative and a hidden text, "opens in a new tab", becomes part of the accessible name. So the visible text should say the destination, such as "Versioning policy", not "click here".
+- Without `href`, or with a refused scheme, the text comes out as plain text, with no link role and no focus.

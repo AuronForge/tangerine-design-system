@@ -1,0 +1,5 @@
+import { TgIconButton } from '@auronforge/tangerine-react';
+
+export function Exemplo() {
+  return <TgIconButton icon="xmark" label="Fechar" />;
+}

@@ -3,12 +3,6 @@ title: Text Input
 description: "Single-line text field with label, hint and error that takes part in the form. Maturity: experimental."
 ---
 
-import { Code } from '@astrojs/starlight/components';
-import ApiDoComponente from '../../../../components/ApiDoComponente.astro';
-import exemploHtml from '../../../../../exemplos-instalacao/html-campo/index.html?raw';
-import exemploReact from '../../../../../exemplos-instalacao/react-formulario/src/App.jsx?raw';
-import exemploAngular from '../../../../../exemplos-instalacao/angular-formulario/src/app/app.component.ts?raw';
-
 **Maturity:** Experimental
 
 ## Overview
@@ -52,47 +46,3 @@ The field fires two events, like the native `<input>`:
 - **`change`:** on confirmation, when the user leaves the field or presses Enter.
 
 There are no `tg-*` events. Both are regular DOM events and reach the host.
-
-## HTML
-
-The example below runs in Tangerine's installation test. The field goes into the `FormData` under its `name`.
-
-<Code code={exemploHtml} lang="html" title="index.html" />
-
-## React
-
-Use the adapters from `@auronforge/tangerine-react` (`TgTextInput`), not the bare tag. Only the adapters map the events and make the field controlled.
-
-1. **Use the adapters.** Import `TgTextInput` from `@auronforge/tangerine-react`.
-2. **Controlled field.** Pass `value` and update the state in `onInput`:
-
-   ```jsx
-   <TgTextInput label="Name" value={name} onInput={(e) => setName(e.currentTarget.value)} />
-   ```
-
-   With `value`, the field always shows the React state. If the state does not change, the field goes back to the state's value. Without `value`, the field is uncontrolled, like an `<input>` without `value`.
-3. **`onChange` is not React's `onChange`.** Here it fires on confirmation (leaving the field or Enter), as on the web. If you come from React's `<input>`, replace `onChange` with `onInput`.
-4. **Form libraries.** With React Hook Form, use `Controller`, with `onInput`, `onBlur` and `ref`. The example below runs in Tangerine's installation test.
-
-<Code code={exemploReact} lang="jsx" title="App.jsx" />
-
-## Angular
-
-In Angular, the component that uses the field imports `TgValueAccessor` from `@auronforge/tangerine-angular`, besides `CUSTOM_ELEMENTS_SCHEMA`. Without the directive, `[formControl]` and `[(value)]` do not work.
-
-The example below runs in the Tangerine installation test. Without a form control, `[(value)]` binds the value both ways: `<tg-text-input label="City" [(value)]="city">`.
-
-<Code code={exemploAngular.replaceAll('Informe o nome', 'Enter the name').replaceAll('Nome', 'Name').replaceAll('Salvar', 'Save').replaceAll('Cidade', 'City').replaceAll('cidade', 'city').replaceAll('Enviado', 'Submitted')} lang="ts" title="app.component.ts" />
-
-With a control, the control decides the error: the directive writes `invalid` (invalid and touched, or form submitted) on every cycle. Your product passes only the `errorMessage`.
-
-## Accessibility
-
-- The field uses a native `<input>`, so keyboard, focus and screen readers work as in HTML. Clicking the label moves focus to the field.
-- The label is visible and is the accessible name. The hint, the error and the extra description (`accessibleDescription`) are tied to the field by `aria-describedby`.
-- The error does not rely on color alone: it has an icon, text and a thicker border.
-- Do not put `aria-label` or `aria-describedby` on the element. Use `label`, `hint` and `accessibleDescription`.
-
-## Code API
-
-<ApiDoComponente tag="tg-text-input" lang="en" />

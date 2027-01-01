@@ -3,11 +3,6 @@ title: Checkbox
 description: "Checkbox with label, hint and error that takes part in the form. Maturity: experimental."
 ---
 
-import { Code } from '@astrojs/starlight/components';
-import ApiDoComponente from '../../../../components/ApiDoComponente.astro';
-import exemploHtml from '../../../../../exemplos-instalacao/html-campo/index.html?raw';
-import exemploReact from '../../../../../exemplos-instalacao/react-checkbox/src/App.jsx?raw';
-
 **Maturity:** Experimental
 
 ## Overview
@@ -60,49 +55,3 @@ The field fires two events, like the native `<input type="checkbox">`, **one of 
 - **`change`:** right after `input`.
 
 There are no `tg-*` events. Both are regular DOM events and reach the host.
-
-## HTML
-
-The example below runs in Tangerine's installation test. The Checkbox goes into the `FormData` only when checked.
-
-<Code code={exemploHtml} lang="html" title="index.html" />
-
-## React
-
-Use the adapters from `@auronforge/tangerine-react` (`TgCheckbox`), not the bare tag. Only the adapters map the events and make the field controlled.
-
-1. **Use the adapters.** Import `TgCheckbox` from `@auronforge/tangerine-react`.
-2. **Controlled field.** Pass `checked` and update the state in `onInput`:
-
-   ```jsx
-   <TgCheckbox label="I accept" checked={accepted} onInput={(e) => setAccepted(e.currentTarget.checked)} />
-   ```
-
-   With `checked`, the field always shows the React state. If the state does not change, the field goes back to the state's value. Without `checked`, the field is uncontrolled, like an `<input type="checkbox">` without `checked`.
-3. **`onChange` is not React's `onChange`.** Here it fires right after `onInput`, once per click, as on the web. If you come from React's `<input>`, use `onInput` to read `e.currentTarget.checked`.
-4. **Form libraries.** With React Hook Form, use `Controller`, with `onInput`, `onBlur` and `ref`. The example below runs in Tangerine's installation test.
-
-<Code code={exemploReact} lang="jsx" title="App.jsx" />
-
-## Angular
-
-In Angular, the component that uses the field imports `TgCheckedAccessor` from `@auronforge/tangerine-angular`, besides `CUSTOM_ELEMENTS_SCHEMA`. Without the directive, `[formControl]`, `ngModel` and `[(checked)]` do not work.
-
-```html
-<tg-checkbox label="I accept the terms" [formControl]="aceito" errorMessage="Accept the terms to continue"></tg-checkbox>
-
-<tg-checkbox label="Get updates" [(checked)]="novidades"></tg-checkbox>
-```
-
-With a control, the control decides the error: the directive writes `invalid` (invalid and touched, or form submitted) on every cycle. Your product passes only the `errorMessage`.
-
-## Accessibility
-
-- The field uses a native `<input type="checkbox">`, so keyboard, focus and screen readers work as in HTML. **Space** toggles; **Enter** does not. Clicking the label toggles the field.
-- The mark (`check` or `minus`) is a cue of shape besides color, and the box and the mark have at least 3:1 contrast in both themes and modes.
-- The hint, the error and the extra description (`accessibleDescription`) are tied to the field by `aria-describedby`. The error does not rely on color alone: it has an icon, text and a thicker border.
-- Do not put `aria-label` or `aria-describedby` on the element. Use `label`, `hint` and `accessibleDescription`.
-
-## Code API
-
-<ApiDoComponente tag="tg-checkbox" lang="en" />

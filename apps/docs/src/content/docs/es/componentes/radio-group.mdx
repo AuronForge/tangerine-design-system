@@ -3,10 +3,6 @@ title: Radio Group
 description: "Grupo de opciones de elección única (Radio Group y Radio), con etiqueta, ayuda y error, que participa del formulario. Madurez: experimental."
 ---
 
-import { Code } from '@astrojs/starlight/components';
-import ApiDoComponente from '../../../../components/ApiDoComponente.astro';
-import exemploHtml from '../../../../../exemplos-instalacao/html-campo/index.html?raw';
-
 **Madurez:** Experimental
 
 ## Visión general
@@ -44,63 +40,3 @@ El grupo sigue el patrón de grupo de radios del APG, con foco itinerante:
 ## Eventos
 
 Cuando el usuario elige una opción (clic, flecha o Espacio), el **grupo** dispara, en su propio elemento, **un `input` y un `change`**, en ese orden. Cuando tu oyente se ejecuta, el `value` del grupo ya tiene el valor nuevo. Elegir la opción que ya está marcada no dispara nada, y cambiar `value` por código tampoco. No hay eventos `tg-*`.
-
-## HTML
-
-El ejemplo siguiente se ejecuta en la prueba de instalación de Tangerine. El grupo envía en el `FormData` el `value` de la opción marcada.
-
-<Code code={exemploHtml} lang="html" title="index.html" />
-
-## React
-
-Usa los adaptadores de `@auronforge/tangerine-react` (`TgRadioGroup` y `TgRadio`), y no la etiqueta directa. Solo los adaptadores mapean los eventos y hacen que el grupo sea controlado.
-
-1. **Usa los adaptadores.** Importa `TgRadioGroup` y `TgRadio` de `@auronforge/tangerine-react`.
-2. **Grupo controlado.** Pasa `value` y actualiza el estado en `onInput`:
-
-   ```jsx
-   <TgRadioGroup label="Plan" value={plan} onInput={(e) => setPlan(e.currentTarget.value)}>
-     <TgRadio value="basico">Básico</TgRadio>
-     <TgRadio value="pro">Pro</TgRadio>
-   </TgRadioGroup>
-   ```
-
-   Con `value`, el grupo muestra siempre el estado de React. Si el estado no cambia, el grupo vuelve al valor del estado. Sin `value`, el grupo no es controlado.
-3. **`onChange` no es el `onChange` de React.** Aquí se dispara justo después de `onInput`, una vez por elección, como en la web. Usa `onInput` para leer `e.currentTarget.value`.
-4. **Bibliotecas de formulario.** Con React Hook Form, usa `Controller`, con `onInput`, `onBlur` y `ref`, como en el ejemplo del [Checkbox](/es/componentes/checkbox/).
-
-## Angular
-
-En Angular, el componente que usa el grupo importa `TgValueAccessor` de `@auronforge/tangerine-angular`, además de `CUSTOM_ELEMENTS_SCHEMA`. La misma directiva atiende al Text Input y al Radio Group. Sin ella, `[formControl]`, `ngModel` y `[(value)]` no funcionan.
-
-```html
-<tg-radio-group label="Plan" [formControl]="plan" errorMessage="Elige un plan">
-  <tg-radio value="basico">Básico</tg-radio>
-  <tg-radio value="pro">Pro</tg-radio>
-</tg-radio-group>
-
-<tg-radio-group label="Ciclo" [(value)]="ciclo">
-  <tg-radio value="mensual">Mensual</tg-radio>
-  <tg-radio value="anual">Anual</tg-radio>
-</tg-radio-group>
-```
-
-En el Radio Group la directiva escucha el `change` (en el Text Input, el `input`) y emite `valueChange` una vez por elección. Con un control, quien decide el error es el control: la directiva escribe `invalid` (grupo no válido y tocado, o formulario enviado).
-
-## Accesibilidad
-
-- El grupo es un `radiogroup` nombrado por la etiqueta, y cada `<tg-radio>` tiene `role="radio"`, `aria-checked` y `aria-disabled`. El lector de pantalla anuncia el nombre de la opción, su estado y su posición ("1 de 3").
-- El punto dentro del círculo es la pista de forma además del color. El círculo y el punto tienen un contraste de al menos 3:1 en los dos temas y modos, y el anillo de foco se dibuja en el círculo, también con 3:1.
-- Con `required`, el grupo se anuncia como obligatorio. La ayuda y el error quedan ligados al grupo por `aria-describedby`, y el error tiene ícono, texto y color.
-- No pongas `aria-label` ni `aria-describedby` en el elemento. Usa `label`, `hint` y `accessibleDescription`.
-- La prueba manual con NVDA del Radio Group está aplazada (decisión de la Gestión de Proyectos); la prueba automática comprueba el árbol de accesibilidad en Chromium.
-
-## API de código
-
-### Radio Group
-
-<ApiDoComponente tag="tg-radio-group" lang="es" />
-
-### Radio
-
-<ApiDoComponente tag="tg-radio" lang="es" />

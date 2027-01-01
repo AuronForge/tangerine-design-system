@@ -1,0 +1,42 @@
+---
+title: Enlace
+head:
+  - tag: title
+    content: "Enlace, Ejemplos | Tangerine"
+---
+
+import ExemploEmAbas from '../../../../../components/ExemploEmAbas.astro';
+
+## Ejemplo
+
+<ExemploEmAbas story="link-playground" lang="es" componente="link" />
+
+```html
+<tg-link href="/licencas">Licencias</tg-link>
+<tg-link href="https://ejemplo.com" target="_blank">Ayuda de Tangerine</tg-link>
+```
+
+## En aplicaciones con enrutador
+
+El `tg-link` no acepta `routerLink`, porque el clic recargaría la página. Maneja el clic: impide el comportamiento predeterminado y navega con el enrutador de tu aplicación.
+
+En React:
+
+```jsx
+<TgLink href="/licencas" onClick={(e) => { e.preventDefault(); navigate('/licencas'); }}>
+  Licencias
+</TgLink>
+```
+
+En Angular:
+
+```html
+<tg-link href="/licencas" (click)="ir($event, '/licencas')">Licencias</tg-link>
+```
+
+```ts
+ir(evento: Event, destino: string) {
+  evento.preventDefault();
+  this.router.navigateByUrl(destino);
+}
+```

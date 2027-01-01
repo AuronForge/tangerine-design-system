@@ -1,0 +1,13 @@
+---
+title: Text Input
+head:
+  - tag: title
+    content: "Text Input, Acessibilidade | Tangerine"
+---
+
+## Acessibilidade
+
+- O campo usa um `<input>` nativo, então teclado, foco e leitor de tela funcionam como no HTML. Clicar no rótulo leva o foco ao campo.
+- O rótulo é visível e é o nome acessível. A dica, o erro e a descrição extra (`accessibleDescription`) ficam ligados ao campo por `aria-describedby`.
+- O erro não depende só da cor: tem ícone, texto e borda mais grossa.
+- Não coloque `aria-label` nem `aria-describedby` no elemento. Use `label`, `hint` e `accessibleDescription`.

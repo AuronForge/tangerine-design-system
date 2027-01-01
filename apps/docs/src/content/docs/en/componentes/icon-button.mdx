@@ -3,8 +3,6 @@ title: Icon Button
 description: "Button that shows only an icon, with a required accessible label. Maturity: experimental."
 ---
 
-import ApiDoComponente from '../../../../components/ApiDoComponente.astro';
-
 **Maturity:** Experimental
 
 ## Overview
@@ -32,23 +30,3 @@ Leave at least 8 px between `sm` icon buttons, so their touch targets do not ove
 
 - Use generic labels, such as "Icon" or "Button".
 - Change only the icon and keep the label.
-
-## Example
-
-```html
-<tg-icon-button icon="xmark" label="Close"></tg-icon-button>
-```
-
-`icon` takes the name of a registered icon (see the [Icons](/en/componentes/icones/) page).
-
-## Accessibility
-
-- The button uses the native `button` element, so it works with a keyboard and with a screen reader. Enter and Space activate it.
-- The label becomes the accessible name of the button. It must describe the action and be meaningful to someone using a screen reader.
-- The icon is decorative and hidden from screen readers.
-- Do not put `aria-label` on the element. Use `label`.
-- A disabled button does not receive focus and does not trigger an action.
-
-## Code API
-
-<ApiDoComponente tag="tg-icon-button" lang="en" />

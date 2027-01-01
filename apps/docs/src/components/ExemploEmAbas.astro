@@ -2,38 +2,29 @@
 // Exemplo com o componente real renderizado e o código em abas HTML, React e Angular (ADR-0018, HIST-22).
 // O trecho HTML é o mesmo markup que renderiza o exemplo (fonte única); React e Angular são arquivos-fonte revisados no PR.
 import { Code, TabItem, Tabs } from '@astrojs/starlight/components';
-import buttonHtml from '../exemplos/button/primario.html?raw';
-import buttonReact from '../exemplos/button/primario.react.txt?raw';
-import buttonAngular from '../exemplos/button/primario.angular.txt?raw';
-import textHtml from '../exemplos/text/principal.html?raw';
-import textReact from '../exemplos/text/principal.react.txt?raw';
-import textAngular from '../exemplos/text/principal.angular.txt?raw';
-import boxHtml from '../exemplos/box/principal.html?raw';
-import boxReact from '../exemplos/box/principal.react.txt?raw';
-import boxAngular from '../exemplos/box/principal.angular.txt?raw';
+import { TROCAS } from '../exemplos/rotulos.mjs';
 import type { ChaveDeStory } from '@auronforge/tangerine-contrato-playground';
 import PlaygroundLink from './PlaygroundLink.astro';
+
+type Componente = keyof typeof TROCAS;
 
 interface Props {
   /** Chave da story do Storybook que corresponde ao exemplo (contrato `@auronforge/tangerine-contrato-playground`). */
   story: ChaveDeStory;
   lang: string;
   /** Componente do exemplo (um conjunto de arquivos em `src/exemplos/<componente>/`). */
-  componente?: 'button' | 'text' | 'box';
+  componente?: Componente;
 }
 const { story, lang, componente = 'button' } = Astro.props;
-const EXEMPLOS = {
-  button: { html: buttonHtml, react: buttonReact, angular: buttonAngular },
-  text: { html: textHtml, react: textReact, angular: textAngular },
-  box: { html: boxHtml, react: boxReact, angular: boxAngular },
-};
-// O rótulo do exemplo do Button acompanha o idioma da página, como nos guias de instalação ("Salvar", "Save", "Guardar").
-const ROTULO_POR_IDIOMA = { en: 'Save', es: 'Guardar' } as const;
-const rotulo = ROTULO_POR_IDIOMA[lang.slice(0, 2) as keyof typeof ROTULO_POR_IDIOMA];
-const localizar = (codigo: string) => (rotulo ? codigo.replaceAll('Salvar', rotulo) : codigo);
-const html = localizar(EXEMPLOS[componente].html);
-const react = localizar(EXEMPLOS[componente].react);
-const angular = localizar(EXEMPLOS[componente].angular);
+// Os arquivos de exemplo (HTML, React e Angular) de cada componente; o do Button se chama `primario`, os demais `principal`.
+const ARQUIVOS = import.meta.glob('../exemplos/*/*.{html,txt}', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const arquivo = (sufixo: string) => ARQUIVOS[`../exemplos/${componente}/${componente === 'button' ? 'primario' : 'principal'}${sufixo}`] ?? '';
+// O texto do exemplo acompanha o idioma da página (o Button mostra "Salvar", "Save" ou "Guardar", como nos guias de instalação).
+const trocas = (TROCAS[componente]?.[lang.slice(0, 2) as 'en' | 'es'] ?? []) as string[][];
+const localizar = (codigo: string) => trocas.reduce((texto, [de, para]) => texto.replaceAll(de, para), codigo);
+const html = localizar(arquivo('.html'));
+const react = localizar(arquivo('.react.txt'));
+const angular = localizar(arquivo('.angular.txt'));
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const htmlComScript = `<script type="module" src="https://cdn.jsdelivr.net/npm/@auronforge/tangerine-components/dist/tangerine.js"></script>\n\n${html.trim()}`;
 ---

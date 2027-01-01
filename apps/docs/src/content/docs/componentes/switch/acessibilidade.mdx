@@ -1,0 +1,14 @@
+---
+title: Switch
+head:
+  - tag: title
+    content: "Switch, Acessibilidade | Tangerine"
+---
+
+## Acessibilidade
+
+- O campo usa um `<input type="checkbox" role="switch">` nativo, então teclado, foco e leitor de tela funcionam como no HTML. **Espaço** alterna; **Enter** não alterna. Clicar no rótulo alterna o campo.
+- O estado aparece pela posição do botão e pelo texto "Ligado" ou "Desligado", além da cor. O texto fica fora do rótulo e escondido do leitor de tela, que já anuncia o estado do `switch` uma vez só.
+- O trilho e o botão têm contraste de pelo menos 3:1 nos dois temas e modos, e o anel de foco também.
+- A dica e a descrição extra (`accessibleDescription`) ficam ligadas ao campo por `aria-describedby`.
+- Não coloque `aria-label` nem `aria-describedby` no elemento. Use `label`, `hint` e `accessibleDescription`.

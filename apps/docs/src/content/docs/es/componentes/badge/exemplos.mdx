@@ -1,0 +1,29 @@
+---
+title: Badge
+head:
+  - tag: title
+    content: "Badge, Ejemplos | Tangerine"
+---
+
+import ExemploEmAbas from '../../../../../components/ExemploEmAbas.astro';
+
+## Ejemplo
+
+<ExemploEmAbas story="badge-playground" lang="es" componente="badge" />
+
+## React
+
+Usa `TgBadge` de `@auronforge/tangerine-react`. Las props son las mismas, en camelCase:
+
+```jsx
+<TgBadge label="Nuevo" />
+<TgBadge count={mensajes} accessibleLabel={`${mensajes} mensajes sin leer`} />
+```
+
+## Angular
+
+Usa el `CUSTOM_ELEMENTS_SCHEMA` y enlaza las propiedades en la plantilla:
+
+```html
+<tg-badge [count]="mensajes" [accessibleLabel]="mensajes + ' mensajes sin leer'"></tg-badge>
+```

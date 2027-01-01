@@ -3,8 +3,6 @@ title: Link
 description: "The Tangerine link, with a new-tab notice for screen readers. Experimental maturity."
 ---
 
-import ApiDoComponente from '../../../../components/ApiDoComponente.astro';
-
 **Maturity:** Experimental
 
 ## Overview
@@ -22,42 +20,6 @@ When the link opens in a new tab, the component shows an icon and a hidden text,
 - Use generic text, such as "click here".
 - Open ordinary links in a new tab.
 
-## Example
-
-```html
-<tg-link href="/licencas">Licenses</tg-link>
-<tg-link href="https://example.com" target="_blank">Tangerine help</tg-link>
-```
-
 ## Accepted link destinations
 
 `tg-link` only creates a link for `http`, `https`, `mailto`, `tel`, relative paths, and anchors. Other schemes, such as `javascript:`, `data:`, or product-specific schemes, appear as plain text, without a link.
-
-## In router-based applications
-
-`tg-link` does not accept `routerLink`, because the click would reload the page. Handle the click: prevent the default behavior and navigate with your application's router.
-
-In React:
-
-```jsx
-<TgLink href="/licencas" onClick={(e) => { e.preventDefault(); navigate('/licencas'); }}>
-  Licenses
-</TgLink>
-```
-
-In Angular:
-
-```html
-<tg-link href="/licencas" (click)="go($event, '/licencas')">Licenses</tg-link>
-```
-
-```ts
-go(event: Event, destination: string) {
-  event.preventDefault();
-  this.router.navigateByUrl(destination);
-}
-```
-
-## Code API
-
-<ApiDoComponente tag="tg-link" lang="en" />

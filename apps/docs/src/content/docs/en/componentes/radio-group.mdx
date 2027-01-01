@@ -3,10 +3,6 @@ title: Radio Group
 description: "Single-choice option group (Radio Group and Radio) with legend, hint and error that takes part in the form. Maturity: experimental."
 ---
 
-import { Code } from '@astrojs/starlight/components';
-import ApiDoComponente from '../../../../components/ApiDoComponente.astro';
-import exemploHtml from '../../../../../exemplos-instalacao/html-campo/index.html?raw';
-
 **Maturity:** Experimental
 
 ## Overview
@@ -44,63 +40,3 @@ The group follows the APG radio group pattern, with a roving tabindex:
 ## Events
 
 When the user chooses an option (click, arrow key or Space), the **group** fires, on its own element, **one `input` and one `change`**, in that order. When your listener runs, the group's `value` already has the new value. Choosing the option that is already checked fires nothing, and so does changing `value` from code. There are no `tg-*` events.
-
-## HTML
-
-The example below runs in Tangerine's installation test. The group sends the `value` of the checked option in the `FormData`.
-
-<Code code={exemploHtml} lang="html" title="index.html" />
-
-## React
-
-Use the adapters from `@auronforge/tangerine-react` (`TgRadioGroup` and `TgRadio`), not the bare tag. Only the adapters map the events and make the group controlled.
-
-1. **Use the adapters.** Import `TgRadioGroup` and `TgRadio` from `@auronforge/tangerine-react`.
-2. **Controlled group.** Pass `value` and update the state in `onInput`:
-
-   ```jsx
-   <TgRadioGroup label="Plan" value={plan} onInput={(e) => setPlan(e.currentTarget.value)}>
-     <TgRadio value="basic">Basic</TgRadio>
-     <TgRadio value="pro">Pro</TgRadio>
-   </TgRadioGroup>
-   ```
-
-   With `value`, the group always shows the React state. If the state does not change, the group goes back to the state's value. Without `value`, the group is uncontrolled.
-3. **`onChange` is not React's `onChange`.** Here it fires right after `onInput`, once per choice, as on the web. Use `onInput` to read `e.currentTarget.value`.
-4. **Form libraries.** With React Hook Form, use `Controller`, with `onInput`, `onBlur` and `ref`, as in the [Checkbox](/en/componentes/checkbox/) example.
-
-## Angular
-
-In Angular, the component that uses the group imports `TgValueAccessor` from `@auronforge/tangerine-angular`, besides `CUSTOM_ELEMENTS_SCHEMA`. The same directive serves the Text Input and the Radio Group. Without it, `[formControl]`, `ngModel` and `[(value)]` do not work.
-
-```html
-<tg-radio-group label="Plan" [formControl]="plan" errorMessage="Choose a plan">
-  <tg-radio value="basic">Basic</tg-radio>
-  <tg-radio value="pro">Pro</tg-radio>
-</tg-radio-group>
-
-<tg-radio-group label="Billing" [(value)]="billing">
-  <tg-radio value="monthly">Monthly</tg-radio>
-  <tg-radio value="yearly">Yearly</tg-radio>
-</tg-radio-group>
-```
-
-On the Radio Group the directive listens to `change` (on the Text Input, `input`) and emits `valueChange` once per choice. With a control, the control decides the error: the directive writes `invalid` (invalid and touched group, or submitted form).
-
-## Accessibility
-
-- The group is a `radiogroup` named by the legend, and each `<tg-radio>` has `role="radio"`, `aria-checked` and `aria-disabled`. The screen reader announces the option name, its state and its position ("1 of 3").
-- The dot in the circle is the shape cue beyond color. The circle and the dot have a contrast of at least 3:1 in both themes and modes, and the focus ring is drawn on the circle, also at 3:1.
-- With `required`, the group is announced as required. The hint and the error are tied to the group by `aria-describedby`, and the error has an icon, text and color.
-- Do not put `aria-label` or `aria-describedby` on the element. Use `label`, `hint` and `accessibleDescription`.
-- The manual NVDA test of the Radio Group is postponed (the Project Manager's decision); the automated test checks the accessibility tree in Chromium.
-
-## Code API
-
-### Radio Group
-
-<ApiDoComponente tag="tg-radio-group" lang="en" />
-
-### Radio
-
-<ApiDoComponente tag="tg-radio" lang="en" />

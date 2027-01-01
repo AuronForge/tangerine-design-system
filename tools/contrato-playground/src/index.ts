@@ -29,6 +29,15 @@ export const LANG_POR_LOCALE: Readonly<Record<Locale, string>> = { pt: 'pt-BR', 
 export const STORIES_DA_DOCUMENTACAO = {
   'button-playground': { meta: 'components-button', story: 'playground' },
   'text-playground': { meta: 'components-text', story: 'playground' },
+  'icon-button-playground': { meta: 'components-icon-button', story: 'playground' },
+  'text-input-playground': { meta: 'components-text-input', story: 'playground' },
+  'checkbox-playground': { meta: 'components-checkbox', story: 'playground' },
+  'switch-playground': { meta: 'components-switch', story: 'playground' },
+  'radio-group-playground': { meta: 'components-radio-group', story: 'playground' },
+  'heading-playground': { meta: 'components-heading', story: 'playground' },
+  'link-playground': { meta: 'components-link', story: 'playground' },
+  'chip-playground': { meta: 'components-chip', story: 'playground' },
+  'badge-playground': { meta: 'components-badge', story: 'playground' },
   'box-playground': { meta: 'components-box', story: 'playground' },
 } as const;
 

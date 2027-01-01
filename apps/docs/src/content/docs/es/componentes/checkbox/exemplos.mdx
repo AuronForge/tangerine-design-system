@@ -1,0 +1,50 @@
+---
+title: Checkbox
+head:
+  - tag: title
+    content: "Checkbox, Ejemplos | Tangerine"
+---
+
+import { Code } from '@astrojs/starlight/components';
+import exemploHtml from '../../../../../../exemplos-instalacao/html-campo/index.html?raw';
+import exemploReact from '../../../../../../exemplos-instalacao/react-checkbox/src/App.jsx?raw';
+import ExemploEmAbas from '../../../../../components/ExemploEmAbas.astro';
+
+## Ejemplo
+
+<ExemploEmAbas story="checkbox-playground" lang="es" componente="checkbox" />
+
+## HTML
+
+El ejemplo siguiente se ejecuta en la prueba de instalación de Tangerine. El Checkbox va en el `FormData` solo cuando está marcado.
+
+<Code code={exemploHtml.replaceAll('Salvar', 'Guardar')} lang="html" title="index.html" />
+
+## React
+
+Usa los adaptadores de `@auronforge/tangerine-react` (`TgCheckbox`), y no la etiqueta directa. Solo los adaptadores mapean los eventos y hacen que el campo sea controlado.
+
+1. **Usa los adaptadores.** Importa `TgCheckbox` de `@auronforge/tangerine-react`.
+2. **Campo controlado.** Pasa `checked` y actualiza el estado en `onInput`:
+
+   ```jsx
+   <TgCheckbox label="Acepto" checked={aceptado} onInput={(e) => setAceptado(e.currentTarget.checked)} />
+   ```
+
+   Con `checked`, el campo muestra siempre el estado de React. Si el estado no cambia, el campo vuelve al valor del estado. Sin `checked`, el campo no es controlado, como un `<input type="checkbox">` sin `checked`.
+3. **`onChange` no es el `onChange` de React.** Aquí se dispara justo después de `onInput`, una vez por clic, como en la web. Si vienes del `<input>` de React, usa `onInput` para leer `e.currentTarget.checked`.
+4. **Bibliotecas de formulario.** Con React Hook Form, usa `Controller`, con `onInput`, `onBlur` y `ref`. El ejemplo siguiente se ejecuta en la prueba de instalación de Tangerine.
+
+<Code code={exemploReact.replaceAll('Salvar', 'Guardar')} lang="jsx" title="App.jsx" />
+
+## Angular
+
+En Angular, el componente que usa el campo importa `TgCheckedAccessor` de `@auronforge/tangerine-angular`, además de `CUSTOM_ELEMENTS_SCHEMA`. Sin la directiva, `[formControl]`, `ngModel` y `[(checked)]` no funcionan.
+
+```html
+<tg-checkbox label="Acepto los términos" [formControl]="aceito" errorMessage="Acepta los términos para continuar"></tg-checkbox>
+
+<tg-checkbox label="Recibir novedades" [(checked)]="novidades"></tg-checkbox>
+```
+
+Con un control, el control decide el error: la directiva escribe `invalid` (inválido y tocado, o formulario enviado) en cada ciclo. Tu producto pasa solo el `errorMessage`.

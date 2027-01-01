@@ -15,9 +15,9 @@ const conteudo = (caminho) => fileURLToPath(new URL(`../src/content/docs${caminh
 const lerHtml = (rota) => readFile(dist(`${rota}index.html`), 'utf8');
 const PREFIXOS = { pt: '', en: '/en', es: '/es' };
 const ROTULOS = {
-  pt: { nav: 'Abas do componente', visao: 'Visão geral', exemplos: 'Exemplos', api: 'API', acessibilidade: 'Acessibilidade' },
-  en: { nav: 'Component tabs', visao: 'Overview', exemplos: 'Examples', api: 'API', acessibilidade: 'Accessibility' },
-  es: { nav: 'Pestañas del componente', visao: 'Resumen', exemplos: 'Ejemplos', api: 'API', acessibilidade: 'Accesibilidad' },
+  pt: { nav: 'Abas do componente', visao: 'Visão geral', exemplos: 'Exemplos', api: 'API', acessibilidade: 'Acessibilidade', exemplo: 'Exemplo' },
+  en: { nav: 'Component tabs', visao: 'Overview', exemplos: 'Examples', api: 'API', acessibilidade: 'Accessibility', exemplo: 'Example' },
+  es: { nav: 'Pestañas del componente', visao: 'Resumen', exemplos: 'Ejemplos', api: 'API', acessibilidade: 'Accesibilidad', exemplo: 'Ejemplo' },
 };
 // Títulos de nível 2 das páginas de antes da divisão, por componente e idioma (escritos uma vez, da develop de 29/12): nenhum pode se perder nas abas.
 const TITULOS = {
@@ -36,6 +36,51 @@ const TITULOS = {
     en: ['Overview', 'Do', 'Don’t', 'Example', 'Code API'],
     es: ['Descripción general', 'Hacer', 'Evitar', 'Ejemplo', 'API de código'],
   },
+  'icon-button': {
+    pt: ['Visão geral', 'Uso', 'Exemplo', 'Acessibilidade', 'API de código'],
+    en: ['Overview', 'Usage', 'Example', 'Accessibility', 'Code API'],
+    es: ['Descripción general', 'Uso', 'Ejemplo', 'Accesibilidad', 'API de código'],
+  },
+  'text-input': {
+    pt: ['Visão geral', 'Uso', 'Formulário e validação', 'Eventos', 'HTML', 'React', 'Angular', 'Acessibilidade', 'API de código'],
+    en: ['Overview', 'Usage', 'Form and validation', 'Events', 'HTML', 'React', 'Angular', 'Accessibility', 'Code API'],
+    es: ['Visión general', 'Uso', 'Formulario y validación', 'Eventos', 'HTML', 'React', 'Angular', 'Accesibilidad', 'API de código'],
+  },
+  checkbox: {
+    pt: ['Visão geral', 'Uso', 'Formulário e validação', 'Eventos', 'HTML', 'React', 'Angular', 'Acessibilidade', 'API de código'],
+    en: ['Overview', 'Usage', 'Form and validation', 'Events', 'HTML', 'React', 'Angular', 'Accessibility', 'Code API'],
+    es: ['Visión general', 'Uso', 'Formulario y validación', 'Eventos', 'HTML', 'React', 'Angular', 'Accesibilidad', 'API de código'],
+  },
+  switch: {
+    pt: ['Visão geral', 'Uso', 'Formulário', 'Eventos', 'HTML', 'React', 'Angular', 'Acessibilidade', 'API de código'],
+    en: ['Overview', 'Usage', 'Form', 'Events', 'HTML', 'React', 'Angular', 'Accessibility', 'Code API'],
+    es: ['Visión general', 'Uso', 'Formulario', 'Eventos', 'HTML', 'React', 'Angular', 'Accesibilidad', 'API de código'],
+  },
+  'radio-group': {
+    pt: ['Visão geral', 'Uso', 'Teclado', 'Eventos', 'HTML', 'React', 'Angular', 'Acessibilidade', 'API de código'],
+    en: ['Overview', 'Usage', 'Keyboard', 'Events', 'HTML', 'React', 'Angular', 'Accessibility', 'Code API'],
+    es: ['Visión general', 'Uso', 'Teclado', 'Eventos', 'HTML', 'React', 'Angular', 'Accesibilidad', 'API de código'],
+  },
+  heading: {
+    pt: ['Visão geral', 'Uso', 'Níveis e tamanhos padrão', 'Acessibilidade', 'Exemplo', 'API de código'],
+    en: ['Overview', 'Use', 'Default levels and sizes', 'Accessibility', 'Example', 'Code API'],
+    es: ['Descripción general', 'Uso', 'Niveles y tamaños predeterminados', 'Accesibilidad', 'Ejemplo', 'API de código'],
+  },
+  link: {
+    pt: ['Visão geral', 'Fazer', 'Evitar', 'Exemplo', 'Links para destinos aceitos', 'Em aplicações com roteador', 'API de código'],
+    en: ['Overview', 'Do', 'Don’t', 'Example', 'Accepted link destinations', 'In router-based applications', 'Code API'],
+    es: ['Descripción general', 'Hacer', 'Evitar', 'Ejemplo', 'Destinos de enlace aceptados', 'En aplicaciones con enrutador', 'API de código'],
+  },
+  chip: {
+    pt: ['Visão geral', 'Uso', 'Eventos', 'Foco depois de remover', 'React', 'Angular', 'Acessibilidade', 'API de código'],
+    en: ['Overview', 'Usage', 'Events', 'Focus after removing', 'React', 'Angular', 'Accessibility', 'Code API'],
+    es: ['Visión general', 'Uso', 'Eventos', 'Foco después de quitar', 'React', 'Angular', 'Accesibilidad', 'API de código'],
+  },
+  badge: {
+    pt: ['Visão geral', 'Uso', 'Quando usar Badge ou Chip', 'Fazer e evitar', 'React', 'Angular', 'Acessibilidade', 'API de código'],
+    en: ['Overview', 'Usage', 'When to use Badge or Chip', 'Do and don’t', 'React', 'Angular', 'Accessibility', 'Code API'],
+    es: ['Resumen', 'Uso', 'Cuándo usar Badge o Chip', 'Qué hacer y qué evitar', 'React', 'Angular', 'Accesibilidad', 'API de código'],
+  },
 };
 // O "Nesta página" do índice (Starlight) também é um h2: sai da conta.
 const h2 = (html) => [...html.matchAll(/<h2 id="[^"]*"[^>]*>([^<]*)<\/h2>/g)].map((m) => m[1].replace(/&#(?:39|x27);/g, "'")).filter((t) => !/^(Nesta página|On this page|En esta página)$/.test(t));
@@ -46,7 +91,7 @@ test('HIST-45: abaDaRota reconhece as rotas das abas nos três idiomas e ignora 
   assert.deepEqual(abaDaRota('/es/componentes/text/acessibilidade/'), { slug: 'text', aba: 'acessibilidade' });
   assert.equal(abaDaRota('/componentes/button/anatomia.png'), null);
   assert.equal(abaDaRota('/componentes/button/outra/'), null);
-  assert.equal(abaDaRota('/componentes/chip/'), null, 'componente sem as abas ainda');
+  assert.equal(abaDaRota('/componentes/progress/'), null, 'componente sem as abas ainda');
   assert.equal(abaDaRota('/componentes/'), null);
   assert.equal(rotaDaAba('/en', 'button', 'visao'), '/en/componentes/button/');
   assert.equal(rotaDaAba('', 'button', 'exemplos'), '/componentes/button/exemplos/');
@@ -89,8 +134,10 @@ for (const slug of COM_ABAS()) {
       const achados = [];
       for (const aba of ABAS) achados.push(...h2(await lerHtml(rotaDaAba(prefixo, slug, aba))));
       const esperados = [...TITULOS[slug][idioma]];
-      // Text não tinha seção de acessibilidade: a aba nova traz o título dela.
-      if (slug === 'text') esperados.push(t.acessibilidade);
+      // Text e Link não tinham seção de acessibilidade: a aba nova traz o título dela.
+      if (slug === 'text' || slug === 'link') esperados.push(t.acessibilidade);
+      // A aba Exemplos ganhou o exemplo real (CA 3) sob o título de exemplo, onde a página antiga não tinha um.
+      if (!esperados.some((x) => /^(Exemplo|Example|Ejemplo)$/.test(x)) && slug !== 'button' && slug !== 'text') esperados.push(t.exemplo);
       assert.deepEqual([...achados].sort(), esperados.sort());
     });
 
@@ -217,4 +264,50 @@ test('HIST-45 (QA, CA 3): a aba Exemplos do Text tem o componente real, HTML, Re
     assert.match(html, /tangerine-components\/text\.js/, `${idioma}: sem o código Angular`);
     assert.match(html, /data-story="components-text--playground"/, `${idioma}: sem o link do playground`);
   }
+});
+
+// Exemplos reais da aba Exemplos de cada componente (CA 3): o componente renderizado, o trio HTML, React e Angular e o link do playground.
+const EXEMPLOS_REAIS = {
+  'icon-button': { tag: 'tg-icon-button', react: 'TgIconButton', modulo: 'icon-button' },
+  'text-input': { tag: 'tg-text-input', react: 'TgTextInput', modulo: 'text-input' },
+  checkbox: { tag: 'tg-checkbox', react: 'TgCheckbox', modulo: 'checkbox' },
+  switch: { tag: 'tg-switch', react: 'TgSwitch', modulo: 'switch' },
+  'radio-group': { tag: 'tg-radio-group', react: 'TgRadioGroup', modulo: 'radio-group' },
+  heading: { tag: 'tg-heading', react: 'TgHeading', modulo: 'heading' },
+  link: { tag: 'tg-link', react: 'TgLink', modulo: 'link' },
+  chip: { tag: 'tg-chip', react: 'TgChip', modulo: 'chip' },
+  badge: { tag: 'tg-badge', react: 'TgBadge', modulo: 'badge' },
+};
+for (const [slug, e] of Object.entries(EXEMPLOS_REAIS)) {
+  for (const [idioma, prefixo] of Object.entries(PREFIXOS)) {
+    test(`HIST-45 (CA 3): a aba Exemplos de ${slug} em ${idioma} tem o componente real, HTML, React, Angular e o link do playground`, async () => {
+      const html = await lerHtml(rotaDaAba(prefixo, slug, 'exemplos'));
+      assert.match(html, new RegExp(`<div class="tg-exemplo-vivo"[^>]*data-exemplo="${slug}"[^>]*><${e.tag}[ >]`), 'sem o exemplo real');
+      for (const aba of ['HTML', 'React', 'Angular']) assert.ok(html.includes(`>${aba}</a>`) || html.includes(`>${aba}<`), `sem a aba ${aba}`);
+      assert.ok(html.includes(e.react), 'sem o código React');
+      assert.match(html, new RegExp(`tangerine-components/${e.modulo}\\.js`), 'sem o código Angular');
+      assert.match(html, new RegExp(`data-story="components-${slug}--playground"`), 'sem o link do playground');
+      // O texto do exemplo vem no idioma da página (o arquivo-fonte é em português).
+      const vivo = /<div class="tg-exemplo-vivo"[\s\S]*?<\/div>/.exec(html)?.[0] ?? '';
+      const PORTUGUES = { en: /Fechar|Nome|Receber novidades|Avisos|Plano|Básico|Empresa|Título da seção|Licenças|Filtro|mensagens não lidas/, es: /Fechar|Nome|Receber novidades|Plano|Título da seção|Licenças|mensagens não lidas/ };
+      if (idioma !== 'pt') assert.ok(!PORTUGUES[idioma].test(vivo), `texto em português no exemplo: ${vivo}`);
+    });
+  }
+}
+
+test('HIST-45 (PD): o foco do link "Abrir no playground" usa o token de foco, como as abas (laranja no escuro)', async () => {
+  const css = await readFile(fileURLToPath(new URL('../src/styles/docs.css', import.meta.url)), 'utf8');
+  assert.match(css, /\.tg-playground-link:focus-visible \{ outline: 2px solid var\(--tg-color-focus-ring\)/);
+  const contexto = await navegador.newContext({ colorScheme: 'dark' });
+  const pagina = await contexto.newPage();
+  await pagina.goto(`${origem}/componentes/checkbox/exemplos/`);
+  await pagina.evaluate(() => { document.documentElement.dataset.theme = 'dark'; });
+  await pagina.locator('a.tg-playground-link').first().focus();
+  await pagina.keyboard.press('Shift+Tab');
+  await pagina.keyboard.press('Tab');
+  const [ativo, anel] = await pagina.evaluate(() => [document.activeElement?.className, [getComputedStyle(document.activeElement).outlineColor, getComputedStyle(document.documentElement).getPropertyValue('--tg-color-focus-ring').trim()]]);
+  assert.equal(ativo, 'tg-playground-link');
+  assert.notEqual(anel[0], 'rgb(255, 255, 255)');
+  assert.ok(anel[1].length > 0);
+  await contexto.close();
 });

@@ -3,9 +3,6 @@ title: Chip
 description: "Filter, selection or removal tag with an accessible remove button and visible focus. Maturity: experimental."
 ---
 
-import { Code } from '@astrojs/starlight/components';
-import ApiDoComponente from '../../../../components/ApiDoComponente.astro';
-
 **Maturity:** Experimental
 
 ## Overview
@@ -52,45 +49,3 @@ list.addEventListener('tg-remove', (e) => {
 ```
 
 For the container to receive focus, give it `tabindex="-1"`.
-
-## React
-
-Use `TgChip` from `@auronforge/tangerine-react`. The events arrive as `onChange` and `onRemove`, and `selected` is a regular prop:
-
-```jsx
-<TgChip label="Design" selectable selected={active} onChange={(e) => setActive(e.currentTarget.selected)} />
-
-{filters.map((f) => (
-  <TgChip key={f} label={f} removable onRemove={() => setFilters((current) => current.filter((x) => x !== f))} />
-))}
-```
-
-The removal example runs in Tangerine's installation test, together with the one in the [React guide](/en/guias/instalacao-react/).
-
-## Angular
-
-There is no form directive. Use the `CUSTOM_ELEMENTS_SCHEMA` and the events in the template:
-
-```html
-<tg-chip label="Design" selectable [selected]="active" (change)="active = $any($event.target).selected"></tg-chip>
-
-@for (filter of filters; track filter) {
-  <tg-chip [label]="filter" removable (tg-remove)="remove(filter)"></tg-chip>
-}
-```
-
-The removal example runs in the installation test of the [Angular guide](/en/guias/instalacao-angular/).
-
-## Accessibility
-
-- **Static:** plain text, with no focus or role.
-- **Selection:** a native `<button>` with `aria-pressed`, so the screen reader announces "button, pressed" or "not pressed". When disabled, it leaves the focus order.
-- **Removal:** the remove button is a separate native `<button>`, not nested inside another button. Its name comes from the catalog ("Remove Design") and the icon is decorative.
-- **Focus:** a 2 px ring with a 2 px offset, in both themes, on the button that receives focus.
-- **Contrast:** the text passes 4.5:1 and the border and icon, 3:1, in both themes and modes.
-- **Inside a form,** the chip neither submits nor resets the form.
-- Do not put `aria-label` or `aria-pressed` on the element. Use `label`, `selectable` and `selected`.
-
-## Code API
-
-<ApiDoComponente tag="tg-chip" lang="en" />

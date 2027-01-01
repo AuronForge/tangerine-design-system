@@ -1,0 +1,11 @@
+import { TgRadioGroup, TgRadio } from '@auronforge/tangerine-react';
+
+export function Exemplo() {
+  return (
+    <TgRadioGroup label="Plano" name="plano" value="pro">
+      <TgRadio value="basico">Básico</TgRadio>
+      <TgRadio value="pro">Pro</TgRadio>
+      <TgRadio value="empresa">Empresa</TgRadio>
+    </TgRadioGroup>
+  );
+}

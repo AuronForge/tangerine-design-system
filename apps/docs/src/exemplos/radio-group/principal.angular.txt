@@ -1,0 +1,15 @@
+import { CUSTOM_ELEMENTS_SCHEMA, Component } from '@angular/core';
+import '@auronforge/tangerine-components/radio-group.js';
+import '@auronforge/tangerine-components/radio.js';
+
+@Component({
+  selector: 'app-exemplo',
+  standalone: true,
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  template: `<tg-radio-group label="Plano" name="plano" value="pro">
+      <tg-radio value="basico">Básico</tg-radio>
+      <tg-radio value="pro">Pro</tg-radio>
+      <tg-radio value="empresa">Empresa</tg-radio>
+    </tg-radio-group>`,
+})
+export class ExemploComponent {}

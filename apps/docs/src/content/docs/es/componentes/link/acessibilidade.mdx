@@ -1,0 +1,13 @@
+---
+title: Enlace
+head:
+  - tag: title
+    content: "Enlace, Accesibilidad | Tangerine"
+---
+
+## Accesibilidad
+
+- El componente usa un `<a href>` nativo, así que el teclado y el lector de pantalla funcionan como en un enlace común: **Tab** lleva el foco al enlace y **Enter** lo activa.
+- El enlace muestra un subrayado, y no solo el color, para reconocerse. El anillo de foco aparece con el teclado y el componente respeta el modo de colores forzados.
+- Cuando el enlace se abre en una pestaña nueva, el ícono es decorativo y un texto oculto, "se abre en una pestaña nueva", pasa a formar parte del nombre accesible. Por eso el texto visible debe decir el destino, como "Política de versiones", y no "haz clic aquí".
+- Sin `href`, o con un esquema rechazado, el texto sale como texto simple, sin rol de enlace y sin foco.
