@@ -50,6 +50,13 @@ export const COMPONENTES = [
     es: { nome: 'Campo de texto', descricao: 'Etiqueta, ayuda y error visibles.', rotulo: 'Nombre' },
   },
   {
+    slug: 'password-input', tags: ['tg-password-input'], grupo: 'formulario', estado: 'experimental', destaque: false, abas: true,
+    previa: (r) => `<tg-password-input label="${r}"></tg-password-input>`,
+    pt: { nome: 'Campo de senha', descricao: 'Senha com botão para mostrar e ocultar.', rotulo: 'Senha' },
+    en: { nome: 'Password Input', descricao: 'Password with a show and hide button.', rotulo: 'Password' },
+    es: { nome: 'Campo de contraseña', descricao: 'Contraseña con botón para mostrar y ocultar.', rotulo: 'Contraseña' },
+  },
+  {
     slug: 'checkbox', tags: ['tg-checkbox'], grupo: 'formulario', estado: 'experimental', destaque: false, abas: true,
     previa: (r) => `<tg-checkbox label="${r}" checked></tg-checkbox>`,
     pt: { nome: 'Caixa de seleção', descricao: 'Marcar ou desmarcar, com rótulo, dica e erro.', rotulo: 'Aceito' },
@@ -139,6 +146,13 @@ export const COMPONENTES = [
     pt: { nome: 'Stack', descricao: 'Itens em coluna ou linha, com espaço igual entre eles.', rotulo: '' },
     en: { nome: 'Stack', descricao: 'Items in a column or a row, evenly spaced.', rotulo: '' },
     es: { nome: 'Stack', descricao: 'Elementos en columna o en fila, con el mismo espacio entre ellos.', rotulo: '' },
+  },
+  {
+    slug: 'surface', tags: ['tg-surface'], grupo: 'layout', estado: 'experimental', destaque: false, abas: true,
+    previa: () => '<tg-surface surface="raised" elevation="low" padding="sm">Tangerine</tg-surface>',
+    pt: { nome: 'Surface', descricao: 'Cartão visual com borda, raio e sombra do tema.', rotulo: '' },
+    en: { nome: 'Surface', descricao: 'Visual card with a border, radius and theme shadow.', rotulo: '' },
+    es: { nome: 'Surface', descricao: 'Tarjeta visual con borde, radio y sombra del tema.', rotulo: '' },
   },
   {
     slug: 'grid', tags: ['tg-grid', 'tg-grid-item'], grupo: 'layout', estado: 'experimental', destaque: false, abas: true,

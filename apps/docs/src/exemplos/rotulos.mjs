@@ -4,6 +4,7 @@ export const TROCAS = {
   text: { en: [], es: [] },
   box: { en: [], es: [] },
   stack: { en: [], es: [] },
+  surface: { en: [], es: [] },
   grid: { en: [], es: [] },
   container: { en: [], es: [] },
   button: { en: [['Salvar', 'Save']], es: [['Salvar', 'Guardar']] },
@@ -11,6 +12,10 @@ export const TROCAS = {
   'text-input': {
     en: [['Como está no documento', 'As it appears on the document'], ['Nome', 'Name']],
     es: [['Como está no documento', 'Como figura en el documento'], ['Nome', 'Nombre']],
+  },
+  'password-input': {
+    en: [['Mínimo de 8 caracteres', 'At least 8 characters'], ['Senha', 'Password']],
+    es: [['Senha', 'Contraseña']],
   },
   checkbox: {
     en: [['Receber novidades', 'Get news'], ['No máximo uma por semana', 'At most one a week']],

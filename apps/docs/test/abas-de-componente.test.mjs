@@ -41,6 +41,11 @@ const TITULOS = {
     en: ['Overview', 'Usage', 'Box or Surface', 'Do and don’t', 'Example', 'Code API', 'Accessibility'],
     es: ['Descripción general', 'Uso', 'Box o Surface', 'Qué hacer y qué evitar', 'Ejemplo', 'API de código', 'Accesibilidad'],
   },
+  surface: {
+    pt: ['Visão geral', 'Uso', 'Box ou Surface', 'Fazer e evitar', 'Exemplo', 'API de código', 'Acessibilidade'],
+    en: ['Overview', 'Usage', 'Box or Surface', 'Do and don’t', 'Example', 'Code API', 'Accessibility'],
+    es: ['Descripción general', 'Uso', 'Box o Surface', 'Qué hacer y qué evitar', 'Ejemplo', 'API de código', 'Accesibilidad'],
+  },
   button: {
     pt: ['Visão geral', 'Anatomia', 'Uso', 'Especificações', 'Acessibilidade', 'API de código', 'Exemplos'],
     en: ['Overview', 'Anatomy', 'Usage', 'Specifications', 'Accessibility', 'Code API', 'Examples'],
@@ -60,6 +65,11 @@ const TITULOS = {
     pt: ['Visão geral', 'Uso', 'Formulário e validação', 'Eventos', 'HTML', 'React', 'Angular', 'Acessibilidade', 'API de código'],
     en: ['Overview', 'Usage', 'Form and validation', 'Events', 'HTML', 'React', 'Angular', 'Accessibility', 'Code API'],
     es: ['Visión general', 'Uso', 'Formulario y validación', 'Eventos', 'HTML', 'React', 'Angular', 'Accesibilidad', 'API de código'],
+  },
+  'password-input': {
+    pt: ['Visão geral', 'Uso', 'Formulário e segurança', 'Eventos', 'Exemplo', 'React', 'Angular', 'Acessibilidade', 'API de código'],
+    en: ['Overview', 'Usage', 'Form and security', 'Events', 'Example', 'React', 'Angular', 'Accessibility', 'Code API'],
+    es: ['Visión general', 'Uso', 'Formulario y seguridad', 'Eventos', 'Ejemplo', 'React', 'Angular', 'Accesibilidad', 'API de código'],
   },
   checkbox: {
     pt: ['Visão geral', 'Uso', 'Formulário e validação', 'Eventos', 'HTML', 'React', 'Angular', 'Acessibilidade', 'API de código'],
@@ -285,6 +295,7 @@ test('HIST-45 (QA, CA 3): a aba Exemplos do Text tem o componente real, HTML, Re
 const EXEMPLOS_REAIS = {
   'icon-button': { tag: 'tg-icon-button', react: 'TgIconButton', modulo: 'icon-button' },
   'text-input': { tag: 'tg-text-input', react: 'TgTextInput', modulo: 'text-input' },
+  'password-input': { tag: 'tg-password-input', react: 'TgPasswordInput', modulo: 'password-input' },
   checkbox: { tag: 'tg-checkbox', react: 'TgCheckbox', modulo: 'checkbox' },
   switch: { tag: 'tg-switch', react: 'TgSwitch', modulo: 'switch' },
   'radio-group': { tag: 'tg-radio-group', react: 'TgRadioGroup', modulo: 'radio-group' },

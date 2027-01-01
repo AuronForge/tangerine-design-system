@@ -1,0 +1,14 @@
+---
+title: Password Input
+head:
+  - tag: title
+    content: "Password Input, Accessibility | Tangerine"
+---
+
+## Accessibility
+
+- The field uses a native `<input>`. The visible label is the accessible name, and the hint, the error and the extra description are tied to it by `aria-describedby`.
+- The button is a native `<button>`, with a target of at least 24 px, a visible focus and the fixed name "Show password". The state comes from `aria-pressed`, and the icons are decorative.
+- The button is always in the Tab order: keyboard and screen reader users can check the password.
+- The error does not rely on color alone: it has an icon, text and a thicker border.
+- Do not put `aria-label` or `aria-describedby` on the element. Use `label`, `hint` and `accessibleDescription`.
