@@ -1,0 +1,45 @@
+---
+title: Grid
+description: "Grade de 1 a 12 colunas iguais. Maturidade experimental."
+---
+
+**Maturidade:** Experimental
+
+## Visão geral
+
+O Grid coloca itens numa grade de colunas iguais, para você não precisar escrever CSS de grade. Para um item ocupar mais de uma coluna, use o `tg-grid-item`. Os dois não têm papel, foco nem eventos.
+
+## Uso
+
+- **`columns`:** de 1 a 12 (padrão 12).
+- **`gap`:** `none`, `xs` (4 px), `sm` (8 px), `md` (16 px, padrão), `lg` (24 px) ou `xl` (32 px).
+- **`span`** (no `tg-grid-item`): quantas colunas o item ocupa, de 1 a 12 (padrão 1). Um `span` maior que `columns` é limitado a `columns`.
+- Um filho que não é `tg-grid-item` ocupa 1 coluna.
+
+## Telas menores
+
+Abaixo de 640 px, o `gap="xl"` vale `sm` (8 px), para 12 colunas caberem numa tela de 320 px. O número de colunas não muda sozinho: numa tela menor, troque-o no seu CSS.
+
+```css
+@media (max-width: 639.98px) {
+  tg-grid.fields {
+    grid-template-columns: 1fr;
+  }
+  tg-grid.fields > tg-grid-item {
+    grid-column: auto;
+  }
+}
+```
+
+## Fazer e evitar
+
+**Fazer**
+
+- Use o Grid para colunas de largura igual, como campos de um formulário ou uma lista de cartões.
+- Use menos colunas numa tela menor.
+
+**Evitar**
+
+- Pôr `span` num elemento comum: só o `tg-grid-item` o entende.
+- Mudar a ordem visual por CSS (`order`, posições na grade): a leitura e o teclado seguem o código.
+- Usar o Grid para dados tabulares: para isso, use `table`.

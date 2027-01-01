@@ -1,0 +1,45 @@
+---
+title: Grid
+description: "Cuadrícula de 1 a 12 columnas iguales. Madurez experimental."
+---
+
+**Madurez:** Experimental
+
+## Descripción general
+
+Grid coloca elementos en columnas iguales, para que no tengas que escribir CSS de cuadrícula. Para que un elemento ocupe más de una columna, usa `tg-grid-item`. Ninguno tiene rol, foco ni eventos.
+
+## Uso
+
+- **`columns`:** de 1 a 12 (por defecto 12).
+- **`gap`:** `none`, `xs` (4 px), `sm` (8 px), `md` (16 px, por defecto), `lg` (24 px) o `xl` (32 px).
+- **`span`** (en `tg-grid-item`): cuántas columnas ocupa el elemento, de 1 a 12 (por defecto 1). Un `span` mayor que `columns` se limita a `columns`.
+- Un hijo que no es `tg-grid-item` ocupa 1 columna.
+
+## Pantallas más pequeñas
+
+Por debajo de 640 px, `gap="xl"` vale `sm` (8 px), para que 12 columnas quepan en una pantalla de 320 px. El número de columnas no cambia solo: en una pantalla más pequeña, cámbialo en tu CSS.
+
+```css
+@media (max-width: 639.98px) {
+  tg-grid.fields {
+    grid-template-columns: 1fr;
+  }
+  tg-grid.fields > tg-grid-item {
+    grid-column: auto;
+  }
+}
+```
+
+## Qué hacer y qué evitar
+
+**Hacer**
+
+- Usa Grid para columnas del mismo ancho, como los campos de un formulario o una lista de tarjetas.
+- Usa menos columnas en una pantalla más pequeña.
+
+**Evitar**
+
+- Poner `span` en un elemento común: solo `tg-grid-item` lo entiende.
+- Cambiar el orden visual con CSS (`order`, posiciones en la cuadrícula): la lectura y el teclado siguen el código.
+- Usar Grid para datos tabulares: para eso, usa `table`.

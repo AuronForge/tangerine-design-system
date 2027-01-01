@@ -1,0 +1,12 @@
+import { TgBox, TgGrid, TgGridItem } from '@auronforge/tangerine-react';
+
+export function Exemplo() {
+  return (
+    <TgGrid columns={3} gap="sm">
+      <TgGridItem span={2}><TgBox padding="sm" surface="subtle">Tangerine 1</TgBox></TgGridItem>
+      <TgBox padding="sm" surface="subtle">Tangerine 2</TgBox>
+      <TgBox padding="sm" surface="subtle">Tangerine 3</TgBox>
+      <TgBox padding="sm" surface="subtle">Tangerine 4</TgBox>
+    </TgGrid>
+  );
+}

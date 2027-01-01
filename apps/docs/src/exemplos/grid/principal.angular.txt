@@ -1,0 +1,18 @@
+import { CUSTOM_ELEMENTS_SCHEMA, Component } from '@angular/core';
+import '@auronforge/tangerine-components/box.js';
+import '@auronforge/tangerine-components/grid.js';
+
+@Component({
+  selector: 'app-exemplo',
+  standalone: true,
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  template: `
+    <tg-grid columns="3" gap="sm">
+      <tg-grid-item span="2"><tg-box padding="sm" surface="subtle">Tangerine 1</tg-box></tg-grid-item>
+      <tg-box padding="sm" surface="subtle">Tangerine 2</tg-box>
+      <tg-box padding="sm" surface="subtle">Tangerine 3</tg-box>
+      <tg-box padding="sm" surface="subtle">Tangerine 4</tg-box>
+    </tg-grid>
+  `,
+})
+export class ExemploComponent {}
