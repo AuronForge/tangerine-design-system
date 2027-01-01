@@ -47,6 +47,8 @@ export class TgCheckboxGroup extends CampoValidavel {
   /** O `disabled` próprio de cada filha, guardado enquanto o grupo está desabilitado. */
   #desabilitadasAntes = new WeakMap<TgCheckbox, boolean>();
   #avisouFilha = false;
+  /** As filhas da última sincronização: quem saiu recebe de volta o próprio `disabled`. */
+  #filhas: TgCheckbox[] = [];
 
   constructor() {
     super();
@@ -77,7 +79,8 @@ export class TgCheckboxGroup extends CampoValidavel {
   /** Os `value` das caixas marcadas, na ordem do DOM. Atribuir marca as caixas correspondentes, sem disparar evento. Não tem atributo. */
   get value(): string[] {
     const caixas = this.#caixas();
-    if (caixas.length === 0) return [...(this.#desejado ?? [])];
+    // Sem caixas: o valor pedido antes de elas chegarem; se já houve caixas e saíram todas, nada.
+    if (caixas.length === 0) return this.#filhas.length || this.hasUpdated ? [] : [...(this.#desejado ?? [])];
     return caixas.filter((c) => c.checked && this.#habilitada(c)).map((c) => c.value);
   }
 
@@ -101,11 +104,19 @@ export class TgCheckboxGroup extends CampoValidavel {
 
   /** Aplica às filhas o que é do grupo: valor pedido, `disabled` e o que elas não decidem sozinhas. */
   #sincronizar(): void {
-    for (const caixa of this.#caixas()) {
+    const caixas = this.#caixas();
+    for (const saiu of this.#filhas) {
+      if (caixas.includes(saiu) || !this.#desabilitadasAntes.has(saiu)) continue;
+      saiu.disabled = this.#desabilitadasAntes.get(saiu) === true;
+      this.#desabilitadasAntes.delete(saiu);
+    }
+    this.#filhas = caixas;
+    for (const caixa of caixas) {
       if (!this.#vistas.has(caixa) && this.#desejado) this.#marcar(caixa, this.#desejado.includes(caixa.value));
       this.#vistas.add(caixa);
       if (this.disabled) {
-        if (!this.#desabilitadasAntes.has(caixa)) this.#desabilitadasAntes.set(caixa, caixa.disabled);
+        // Reabilitada por código com o grupo desabilitado: é o novo `disabled` próprio dela.
+        if (!this.#desabilitadasAntes.has(caixa) || !caixa.disabled) this.#desabilitadasAntes.set(caixa, caixa.disabled);
         caixa.disabled = true;
       } else if (this.#desabilitadasAntes.has(caixa)) {
         caixa.disabled = this.#desabilitadasAntes.get(caixa) === true;
@@ -141,6 +152,11 @@ export class TgCheckboxGroup extends CampoValidavel {
 
   #atualizar(): void {
     const valor = this.value;
+    // O valor pedido acompanha as caixas já vistas; só continuam pendentes os valores que nenhuma delas tem.
+    if (this.#desejado) {
+      const vistos = new Set(this.#caixas().filter((c) => this.#vistas.has(c)).map((c) => c.value));
+      if (vistos.size) this.#desejado = [...new Set([...valor, ...this.#desejado.filter((v) => !vistos.has(v))])];
+    }
     let dados: FormData | null = null;
     if (this.name && valor.length) {
       dados = new FormData();
@@ -168,6 +184,9 @@ export class TgCheckboxGroup extends CampoValidavel {
   protected override aoRedefinir(): void {
     // Cada filha volta ao próprio atributo `checked` (ela também é do formulário) e avisa o grupo.
     this.#desejado = null;
+    // O grupo é redefinido antes das filhas: redefine-as já, para o `FormData` logo depois do `reset()` sair certo.
+    for (const caixa of this.#caixas()) caixa.formResetCallback();
+    this.#atualizar();
     this.requestUpdate();
   }
 

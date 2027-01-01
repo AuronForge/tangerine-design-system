@@ -157,6 +157,36 @@ describe('HIST-55 <tg-checkbox-group>', () => {
     expect(getComputedStyle(g).display).toBe('none');
   });
 
+  it('caixa removida deixa de ser enviada, mesmo sem sobrar nenhuma', async () => {
+    const { form, g, c } = await criar('required', caixa('a'));
+    g.value = ['a'];
+    await assentar(g);
+    c[0]!.remove();
+    await assentar(g);
+    expect([g.value, enviado(form), g.validity.valueMissing]).toEqual([[], [], true]);
+  });
+
+  it('o FormData lido logo depois do reset já traz as marcações iniciais', async () => {
+    const { form, g } = await criar('', caixa('a', 'checked') + caixa('b'));
+    g.value = ['b'];
+    await assentar(g);
+    form.reset();
+    expect(enviado(form)).toEqual(['a']);
+  });
+
+  it('caixa removida ou reabilitada com o grupo desabilitado fica com o próprio disabled', async () => {
+    const { g, c } = await criar('', caixa('a') + caixa('b', 'disabled'));
+    g.disabled = true;
+    await assentar(g);
+    c[1]!.disabled = false;
+    c[0]!.remove();
+    await assentar(g);
+    expect(c[0]!.disabled).toBe(false);
+    g.disabled = false;
+    await assentar(g);
+    expect(c[1]!.disabled).toBe(false);
+  });
+
   // Último do arquivo: o envio inválido abre o balão nativo, que no Firefox engole cliques; o `blur` o fecha.
   it.each([
     ['', TRES, 0],
