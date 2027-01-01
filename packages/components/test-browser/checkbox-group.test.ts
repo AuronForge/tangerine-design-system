@@ -80,6 +80,24 @@ describe('HIST-55 <tg-checkbox-group>', () => {
     }
     await userEvent.click(alvo);
     log.push(`depois checked=${alvo.checked} host=${c[0]!.checked}`);
+    await new Promise((ok) => setTimeout(ok, 500));
+    log.push(`500ms depois checked=${alvo.checked}; doc hit ${nome(document.elementFromPoint(10, 65))}; body ${JSON.stringify(document.body.getBoundingClientRect())}; form ${nome(form)} n=${document.querySelectorAll('form').length} scroll ${scrollX},${scrollY} foco ${document.hasFocus()}`);
+    await userEvent.click(alvo);
+    log.push(`2o clique checked=${alvo.checked}`);
+    await userEvent.click(input(c[2]!));
+    log.push(`clique na c (y=${input(c[2]!).getBoundingClientRect().y}) checked=${input(c[2]!).checked}`);
+    await userEvent.click(input(pai(g)));
+    log.push(`clique na pai (y=${input(pai(g)).getBoundingClientRect().y}) checked=${input(pai(g)).checked}`);
+    const solta = document.createElement('tg-checkbox');
+    solta.label = 'Solta';
+    form.before(solta);
+    await solta.updateComplete;
+    await userEvent.click(input(solta));
+    log.push(`solta (y=${input(solta).getBoundingClientRect().y}) checked=${input(solta).checked}`);
+    solta.remove();
+    input(c[1]!).focus();
+    await userEvent.keyboard(' ');
+    log.push(`espaco checked=${input(c[1]!).checked}`);
     log.push(`hit ${nome(c[0]!.shadowRoot!.elementFromPoint(r.x + 10, r.y + 10))}`);
     expect(log.join('\n')).toBe('');
     expect(eventos).toEqual(['input:a', 'change:a']);
