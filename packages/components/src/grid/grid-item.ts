@@ -25,9 +25,12 @@ export class TgGridItem extends LitElement {
   }
 
   override updated(): void {
-    const grade = this.parentElement?.closest('tg-grid');
-    const colunas = Number(grade?.getAttribute('columns') ?? 12);
-    if (grade && this.span > colunas) avisar(`<tg-grid-item> span="${this.span}" é maior que columns="${colunas}"; ocupa ${colunas}.`);
+    // Só o filho direto participa da grade. `columns` fora da faixa vale 12, como no CSS.
+    const grade = this.parentElement;
+    if (grade?.localName !== 'tg-grid') return;
+    const lido = Number(grade.getAttribute('columns') ?? 12);
+    const colunas = Number.isInteger(lido) && lido >= 1 && lido <= 12 ? lido : 12;
+    if (this.span > colunas) avisar(`<tg-grid-item> span="${this.span}" é maior que columns="${colunas}"; ocupa ${colunas}.`);
   }
 
   override render(): TemplateResult {

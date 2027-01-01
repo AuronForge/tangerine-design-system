@@ -40,6 +40,7 @@ export const STORIES_DA_DOCUMENTACAO = {
   'badge-playground': { meta: 'components-badge', story: 'playground' },
   'box-playground': { meta: 'components-box', story: 'playground' },
   'stack-playground': { meta: 'components-stack', story: 'playground' },
+  'grid-playground': { meta: 'components-grid', story: 'playground' },
 } as const;
 
 export type ChaveDeStory = keyof typeof STORIES_DA_DOCUMENTACAO;

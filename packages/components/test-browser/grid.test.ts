@@ -54,6 +54,21 @@ describe('HIST-50 <tg-grid>', () => {
     expect(aviso).toHaveBeenCalledTimes(1);
   });
 
+  it('aviso de span: só no filho direto, com columns válido, e de novo quando columns muda', async () => {
+    const aviso = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    await criar('<tg-grid columns="0"><tg-grid-item span="4">a</tg-grid-item></tg-grid>');
+    expect(aviso).toHaveBeenCalledTimes(1); // só o columns inválido
+    aviso.mockClear();
+    await criar('<tg-grid columns="2"><div><tg-grid-item span="8">a</tg-grid-item></div></tg-grid>');
+    expect(aviso).not.toHaveBeenCalled();
+    const el = await criar('<tg-grid columns="6"><tg-grid-item span="4">a</tg-grid-item></tg-grid>');
+    expect(aviso).not.toHaveBeenCalled();
+    el.columns = 2;
+    await el.updateComplete;
+    await (el.firstElementChild as TgGridItem).updateComplete;
+    expect(aviso).toHaveBeenCalledTimes(1);
+  });
+
   it('grade dentro de outra não herda columns, e item não herda span', async () => {
     injetar(tokensCss);
     const el = await criar('<tg-grid columns="2" gap="none" style="width:1200px"><tg-grid-item span="2"><tg-grid gap="none"><tg-grid-item>a</tg-grid-item></tg-grid></tg-grid-item></tg-grid>');

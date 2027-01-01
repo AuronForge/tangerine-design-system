@@ -1,0 +1,13 @@
+---
+title: Grid
+head:
+  - tag: title
+    content: "Grid, Accessibility | Tangerine"
+---
+
+## Accessibility
+
+- Grid and Grid Item have no ARIA role, name, focus or events: screen readers read only the content, in source order.
+- Neither reorders items, so reading and keyboard order follow the source.
+- The grid is only visual: it is not a table or a list. When the content is a table or a list, use `table`, `ul` or `ol`.
+- On 320 px screens, check that the columns do not make the content too narrow, and use fewer columns.
