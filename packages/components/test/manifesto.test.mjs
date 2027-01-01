@@ -240,3 +240,14 @@ test('HIST-48: o manifesto do tg-box traz só padding e surface, sem parts, even
   assert.deepEqual(box.events ?? [], []);
   assert.deepEqual(box.cssProperties ?? [], []);
 });
+
+// HIST-49: contrato público do tg-stack (DA-52).
+test('HIST-49: o manifesto do tg-stack traz os cinco atributos, sem parts, eventos nem variável CSS', async () => {
+  const manifesto = JSON.parse(await readFile(new URL('../dist/custom-elements.json', import.meta.url), 'utf8'));
+  const stack = manifesto.modules.flatMap((m) => m.declarations ?? []).find((d) => d.tagName === 'tg-stack');
+  assert.ok(stack, 'tg-stack ausente do manifesto');
+  assert.deepEqual(stack.attributes.map((a) => a.name).sort(), ['align', 'direction', 'gap', 'justify', 'wrap']);
+  assert.deepEqual(stack.cssParts ?? [], []);
+  assert.deepEqual(stack.events ?? [], []);
+  assert.deepEqual(stack.cssProperties ?? [], []);
+});

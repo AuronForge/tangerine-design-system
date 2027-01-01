@@ -65,3 +65,22 @@ test('todo elemento tg-* de toda página do site está definido depois de carreg
   assert.deepEqual(problemas, []);
   await contexto.close();
 });
+
+// HIST-49 (QA): o vão do exemplo ao vivo é o do componente. As margens de texto do Starlight somavam 16 px ao `gap="sm"`.
+for (const caminho of ['/componentes/stack/exemplos/', '/en/componentes/stack/exemplos/', '/es/componentes/stack/exemplos/']) {
+  test(`o exemplo ao vivo do Stack tem 8 px entre os itens: ${caminho}`, async () => {
+    const pagina = await navegador.newPage();
+    try {
+      await pagina.goto(`${origem}${caminho}`, { waitUntil: 'networkidle' });
+      await pagina.waitForFunction(() => customElements.get('tg-stack'));
+      const vaos = await pagina.locator('.tg-exemplo-vivo tg-stack > tg-box').evaluateAll((itens) => {
+        const r = itens.map((i) => i.getBoundingClientRect());
+        return r.slice(1).map((atual, n) => atual.top - r[n].bottom);
+      });
+      assert.deepEqual(vaos.map(Math.round), [8, 8]);
+    } finally {
+      await pagina.close();
+    }
+  });
+}
+
