@@ -14,10 +14,10 @@ Stack places items in a column or a row, with the same space between them (`gap`
 - **`direction`:** `column` (default) or `row`.
 - **`gap`:** `none`, `xs` (4 px), `sm` (8 px), `md` (16 px, default), `lg` (24 px) or `xl` (32 px). A theme can change the scale through the `--tg-space-*` tokens.
 - **`align`:** `start`, `center`, `end` or `stretch` (default). **`justify`:** `start` (default), `center`, `end` or `between`.
-- **`wrap`:** in `row`, lets the items wrap. Without it, a row of wide items can overflow a narrow screen.
-- There is no per-breakpoint prop: to change the direction on a narrow screen, use `flex-direction` in your CSS, on `tg-stack` itself.
+- **`wrap`:** in `row`, lets the items wrap. Without it, a row of wide items can overflow a smaller screen.
+- There is no per-breakpoint prop: to change the direction on a smaller screen, use `flex-direction` in your CSS, on `tg-stack` itself.
 
-## Do and don’t
+## Do and don't
 
 **Do**
 

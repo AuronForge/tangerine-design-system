@@ -21,8 +21,8 @@ afterEach(() => {
 
 const ITENS = [1, 2, 3].map((n) => `<span style="border:1px solid var(--tg-color-border-divider);padding:4px">Item ${n}</span>`).join('');
 const ESTADOS = [
-  'gap="xs"', 'gap="xl"', 'direction="row" gap="none"', 'direction="row" gap="sm" align="center"', 'direction="row" justify="between"',
-  'direction="row" justify="end"', 'direction="row" justify="center"', 'align="start"', 'align="center"', 'align="end"',
+  'gap="xl"', 'direction="row" gap="none"', 'direction="row" gap="sm" align="center"', 'direction="row" justify="between"',
+  'direction="row" justify="end"', 'direction="row" justify="center"', 'align="start" gap="xs"', 'align="center" gap="xs"', 'align="end" gap="xs"',
 ].map((a) => `<tg-stack ${a}>${ITENS}</tg-stack>`).join('')
   + `<tg-stack direction="row" wrap style="width:150px">${ITENS}</tg-stack>`;
 

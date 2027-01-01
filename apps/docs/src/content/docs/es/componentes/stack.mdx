@@ -14,8 +14,8 @@ Stack coloca elementos en columna o en fila, con el mismo espacio entre ellos (`
 - **`direction`:** `column` (por defecto) o `row`.
 - **`gap`:** `none`, `xs` (4 px), `sm` (8 px), `md` (16 px, por defecto), `lg` (24 px) o `xl` (32 px). Un tema puede cambiar la escala con los tokens `--tg-space-*`.
 - **`align`:** `start`, `center`, `end` o `stretch` (por defecto). **`justify`:** `start` (por defecto), `center`, `end` o `between`.
-- **`wrap`:** en `row`, permite que los elementos pasen a otra línea. Sin él, una fila de elementos anchos puede salirse de una pantalla estrecha.
-- No hay propiedad por tamaño de pantalla: para cambiar la dirección en una pantalla estrecha, usa `flex-direction` en tu CSS, en el propio `tg-stack`.
+- **`wrap`:** en `row`, permite que los elementos pasen a otra línea. Sin él, una fila de elementos anchos puede salirse de una pantalla más pequeña.
+- No hay propiedad por tamaño de pantalla: para cambiar la dirección en una pantalla más pequeña, usa `flex-direction` en tu CSS, en el propio `tg-stack`.
 
 ## Qué hacer y qué evitar
 

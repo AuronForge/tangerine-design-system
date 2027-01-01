@@ -17,7 +17,7 @@ for (const [idioma, [rota, diferenca]] of Object.entries(PAGINAS)) {
     assert.match(await ler(`../dist/${rota}/index.html`), diferenca);
     assert.match(await ler(`../dist/${rota}/api/index.html`), /data-api="atributos"/);
     const exemplos = await ler(`../dist/${rota}/exemplos/index.html`);
-    assert.match(exemplos, /<div class="tg-exemplo-vivo"[^>]*data-exemplo="box"[^>]*><tg-box padding="md" surface="subtle">Tangerine<\/tg-box>/);
+    assert.match(exemplos, /<div class="tg-exemplo-vivo not-content"[^>]*data-exemplo="box"[^>]*><tg-box padding="md" surface="subtle">Tangerine<\/tg-box>/);
     assert.match(exemplos, /data-story="components-box--playground"/);
   });
 }
