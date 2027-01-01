@@ -1,0 +1,9 @@
+import { TgBox, TgContainer } from '@auronforge/tangerine-react';
+
+export function Exemplo() {
+  return (
+    <TgContainer size="sm">
+      <TgBox padding="md" surface="subtle">Tangerine</TgBox>
+    </TgContainer>
+  );
+}

@@ -262,3 +262,13 @@ test('HIST-50: o manifesto do Grid traz só columns, gap e span, sem parts, even
     assert.deepEqual([elemento.cssParts ?? [], elemento.events ?? [], elemento.cssProperties ?? []], [[], [], []]);
   }
 });
+
+// HIST-51: contrato público do tg-container (DA-52 e 52a).
+test('HIST-51: o manifesto do tg-container traz só size e a --tg-container-max-width', async () => {
+  const manifesto = JSON.parse(await readFile(new URL('../dist/custom-elements.json', import.meta.url), 'utf8'));
+  const elemento = manifesto.modules.flatMap((m) => m.declarations ?? []).find((d) => d.tagName === 'tg-container');
+  assert.ok(elemento, 'tg-container ausente do manifesto');
+  assert.deepEqual(elemento.attributes.map((a) => a.name), ['size']);
+  assert.deepEqual(elemento.cssProperties.map((p) => p.name), ['--tg-container-max-width']);
+  assert.deepEqual([elemento.cssParts ?? [], elemento.events ?? []], [[], []]);
+});
