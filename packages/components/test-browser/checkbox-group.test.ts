@@ -69,7 +69,19 @@ describe('HIST-55 <tg-checkbox-group>', () => {
   it('CT-55.09: um clique ou Espaço numa filha dá exatamente um input e um change, com value atualizado', async () => {
     const { form, g, c } = await criar('select-all');
     const eventos = contar(g);
-    await userEvent.click(input(c[0]!));
+    // DIAGNÓSTICO TEMPORÁRIO (Firefox)
+    const alvo = input(c[0]!);
+    const r = alvo.getBoundingClientRect();
+    const log: string[] = [`rect ${r.x},${r.y},${r.width},${r.height} vp ${innerWidth}x${innerHeight} disabled ${alvo.disabled} matches ${alvo.matches(':disabled')}`];
+    const nome = (n: unknown) => (n instanceof Element ? `${n.localName}.${n.className}[${n.getAttribute('value') ?? n.getAttribute('part') ?? ''}]` : String((n as Node)?.nodeName));
+    for (const t of ['pointerdown', 'mousedown', 'mouseup', 'click', 'input', 'change']) {
+      window.addEventListener(t, (e) => log.push(`${t} ${e.composedPath().slice(0, 4).map(nome).join(' < ')} prevented=${e.defaultPrevented} x=${(e as MouseEvent).clientX},${(e as MouseEvent).clientY}`), true);
+      alvo.addEventListener(t, () => log.push(`no input: ${t} checked=${alvo.checked}`));
+    }
+    await userEvent.click(alvo);
+    log.push(`depois checked=${alvo.checked} host=${c[0]!.checked}`);
+    log.push(`hit ${nome(c[0]!.shadowRoot!.elementFromPoint(r.x + 10, r.y + 10))}`);
+    expect(log.join('\n')).toBe('');
     expect(eventos).toEqual(['input:a', 'change:a']);
     eventos.length = 0;
     input(c[1]!).focus();
