@@ -84,3 +84,19 @@ for (const caminho of ['/componentes/stack/exemplos/', '/en/componentes/stack/ex
   });
 }
 
+for (const caminho of ['/componentes/grid/exemplos/', '/en/componentes/grid/exemplos/', '/es/componentes/grid/exemplos/']) {
+  test(`o exemplo ao vivo do Grid tem 3 colunas com 8 px de vão: ${caminho}`, async () => {
+    const pagina = await navegador.newPage();
+    try {
+      await pagina.goto(`${origem}${caminho}`, { waitUntil: 'networkidle' });
+      await pagina.waitForFunction(() => customElements.get('tg-grid-item'));
+      const r = await pagina.locator('.tg-exemplo-vivo tg-grid > *').evaluateAll((itens) => itens.map((i) => i.getBoundingClientRect().toJSON()));
+      assert.equal(Math.round(r[1].left - r[0].right), 8);
+      assert.equal(Math.round(r[2].top - r[0].bottom), 8);
+      assert.ok(r[0].width > r[1].width * 2, `span 2: ${r[0].width} e ${r[1].width}`);
+    } finally {
+      await pagina.close();
+    }
+  });
+}
+

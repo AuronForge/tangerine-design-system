@@ -14,3 +14,16 @@ export function converterLista<T extends string>(tag: string, nome: string, vali
     },
   };
 }
+
+/** Conversor de atributo inteiro numa faixa fechada (colunas e `span` do Grid). Fora dela cai no padrão e avisa. */
+export function converterInteiro(tag: string, nome: string, minimo: number, maximo: number, padrao: number) {
+  return {
+    fromAttribute(valor: string | null): number {
+      if (valor === null) return padrao;
+      const numero = Number(valor);
+      if (Number.isInteger(numero) && numero >= minimo && numero <= maximo) return numero;
+      avisar(`<${tag}> ${nome}="${valor}" é inválido; usando "${padrao}". Valores aceitos: inteiros de ${minimo} a ${maximo}.`);
+      return padrao;
+    },
+  };
+}

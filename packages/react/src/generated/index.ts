@@ -4,6 +4,8 @@ export { TgBox } from './tg-box.js';
 export { TgButton } from './tg-button.js';
 export { TgCheckbox } from './tg-checkbox.js';
 export { TgChip } from './tg-chip.js';
+export { TgGrid } from './tg-grid.js';
+export { TgGridItem } from './tg-grid-item.js';
 export { TgHeading } from './tg-heading.js';
 export { TgIcon } from './tg-icon.js';
 export { TgIconButton } from './tg-icon-button.js';

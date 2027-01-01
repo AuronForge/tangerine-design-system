@@ -9,5 +9,7 @@ export { TgProgress } from './progress/progress.js';
 export { TgSkeleton } from './skeleton/skeleton.js';
 export { TgBox } from './box/box.js';
 export { TgStack } from './stack/stack.js';
+export { TgGrid } from './grid/grid.js';
+export { TgGridItem } from './grid/grid-item.js';
 export { TgRadio } from './radio/radio.js';
 export { TgRadioGroup } from './radio-group/radio-group.js';
