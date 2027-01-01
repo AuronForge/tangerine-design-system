@@ -77,6 +77,10 @@
       "types": "./dist/stack.d.ts",
       "default": "./dist/stack.js"
     },
+    "./grid.js": {
+      "types": "./dist/grid.d.ts",
+      "default": "./dist/grid.js"
+    },
     "./box.js": {
       "types": "./dist/box.d.ts",
       "default": "./dist/box.js"
