@@ -1,0 +1,13 @@
+---
+title: Checkbox Group
+head:
+  - tag: title
+    content: "Checkbox Group, Accesibilidad | Tangerine"
+---
+
+## Accesibilidad
+
+- El grupo es un `fieldset` con el nombre de la etiqueta. Cada casilla es un `checkbox` nativo, y la principal usa el estado mixto nativo.
+- La ayuda y el error se enlazan al grupo con `aria-describedby`, y el error tiene ícono, texto y color.
+- Con `required`, la etiqueta muestra "obligatorio", porque un grupo no tiene `aria-required`.
+- No pongas `aria-label` ni `aria-describedby` en el elemento. Usa `label`, `hint` y `accessibleDescription`.

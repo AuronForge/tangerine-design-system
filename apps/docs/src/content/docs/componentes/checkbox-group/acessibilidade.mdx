@@ -1,0 +1,13 @@
+---
+title: Checkbox Group
+head:
+  - tag: title
+    content: "Checkbox Group, Acessibilidade | Tangerine"
+---
+
+## Acessibilidade
+
+- O grupo é um `fieldset` nomeado pela legenda. Cada caixa é um `checkbox` nativo, e a caixa pai usa o estado misto nativo.
+- A dica e o erro ficam ligados ao grupo por `aria-describedby`, e o erro tem ícone, texto e cor.
+- Com `required`, a legenda ganha o texto "obrigatório", porque um grupo não tem `aria-required`.
+- Não coloque `aria-label` nem `aria-describedby` no elemento. Use `label`, `hint` e `accessibleDescription`.

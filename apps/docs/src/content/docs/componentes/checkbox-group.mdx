@@ -1,0 +1,27 @@
+---
+title: Checkbox Group
+description: "Grupo de caixas de seleção, com legenda, dica e erro, que participa do formulário. Maturidade experimental."
+---
+
+**Maturidade:** Experimental
+
+## Visão geral
+
+O Checkbox Group reúne várias caixas (`<tg-checkbox>`) que podem ser marcadas juntas. O grupo é o elemento do formulário: ele mostra a legenda, a dica e o erro e envia o valor de cada caixa marcada com o `name` do grupo.
+
+## Uso
+
+- **Legenda (`label`):** é obrigatória. Ela é o nome do grupo para o leitor de tela.
+- **Caixas (`<tg-checkbox>`):** cada uma tem o seu `value` e o seu `label`. O `name`, o `required`, a dica e o erro ficam no grupo: nas caixas, são ignorados com um aviso em desenvolvimento.
+- **Valor (`value`):** a lista dos `value` das caixas marcadas, na ordem da página. Só existe como propriedade; atribuir marca as caixas, sem disparar evento.
+- **Caixa pai (`select-all`):** mostra "Selecionar todos" antes das opções. Ela marca ou desmarca todas as caixas habilitadas, fica no estado misto quando só parte está marcada e não envia valor.
+- **Obrigatório (`required`):** o formulário só é válido com ao menos uma caixa marcada.
+- **Disposição (`orientation`):** `vertical` (padrão) ou `horizontal`.
+
+## Teclado
+
+Cada caixa, e também a caixa pai, é uma parada de **Tab**, na ordem da página. **Espaço** marca ou desmarca. Não há navegação por setas.
+
+## Eventos
+
+A cada clique ou Espaço chegam ao grupo **um `input` e um `change`**: os da própria caixa ou, na caixa pai, os do grupo. Quando o seu ouvinte roda, o `value` do grupo já tem o valor novo. Alterar o valor por código não dispara nada. Não há eventos `tg-*`.

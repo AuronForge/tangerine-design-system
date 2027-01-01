@@ -4,7 +4,7 @@ import type { Locale } from './playground';
 
 type Textos = Record<string, string>;
 
-export const DESCRICOES: Record<'tg-button' | 'tg-icon-button' | 'tg-icon' | 'tg-heading' | 'tg-text' | 'tg-link' | 'tg-text-input' | 'tg-checkbox' | 'tg-switch' | 'tg-radio-group' | 'tg-radio' | 'tg-chip' | 'tg-badge' | 'tg-progress' | 'tg-skeleton' | 'tg-box' | 'tg-stack' | 'tg-grid' | 'tg-grid-item', Record<Exclude<Locale, 'pt'>, Textos>> = {
+export const DESCRICOES: Record<'tg-button' | 'tg-icon-button' | 'tg-icon' | 'tg-heading' | 'tg-text' | 'tg-link' | 'tg-text-input' | 'tg-checkbox' | 'tg-switch' | 'tg-radio-group' | 'tg-radio' | 'tg-checkbox-group' | 'tg-chip' | 'tg-badge' | 'tg-progress' | 'tg-skeleton' | 'tg-box' | 'tg-stack' | 'tg-grid' | 'tg-grid-item', Record<Exclude<Locale, 'pt'>, Textos>> = {
   'tg-button': {
     en: {
       color: 'Action color.',
@@ -295,6 +295,48 @@ export const DESCRICOES: Record<'tg-button' | 'tg-icon-button' | 'tg-icon' | 'tg
       disabled: 'Deshabilita todas las opciones. El valor no se envía.',
       'part:label': 'La etiqueta del grupo.',
       'part:group': 'El contenedor `radiogroup` que reúne las opciones.',
+      'part:hint': 'El texto de ayuda.',
+      'part:error': 'El mensaje de error.',
+    },
+  },
+  'tg-checkbox-group': {
+    en: {
+      value: 'The `value` of each checked box, in DOM order. Setting it checks the matching boxes, with no event. It has no attribute.',
+      orientation: 'Layout of the boxes.',
+      selectAll: 'Shows the "Select all" box, which checks or unchecks every enabled box. It submits no value.',
+      errorMessage: 'Error message shown below the group when it is invalid.',
+      invalid: 'Marks the group as invalid and shows the error.',
+      required: 'At least one box must be checked. The legend shows "required".',
+      name: 'Group name, used when the form is submitted: one entry for each checked box.',
+      label: 'Legend of the group: its name. Required.',
+      labelHidden: 'Hides the legend visually and keeps it as the accessible name.',
+      hint: 'Help text shown below the group.',
+      accessibleDescription: 'Extra accessible description, announced after the name.',
+      disabled: 'Disables all the boxes. No value is submitted.',
+      slot: 'The `<tg-checkbox>` elements of the group.',
+      'part:label': 'The legend of the group.',
+      'part:group': 'The container of the boxes.',
+      'part:select-all': 'The "Select all" box.',
+      'part:hint': 'The hint text.',
+      'part:error': 'The error message.',
+    },
+    es: {
+      value: 'El `value` de cada casilla marcada, en el orden del DOM. Asignarlo marca las casillas correspondientes, sin evento. No tiene atributo.',
+      orientation: 'Disposición de las casillas.',
+      selectAll: 'Muestra la casilla "Seleccionar todo", que marca o desmarca todas las casillas habilitadas. No envía valor.',
+      errorMessage: 'Mensaje de error mostrado debajo del grupo cuando no es válido.',
+      invalid: 'Marca el grupo como no válido y muestra el error.',
+      required: 'Al menos una casilla debe estar marcada. La etiqueta muestra "obligatorio".',
+      name: 'Nombre del grupo, usado al enviar el formulario: una entrada por casilla marcada.',
+      label: 'Etiqueta del grupo: su nombre. Obligatoria.',
+      labelHidden: 'Oculta la etiqueta visualmente y la mantiene como nombre accesible.',
+      hint: 'Texto de ayuda mostrado debajo del grupo.',
+      accessibleDescription: 'Descripción accesible adicional, anunciada después del nombre.',
+      disabled: 'Deshabilita todas las casillas. No se envía ningún valor.',
+      slot: 'Los `<tg-checkbox>` del grupo.',
+      'part:label': 'La etiqueta del grupo.',
+      'part:group': 'El contenedor de las casillas.',
+      'part:select-all': 'La casilla "Seleccionar todo".',
       'part:hint': 'El texto de ayuda.',
       'part:error': 'El mensaje de error.',
     },

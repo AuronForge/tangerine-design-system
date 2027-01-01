@@ -1,0 +1,27 @@
+---
+title: Checkbox Group
+description: "A group of checkboxes, with legend, hint and error, that takes part in the form. Experimental maturity."
+---
+
+**Maturity:** Experimental
+
+## Overview
+
+Checkbox Group gathers several boxes (`<tg-checkbox>`) that can be checked together. The group is the form element: it shows the legend, hint and error and submits the value of each checked box under the group `name`.
+
+## Usage
+
+- **Legend (`label`):** required. It is the name of the group for screen readers.
+- **Boxes (`<tg-checkbox>`):** each one has its own `value` and `label`. `name`, `required`, hint and error belong to the group: on the boxes they are ignored, with a warning in development.
+- **Value (`value`):** the list of `value`s of the checked boxes, in page order. It is a property only; setting it checks the boxes and fires no event.
+- **Parent box (`select-all`):** shows "Select all" before the options. It checks or unchecks every enabled box, is mixed when only some are checked and submits no value.
+- **Required (`required`):** the form is valid only with at least one box checked.
+- **Layout (`orientation`):** `vertical` (default) or `horizontal`.
+
+## Keyboard
+
+Each box, including the parent one, is a **Tab** stop, in page order. **Space** checks or unchecks it. There is no arrow key navigation.
+
+## Events
+
+Each click or Space brings **one `input` and one `change`** to the group: those of the box itself or, on the parent box, those of the group. When your listener runs, the group `value` is already up to date. Changing the value in code fires nothing. There are no `tg-*` events.

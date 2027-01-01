@@ -1,0 +1,20 @@
+---
+title: Checkbox Group
+head:
+  - tag: title
+    content: "Checkbox Group, Exemplos | Tangerine"
+---
+
+import ExemploEmAbas from '../../../../components/ExemploEmAbas.astro';
+
+## Exemplo
+
+<ExemploEmAbas story="checkbox-group-playground" lang="pt-BR" componente="checkbox-group" />
+
+## React
+
+Use `TgCheckboxGroup` e `TgCheckbox` de `@auronforge/tangerine-react`. Passe `value` (uma lista) e atualize o estado no `onChange`, com `e.currentTarget.value`. Sem `value`, o grupo é não controlado.
+
+## Angular
+
+Importe `TgValueAccessor` de `@auronforge/tangerine-angular`, além do `CUSTOM_ELEMENTS_SCHEMA`. O valor do `formControl`, do `ngModel` ou do `[(value)]` é uma lista de textos (`string[]`).

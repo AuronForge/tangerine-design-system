@@ -1,0 +1,13 @@
+---
+title: Checkbox Group
+head:
+  - tag: title
+    content: "Checkbox Group, Accessibility | Tangerine"
+---
+
+## Accessibility
+
+- The group is a `fieldset` named by the legend. Each box is a native `checkbox`, and the parent box uses the native mixed state.
+- Hint and error are linked to the group with `aria-describedby`, and the error has an icon, text and color.
+- With `required`, the legend shows "required", because a group has no `aria-required`.
+- Do not put `aria-label` or `aria-describedby` on the element. Use `label`, `hint` and `accessibleDescription`.
