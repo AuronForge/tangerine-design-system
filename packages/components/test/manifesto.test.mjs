@@ -262,3 +262,14 @@ test('HIST-52: o manifesto do tg-surface traz elevation, padding e surface, a va
   assert.deepEqual(surface.events ?? [], []);
   assert.deepEqual((surface.cssProperties ?? []).map((c) => c.name), ['--tg-surface-radius']);
 });
+
+// HIST-50: contrato público do tg-grid e do tg-grid-item (DA-52).
+test('HIST-50: o manifesto do Grid traz só columns, gap e span, sem parts, eventos nem variável CSS', async () => {
+  const manifesto = JSON.parse(await readFile(new URL('../dist/custom-elements.json', import.meta.url), 'utf8'));
+  for (const [tag, atributos] of [['tg-grid', ['columns', 'gap']], ['tg-grid-item', ['span']]]) {
+    const elemento = manifesto.modules.flatMap((m) => m.declarations ?? []).find((d) => d.tagName === tag);
+    assert.ok(elemento, `${tag} ausente do manifesto`);
+    assert.deepEqual(elemento.attributes.map((a) => a.name).sort(), atributos);
+    assert.deepEqual([elemento.cssParts ?? [], elemento.events ?? [], elemento.cssProperties ?? []], [[], [], []]);
+  }
+});

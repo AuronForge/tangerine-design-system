@@ -147,6 +147,13 @@ export const COMPONENTES = [
     en: { nome: 'Surface', descricao: 'Visual card with a border, radius and theme shadow.', rotulo: '' },
     es: { nome: 'Surface', descricao: 'Tarjeta visual con borde, radio y sombra del tema.', rotulo: '' },
   },
+  {
+    slug: 'grid', tags: ['tg-grid', 'tg-grid-item'], grupo: 'layout', estado: 'experimental', destaque: false, abas: true,
+    previa: () => '<tg-grid columns="3" gap="sm" style="width:100%"><tg-grid-item span="2"><tg-box padding="sm" surface="subtle">A</tg-box></tg-grid-item><tg-box padding="sm" surface="subtle">B</tg-box><tg-box padding="sm" surface="subtle">C</tg-box></tg-grid>',
+    pt: { nome: 'Grid', descricao: 'Grade de 1 a 12 colunas iguais.', rotulo: '' },
+    en: { nome: 'Grid', descricao: 'A grid of 1 to 12 equal columns.', rotulo: '' },
+    es: { nome: 'Grid', descricao: 'Cuadrícula de 1 a 12 columnas iguales.', rotulo: '' },
+  },
 ];
 
 /** Componentes de um grupo, na ordem do registro. */

@@ -4,7 +4,7 @@ import type { Locale } from './playground';
 
 type Textos = Record<string, string>;
 
-export const DESCRICOES: Record<'tg-button' | 'tg-icon-button' | 'tg-icon' | 'tg-heading' | 'tg-text' | 'tg-link' | 'tg-text-input' | 'tg-checkbox' | 'tg-switch' | 'tg-radio-group' | 'tg-radio' | 'tg-chip' | 'tg-badge' | 'tg-progress' | 'tg-skeleton' | 'tg-box' | 'tg-stack' | 'tg-surface', Record<Exclude<Locale, 'pt'>, Textos>> = {
+export const DESCRICOES: Record<'tg-button' | 'tg-icon-button' | 'tg-icon' | 'tg-heading' | 'tg-text' | 'tg-link' | 'tg-text-input' | 'tg-checkbox' | 'tg-switch' | 'tg-radio-group' | 'tg-radio' | 'tg-chip' | 'tg-badge' | 'tg-progress' | 'tg-skeleton' | 'tg-box' | 'tg-stack' | 'tg-grid' | 'tg-grid-item' | 'tg-surface', Record<Exclude<Locale, 'pt'>, Textos>> = {
   'tg-button': {
     en: {
       color: 'Action color.',
@@ -441,6 +441,28 @@ export const DESCRICOES: Record<'tg-button' | 'tg-icon-button' | 'tg-icon' | 'tg
       surface: 'Fondo: `none` (sin fondo), `raised` (la superficie elevada del tema) o `subtle`.',
       slot: 'El contenido de la tarjeta.',
       '--tg-surface-radius': 'Radio del borde (por defecto: `--tg-radius-md`, 8 px).',
+    },
+  },
+  'tg-grid': {
+    en: {
+      columns: 'Number of columns, from 1 to 12.',
+      gap: 'Space between cells: `none`, `xs`, `sm`, `md`, `lg` or `xl`. On screens narrower than 640 px, `xl` counts as `sm`.',
+      slot: 'The items of the grid.',
+    },
+    es: {
+      columns: 'Número de columnas, de 1 a 12.',
+      gap: 'Espacio entre celdas: `none`, `xs`, `sm`, `md`, `lg` o `xl`. En pantallas de menos de 640 px, `xl` vale `sm`.',
+      slot: 'Los elementos de la cuadrícula.',
+    },
+  },
+  'tg-grid-item': {
+    en: {
+      span: 'Number of columns the item takes, from 1 to 12.',
+      slot: 'The content of the cell.',
+    },
+    es: {
+      span: 'Número de columnas que ocupa el elemento, de 1 a 12.',
+      slot: 'El contenido de la celda.',
     },
   },
 };

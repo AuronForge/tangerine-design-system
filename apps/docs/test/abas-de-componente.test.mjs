@@ -21,6 +21,11 @@ const ROTULOS = {
 };
 // Títulos de nível 2 das páginas de antes da divisão, por componente e idioma (escritos uma vez, da develop de 29/12): nenhum pode se perder nas abas.
 const TITULOS = {
+  grid: {
+    pt: ['Visão geral', 'Uso', 'Telas menores', 'Fazer e evitar', 'Exemplo', 'API de código: tg-grid', 'API de código: tg-grid-item', 'Acessibilidade'],
+    en: ['Overview', 'Usage', 'Smaller screens', 'Do and don’t', 'Example', 'Code API: tg-grid', 'Code API: tg-grid-item', 'Accessibility'],
+    es: ['Descripción general', 'Uso', 'Pantallas más pequeñas', 'Qué hacer y qué evitar', 'Ejemplo', 'API de código: tg-grid', 'API de código: tg-grid-item', 'Accesibilidad'],
+  },
   stack: {
     pt: ['Visão geral', 'Uso', 'Fazer e evitar', 'Exemplo', 'API de código', 'Acessibilidade'],
     en: ['Overview', 'Usage', 'Do and don’t', 'Example', 'Code API', 'Accessibility'],

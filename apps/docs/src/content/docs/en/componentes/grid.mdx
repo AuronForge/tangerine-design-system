@@ -1,0 +1,47 @@
+---
+title: Grid
+description: "A grid of 1 to 12 equal columns. Experimental maturity."
+---
+
+**Maturity:** Experimental
+
+## Overview
+
+Grid places items in equal columns, so you do not need to write grid CSS. To make an item take more than one column, use `tg-grid-item`. Neither has a role, focus or events.
+
+## Usage
+
+- **`columns`:** from 1 to 12 (default 12).
+- **`gap`:** `none`, `xs` (4 px), `sm` (8 px), `md` (16 px, default), `lg` (24 px) or `xl` (32 px).
+- **`span`** (on `tg-grid-item`): how many columns the item takes, from 1 to 12 (default 1). A `span` larger than `columns` is capped at `columns`.
+- A child that is not a `tg-grid-item` takes 1 column.
+
+**Minimum width:** with 12 columns and `gap="md"`, the spaces between columns add up to 176 px. In smaller containers, use fewer columns or a smaller `gap`, so the cell content does not overflow.
+
+## Smaller screens
+
+Below 640 px, `gap="xl"` counts as `sm` (8 px), so 12 columns fit a 320 px screen. The number of columns does not change by itself: on a smaller screen, change it in your CSS.
+
+```css
+@media (max-width: 639.98px) {
+  tg-grid.fields {
+    grid-template-columns: 1fr;
+  }
+  tg-grid.fields > tg-grid-item {
+    grid-column: auto;
+  }
+}
+```
+
+## Do and don't
+
+**Do**
+
+- Use Grid for columns of equal width, such as form fields or a list of cards.
+- Use fewer columns on a smaller screen.
+
+**Don't**
+
+- Put `span` on a plain element: only `tg-grid-item` understands it.
+- Change the visual order with CSS (`order`, grid placement): reading and keyboard follow the source.
+- Use Grid for tabular data: use `table` for that.
