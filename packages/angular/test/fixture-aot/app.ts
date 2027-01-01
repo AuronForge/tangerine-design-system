@@ -14,6 +14,7 @@ import { TgCheckedAccessor, TgValueAccessor } from '@auronforge/tangerine-angula
     <form [formGroup]="grupo"><tg-text-input label="E-mail" type="email" formControlName="email"></tg-text-input></form>
     <tg-text-input label="Cidade" [(ngModel)]="cidade"></tg-text-input>
     <tg-text-input label="Rua" [(value)]="rua"></tg-text-input>
+    <tg-password-input label="Senha" [formControl]="senha"></tg-password-input>
     <tg-checkbox label="Aceito" [formControl]="aceito"></tg-checkbox>
     <tg-checkbox label="Novidades" [(checked)]="novidades"></tg-checkbox>
     <tg-switch label="Notificações" [formControl]="notificacoes"></tg-switch>
@@ -25,6 +26,7 @@ import { TgCheckedAccessor, TgValueAccessor } from '@auronforge/tangerine-angula
 })
 export class Exemplo {
   nome = new FormControl('');
+  senha = new FormControl('');
   grupo = new FormGroup({ email: new FormControl('') });
   cidade = '';
   rua = '';

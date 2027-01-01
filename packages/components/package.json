@@ -73,6 +73,10 @@
       "types": "./dist/progress.d.ts",
       "default": "./dist/progress.js"
     },
+    "./password-input.js": {
+      "types": "./dist/password-input.d.ts",
+      "default": "./dist/password-input.js"
+    },
     "./stack.js": {
       "types": "./dist/stack.d.ts",
       "default": "./dist/stack.js"

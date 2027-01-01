@@ -1,0 +1,5 @@
+import { TgPasswordInput } from '@auronforge/tangerine-react';
+
+export function Exemplo() {
+  return <TgPasswordInput label="Senha" name="senha" hint="Mínimo de 8 caracteres" autocomplete="new-password" />;
+}

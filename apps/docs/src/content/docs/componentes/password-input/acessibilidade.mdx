@@ -1,0 +1,14 @@
+---
+title: Password Input
+head:
+  - tag: title
+    content: "Password Input, Acessibilidade | Tangerine"
+---
+
+## Acessibilidade
+
+- O campo usa um `<input>` nativo. O rótulo visível é o nome acessível, e a dica, o erro e a descrição extra ficam ligados por `aria-describedby`.
+- O botão é um `<button>` nativo, com alvo de pelo menos 24 px, foco visível e nome fixo "Mostrar senha". O estado vem de `aria-pressed`, e os ícones são decorativos.
+- O botão fica sempre na ordem do Tab: quem usa teclado ou leitor de tela consegue conferir a senha.
+- O erro não depende só da cor: tem ícone, texto e borda mais grossa.
+- Não coloque `aria-label` nem `aria-describedby` no elemento. Use `label`, `hint` e `accessibleDescription`.

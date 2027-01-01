@@ -41,6 +41,7 @@ export const STORIES_DA_DOCUMENTACAO = {
   'box-playground': { meta: 'components-box', story: 'playground' },
   'stack-playground': { meta: 'components-stack', story: 'playground' },
   'grid-playground': { meta: 'components-grid', story: 'playground' },
+  'password-input-playground': { meta: 'components-password-input', story: 'playground' },
 } as const;
 
 export type ChaveDeStory = keyof typeof STORIES_DA_DOCUMENTACAO;

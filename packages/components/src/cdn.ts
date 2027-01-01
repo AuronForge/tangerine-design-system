@@ -8,6 +8,7 @@ export { TgBadge } from './badge/badge.js';
 export { TgProgress } from './progress/progress.js';
 export { TgSkeleton } from './skeleton/skeleton.js';
 export { TgBox } from './box/box.js';
+export { TgPasswordInput } from './password-input/password-input.js';
 export { TgStack } from './stack/stack.js';
 export { TgGrid } from './grid/grid.js';
 export { TgGridItem } from './grid/grid-item.js';
