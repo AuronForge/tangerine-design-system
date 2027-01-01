@@ -16,6 +16,8 @@ Grid coloca elementos en columnas iguales, para que no tengas que escribir CSS d
 - **`span`** (en `tg-grid-item`): cuántas columnas ocupa el elemento, de 1 a 12 (por defecto 1). Un `span` mayor que `columns` se limita a `columns`.
 - Un hijo que no es `tg-grid-item` ocupa 1 columna.
 
+**Ancho mínimo:** con 12 columnas y `gap="md"`, solo los espacios suman 176 px, y en contenedores de unos 246 px o menores el contenido de las celdas se desborda. En contenedores menores, usa menos columnas o un `gap` menor.
+
 ## Pantallas más pequeñas
 
 Por debajo de 640 px, `gap="xl"` vale `sm` (8 px), para que 12 columnas quepan en una pantalla de 320 px. El número de columnas no cambia solo: en una pantalla más pequeña, cámbialo en tu CSS.

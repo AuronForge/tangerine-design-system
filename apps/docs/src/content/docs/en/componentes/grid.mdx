@@ -16,6 +16,8 @@ Grid places items in equal columns, so you do not need to write grid CSS. To mak
 - **`span`** (on `tg-grid-item`): how many columns the item takes, from 1 to 12 (default 1). A `span` larger than `columns` is capped at `columns`.
 - A child that is not a `tg-grid-item` takes 1 column.
 
+**Minimum width:** with 12 columns and `gap="md"`, the gaps alone add up to 176 px, and in containers of about 246 px or smaller the cell content overflows. In smaller containers, use fewer columns or a smaller `gap`.
+
 ## Smaller screens
 
 Below 640 px, `gap="xl"` counts as `sm` (8 px), so 12 columns fit a 320 px screen. The number of columns does not change by itself: on a smaller screen, change it in your CSS.
