@@ -7,7 +7,7 @@ import { test } from 'node:test';
 const ler = (caminho) => readFile(new URL(caminho, import.meta.url), 'utf8');
 const IDIOMAS = { pt: ['componentes', 'Salvar'], en: ['en/componentes', 'Save'], es: ['es/componentes', 'Guardar'] };
 
-for (const slug of ['checkbox', 'switch', 'radio-group', 'text-input']) {
+for (const slug of ['checkbox', 'checkbox-group', 'switch', 'radio-group', 'text-input']) {
   for (const [idioma, [rota, rotulo]] of Object.entries(IDIOMAS)) {
     test(`HIST-45: os exemplos de ${slug} em ${idioma} mostram o botão como "${rotulo}"`, async () => {
       const html = await ler(`../dist/${rota}/${slug}/exemplos/index.html`);

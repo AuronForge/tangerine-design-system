@@ -13,6 +13,7 @@ export { TgStack } from './stack/stack.js';
 export { TgSurface } from './surface/surface.js';
 export { TgGrid } from './grid/grid.js';
 export { TgGridItem } from './grid/grid-item.js';
+export { TgCheckboxGroup } from './checkbox-group/checkbox-group.js';
 export { TgContainer } from './container/container.js';
 export { TgRadio } from './radio/radio.js';
 export { TgRadioGroup } from './radio-group/radio-group.js';

@@ -101,6 +101,10 @@
       "types": "./dist/skeleton.d.ts",
       "default": "./dist/skeleton.js"
     },
+    "./checkbox-group.js": {
+      "types": "./dist/checkbox-group.d.ts",
+      "default": "./dist/checkbox-group.js"
+    },
     "./radio.js": {
       "types": "./dist/radio.d.ts",
       "default": "./dist/radio.js"

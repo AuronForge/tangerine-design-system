@@ -64,6 +64,13 @@ export const COMPONENTES = [
     es: { nome: 'Casilla de verificación', descricao: 'Marcar o desmarcar, con etiqueta, ayuda y error.', rotulo: 'Acepto' },
   },
   {
+    slug: 'checkbox-group', tags: ['tg-checkbox-group'], grupo: 'formulario', estado: 'experimental', destaque: false, abas: true,
+    previa: (r) => `<tg-checkbox-group label="${r}"><tg-checkbox value="a" label="A" checked></tg-checkbox><tg-checkbox value="b" label="B"></tg-checkbox></tg-checkbox-group>`,
+    pt: { nome: 'Grupo de caixas de seleção', descricao: 'Várias opções marcáveis, com legenda, dica e erro.', rotulo: 'Interesses' },
+    en: { nome: 'Checkbox Group', descricao: 'Several checkable options, with legend, hint and error.', rotulo: 'Interests' },
+    es: { nome: 'Grupo de casillas', descricao: 'Varias opciones marcables, con etiqueta, ayuda y error.', rotulo: 'Intereses' },
+  },
+  {
     slug: 'switch', tags: ['tg-switch'], grupo: 'formulario', estado: 'experimental', destaque: false, abas: true,
     previa: (r) => `<tg-switch label="${r}" checked></tg-switch>`,
     pt: { nome: 'Interruptor', descricao: 'Liga e desliga, com rótulo e dica.', rotulo: 'Avisos' },

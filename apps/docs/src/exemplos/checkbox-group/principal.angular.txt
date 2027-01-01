@@ -1,0 +1,14 @@
+import { CUSTOM_ELEMENTS_SCHEMA, Component } from '@angular/core';
+import '@auronforge/tangerine-components/checkbox-group.js';
+
+@Component({
+  selector: 'app-exemplo',
+  standalone: true,
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  template: `<tg-checkbox-group label="Interesses" name="interesses" select-all>
+      <tg-checkbox value="esporte" label="Esporte" checked></tg-checkbox>
+      <tg-checkbox value="musica" label="Música"></tg-checkbox>
+      <tg-checkbox value="cinema" label="Cinema"></tg-checkbox>
+    </tg-checkbox-group>`,
+})
+export class ExemploComponent {}

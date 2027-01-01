@@ -3,6 +3,7 @@ export { TgBadge } from './tg-badge.js';
 export { TgBox } from './tg-box.js';
 export { TgButton } from './tg-button.js';
 export { TgCheckbox } from './tg-checkbox.js';
+export { TgCheckboxGroup } from './tg-checkbox-group.js';
 export { TgChip } from './tg-chip.js';
 export { TgContainer } from './tg-container.js';
 export { TgGrid } from './tg-grid.js';

@@ -55,11 +55,15 @@ export class TgCheckbox extends CampoMarcavel(CampoValidavel) {
     this.estado('indeterminate', this.indeterminate);
     this.#avisarMistoSemFilhos();
     super.updated();
+    // Num grupo, o valor e a caixa pai são dele: avisa quando a caixa muda sem evento (por código, ao entrar ou ao redefinir).
+    this.closest<HTMLElement & { caixaAtualizada?(): void }>('tg-checkbox-group')?.caixaAtualizada?.();
   }
 
   /** O estado misto representa um grupo com filhos marcados e não marcados (A11y, 25/12). Sem outro checkbox por perto, é erro de uso. */
   #avisarMistoSemFilhos(): void {
     if (!emDesenvolvimento || !this.indeterminate || this.#avisouMisto) return;
+    // A caixa pai do `tg-checkbox-group` fica no shadow dele, longe das filhas.
+    if ((this.getRootNode() as Partial<ShadowRoot>).host?.localName === 'tg-checkbox-group') return;
     const escopo = this.closest('fieldset, [role="group"], form') ?? this.getRootNode();
     const outros = (escopo as ParentNode).querySelectorAll?.('tg-checkbox, input[type="checkbox"]') ?? [];
     if (Array.from(outros).some((c) => c !== this)) return;

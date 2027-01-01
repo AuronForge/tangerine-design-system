@@ -1,0 +1,11 @@
+import { TgCheckbox, TgCheckboxGroup } from '@auronforge/tangerine-react';
+
+export function Exemplo() {
+  return (
+    <TgCheckboxGroup label="Interesses" name="interesses" selectAll>
+      <TgCheckbox value="esporte" label="Esporte" checked />
+      <TgCheckbox value="musica" label="Música" />
+      <TgCheckbox value="cinema" label="Cinema" />
+    </TgCheckboxGroup>
+  );
+}

@@ -33,6 +33,7 @@ export const STORIES_DA_DOCUMENTACAO = {
   'text-input-playground': { meta: 'components-text-input', story: 'playground' },
   'checkbox-playground': { meta: 'components-checkbox', story: 'playground' },
   'switch-playground': { meta: 'components-switch', story: 'playground' },
+  'checkbox-group-playground': { meta: 'components-checkbox-group', story: 'playground' },
   'radio-group-playground': { meta: 'components-radio-group', story: 'playground' },
   'heading-playground': { meta: 'components-heading', story: 'playground' },
   'link-playground': { meta: 'components-link', story: 'playground' },

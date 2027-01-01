@@ -22,6 +22,10 @@ export const TROCAS = {
     es: [['Receber novidades', 'Recibir novedades'], ['No máximo uma por semana', 'Como máximo una por semana']],
   },
   switch: { en: [['Avisos', 'Alerts']], es: [] },
+  'checkbox-group': {
+    en: [['Interesses', 'Interests'], ['Esporte', 'Sports'], ['Música', 'Music'], ['Cinema', 'Movies']],
+    es: [['Interesses', 'Intereses'], ['Esporte', 'Deporte'], ['Cinema', 'Cine']],
+  },
   'radio-group': {
     en: [['Plano', 'Plan'], ['Básico', 'Basic'], ['Empresa', 'Business']],
     es: [['Plano', 'Plan']],

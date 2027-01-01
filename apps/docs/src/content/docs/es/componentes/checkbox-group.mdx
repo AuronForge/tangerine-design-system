@@ -1,0 +1,27 @@
+---
+title: Checkbox Group
+description: "Grupo de casillas de verificación, con etiqueta, ayuda y error, que participa en el formulario. Madurez experimental."
+---
+
+**Madurez:** Experimental
+
+## Descripción general
+
+Checkbox Group reúne varias casillas (`<tg-checkbox>`) que se pueden marcar juntas. El grupo es el elemento del formulario: muestra la etiqueta, la ayuda y el error y envía el valor de cada casilla marcada con el `name` del grupo.
+
+## Uso
+
+- **Etiqueta (`label`):** es obligatoria. Es el nombre del grupo para el lector de pantalla.
+- **Casillas (`<tg-checkbox>`):** cada una tiene su `value` y su `label`. El `name`, el `required`, la ayuda y el error son del grupo: en las casillas se ignoran, con un aviso en desarrollo.
+- **Valor (`value`):** la lista de los `value` de las casillas marcadas, en el orden de la página. Solo existe como propiedad; asignarlo marca las casillas, sin disparar eventos.
+- **Casilla principal (`select-all`):** muestra "Seleccionar todo" antes de las opciones. Marca o desmarca todas las casillas habilitadas, queda en estado mixto cuando solo algunas están marcadas y no envía valor.
+- **Obligatorio (`required`):** el formulario solo es válido con al menos una casilla marcada.
+- **Disposición (`orientation`):** `vertical` (por defecto) u `horizontal`.
+
+## Teclado
+
+Cada casilla, también la principal, es una parada de **Tab**, en el orden de la página. **Espacio** la marca o desmarca. No hay navegación con flechas.
+
+## Eventos
+
+Cada clic o Espacio hace llegar al grupo **un `input` y un `change`**: los de la propia casilla o, en la casilla principal, los del grupo. Cuando se ejecuta tu oyente, el `value` del grupo ya está actualizado. Cambiar el valor por código no dispara nada. No hay eventos `tg-*`.
