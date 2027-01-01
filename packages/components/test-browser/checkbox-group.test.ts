@@ -20,9 +20,6 @@ async function assentar(g: TgCheckboxGroup): Promise<void> {
 async function criar(atributos = '', filhas = TRES): Promise<{ form: HTMLFormElement; g: TgCheckboxGroup; c: TgCheckbox[] }> {
   const form = document.createElement('form');
   form.innerHTML = `<tg-checkbox-group lang="pt-BR" name="interesses" label="Interesses" ${atributos}>${filhas}</tg-checkbox-group><button type="reset">r</button>`;
-  // No Firefox do CI, o clique perto de (10, 65) da página de teste não chega ao documento (nenhum `pointerdown`), embora o
-  // `elementFromPoint` aponte a caixa. O recuo tira os alvos desse canto; as asserções de evento não mudam.
-  form.style.padding = '120px 0 0 120px';
   document.body.append(form);
   criados.push(form);
   const g = form.querySelector('tg-checkbox-group') as TgCheckboxGroup;
@@ -52,7 +49,10 @@ describe('HIST-55 <tg-checkbox-group>', () => {
     form.requestSubmit();
     await assentar(g);
     expect(g.shadowRoot!.querySelector('#erro')?.textContent).toContain('Selecione ao menos uma opção');
-    await userEvent.click(input(c[1]!));
+    // Pelo teclado, e não por clique: no Firefox, o balão nativo do `requestSubmit` cobre a caixa de baixo e engole o clique.
+    // Focar outra caixa fecha o balão, que senão continuaria sobre o mesmo ponto no teste seguinte.
+    input(c[1]!).focus();
+    await userEvent.keyboard(' ');
     await assentar(g);
     expect([form.checkValidity(), g.shadowRoot!.querySelector('#erro')]).toEqual([true, null]);
   });
