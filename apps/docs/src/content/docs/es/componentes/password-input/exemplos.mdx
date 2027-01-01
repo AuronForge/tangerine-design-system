@@ -22,7 +22,7 @@ Usa el adaptador `TgPasswordInput` de `@auronforge/tangerine-react`, y no la eti
    ```
 
 2. **`onChange` no es el `onChange` de React.** Aquí se dispara en la confirmación. Para reaccionar a cada tecla, usa `onInput`.
-3. **`revealed` es una propiedad.** Pasa `revealed={visible}` si quieres controlar la visibilidad desde tu estado.
+3. **`revealed` es una propiedad de un solo sentido.** Pasa `revealed={visible}` para definir la visibilidad inicial o forzarla desde el código. El botón del campo también la cambia y el componente no avisa a React, así que tu estado no sigue el clic. Para saber el valor actual, lee `ref.current.revealed`.
 4. **Bibliotecas de formularios.** Con React Hook Form, usa `Controller`, con `onInput`, `onBlur` y `ref`.
 
 ## Angular
