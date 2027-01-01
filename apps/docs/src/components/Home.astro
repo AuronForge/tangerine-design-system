@@ -1,0 +1,75 @@
+---
+// Home nova (HIST-44): apresentação, dois botões, três argumentos, componentes em destaque (do registro) e guias.
+// O texto vem de src/lib/home-textos.mjs e o conteúdo é o mesmo nos três idiomas. Sem exemplo com código (ele fica na página do componente).
+import { getCollection } from 'astro:content';
+import { ESTADOS, COMPONENTES } from '../lib/componentes.mjs';
+import { GUIAS_DA_HOME, HOME } from '../lib/home-textos.mjs';
+
+interface Props {
+  lang: 'pt' | 'en' | 'es';
+}
+const { lang } = Astro.props;
+const t = HOME[lang];
+const prefixo = { pt: '', en: '/en', es: '/es' }[lang];
+const idPrefixo = { pt: '', en: 'en/', es: 'es/' }[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const destaques = COMPONENTES.filter((c) => c.destaque);
+const paginas = await getCollection('docs');
+const guias = GUIAS_DA_HOME.map((slug) => {
+  const pagina = paginas.find((p) => p.id === `${idPrefixo}${slug}`);
+  if (!pagina) throw new Error(`Home: falta a página ${idPrefixo}${slug}`);
+  return { href: `${prefixo}/${slug}/`, titulo: pagina.data.title, descricao: pagina.data.description };
+});
+---
+
+<div class="tg-home">
+  <p class="tg-home-frase">{t.frase}</p>
+  <p class="tg-home-acoes">
+    <a class="tg-acao tg-acao-primaria" href={`${prefixo}/guias/instalacao/`}>{t.comecar}</a>
+    <a class="tg-acao tg-acao-secundaria" href={`${prefixo}/componentes/`}>{t.verComponentes}</a>
+  </p>
+
+  <section aria-label={t.argumentosRotulo}>
+    <ul class="tg-cartoes tg-home-argumentos" role="list">
+      {
+        t.argumentos.map((a) => (
+          <li class="tg-cartao">
+            <h2>{a.titulo}</h2>
+            <p class="tg-cartao-texto">{a.texto}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="tg-home-destaques">
+    <h2 id="tg-home-destaques">{t.destaques}</h2>
+    <ul class="tg-cartoes" role="list">
+      {
+        destaques.map((c) => (
+          <li class="tg-cartao" data-componente={c.slug} data-estado={c.estado}>
+            <div class="tg-previa" aria-hidden="true" inert set:html={c.previa(c[lang].rotulo)} />
+            <h3><a href={`${prefixo}/componentes/${c.slug}/`}>{c[lang].nome}</a></h3>
+            <p class="tg-cartao-texto">{c[lang].descricao}</p>
+            <p class="tg-estado">{ESTADOS[c.estado][lang]}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="tg-home-guias">
+    <h2 id="tg-home-guias">{t.guias}</h2>
+    <ul class="tg-cartoes" role="list" data-bloco="guias">
+      {
+        guias.map((g) => (
+          <li class="tg-cartao">
+            <h3><a href={g.href}>{g.titulo}</a></h3>
+            {g.descricao && <p class="tg-cartao-texto">{g.descricao}</p>}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</div>
+<script is:inline type="module" src={`${base}/exemplos/tangerine.js`}></script>
