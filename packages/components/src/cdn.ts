@@ -9,6 +9,7 @@ export { TgProgress } from './progress/progress.js';
 export { TgSkeleton } from './skeleton/skeleton.js';
 export { TgBox } from './box/box.js';
 export { TgStack } from './stack/stack.js';
+export { TgSurface } from './surface/surface.js';
 export { TgGrid } from './grid/grid.js';
 export { TgGridItem } from './grid/grid-item.js';
 export { TgContainer } from './container/container.js';

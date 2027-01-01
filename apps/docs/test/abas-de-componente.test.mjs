@@ -41,6 +41,11 @@ const TITULOS = {
     en: ['Overview', 'Usage', 'Box or Surface', 'Do and don’t', 'Example', 'Code API', 'Accessibility'],
     es: ['Descripción general', 'Uso', 'Box o Surface', 'Qué hacer y qué evitar', 'Ejemplo', 'API de código', 'Accesibilidad'],
   },
+  surface: {
+    pt: ['Visão geral', 'Uso', 'Box ou Surface', 'Fazer e evitar', 'Exemplo', 'API de código', 'Acessibilidade'],
+    en: ['Overview', 'Usage', 'Box or Surface', 'Do and don’t', 'Example', 'Code API', 'Accessibility'],
+    es: ['Descripción general', 'Uso', 'Box o Surface', 'Qué hacer y qué evitar', 'Ejemplo', 'API de código', 'Accesibilidad'],
+  },
   button: {
     pt: ['Visão geral', 'Anatomia', 'Uso', 'Especificações', 'Acessibilidade', 'API de código', 'Exemplos'],
     en: ['Overview', 'Anatomy', 'Usage', 'Specifications', 'Accessibility', 'Code API', 'Examples'],

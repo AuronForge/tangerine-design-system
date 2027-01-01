@@ -1,0 +1,34 @@
+---
+title: Surface
+description: "Visual card with no action, with a border, radius and shadow from the tokens. Experimental maturity."
+---
+
+**Maturity:** Experimental
+
+## Overview
+
+Surface is a visual card with no action: an area with a background, a 1 px border, rounded corners and, if you ask for it, a shadow, all from the tokens. It has no role, focus or events.
+
+## Usage
+
+- **`elevation`:** `none` (default, no shadow), `low` (the theme's small shadow) or `high` (the theme's medium shadow). The shadow is the one from the light or dark theme, and the border stays drawn when the shadow almost disappears.
+- **`padding`:** `none`, `xs` (4 px), `sm` (8 px), `md` (16 px, default), `lg` (24 px) or `xl` (32 px).
+- **`surface`:** `none` (default, no background), `raised` (the theme's raised surface) or `subtle`.
+- **Radius:** 8 px by default. Change it with the CSS variable `--tg-surface-radius`.
+- `tg-surface` is a block. To change how its children are laid out, use your own CSS on `tg-surface`.
+
+## Box or Surface
+
+Box is only space and background, with no border or shadow. Surface is the card: it always has a border and accepts a shadow. To set an area of the page apart, use Surface.
+
+## Do and don't
+
+**Do**
+
+- Use Surface to group related content in a card.
+- Put `<section>` or `<article>` around or inside it when you need a landmark.
+
+**Don't**
+
+- Use Surface as a clickable card or as a button. Card will come later for that.
+- Rely only on the shadow to set information apart: the border and the text need to say it too.
