@@ -20,6 +20,9 @@ async function assentar(g: TgCheckboxGroup): Promise<void> {
 async function criar(atributos = '', filhas = TRES): Promise<{ form: HTMLFormElement; g: TgCheckboxGroup; c: TgCheckbox[] }> {
   const form = document.createElement('form');
   form.innerHTML = `<tg-checkbox-group lang="pt-BR" name="interesses" label="Interesses" ${atributos}>${filhas}</tg-checkbox-group><button type="reset">r</button>`;
+  // No Firefox do CI, o clique perto de (10, 65) da página de teste não chega ao documento (nenhum `pointerdown`), embora o
+  // `elementFromPoint` aponte a caixa. O recuo tira os alvos desse canto; as asserções de evento não mudam.
+  form.style.padding = '120px 0 0 120px';
   document.body.append(form);
   criados.push(form);
   const g = form.querySelector('tg-checkbox-group') as TgCheckboxGroup;
@@ -69,37 +72,7 @@ describe('HIST-55 <tg-checkbox-group>', () => {
   it('CT-55.09: um clique ou Espaço numa filha dá exatamente um input e um change, com value atualizado', async () => {
     const { form, g, c } = await criar('select-all');
     const eventos = contar(g);
-    // DIAGNÓSTICO TEMPORÁRIO (Firefox)
-    const alvo = input(c[0]!);
-    const r = alvo.getBoundingClientRect();
-    const log: string[] = [`rect ${r.x},${r.y},${r.width},${r.height} vp ${innerWidth}x${innerHeight} disabled ${alvo.disabled} matches ${alvo.matches(':disabled')}`];
-    const nome = (n: unknown) => (n instanceof Element ? `${n.localName}.${n.className}[${n.getAttribute('value') ?? n.getAttribute('part') ?? ''}]` : String((n as Node)?.nodeName));
-    for (const t of ['pointerdown', 'mousedown', 'mouseup', 'click', 'input', 'change']) {
-      window.addEventListener(t, (e) => log.push(`${t} ${e.composedPath().slice(0, 4).map(nome).join(' < ')} prevented=${e.defaultPrevented} x=${(e as MouseEvent).clientX},${(e as MouseEvent).clientY}`), true);
-      alvo.addEventListener(t, () => log.push(`no input: ${t} checked=${alvo.checked}`));
-    }
-    await userEvent.click(alvo);
-    log.push(`depois checked=${alvo.checked} host=${c[0]!.checked}`);
-    await new Promise((ok) => setTimeout(ok, 500));
-    log.push(`500ms depois checked=${alvo.checked}; doc hit ${nome(document.elementFromPoint(10, 65))}; body ${JSON.stringify(document.body.getBoundingClientRect())}; form ${nome(form)} n=${document.querySelectorAll('form').length} scroll ${scrollX},${scrollY} foco ${document.hasFocus()}`);
-    await userEvent.click(alvo);
-    log.push(`2o clique checked=${alvo.checked}`);
-    await userEvent.click(input(c[2]!));
-    log.push(`clique na c (y=${input(c[2]!).getBoundingClientRect().y}) checked=${input(c[2]!).checked}`);
-    await userEvent.click(input(pai(g)));
-    log.push(`clique na pai (y=${input(pai(g)).getBoundingClientRect().y}) checked=${input(pai(g)).checked}`);
-    const solta = document.createElement('tg-checkbox');
-    solta.label = 'Solta';
-    form.before(solta);
-    await solta.updateComplete;
-    await userEvent.click(input(solta));
-    log.push(`solta (y=${input(solta).getBoundingClientRect().y}) checked=${input(solta).checked}`);
-    solta.remove();
-    input(c[1]!).focus();
-    await userEvent.keyboard(' ');
-    log.push(`espaco checked=${input(c[1]!).checked}`);
-    log.push(`hit ${nome(c[0]!.shadowRoot!.elementFromPoint(r.x + 10, r.y + 10))}`);
-    expect(log.join('\n')).toBe('');
+    await userEvent.click(input(c[0]!));
     expect(eventos).toEqual(['input:a', 'change:a']);
     eventos.length = 0;
     input(c[1]!).focus();
@@ -111,7 +84,7 @@ describe('HIST-55 <tg-checkbox-group>', () => {
 
   it('CT-55.03, 55.04 e 55.10: a caixa pai marca e desmarca as habilitadas, com um input e um change', async () => {
     const { form, g, c } = await criar('select-all', caixa('a') + caixa('b', 'disabled') + caixa('c'));
-    expect([pai(g).label, estadoDoPai(g)]).toEqual(['Selecionar todos', [false, false]]);
+    expect([pai(g).label, estadoDoPai(g)]).toEqual(['Selecionar tudo', [false, false]]);
     const fora: string[] = [];
     for (const tipo of ['input', 'change']) form.addEventListener(tipo, (e) => fora.push(`${e.type}:${(e.target as Element).localName}`));
     const eventos = contar(g);

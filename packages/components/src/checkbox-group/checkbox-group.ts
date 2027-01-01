@@ -20,7 +20,7 @@ import { estilos } from './checkbox-group.styles.js';
  * @fires change - A cada ação do usuário, depois do `input`.
  * @csspart label - A legenda do grupo.
  * @csspart group - O contêiner das caixas.
- * @csspart select-all - A caixa pai "Selecionar todos".
+ * @csspart select-all - A caixa pai "Selecionar tudo".
  * @csspart hint - O texto de ajuda.
  * @csspart error - A mensagem de erro, com o ícone.
  */

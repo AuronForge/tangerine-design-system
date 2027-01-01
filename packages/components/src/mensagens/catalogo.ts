@@ -23,7 +23,7 @@ export const pt = {
     selectAtLeastOne: 'Selecione ao menos uma opção',
   },
   checkbox: {
-    selectAll: 'Selecionar todos',
+    selectAll: 'Selecionar tudo',
   },
   chip: {
     remove: (label: string) => `Remover ${label}`,
