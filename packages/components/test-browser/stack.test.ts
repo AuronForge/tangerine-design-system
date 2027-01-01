@@ -79,9 +79,12 @@ describe('HIST-49 <tg-stack>', () => {
     expect(estilo(el.firstElementChild!).margin).toBe('0px');
   });
 
-  it('CT-49.05: o CSS do produto no tg-stack vence o padrão', async () => {
-    injetar(`${tokensCss} tg-stack.linha { flex-direction: row }`);
-    expect(estilo(await criar('<tg-stack class="linha">a</tg-stack>')).flexDirection).toBe('row');
+  it('CT-49.05: o CSS do produto no tg-stack vence o padrão (DA-52)', async () => {
+    injetar(`${tokensCss} tg-stack { flex-direction: row }`);
+    const el = await criar(`<tg-stack>${ITEM.repeat(2)}</tg-stack>`);
+    expect([el.direction, estilo(el).flexDirection]).toEqual(['column', 'row']);
+    const [a, b] = retangulos(el);
+    expect(b!.top).toBe(a!.top);
   });
 
   it('CT-49.07: valor fora da lista avisa e vale o padrão', async () => {
