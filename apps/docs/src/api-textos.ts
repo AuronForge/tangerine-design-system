@@ -4,7 +4,7 @@ import type { Locale } from './playground';
 
 type Textos = Record<string, string>;
 
-export const DESCRICOES: Record<'tg-button' | 'tg-icon-button' | 'tg-icon' | 'tg-heading' | 'tg-text' | 'tg-link' | 'tg-text-input' | 'tg-checkbox' | 'tg-switch' | 'tg-radio-group' | 'tg-radio' | 'tg-chip' | 'tg-badge' | 'tg-progress' | 'tg-skeleton' | 'tg-box' | 'tg-stack' | 'tg-grid' | 'tg-grid-item' | 'tg-password-input', Record<Exclude<Locale, 'pt'>, Textos>> = {
+export const DESCRICOES: Record<'tg-button' | 'tg-icon-button' | 'tg-icon' | 'tg-heading' | 'tg-text' | 'tg-link' | 'tg-text-input' | 'tg-checkbox' | 'tg-switch' | 'tg-radio-group' | 'tg-radio' | 'tg-chip' | 'tg-badge' | 'tg-progress' | 'tg-skeleton' | 'tg-box' | 'tg-stack' | 'tg-grid' | 'tg-grid-item' | 'tg-container' | 'tg-password-input', Record<Exclude<Locale, 'pt'>, Textos>> = {
   'tg-button': {
     en: {
       color: 'Action color.',
@@ -499,6 +499,18 @@ export const DESCRICOES: Record<'tg-button' | 'tg-icon-button' | 'tg-icon' | 'tg
     es: {
       span: 'Número de columnas que ocupa el elemento, de 1 a 12.',
       slot: 'El contenido de la celda.',
+    },
+  },
+  'tg-container': {
+    en: {
+      size: 'Maximum width of the box, side margin included: `sm` (640 px), `md` (768 px), `lg` (1024 px), `xl` (1280 px) or `full` (no limit).',
+      slot: 'The content.',
+      '--tg-container-max-width': 'Maximum width of the box, instead of the one from `size`.',
+    },
+    es: {
+      size: 'Ancho máximo de la caja, con el margen lateral: `sm` (640 px), `md` (768 px), `lg` (1024 px), `xl` (1280 px) o `full` (sin límite).',
+      slot: 'El contenido.',
+      '--tg-container-max-width': 'Ancho máximo de la caja, en lugar del de `size`.',
     },
   },
 };

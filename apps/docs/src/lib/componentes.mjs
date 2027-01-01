@@ -154,6 +154,13 @@ export const COMPONENTES = [
     en: { nome: 'Grid', descricao: 'A grid of 1 to 12 equal columns.', rotulo: '' },
     es: { nome: 'Grid', descricao: 'Cuadrícula de 1 a 12 columnas iguales.', rotulo: '' },
   },
+  {
+    slug: 'container', tags: ['tg-container'], grupo: 'layout', estado: 'experimental', destaque: false, abas: true,
+    previa: () => '<tg-container size="sm" style="--tg-container-max-width:12rem"><tg-box padding="sm" surface="subtle">Tangerine</tg-box></tg-container>',
+    pt: { nome: 'Container', descricao: 'Limita a largura do conteúdo e o centraliza.', rotulo: '' },
+    en: { nome: 'Container', descricao: 'Limits the width of the content and centers it.', rotulo: '' },
+    es: { nome: 'Container', descricao: 'Limita el ancho del contenido y lo centra.', rotulo: '' },
+  },
 ];
 
 /** Componentes de um grupo, na ordem do registro. */

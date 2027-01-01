@@ -12,5 +12,6 @@ export { TgPasswordInput } from './password-input/password-input.js';
 export { TgStack } from './stack/stack.js';
 export { TgGrid } from './grid/grid.js';
 export { TgGridItem } from './grid/grid-item.js';
+export { TgContainer } from './container/container.js';
 export { TgRadio } from './radio/radio.js';
 export { TgRadioGroup } from './radio-group/radio-group.js';
