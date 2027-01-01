@@ -20,6 +20,10 @@ export const pt = {
   field: {
     required: 'obrigatório',
     selectOne: 'Selecione uma opção',
+    selectAtLeastOne: 'Selecione ao menos uma opção',
+  },
+  checkbox: {
+    selectAll: 'Selecionar todos',
   },
   chip: {
     remove: (label: string) => `Remover ${label}`,
@@ -51,6 +55,10 @@ export const en: TangerineMessages = {
   field: {
     required: 'required',
     selectOne: 'Select an option',
+    selectAtLeastOne: 'Select at least one option',
+  },
+  checkbox: {
+    selectAll: 'Select all',
   },
   chip: {
     remove: (label) => `Remove ${label}`,
@@ -75,6 +83,10 @@ export const es: TangerineMessages = {
   field: {
     required: 'obligatorio',
     selectOne: 'Selecciona una opción',
+    selectAtLeastOne: 'Selecciona al menos una opción',
+  },
+  checkbox: {
+    selectAll: 'Seleccionar todo',
   },
   chip: {
     remove: (label) => `Quitar ${label}`,

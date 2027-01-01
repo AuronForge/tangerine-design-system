@@ -3,6 +3,8 @@
     "chip.remove",
     "field.required",
     "field.selectOne",
+    "field.selectAtLeastOne",
+    "checkbox.selectAll",
     "link.newTab",
     "pagination.page",
     "passwordField.hide",
