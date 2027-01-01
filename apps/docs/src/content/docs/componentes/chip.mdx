@@ -1,0 +1,51 @@
+---
+title: Chip
+description: "Etiqueta de filtro, de seleção ou de remoção, com botão de remoção acessível e foco visível. Maturidade experimental."
+---
+
+**Maturidade:** Experimental
+
+## Visão geral
+
+O Chip é uma etiqueta curta em forma de pílula. Ele tem três modos: **estático** (só exibe), de **seleção** (liga e desliga, como um filtro) e de **remoção** (mostra um botão para tirar a etiqueta). Ele não participa de formulários: use o [Checkbox](/componentes/checkbox/) para um valor que o formulário envia.
+
+<div class="tg-exemplo-vivo" style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
+  <tg-chip label="Estático"></tg-chip>
+  <tg-chip label="Seleção" selectable></tg-chip>
+  <tg-chip label="Selecionado" selectable selected></tg-chip>
+  <tg-chip label="Remoção" removable></tg-chip>
+</div>
+
+## Uso
+
+- **Rótulo (`label`):** é obrigatório. Sem ele o chip fica vazio e o componente avisa em desenvolvimento.
+- **Tipo (`variant`):** `outlined` (padrão, com borda) ou `filled` (fundo suave, sem borda).
+- **Tamanho (`size`):** `md` (32 px, padrão) ou `sm` (24 px).
+- **Estático (padrão):** só exibe. Não recebe foco e não tem papel interativo.
+- **Seleção (`selectable`):** o chip vira um botão que alterna `selected`. Clique, **Enter** e **Espaço** alternam. Só o chip selecionado usa a cor de ação (a primária) e mostra um ícone de marca (✓) antes do rótulo, para o estado não depender só da cor. O ícone é decorativo: o estado vai em `aria-pressed`.
+- **Remoção (`removable`):** o rótulo continua estático e um botão de remoção aparece ao lado, com área de toque de 24 px. O nome do botão é `Remover {rótulo}`, traduzido pelo catálogo de textos.
+- **`selectable` e `removable` não se combinam.** Com os dois, vale `removable` e há aviso em desenvolvimento.
+- **Desabilitado (`disabled`):** nos modos de seleção e de remoção, o botão fica desabilitado. No estático, só muda a aparência (borda tracejada).
+- **Um chip que só dispara uma ação** é um [Button](/componentes/button/) ou um [Link](/componentes/link/), não um Chip.
+
+## Eventos
+
+- **`change`:** no modo de seleção, depois de `selected` mudar por ação da pessoa. Sobe pela árvore (`bubbles`), sem atravessar o shadow DOM (`composed` falso). Não leva dados: leia `selected` no elemento. Mudar `selected` por código muda a aparência, mas não dispara o evento.
+- **`tg-remove`:** no modo de remoção, uma vez a cada ativação do botão de remoção. Sobe pela árvore e atravessa o shadow DOM, sem `detail` e sem poder ser cancelado.
+
+**O chip não sai do DOM sozinho.** Quem remove é o produto, ouvindo `tg-remove`.
+
+## Foco depois de remover
+
+Quando o produto tira o chip da tela, o foco que estava no botão de remoção se perde. Leve o foco para um lugar previsível: o botão de remoção do chip seguinte, o anterior se não houver seguinte, ou o contêiner da lista quando ela esvazia.
+
+```js
+lista.addEventListener('tg-remove', (e) => {
+  const chip = e.target;
+  const alvo = chip.nextElementSibling ?? chip.previousElementSibling ?? lista;
+  chip.remove();
+  (alvo.shadowRoot?.querySelector('[part="remove"]') ?? alvo).focus();
+});
+```
+
+Para o contêiner receber foco, dê a ele `tabindex="-1"`.

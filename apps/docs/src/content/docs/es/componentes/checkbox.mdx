@@ -1,0 +1,57 @@
+---
+title: Checkbox
+description: "Casilla de verificación con etiqueta, ayuda y error, que participa del formulario. Madurez: experimental."
+---
+
+**Madurez:** Experimental
+
+## Visión general
+
+El Checkbox es una casilla para marcar o desmarcar una opción. Muestra la casilla, la etiqueta, una ayuda y el mensaje de error, y participa del formulario como un campo nativo: el `value` se envía solo cuando está marcado, la validación nativa funciona y el botón de restablecer vuelve al estado inicial.
+
+<div class="tg-exemplo-vivo" style="max-width: 20rem;">
+  <tg-checkbox label="Recibir novedades" name="novidades" hint="Como máximo una por semana"></tg-checkbox>
+</div>
+
+## Uso
+
+- **Etiqueta (`label`):** obligatoria y siempre visible. Toda la etiqueta es área de clic, con al menos 24 px de alto.
+- **Ayuda (`hint`):** texto de ayuda debajo del campo. El lector de pantalla lo anuncia junto con el campo.
+- **Obligatorio (`required`):** el campo debe estar marcado para que el formulario sea válido. La etiqueta muestra el texto "obligatorio", visible, y no solo un asterisco. Úsalo para "acepto los términos".
+- **Error:** el campo muestra el error con un ícono, el texto y el borde de error. Pasa `invalid` y `errorMessage` cuando tu producto valida el campo. Sin `errorMessage`, vale el mensaje nativo del navegador.
+- **Etiqueta oculta (`labelHidden`):** oculta la etiqueta solo visualmente y la mantiene en el nombre accesible. Úsalo solo en la selección de filas de tabla, con una etiqueta como "Seleccionar fila 1". En los demás casos, mantén la etiqueta visible.
+
+### Marcado, desmarcado y mixto
+
+- **`checked`:** el estado actual. El atributo `checked` es el estado inicial, usado al restablecer el formulario. Cambiar `checked` por código no dispara evento.
+- **`indeterminate`:** el estado mixto, que el lector de pantalla anuncia como "mixto". Úsalo solo en un grupo con hijos, en el checkbox padre cuando solo parte de los hijos está marcada. El clic del usuario apaga el estado mixto y marca el campo, como en el campo nativo. Sin hijos, el componente avisa en la consola, en desarrollo.
+- **`value`:** el valor enviado, solo cuando está marcado. El valor predeterminado es `on`.
+
+### Grupo de checkboxes
+
+Alrededor de un grupo, usa el `<fieldset>` nativo con un `<legend>`. El componente de grupo llega después.
+
+```html
+<fieldset>
+  <legend>Sabores</legend>
+  <tg-checkbox label="Todos" indeterminate></tg-checkbox>
+  <tg-checkbox label="Chocolate" checked></tg-checkbox>
+  <tg-checkbox label="Vainilla"></tg-checkbox>
+</fieldset>
+```
+
+## Formulario y validación
+
+- **Valor enviado:** marcado envía `name=value`. Desmarcado no envía nada, como el campo nativo.
+- **Validación nativa:** `required` exige el campo marcado (`valueMissing`). El host expone `validity`, `validationMessage`, `checkValidity()`, `reportValidity()` y `setCustomValidity()`.
+- **Cuándo aparece el error:** con `invalid`, de inmediato. Con la validación nativa, solo después de que el usuario interactúe o intente enviar el formulario. Puedes dar estilo a estos estados con `:state(invalid)` y `:state(user-invalid)`; el estado marcado es `:state(checked)` y el mixto, `:state(indeterminate)`.
+- **Deshabilitado (`disabled`):** el valor no se envía y el clic no cambia el campo. Un `<fieldset disabled>` alrededor también deshabilita el campo.
+
+## Eventos
+
+El campo dispara dos eventos, como el `<input type="checkbox">` nativo, **uno de cada uno por acción del usuario**:
+
+- **`input`:** en cada cambio. Cuando tu oyente se ejecuta, el `checked` del host ya tiene el valor nuevo.
+- **`change`:** justo después de `input`.
+
+No hay eventos `tg-*`. Ambos son eventos comunes del DOM y llegan al host.

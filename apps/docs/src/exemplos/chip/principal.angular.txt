@@ -1,0 +1,10 @@
+import { CUSTOM_ELEMENTS_SCHEMA, Component } from '@angular/core';
+import '@auronforge/tangerine-components/chip.js';
+
+@Component({
+  selector: 'app-exemplo',
+  standalone: true,
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  template: `<tg-chip label="Filtro" removable></tg-chip>`,
+})
+export class ExemploComponent {}

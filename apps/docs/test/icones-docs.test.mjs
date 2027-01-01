@@ -144,6 +144,28 @@ test('"Mostrar mais" revela o próximo lote e leva o foco ao primeiro ícone nov
   await pagina.context().close();
 });
 
+test('depois de "Mostrar mais", o item focado perde o tabindex="-1" quando o foco sai dele', async () => {
+  const pagina = await abrir(ROTAS.pt);
+  await pagina.getByRole('button', { name: 'Mostrar mais (Sólido)' }).press('Enter');
+  const alvo = pagina.locator('[data-icones="solid"] li:focus');
+  assert.equal(await alvo.getAttribute('tabindex'), '-1');
+  await pagina.locator('#busca-de-icones').focus();
+  assert.equal(await pagina.locator('[data-icones] li[tabindex]').count(), 0);
+  await pagina.context().close();
+});
+
+test('WCAG 3.1.2: nas páginas pt e es os exemplos em inglês da dica da busca têm lang="en"; na página en não há marcação', async () => {
+  for (const idioma of ['pt', 'es']) {
+    const pagina = await abrir(ROTAS[idioma]);
+    const exemplos = await pagina.locator('#dica-da-busca-de-icones [lang="en"]').allTextContents();
+    assert.deepEqual(exemplos, ['user', 'arrow'], idioma);
+    await pagina.context().close();
+  }
+  const pagina = await abrir(ROTAS.en);
+  assert.equal(await pagina.locator('#dica-da-busca-de-icones [lang]').count(), 0);
+  await pagina.context().close();
+});
+
 test('sem JavaScript, a lista inteira aparece e o campo de busca, que não funcionaria, fica oculto', async () => {
   const pagina = await abrir(ROTAS.pt, { javaScriptEnabled: false });
   assert.equal(await pagina.locator('[data-icones] li:visible').count(), indice.length);
@@ -169,7 +191,8 @@ test('orçamento: HTML e JavaScript da página, com os desenhos do primeiro lote
   const contexto = await navegador.newContext({ viewport: { width: 1280, height: 800 } });
   const pagina = await contexto.newPage();
   const corpos = [];
-  pagina.on('response', (r) => /html|javascript/.test(r.headers()['content-type'] ?? '') && corpos.push(r.body()));
+  // Só o que a página serve: a lista de versões do cabeçalho (HIST-46) vem de outro domínio e não conta no orçamento.
+  pagina.on('response', (r) => r.url().startsWith(origem) && /html|javascript/.test(r.headers()['content-type'] ?? '') && corpos.push(r.body()));
   await pagina.goto(`${origem}${ROTAS.pt}`);
   for (const estilo of ['solid', 'regular', 'brands']) await pagina.locator(`[data-icones="${estilo}"] [data-mais]`).scrollIntoViewIfNeeded();
   await pagina.waitForLoadState('networkidle');

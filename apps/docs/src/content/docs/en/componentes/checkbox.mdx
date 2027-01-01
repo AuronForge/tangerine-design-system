@@ -1,0 +1,57 @@
+---
+title: Checkbox
+description: "Checkbox with label, hint and error that takes part in the form. Maturity: experimental."
+---
+
+**Maturity:** Experimental
+
+## Overview
+
+The Checkbox is a box you check or uncheck to choose an option. It shows the box, the label, a hint and the error message, and it takes part in the form like a native field: the `value` is submitted only when it is checked, native validation works and the reset button restores the initial state.
+
+<div class="tg-exemplo-vivo" style="max-width: 20rem;">
+  <tg-checkbox label="Get updates" name="novidades" hint="At most one a week"></tg-checkbox>
+</div>
+
+## Usage
+
+- **Label (`label`):** required, and always visible. The whole label is a click area, at least 24 px tall.
+- **Hint (`hint`):** help text below the field. Screen readers announce it with the field.
+- **Required (`required`):** the field must be checked for the form to be valid. The label gets the visible text "required", not just an asterisk. Use it for "I accept the terms".
+- **Error:** the field shows the error with an icon, the text and the error border. Pass `invalid` and `errorMessage` when your product validates the field. Without `errorMessage`, the browser's native message is used.
+- **Hidden label (`labelHidden`):** hides the label visually and keeps it in the accessible name. Use it only for table-row selection, with a label such as "Select row 1". Everywhere else, keep the label visible.
+
+### Checked, unchecked and mixed
+
+- **`checked`:** the current state. The `checked` attribute is the initial state, used when the form is reset. Changing `checked` from code does not fire an event.
+- **`indeterminate`:** the mixed state, which screen readers announce as "mixed". Use it only in a group with children, on the parent checkbox when only some children are checked. The user's click turns the mixed state off and checks the field, as in the native field. Without children, the component warns in the console, in development.
+- **`value`:** the submitted value, only when checked. The default is `on`.
+
+### Group of checkboxes
+
+Around a group, use the native `<fieldset>` with a `<legend>`. The group component comes later.
+
+```html
+<fieldset>
+  <legend>Flavors</legend>
+  <tg-checkbox label="All" indeterminate></tg-checkbox>
+  <tg-checkbox label="Chocolate" checked></tg-checkbox>
+  <tg-checkbox label="Vanilla"></tg-checkbox>
+</fieldset>
+```
+
+## Form and validation
+
+- **Submitted value:** checked submits `name=value`. Unchecked submits nothing, like the native field.
+- **Native validation:** `required` needs the field checked (`valueMissing`). The host exposes `validity`, `validationMessage`, `checkValidity()`, `reportValidity()` and `setCustomValidity()`.
+- **When the error shows:** with `invalid`, right away. With native validation, only after the user interacts or tries to submit the form. You can style these states with `:state(invalid)` and `:state(user-invalid)`; the checked state is `:state(checked)` and the mixed one, `:state(indeterminate)`.
+- **Disabled (`disabled`):** the value is not submitted and a click does not change the field. A surrounding `<fieldset disabled>` also disables the field.
+
+## Events
+
+The field fires two events, like the native `<input type="checkbox">`, **one of each per user action**:
+
+- **`input`:** on every toggle. By the time your listener runs, the host's `checked` already has the new value.
+- **`change`:** right after `input`.
+
+There are no `tg-*` events. Both are regular DOM events and reach the host.

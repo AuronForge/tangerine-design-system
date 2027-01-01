@@ -1,0 +1,50 @@
+---
+title: Checkbox
+head:
+  - tag: title
+    content: "Checkbox, Examples | Tangerine"
+---
+
+import { Code } from '@astrojs/starlight/components';
+import exemploHtml from '../../../../../../exemplos-instalacao/html-campo/index.html?raw';
+import exemploReact from '../../../../../../exemplos-instalacao/react-checkbox/src/App.jsx?raw';
+import ExemploEmAbas from '../../../../../components/ExemploEmAbas.astro';
+
+## Example
+
+<ExemploEmAbas story="checkbox-playground" lang="en" componente="checkbox" />
+
+## HTML
+
+The example below runs in Tangerine's installation test. The Checkbox goes into the `FormData` only when checked.
+
+<Code code={exemploHtml.replaceAll('Salvar', 'Save')} lang="html" title="index.html" />
+
+## React
+
+Use the adapters from `@auronforge/tangerine-react` (`TgCheckbox`), not the bare tag. Only the adapters map the events and make the field controlled.
+
+1. **Use the adapters.** Import `TgCheckbox` from `@auronforge/tangerine-react`.
+2. **Controlled field.** Pass `checked` and update the state in `onInput`:
+
+   ```jsx
+   <TgCheckbox label="I accept" checked={accepted} onInput={(e) => setAccepted(e.currentTarget.checked)} />
+   ```
+
+   With `checked`, the field always shows the React state. If the state does not change, the field goes back to the state's value. Without `checked`, the field is uncontrolled, like an `<input type="checkbox">` without `checked`.
+3. **`onChange` is not React's `onChange`.** Here it fires right after `onInput`, once per click, as on the web. If you come from React's `<input>`, use `onInput` to read `e.currentTarget.checked`.
+4. **Form libraries.** With React Hook Form, use `Controller`, with `onInput`, `onBlur` and `ref`. The example below runs in Tangerine's installation test.
+
+<Code code={exemploReact.replaceAll('Salvar', 'Save')} lang="jsx" title="App.jsx" />
+
+## Angular
+
+In Angular, the component that uses the field imports `TgCheckedAccessor` from `@auronforge/tangerine-angular`, besides `CUSTOM_ELEMENTS_SCHEMA`. Without the directive, `[formControl]`, `ngModel` and `[(checked)]` do not work.
+
+```html
+<tg-checkbox label="I accept the terms" [formControl]="aceito" errorMessage="Accept the terms to continue"></tg-checkbox>
+
+<tg-checkbox label="Get updates" [(checked)]="novidades"></tg-checkbox>
+```
+
+With a control, the control decides the error: the directive writes `invalid` (invalid and touched, or form submitted) on every cycle. Your product passes only the `errorMessage`.

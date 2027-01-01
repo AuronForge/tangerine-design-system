@@ -2,23 +2,35 @@
 // Exemplo com o componente real renderizado e o código em abas HTML, React e Angular (ADR-0018, HIST-22).
 // O trecho HTML é o mesmo markup que renderiza o exemplo (fonte única); React e Angular são arquivos-fonte revisados no PR.
 import { Code, TabItem, Tabs } from '@astrojs/starlight/components';
-import html from '../exemplos/button/primario.html?raw';
-import react from '../exemplos/button/primario.react.txt?raw';
-import angular from '../exemplos/button/primario.angular.txt?raw';
+import { TROCAS } from '../exemplos/rotulos.mjs';
 import type { ChaveDeStory } from '@auronforge/tangerine-contrato-playground';
 import PlaygroundLink from './PlaygroundLink.astro';
+
+type Componente = keyof typeof TROCAS;
 
 interface Props {
   /** Chave da story do Storybook que corresponde ao exemplo (contrato `@auronforge/tangerine-contrato-playground`). */
   story: ChaveDeStory;
   lang: string;
+  /** Componente do exemplo (um conjunto de arquivos em `src/exemplos/<componente>/`). */
+  componente?: Componente;
 }
-const { story, lang } = Astro.props;
+const { story, lang, componente = 'button' } = Astro.props;
+// Os arquivos de exemplo (HTML, React e Angular) de cada componente; o do Button se chama `primario`, os demais `principal`.
+const ARQUIVOS = import.meta.glob('../exemplos/*/*.{html,txt}', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const arquivo = (sufixo: string) => ARQUIVOS[`../exemplos/${componente}/${componente === 'button' ? 'primario' : 'principal'}${sufixo}`] ?? '';
+// O texto do exemplo acompanha o idioma da página (o Button mostra "Salvar", "Save" ou "Guardar", como nos guias de instalação).
+const trocas = (TROCAS[componente]?.[lang.slice(0, 2) as 'en' | 'es'] ?? []) as string[][];
+const localizar = (codigo: string) => trocas.reduce((texto, [de, para]) => texto.replaceAll(de, para), codigo);
+const html = localizar(arquivo('.html'));
+const react = localizar(arquivo('.react.txt'));
+const angular = localizar(arquivo('.angular.txt'));
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const htmlComScript = `<script type="module" src="https://cdn.jsdelivr.net/npm/@auronforge/tangerine-components/dist/tangerine.js"></script>\n\n${html.trim()}`;
 ---
 
-<div class="tg-exemplo-vivo" data-exemplo="button" set:html={html} />
+{/* `not-content`: sem as margens de texto do Starlight, que entravam nos filhos do exemplo e somavam ao espaço do próprio componente. */}
+<div class="tg-exemplo-vivo not-content" data-exemplo={componente} set:html={html} />
 <Tabs syncKey="framework">
   <TabItem label="HTML"><Code code={htmlComScript} lang="html" /></TabItem>
   <TabItem label="React"><Code code={react.trim()} lang="tsx" /></TabItem>

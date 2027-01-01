@@ -1,0 +1,51 @@
+---
+title: Chip
+description: "Filter, selection or removal tag with an accessible remove button and visible focus. Maturity: experimental."
+---
+
+**Maturity:** Experimental
+
+## Overview
+
+The Chip is a short pill-shaped tag. It has three modes: **static** (display only), **selection** (toggles on and off, like a filter) and **removal** (shows a button that takes the tag away). It does not take part in forms: use the [Checkbox](/en/componentes/checkbox/) for a value the form submits.
+
+<div class="tg-exemplo-vivo" style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
+  <tg-chip label="Static"></tg-chip>
+  <tg-chip label="Selection" selectable></tg-chip>
+  <tg-chip label="Selected" selectable selected></tg-chip>
+  <tg-chip label="Removal" removable></tg-chip>
+</div>
+
+## Usage
+
+- **Label (`label`):** required. Without it the chip is empty and the component warns in development.
+- **Type (`variant`):** `outlined` (default, with a border) or `filled` (soft background, no border).
+- **Size (`size`):** `md` (32 px, default) or `sm` (24 px).
+- **Static (default):** display only. It does not take focus and has no interactive role.
+- **Selection (`selectable`):** the chip becomes a button that toggles `selected`. Click, **Enter** and **Space** toggle it. Only the selected chip uses the action color (the primary one) and shows a check mark (✓) before the label, so the state does not rely on color alone. The icon is decorative: the state is in `aria-pressed`.
+- **Removal (`removable`):** the label stays static and a remove button appears next to it, with a 24 px touch target. The button name is `Remove {label}`, translated by the text catalog.
+- **`selectable` and `removable` do not combine.** With both, `removable` wins and there is a warning in development.
+- **Disabled (`disabled`):** in selection and removal modes the button is disabled. In static mode only the appearance changes (dashed border).
+- **A chip that only triggers an action** is a [Button](/en/componentes/button/) or a [Link](/en/componentes/link/), not a Chip.
+
+## Events
+
+- **`change`:** in selection mode, after `selected` changes by a person's action. It bubbles, but does not cross the shadow DOM (`composed` is false). It carries no data: read `selected` on the element. Changing `selected` from code changes the look but does not fire the event.
+- **`tg-remove`:** in removal mode, once per activation of the remove button. It bubbles and crosses the shadow DOM, with no `detail` and not cancelable.
+
+**The chip never leaves the DOM on its own.** The product removes it, by listening to `tg-remove`.
+
+## Focus after removing
+
+When the product takes the chip off the screen, the focus that was on the remove button is lost. Move the focus to a predictable place: the remove button of the next chip, the previous one if there is no next, or the list container when the list becomes empty.
+
+```js
+list.addEventListener('tg-remove', (e) => {
+  const chip = e.target;
+  const target = chip.nextElementSibling ?? chip.previousElementSibling ?? list;
+  chip.remove();
+  (target.shadowRoot?.querySelector('[part="remove"]') ?? target).focus();
+});
+```
+
+For the container to receive focus, give it `tabindex="-1"`.

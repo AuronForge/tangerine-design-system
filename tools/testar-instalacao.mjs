@@ -32,7 +32,7 @@ const TIPOS = {
 };
 const guias = process.argv.slice(2).length
   ? process.argv.slice(2)
-  : ["html", "html-campo", "react", "react-formulario", "angular", "angular-formulario"];
+  : ["html", "html-campo", "react", "react-formulario", "react-checkbox", "angular", "angular-formulario"];
 
 function executar(comando, args, cwd) {
   try {
@@ -151,7 +151,7 @@ function servir(pasta) {
 
 async function pastaDeSaida(guia, pasta) {
   if (guia.startsWith("html")) return pasta;
-  if (guia === "react" || guia === "react-formulario") return path.join(pasta, "dist");
+  if (guia.startsWith("react")) return path.join(pasta, "dist");
   const navegador = path.join(pasta, "dist/browser");
   return (await readdir(path.join(pasta, "dist"))).includes("browser")
     ? navegador
@@ -174,6 +174,13 @@ async function conferir(guia, pasta, navegador) {
       throw new Error(
         `erros de página: ${erros.join("; ") || "tg-button não registrado"}`,
       );
+    if (guia === "react" || guia === "angular") {
+      // O Chip removível: o evento tg-remove chega como onRemove (React) e como (tg-remove) (Angular), uma vez por clique, e quem remove é a lista.
+      await pagina.getByRole("button", { name: "Remover Design" }).waitFor({ timeout: 10_000 });
+      await pagina.getByRole("button", { name: "Remover Design" }).click();
+      await pagina.getByRole("button", { name: "Remover Design" }).waitFor({ state: "detached", timeout: 10_000 });
+      await pagina.getByRole("button", { name: "Remover Código" }).waitFor({ timeout: 10_000 });
+    }
     if (guia.endsWith("-formulario") || guia === "html-campo") {
       // Os exemplos de formulário também rodam: digita no TgTextInput e envia pelo tg-button (type="submit").
       // No html-campo o valor sai do FormData, o que prova que o campo participa do formulário.
@@ -182,6 +189,42 @@ async function conferir(guia, pasta, navegador) {
       await pagina
         .getByRole("status")
         .filter({ hasText: "Enviado: Ana" })
+        .waitFor({ timeout: 10_000 });
+    }
+    if (guia === "html-campo") {
+      // O Checkbox participa do formulário como o campo nativo: marcado, o valor sai no FormData.
+      await pagina.getByLabel("Receber novidades").check();
+      await botao.click();
+      await pagina
+        .getByRole("status")
+        .filter({ hasText: "novidades: sim" })
+        .waitFor({ timeout: 10_000 });
+      // O Switch também: ligado, o valor sai no FormData (o clique é o do teclado e do mouse, no input nativo por baixo do trilho).
+      await pagina.getByLabel("Notificações").check();
+      await botao.click();
+      await pagina
+        .getByRole("status")
+        .filter({ hasText: "notificações: sim" })
+        .waitFor({ timeout: 10_000 });
+      // O Radio Group também: a opção inicial sai no FormData e, depois de escolher outra (clique no tg-radio), a nova.
+      await pagina.getByRole("status").filter({ hasText: "plano: basico" }).waitFor({ timeout: 10_000 });
+      await pagina.locator('tg-radio[value="pro"]').click();
+      await botao.click();
+      await pagina
+        .getByRole("status")
+        .filter({ hasText: "plano: pro" })
+        .waitFor({ timeout: 10_000 });
+    }
+    if (guia === "react-checkbox") {
+      // Sem o aceite o envio é recusado e o erro aparece; com o aceite (campo controlado), o estado chega ao React Hook Form.
+      await botao.click();
+      await pagina.getByText("Aceite os termos para continuar").waitFor({ timeout: 10_000 });
+      await pagina.getByLabel("Aceito os termos").check();
+      await pagina.getByLabel("Receber novidades").check();
+      await botao.click();
+      await pagina
+        .getByRole("status")
+        .filter({ hasText: "Enviado: Aceito com novidades" })
         .waitFor({ timeout: 10_000 });
     }
   } finally {

@@ -64,8 +64,7 @@ test('CT-27.01/03: a página Changelog lista uma seção por release, com a mesm
 
 test('CT-27.04: o CHANGELOG.md fica só na raiz, com as versões da mais nova para a mais antiga, datadas e com link', async () => {
   const texto = await readFile(new URL('CHANGELOG.md', raiz), 'utf8');
-  const [topo, ...versoes] = [...texto.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
-  assert.equal(topo, '[Não publicado]');
+  const versoes = [...texto.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
   assert.ok(versoes.length >= 1);
   const numeros = versoes.map((titulo, i) => {
     const m = titulo.match(/^\[(\d+)\.(\d+)\.(\d+)\] - (\d{4}-\d{2}-\d{2}|em validação)$/);
@@ -123,7 +122,7 @@ test('CT-27.08: a Contribuição não expõe nomes de papéis internos', async (
 test('CT-27.15: toda página tem o link Licenças no rodapé e a navegação lista as três páginas', async () => {
   for (const rota of ['changelog', 'contribuicao', 'licencas', 'fundamentos/cores', 'guias/tema-a-mao']) {
     const html = await dist(rota);
-    assert.match(html, /<p class="tg-rodape-licencas[^"]*"[^>]*><a href="\/licencas\/">Licenças<\/a><\/p>/, `rodapé de ${rota}`);
+    assert.match(html, /<nav class="tg-rodape-links"[^>]*>[\s\S]*?<a href="\/licencas\/">Licenças<\/a>/, `rodapé de ${rota}`);
   }
   const html = await dist('changelog');
   for (const href of ['/changelog/', '/contribuicao/', '/licencas/']) assert.ok(html.includes(`href="${href}"`), `navegação: ${href}`);

@@ -1,0 +1,56 @@
+---
+title: Radio Group
+head:
+  - tag: title
+    content: "Radio Group, Examples | Tangerine"
+---
+
+import { Code } from '@astrojs/starlight/components';
+import exemploHtml from '../../../../../../exemplos-instalacao/html-campo/index.html?raw';
+import ExemploEmAbas from '../../../../../components/ExemploEmAbas.astro';
+
+## Example
+
+<ExemploEmAbas story="radio-group-playground" lang="en" componente="radio-group" />
+
+## HTML
+
+The example below runs in Tangerine's installation test. The group sends the `value` of the checked option in the `FormData`.
+
+<Code code={exemploHtml.replaceAll('Salvar', 'Save')} lang="html" title="index.html" />
+
+## React
+
+Use the adapters from `@auronforge/tangerine-react` (`TgRadioGroup` and `TgRadio`), not the bare tag. Only the adapters map the events and make the group controlled.
+
+1. **Use the adapters.** Import `TgRadioGroup` and `TgRadio` from `@auronforge/tangerine-react`.
+2. **Controlled group.** Pass `value` and update the state in `onInput`:
+
+   ```jsx
+   <TgRadioGroup label="Plan" value={plan} onInput={(e) => setPlan(e.currentTarget.value)}>
+     <TgRadio value="basic">Basic</TgRadio>
+     <TgRadio value="pro">Pro</TgRadio>
+   </TgRadioGroup>
+   ```
+
+   With `value`, the group always shows the React state. If the state does not change, the group goes back to the state's value. Without `value`, the group is uncontrolled.
+3. **`onChange` is not React's `onChange`.** Here it fires right after `onInput`, once per choice, as on the web. Use `onInput` to read `e.currentTarget.value`.
+4. **Form libraries.** With React Hook Form, use `Controller`, with `onInput`, `onBlur` and `ref`, as in the [Checkbox](/en/componentes/checkbox/) example.
+
+## Angular
+
+In Angular, the component that uses the group imports `TgValueAccessor` from `@auronforge/tangerine-angular`, besides `CUSTOM_ELEMENTS_SCHEMA`. The same directive serves the Text Input and the Radio Group. Without it, `[formControl]`, `ngModel` and `[(value)]` do not work.
+
+```html
+<tg-radio-group label="Plan" [formControl]="plan" errorMessage="Choose a plan">
+  <tg-radio value="basic">Basic</tg-radio>
+  <tg-radio value="pro">Pro</tg-radio>
+</tg-radio-group>
+
+<tg-radio-group label="Billing" [(value)]="billing">
+  <tg-radio value="monthly">Monthly</tg-radio>
+  <tg-radio value="yearly">Yearly</tg-radio>
+</tg-radio-group>
+```
+
+On the Radio Group the directive listens to `change` (on the Text Input, `input`) and emits `valueChange` once per choice. With a control, the control decides the error: the directive writes `invalid` (invalid and touched group, or submitted form).

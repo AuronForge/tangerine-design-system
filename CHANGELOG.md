@@ -4,15 +4,7 @@ O que muda em cada versão do Tangerine para quem usa os pacotes. O formato segu
 
 Os cinco pacotes (`tokens`, `icons`, `components`, `react` e `angular`) têm sempre a mesma versão. Enquanto a versão for 0.x, uma quebra sobe o `minor`. A lista completa de commits de cada versão está nas [GitHub Releases](https://github.com/AuronForge/tangerine-design-system/releases).
 
-## [Não publicado]
-
-### Adicionado
-
-- **Checkbox** (`tg-checkbox`): caixa de seleção com estado misto, rótulo, dica e erro, que participa do formulário. Tem adaptador para React e, no Angular, a diretiva `TgCheckedAccessor`.
-
-## [0.2.0] - em validação
-
-Disponível como `0.2.0-rc.1` desde 28/12/2026, com `npm install @auronforge/tangerine-<pacote>@next`.
+## [0.2.0] - 2026-12-29
 
 ### Adicionado
 
@@ -64,8 +56,7 @@ Primeira publicação pelo fluxo automático de release, com a origem do pacote 
 
 Primeira publicação dos cinco pacotes no npm, ainda sem componentes.
 
-[Não publicado]: https://github.com/AuronForge/tangerine-design-system/compare/v0.2.0-rc.1...develop
-[0.2.0]: https://github.com/AuronForge/tangerine-design-system/compare/v0.1.0...v0.2.0-rc.1
+[0.2.0]: https://github.com/AuronForge/tangerine-design-system/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/AuronForge/tangerine-design-system/compare/v0.0.3...v0.1.0
 [0.0.3]: https://github.com/AuronForge/tangerine-design-system/compare/v0.0.2...v0.0.3
 [0.0.2]: https://github.com/AuronForge/tangerine-design-system/compare/v0.0.1...v0.0.2

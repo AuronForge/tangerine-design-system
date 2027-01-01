@@ -53,6 +53,50 @@
       "types": "./dist/text-input.d.ts",
       "default": "./dist/text-input.js"
     },
+    "./checkbox.js": {
+      "types": "./dist/checkbox.d.ts",
+      "default": "./dist/checkbox.js"
+    },
+    "./switch.js": {
+      "types": "./dist/switch.d.ts",
+      "default": "./dist/switch.js"
+    },
+    "./chip.js": {
+      "types": "./dist/chip.d.ts",
+      "default": "./dist/chip.js"
+    },
+    "./badge.js": {
+      "types": "./dist/badge.d.ts",
+      "default": "./dist/badge.js"
+    },
+    "./progress.js": {
+      "types": "./dist/progress.d.ts",
+      "default": "./dist/progress.js"
+    },
+    "./stack.js": {
+      "types": "./dist/stack.d.ts",
+      "default": "./dist/stack.js"
+    },
+    "./grid.js": {
+      "types": "./dist/grid.d.ts",
+      "default": "./dist/grid.js"
+    },
+    "./box.js": {
+      "types": "./dist/box.d.ts",
+      "default": "./dist/box.js"
+    },
+    "./skeleton.js": {
+      "types": "./dist/skeleton.d.ts",
+      "default": "./dist/skeleton.js"
+    },
+    "./radio.js": {
+      "types": "./dist/radio.d.ts",
+      "default": "./dist/radio.js"
+    },
+    "./radio-group.js": {
+      "types": "./dist/radio-group.d.ts",
+      "default": "./dist/radio-group.js"
+    },
     "./text.js": {
       "types": "./dist/text.d.ts",
       "default": "./dist/text.js"

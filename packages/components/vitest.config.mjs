@@ -18,6 +18,9 @@ export default defineConfig({
   resolve: { alias: { 'tangerine-fixtures': fileURLToPath(new URL('../../tools/fixtures', import.meta.url)) } },
   server: { fs: { allow: [fileURLToPath(new URL('../..', import.meta.url))] } },
   test: {
+    // Os testes visuais dividem o ponteiro da página: com os arquivos em paralelo, o hover de um aparece na captura de outro. No job visual (TG_VISUAL=1)
+    // os arquivos rodam um de cada vez; os outros jobs e os testes comuns continuam em paralelo.
+    fileParallelism: process.env.TG_VISUAL !== '1',
     reporters: process.env.GITHUB_ACTIONS ? ['default', 'github-actions'] : ['default'],
     include: ['test-browser/**/*.test.ts'],
     browser: {
@@ -26,6 +29,12 @@ export default defineConfig({
       // TG_CHROMIUM permite apontar para um Chromium já instalado (útil em máquinas sem `playwright install`); só vale para o Chromium.
       provider: playwright(process.env.TG_CHROMIUM && motor === 'chromium' ? { launchOptions: { executablePath: process.env.TG_CHROMIUM } } : {}),
       instances: [{ browser: motor }],
+      // Comandos que rodam no Node e controlam a página: o teste chama `commands.coresForcadas(true)` para emular `forced-colors: active`.
+      commands: {
+        coresForcadas: async (contexto, ativo) => contexto.page.emulateMedia({ forcedColors: ativo ? 'active' : 'none' }),
+        // `commands.movimentoReduzido(true)` emula `prefers-reduced-motion: reduce`; com `false`, volta a `no-preference`.
+        movimentoReduzido: async (contexto, ativo) => contexto.page.emulateMedia({ reducedMotion: ativo ? 'reduce' : 'no-preference' }),
+      },
     },
     coverage: {
       enabled: comCobertura,

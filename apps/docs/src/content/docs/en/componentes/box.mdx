@@ -1,0 +1,32 @@
+---
+title: Box
+description: "Container with padding and background from the tokens. Experimental maturity."
+---
+
+**Maturity:** Experimental
+
+## Overview
+
+Box is a container with padding (`padding`) and background (`surface`) from the tokens, so you do not need to write CSS. It has no role, focus or events.
+
+## Usage
+
+- **`padding`:** `none` (default), `xs` (4 px), `sm` (8 px), `md` (16 px), `lg` (24 px) or `xl` (32 px). A theme can change the scale through the `--tg-space-*` tokens.
+- **`surface`:** `none` (default, no background), `default` (the page color) or `subtle`.
+- `tg-box` is a block. To change how its children are laid out, use your own CSS on `tg-box`.
+
+## Box or Surface
+
+Box is only space and background: it has no border or shadow and it is not a card. To set an area of the page apart, with a border, use Surface (`tg-surface`, not published yet).
+
+## Do and don't
+
+**Do**
+
+- Use Box to give a block of content space and a background.
+- Put `<main>` or `<section>` around or inside it when you need a landmark.
+
+**Don’t**
+
+- Use Box as a clickable card or as a button.
+- Rely only on the background color to set information apart.

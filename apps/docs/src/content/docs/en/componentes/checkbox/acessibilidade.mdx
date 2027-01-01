@@ -1,0 +1,13 @@
+---
+title: Checkbox
+head:
+  - tag: title
+    content: "Checkbox, Accessibility | Tangerine"
+---
+
+## Accessibility
+
+- The field uses a native `<input type="checkbox">`, so keyboard, focus and screen readers work as in HTML. **Space** toggles; **Enter** does not. Clicking the label toggles the field.
+- The mark (`check` or `minus`) is a cue of shape besides color, and the box and the mark have at least 3:1 contrast in both themes and modes.
+- The hint, the error and the extra description (`accessibleDescription`) are tied to the field by `aria-describedby`. The error does not rely on color alone: it has an icon, text and a thicker border.
+- Do not put `aria-label` or `aria-describedby` on the element. Use `label`, `hint` and `accessibleDescription`.

@@ -63,7 +63,7 @@ test('DA-42: registerIcons e TangerineIcon saem do agregado; TgIcon sai de icon.
 });
 
 test('CT-28.02: a atribuição do Font Awesome acompanha os ícones no bundle de CDN', () => {
-  assert.equal(bundle.match(ATRIBUICAO)?.length, 14);
+  assert.equal(bundle.match(ATRIBUICAO)?.length, 15);
   assert.match(bundle, /@license/, 'o aviso de licença do Lit também fica');
 });
 
@@ -80,11 +80,11 @@ test('CT-28.14: quem importa um ícone recebe só esse ícone (até 2 KB minific
   assert.ok(codigo.length < 2048, `${codigo.length} bytes`);
 });
 
-test('DA-42a/b: o bundle de CDN leva só os 14 ícones internos, todos do estilo sólido, e fica no limite de tamanho', async () => {
-  assert.equal(desenhos(bundle).length, 14);
+test('DA-42a/b: o bundle de CDN leva só os 15 ícones internos, todos do estilo sólido, e fica no limite de tamanho', async () => {
+  assert.equal(desenhos(bundle).length, 15);
   const { ICONES_INTERNOS } = await import('../dist/icon/icones-internos.js');
   assert.deepEqual(ICONES_INTERNOS.filter((i) => /^(regular|brands|tg)-/.test(i.name)), []);
-  // Medido: 19,0 KB com gzip (16,4 KB antes da HIST-32, que acrescentou a base de campo e o Text Input; 12,7 KB antes da E06), teto de 19,5 KB (DA-42d, DA-43b). Um componente novo atualiza o limite na sua história.
+  // Orçamento fixo de 50 KB com gzip para o bundle de CDN (DA-42g, decisão do Mantenedor em 28/12/2026): substitui o teto que subia a cada componente. Cada PR registra aqui a medida (22,9 KB com o Switch e o Radio Group); o Arquiteto volta a revisar quando o total passar de 45 KB.
   const tamanho = gzipSync(bundle).length;
-  assert.ok(tamanho <= 19_500, `${tamanho} bytes com gzip`);
+  assert.ok(tamanho <= 50_000, `${tamanho} bytes com gzip`);
 });

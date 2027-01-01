@@ -1,0 +1,38 @@
+---
+title: Switch
+description: "On/off switch with label and hint that takes part in the form. Maturity: experimental."
+---
+
+**Maturity:** Experimental
+
+## Overview
+
+The Switch turns a setting on or off with an immediate effect, such as "Notifications". It shows the track, the label, the state text ("On" or "Off") and a hint, and it takes part in the form like a native field: the `value` is submitted only when it is on, and the reset button restores the initial state.
+
+<div class="tg-exemplo-vivo" style="max-width: 20rem;">
+  <tg-switch label="Notifications" name="notificacoes" hint="Email alerts"></tg-switch>
+</div>
+
+## Usage
+
+- **Label (`label`):** required, and always visible. It describes the control, not its state: write "Notifications", not "Turn on notifications". The state comes from the "On" or "Off" text next to the track, which the component translates and which stays outside the accessible name.
+- **Hint (`hint`):** help text below the field. Screen readers announce it with the field.
+- **Hidden label (`labelHidden`):** hides the label visually and keeps it as the accessible name. Use it only for table-row selection. Otherwise, keep the label visible.
+- **On (`checked`):** the current state. The `checked` attribute is the initial state, used when the form is reset. Changing `checked` from code does not fire an event.
+- **`value`:** the submitted value, only when on. The default is `on`.
+- **No validation.** The Switch applies its effect immediately and is not a field to validate: it has no `required`, `invalid` or error message. For "I accept the terms", use the [Checkbox](/en/componentes/checkbox/).
+
+## Form
+
+- **Submitted value:** on sends `name=value`. Off sends nothing, like the native field.
+- **Disabled (`disabled`):** the value is not submitted and a click does not change the field. A surrounding `<fieldset disabled>` also disables the field.
+- **CSS state:** the on state is `:state(checked)`.
+
+## Events
+
+The field fires two events, **one of each per toggle**:
+
+- **`input`:** on every toggle. When your listener runs, the host's `checked` already has the new value.
+- **`change`:** right after `input`.
+
+There are no `tg-*` events. Both are plain DOM events and reach the host.

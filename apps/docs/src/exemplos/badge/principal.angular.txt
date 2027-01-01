@@ -1,0 +1,10 @@
+import { CUSTOM_ELEMENTS_SCHEMA, Component } from '@angular/core';
+import '@auronforge/tangerine-components/badge.js';
+
+@Component({
+  selector: 'app-exemplo',
+  standalone: true,
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  template: `<tg-badge color="primary" count="3" accessible-label="3 mensagens não lidas"></tg-badge>`,
+})
+export class ExemploComponent {}

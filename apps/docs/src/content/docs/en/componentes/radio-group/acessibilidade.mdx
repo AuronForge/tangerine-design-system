@@ -1,0 +1,14 @@
+---
+title: Radio Group
+head:
+  - tag: title
+    content: "Radio Group, Accessibility | Tangerine"
+---
+
+## Accessibility
+
+- The group is a `radiogroup` named by the legend, and each `<tg-radio>` has `role="radio"`, `aria-checked` and `aria-disabled`. The screen reader announces the option name, its state and its position ("1 of 3").
+- The dot in the circle is the shape cue beyond color. The circle and the dot have a contrast of at least 3:1 in both themes and modes, and the focus ring is drawn on the circle, also at 3:1.
+- With `required`, the group is announced as required. The hint and the error are tied to the group by `aria-describedby`, and the error has an icon, text and color.
+- Do not put `aria-label` or `aria-describedby` on the element. Use `label`, `hint` and `accessibleDescription`.
+- The manual NVDA test of the Radio Group is postponed (the Project Manager's decision); the automated test checks the accessibility tree in Chromium.

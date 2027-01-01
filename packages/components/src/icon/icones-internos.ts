@@ -12,6 +12,7 @@ import { faCircleXmark } from '@auronforge/tangerine-icons/fa/solid/circle-xmark
 import { faEyeSlash } from '@auronforge/tangerine-icons/fa/solid/eye-slash.js';
 import { faEye } from '@auronforge/tangerine-icons/fa/solid/eye.js';
 import { faMagnifyingGlass } from '@auronforge/tangerine-icons/fa/solid/magnifying-glass.js';
+import { faMinus } from '@auronforge/tangerine-icons/fa/solid/minus.js';
 import { faTriangleExclamation } from '@auronforge/tangerine-icons/fa/solid/triangle-exclamation.js';
 import { faXmark } from '@auronforge/tangerine-icons/fa/solid/xmark.js';
 
@@ -28,6 +29,7 @@ export const ICONES_INTERNOS = [
   faEye,
   faEyeSlash,
   faMagnifyingGlass,
+  faMinus,
   faTriangleExclamation,
   faXmark,
 ] as const;

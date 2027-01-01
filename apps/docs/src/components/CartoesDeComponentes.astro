@@ -1,0 +1,33 @@
+---
+// Cartões da página de entrada de Componentes (HIST-43): agrupados, com nome, descrição curta e estado, tudo do registro (src/lib/componentes.mjs).
+// A prévia usa o componente real do bundle de CDN e é decorativa: fica escondida da leitura de tela e fora do Tab (`inert`), e o link é só o nome.
+import { ESTADOS, GRUPOS, doGrupo, gruposComComponentes } from '../lib/componentes.mjs';
+
+interface Props {
+  lang: 'pt' | 'en' | 'es';
+}
+const { lang } = Astro.props;
+const prefixo = { pt: '', en: '/en', es: '/es' }[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<div class="tg-cartoes-de-componentes">
+  {
+    gruposComComponentes().map((grupo) => (
+      <section class="tg-grupo-de-cartoes" aria-labelledby={`tg-grupo-${grupo}`}>
+        <h2 id={`tg-grupo-${grupo}`}>{GRUPOS[grupo][lang]}</h2>
+        <ul class="tg-cartoes" role="list">
+          {doGrupo(grupo).map((c) => (
+            <li class="tg-cartao" data-componente={c.slug} data-estado={c.estado}>
+              <div class="tg-previa" aria-hidden="true" inert set:html={c.previa(c[lang].rotulo)} />
+              <h3><a href={`${prefixo}/componentes/${c.slug}/`}>{c[lang].nome}</a></h3>
+              <p class="tg-cartao-texto">{c[lang].descricao}</p>
+              <p class="tg-estado">{ESTADOS[c.estado][lang]}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</div>
+<script is:inline type="module" src={`${base}/exemplos/tangerine.js`}></script>

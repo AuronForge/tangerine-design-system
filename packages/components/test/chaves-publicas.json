@@ -1,9 +1,13 @@
 {
   "chaves": [
+    "chip.remove",
     "field.required",
+    "field.selectOne",
     "link.newTab",
     "pagination.page",
     "passwordField.hide",
-    "passwordField.show"
+    "passwordField.show",
+    "switch.off",
+    "switch.on"
   ]
 }

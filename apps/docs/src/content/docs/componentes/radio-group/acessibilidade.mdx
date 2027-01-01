@@ -1,0 +1,14 @@
+---
+title: Radio Group
+head:
+  - tag: title
+    content: "Radio Group, Acessibilidade | Tangerine"
+---
+
+## Acessibilidade
+
+- O grupo é um `radiogroup` nomeado pela legenda, e cada `<tg-radio>` tem `role="radio"`, `aria-checked` e `aria-disabled`. O leitor de tela anuncia o nome da opção, o estado e a posição ("1 de 3").
+- O ponto no círculo é a pista de forma além da cor. O círculo e o ponto têm contraste de pelo menos 3:1 nos dois temas e modos, e o anel de foco é desenhado no círculo, também com 3:1.
+- Com `required`, o grupo é anunciado como obrigatório. A dica e o erro ficam ligados ao grupo por `aria-describedby`, e o erro tem ícone, texto e cor.
+- Não coloque `aria-label` nem `aria-describedby` no elemento. Use `label`, `hint` e `accessibleDescription`.
+- O teste manual com NVDA do Radio Group está adiado (decisão do Gestor); o teste automático confere a árvore de acessibilidade no Chromium.

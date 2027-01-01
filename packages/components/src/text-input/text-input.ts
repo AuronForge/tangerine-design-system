@@ -1,6 +1,6 @@
 import { html } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { CampoBase } from '../campo/campo-base.js';
+import { CampoValidavel } from '../campo/campo-validavel.js';
 import { estilosDoCampo } from '../campo/campo.styles.js';
 import { avisar, registrar } from '../registro.js';
 import { estilos } from './text-input.styles.js';
@@ -23,11 +23,11 @@ export const TIPOS_DE_CAMPO: readonly TgTextInputType[] = ['text', 'email', 'pas
  * @csspart error - A mensagem de erro, com o ícone.
  * @cssprop [--tg-field-radius=var(--tg-radius-md)] - Raio da borda do campo.
  */
-export class TgTextInput extends CampoBase {
+export class TgTextInput extends CampoValidavel {
   static override styles = [estilosDoCampo, estilos];
 
   static override properties = {
-    ...CampoBase.properties,
+    ...CampoValidavel.properties,
     value: {},
     type: { reflect: true },
     placeholder: { reflect: true },
@@ -83,12 +83,12 @@ export class TgTextInput extends CampoBase {
     super.attributeChangedCallback(nome, antigo, novo);
   }
 
-  protected aoRedefinir(): void {
+  protected override aoRedefinir(): void {
     this.#alterado = false;
     this.value = this.#valorInicial;
   }
 
-  protected aoRestaurar(estado: string): void {
+  protected override aoRestaurar(estado: string): void {
     this.value = estado;
   }
 

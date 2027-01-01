@@ -5,6 +5,18 @@ import '@auronforge/tangerine-angular';
   selector: 'app-root',
   standalone: true,
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  template: `<tg-button color="primary" variant="filled" label="Salvar"></tg-button>`,
+  // O chip não se remove sozinho: o evento tg-remove chega no template e a lista do produto decide.
+  template: `
+    <tg-button color="primary" variant="filled" label="Salvar"></tg-button>
+    @for (filtro of filtros; track filtro) {
+      <tg-chip [label]="filtro" removable (tg-remove)="remover(filtro)"></tg-chip>
+    }
+  `,
 })
-export class AppComponent {}
+export class AppComponent {
+  filtros = ['Design', 'Código'];
+
+  remover(filtro: string): void {
+    this.filtros = this.filtros.filter((f) => f !== filtro);
+  }
+}

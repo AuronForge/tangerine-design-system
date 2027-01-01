@@ -1,0 +1,5 @@
+import { TgTextInput } from '@auronforge/tangerine-react';
+
+export function Exemplo() {
+  return <TgTextInput label="Nome" name="nome" hint="Como está no documento" />;
+}

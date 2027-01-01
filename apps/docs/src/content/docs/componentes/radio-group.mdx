@@ -1,0 +1,42 @@
+---
+title: Radio Group
+description: "Grupo de opções de escolha única (Radio Group e Radio), com legenda, dica e erro, que participa do formulário. Maturidade experimental."
+---
+
+**Maturidade:** Experimental
+
+## Visão geral
+
+O Radio Group reúne várias opções (`<tg-radio>`) das quais o usuário escolhe **uma só**. O grupo é o elemento do formulário: ele mostra a legenda, a dica e o erro, trata o teclado e participa do formulário como um grupo de `<input type="radio">` nativo. O `value` do radio marcado vai no envio, a validação nativa funciona e o botão de redefinir volta à opção inicial.
+
+<div class="tg-exemplo-vivo" style="max-width: 20rem;">
+  <tg-radio-group label="Plano" name="plano" value="pro" hint="Você pode mudar depois">
+    <tg-radio value="basico">Básico</tg-radio>
+    <tg-radio value="pro">Pro</tg-radio>
+    <tg-radio value="empresa">Empresa</tg-radio>
+  </tg-radio-group>
+</div>
+
+## Uso
+
+- **Legenda (`label`):** é obrigatória e fica sempre visível. Ela é o nome do grupo para o leitor de tela. Em vez de `<fieldset>` com `<legend>`, use só o `label` do grupo.
+- **Opções (`<tg-radio>`):** cada opção tem um `value` (obrigatório) e o texto dentro do elemento. Sem texto no slot, vale o atributo `label`. O `name` fica no grupo; as opções não têm `name`.
+- **Valor (`value`):** o `value` do radio marcado. Atribuir `value` marca a opção correspondente; um valor sem opção desmarca todas e avisa no console, em desenvolvimento. O atributo `value` é o valor inicial, usado quando o formulário é redefinido. Sem ele, vale a opção que tem o atributo `checked`.
+- **Marcar por código:** `radio.checked = true` marca essa opção e desmarca as outras, sem disparar evento.
+- **Obrigatório (`required`):** o formulário só é válido com uma opção marcada. A legenda ganha o texto "obrigatório", visível, e o grupo é anunciado como obrigatório. A mensagem de erro padrão ("Selecione uma opção") vem do catálogo de textos do Tangerine, nos três idiomas.
+- **Erro:** passe `invalid` e `errorMessage` quando o seu produto valida o grupo. Pela validação nativa, o erro só aparece depois de o usuário interagir ou tentar enviar o formulário.
+- **Disposição (`orientation`):** `vertical` (padrão) ou `horizontal`. Só muda o layout.
+- **Desabilitar:** `disabled` no grupo desabilita todas as opções; `disabled` em um `<tg-radio>` desabilita só aquela opção, que as setas pulam e que nunca entra no valor.
+- **Legenda oculta (`labelHidden`):** esconde a legenda só visualmente e a mantém no nome acessível. Mantenha a legenda visível sempre que possível.
+
+## Teclado
+
+O grupo segue o padrão de grupo de rádios do APG, com foco itinerante:
+
+- **Tab** entra no grupo, na opção marcada (ou na primeira habilitada), e **Tab** de novo sai do grupo.
+- As **quatro setas** (cima, baixo, esquerda e direita) movem o foco para a próxima ou a anterior opção habilitada, com volta ao início, e **marcam** a opção. Valem nas duas orientações.
+- **Espaço** marca a opção em foco, se ainda não estiver marcada.
+
+## Eventos
+
+Quando o usuário escolhe uma opção (clique, seta ou Espaço), o **grupo** dispara, no próprio elemento, **um `input` e um `change`**, nessa ordem. Quando o seu ouvinte roda, o `value` do grupo já tem o valor novo. Escolher a opção que já está marcada não dispara nada, e alterar o `value` por código também não. Não há eventos `tg-*`.

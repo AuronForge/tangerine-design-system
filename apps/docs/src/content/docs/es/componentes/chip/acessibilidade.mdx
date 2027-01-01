@@ -1,0 +1,16 @@
+---
+title: Chip
+head:
+  - tag: title
+    content: "Chip, Accesibilidad | Tangerine"
+---
+
+## Accesibilidad
+
+- **Estático:** es solo texto, sin foco ni rol.
+- **Selección:** es un `<button>` nativo con `aria-pressed`, así que el lector de pantalla anuncia "botón, presionado" o "no presionado". Deshabilitado, sale del orden de foco.
+- **Eliminación:** el botón de eliminar es un `<button>` nativo separado, y no queda dentro de otro botón. El nombre viene del catálogo ("Quitar Design") y el ícono es decorativo.
+- **Foco:** anillo de 2 px con separación de 2 px, en los dos temas, en el botón que recibe el foco.
+- **Contraste:** el texto pasa 4,5:1 y el borde y el ícono, 3:1, en los dos temas y modos.
+- **Dentro de un formulario,** el chip no envía ni restablece el formulario.
+- No pongas `aria-label` ni `aria-pressed` en el elemento. Usa `label`, `selectable` y `selected`.

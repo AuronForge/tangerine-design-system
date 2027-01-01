@@ -1,0 +1,42 @@
+---
+title: Link
+head:
+  - tag: title
+    content: "Link, Examples | Tangerine"
+---
+
+import ExemploEmAbas from '../../../../../components/ExemploEmAbas.astro';
+
+## Example
+
+<ExemploEmAbas story="link-playground" lang="en" componente="link" />
+
+```html
+<tg-link href="/licencas">Licenses</tg-link>
+<tg-link href="https://example.com" target="_blank">Tangerine help</tg-link>
+```
+
+## In router-based applications
+
+`tg-link` does not accept `routerLink`, because the click would reload the page. Handle the click: prevent the default behavior and navigate with your application's router.
+
+In React:
+
+```jsx
+<TgLink href="/licencas" onClick={(e) => { e.preventDefault(); navigate('/licencas'); }}>
+  Licenses
+</TgLink>
+```
+
+In Angular:
+
+```html
+<tg-link href="/licencas" (click)="go($event, '/licencas')">Licenses</tg-link>
+```
+
+```ts
+go(event: Event, destination: string) {
+  event.preventDefault();
+  this.router.navigateByUrl(destination);
+}
+```

@@ -1,0 +1,5 @@
+import { TgChip } from '@auronforge/tangerine-react';
+
+export function Exemplo() {
+  return <TgChip label="Filtro" removable />;
+}

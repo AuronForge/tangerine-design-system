@@ -6,18 +6,22 @@ import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 
 const ler = (caminho) => readFile(new URL(caminho, import.meta.url), 'utf8');
+// A página do Button tem quatro abas (HIST-45): cada uma é uma página. `pagina` é a Visão geral.
 const pagina = await ler('../dist/componentes/button/index.html');
+const paginaExemplos = await ler('../dist/componentes/button/exemplos/index.html');
+const paginaApi = await ler('../dist/componentes/button/api/index.html');
+const paginaAcessibilidade = await ler('../dist/componentes/button/acessibilidade/index.html');
 const manifesto = JSON.parse(await ler('../../../packages/components/dist/custom-elements.json'));
 const botao = manifesto.modules.flatMap((m) => m.declarations ?? []).find((d) => d.tagName === 'tg-button');
 // O Expressive Code parte o código em vários <span>: o texto contínuo vem de tirar as marcas sem trocar por espaço.
 const texto = (html) => html.replace(/<[^>]+>/g, '').replace(/&#x3C;/g, '<').replace(/&#x26;/g, '&').replace(/&#39;/g, "'").replace(/&#x22;|&quot;/g, '"');
-const tabela = (id) => pagina.slice(pagina.indexOf(`data-api="${id}"`), pagina.indexOf('</table>', pagina.indexOf(`data-api="${id}"`)));
+const tabela = (id) => paginaApi.slice(paginaApi.indexOf(`data-api="${id}"`), paginaApi.indexOf('</table>', paginaApi.indexOf(`data-api="${id}"`)));
 const codigos = (html) => [...html.matchAll(/<code[^>]*>([^<]*)<\/code>/g)].map((m) => m[1]);
 
-const SECOES = ['Visão geral', 'Anatomia', 'Uso', 'Especificações', 'Acessibilidade', 'API de código', 'Exemplos'];
+const SECOES = [[pagina, 'Visão geral'], [pagina, 'Anatomia'], [pagina, 'Uso'], [pagina, 'Especificações'], [paginaAcessibilidade, 'Acessibilidade'], [paginaApi, 'API de código'], [paginaExemplos, 'Exemplos']];
 
 test('CT-22.01: a página pt-BR tem as seções do formato Material', () => {
-  for (const secao of SECOES) assert.match(pagina, new RegExp(`<h2 id="[^"]*"[^>]*>${secao}</h2>`), `faltou a seção ${secao}`);
+  for (const [html, secao] of SECOES) assert.match(html, new RegExp(`<h2 id="[^"]*"[^>]*>${secao}</h2>`), `faltou a seção ${secao}`);
 });
 
 for (const idioma of ['en', 'es']) {
@@ -45,30 +49,30 @@ test('CT-22.02: a tabela não mostra membro privado nem interno', () => {
 });
 
 test('CT-22.06: os exemplos têm as abas HTML, React e Angular com o código de cada uma', () => {
-  assert.deepEqual([...pagina.matchAll(/role="tab" href="#tab-panel-\d+-\d+"[^>]*>(HTML|React|Angular)/g)].map((m) => m[1]), ['HTML', 'React', 'Angular']);
-  const t = texto(pagina);
+  assert.deepEqual([...paginaExemplos.matchAll(/role="tab" href="#tab-panel-\d+-\d+"[^>]*>(HTML|React|Angular)/g)].map((m) => m[1]), ['HTML', 'React', 'Angular']);
+  const t = texto(paginaExemplos);
   assert.match(t, /<script type="module" src="https:\/\/cdn\.jsdelivr\.net\/npm\/@auronforge\/tangerine-components/);
   assert.match(t, /from '@auronforge\/tangerine-react'/);
   assert.match(t, /@Component\(/);
 });
 
 test('CT-22.06: o exemplo renderizado é o componente real, com o mesmo markup do trecho HTML', () => {
-  assert.match(pagina, /<div class="tg-exemplo-vivo"[^>]*><tg-button color="primary" variant="filled" label="Salvar"><\/tg-button>\s*<\/div>/);
-  assert.match(pagina, /<script type="module" src="\/exemplos\/tangerine\.js">/);
+  assert.match(paginaExemplos, /<div class="tg-exemplo-vivo not-content"[^>]*><tg-button color="primary" variant="filled" label="Salvar"><\/tg-button>\s*<\/div>/);
+  assert.match(paginaExemplos, /<script type="module" src="\/exemplos\/tangerine\.js">/);
 });
 
 test('CT-22.09: o exemplo Angular usa CUSTOM_ELEMENTS_SCHEMA e não cita ControlValueAccessor', () => {
-  assert.match(pagina, /CUSTOM_ELEMENTS_SCHEMA/);
-  assert.doesNotMatch(pagina, /ControlValueAccessor/);
+  assert.match(paginaExemplos, /CUSTOM_ELEMENTS_SCHEMA/);
+  assert.doesNotMatch(paginaExemplos, /ControlValueAccessor/);
 });
 
 test('CT-22.03/08/11: o link do playground abre em nova aba, tem nome acessível e não há iframe', () => {
-  const link = pagina.match(/<a class="tg-playground-link"[^>]*>/)?.[0] ?? '';
+  const link = paginaExemplos.match(/<a class="tg-playground-link"[^>]*>/)?.[0] ?? '';
   assert.match(link, /target="_blank"/);
   assert.match(link, /rel="noopener"/);
   assert.match(link, /aria-label="Abrir no playground \(abre em nova aba\)"/);
   assert.match(link, /globals=locale:pt;theme:a;mode:light/);
-  assert.doesNotMatch(pagina, /<iframe/);
+  assert.doesNotMatch(paginaExemplos, /<iframe/);
 });
 
 test('contrato do playground: a docs usa os globais do pacote compartilhado com o Storybook (DA-44)', async () => {
@@ -79,11 +83,11 @@ test('contrato do playground: a docs usa os globais do pacote compartilhado com 
 });
 
 test('o link do playground usa o id da story do contrato (o Storybook confere que ele existe no index.json)', async () => {
-  assert.equal(pagina.match(/data-story="([^"]+)"/)[1], idDaStory('button-playground'));
+  assert.equal(paginaExemplos.match(/data-story="([^"]+)"/)[1], idDaStory('button-playground'));
 });
 
 test('CT-22.10: a limitação de formulário está documentada (name/value fora do FormData, sem event.submitter)', () => {
-  const t = texto(pagina);
+  const t = texto(paginaExemplos);
   assert.match(t, /não envia `?name`? nem `?value`?|não envia\s+name\s+nem\s+value/);
   assert.match(t, /event\.submitter/);
 });
@@ -127,7 +131,8 @@ const IDIOMAS = [
 ];
 for (const [idioma, caminho, aviso] of IDIOMAS) {
   test(`PD/A11y (${idioma}): exemplos ao vivo, grades de estados, aviso de nova aba, tabelas focáveis e padrão APG`, async () => {
-    const html = await ler(`../dist/${caminho}/index.html`);
+    // As quatro abas juntas: a contagem de exemplos, grades, tabelas e links vale para a página inteira do Button.
+    const html = (await Promise.all(['', 'exemplos/', 'api/', 'acessibilidade/'].map((aba) => ler(`../dist/${caminho}/${aba}index.html`)))).join('\n');
     const contagem = (re) => (html.match(re) ?? []).length;
     // Variantes lado a lado, tamanhos com o mesmo rótulo e o par fazer/evitar renderizados com o componente.
     assert.equal(contagem(/<tg-button (?:color="[a-z]+" )?variant="(filled|outlined|text)" label="[^"]+"/g), 15, 'tipos (3), matriz de cor e tipo (9), par fazer/evitar (2) e o exemplo das abas (1)');
@@ -162,12 +167,14 @@ test('PD: as grades de estados existem em public e a página tem a mesma figura 
   for (const arquivo of ['grade-primaria-claro', 'grade-primaria-escuro', 'grade-secundaria-claro', 'grade-secundaria-escuro', 'grade-terciaria-claro', 'grade-terciaria-escuro', 'grade-tema-b-primaria-claro', 'grade-tema-b-primaria-escuro', 'grade-tema-b-secundaria-claro', 'grade-tema-b-secundaria-escuro', 'grade-tema-b-terciaria-claro', 'grade-tema-b-terciaria-escuro']) await ler(`../dist/componentes/button/${arquivo}.png`);
 });
 
-test('a figura da anatomia em inglês usa a versão com "Label" e as outras mantêm "Rótulo" (Product Designer)', async () => {
+test('a figura da anatomia tem uma versão por idioma: "Rótulo" em pt, "Label" em en e "Etiqueta" em es (Product Designer, UX Writer)', async () => {
   const en = await ler('../dist/en/componentes/button/index.html');
   assert.match(en, /<img[^>]*src="\/componentes\/button\/anatomia-en\.png"/);
   const es = await ler('../dist/es/componentes/button/index.html');
-  assert.match(es, /<img[^>]*src="\/componentes\/button\/anatomia\.png"/);
-  await ler('../dist/componentes/button/anatomia-en.png');
+  assert.match(es, /<img[^>]*src="\/componentes\/button\/anatomia-es\.png"/);
+  const pt = await ler('../dist/componentes/button/index.html');
+  assert.match(pt, /<img[^>]*src="\/componentes\/button\/anatomia\.png"/);
+  for (const arquivo of ['anatomia', 'anatomia-en', 'anatomia-es']) await ler(`../dist/componentes/button/${arquivo}.png`);
 });
 
 test('HIST-31: o catálogo en/es cobre toda propriedade, part e variável CSS do tg-icon-button', async () => {
@@ -185,5 +192,53 @@ test('HIST-32: o catálogo en/es cobre toda propriedade, part e variável CSS do
   const itens = [...campo.attributes.map((a) => a.fieldName), ...campo.cssParts.map((p) => `part:${p.name}`), ...campo.cssProperties.map((c) => c.name)];
   for (const idioma of ['en', 'es']) {
     assert.deepEqual(Object.keys(DESCRICOES['tg-text-input'][idioma]).sort(), [...itens].sort(), `catálogo ${idioma} fora do manifesto`);
+  }
+});
+
+test('HIST-33: o catálogo en/es cobre toda propriedade, part e variável CSS do tg-checkbox', async () => {
+  const { DESCRICOES } = await import('../src/api-textos.ts');
+  const caixa = manifesto.modules.flatMap((m) => m.declarations ?? []).find((d) => d.tagName === 'tg-checkbox');
+  const itens = [...caixa.attributes.map((a) => a.fieldName), ...caixa.cssParts.map((p) => `part:${p.name}`), ...caixa.cssProperties.map((c) => c.name)];
+  for (const idioma of ['en', 'es']) {
+    assert.deepEqual(Object.keys(DESCRICOES['tg-checkbox'][idioma]).sort(), [...itens].sort(), `catálogo ${idioma} fora do manifesto`);
+  }
+});
+
+test('HIST-35: o catálogo en/es cobre toda propriedade e part do tg-switch', async () => {
+  const { DESCRICOES } = await import('../src/api-textos.ts');
+  const interruptor = manifesto.modules.flatMap((m) => m.declarations ?? []).find((d) => d.tagName === 'tg-switch');
+  const itens = [...interruptor.attributes.map((a) => a.fieldName), ...interruptor.cssParts.map((p) => `part:${p.name}`), ...(interruptor.cssProperties ?? []).map((c) => c.name)];
+  for (const idioma of ['en', 'es']) {
+    assert.deepEqual(Object.keys(DESCRICOES['tg-switch'][idioma]).sort(), [...itens].sort(), `catálogo ${idioma} fora do manifesto`);
+  }
+});
+
+test('HIST-34: o catálogo en/es cobre toda propriedade e part do tg-radio-group e do tg-radio', async () => {
+  const { DESCRICOES } = await import('../src/api-textos.ts');
+  for (const tag of ['tg-radio-group', 'tg-radio']) {
+    const el = manifesto.modules.flatMap((m) => m.declarations ?? []).find((d) => d.tagName === tag);
+    const itens = [...el.attributes.map((a) => a.fieldName), ...el.cssParts.map((p) => `part:${p.name}`), ...(el.cssProperties ?? []).map((c) => c.name)];
+    for (const idioma of ['en', 'es']) {
+      assert.deepEqual(Object.keys(DESCRICOES[tag][idioma]).sort(), [...itens].sort(), `${tag}: catálogo ${idioma} fora do manifesto`);
+    }
+  }
+});
+
+test('HIST-39: o catálogo en/es cobre toda propriedade, part e variável CSS do tg-chip', async () => {
+  const { DESCRICOES } = await import('../src/api-textos.ts');
+  const chip = manifesto.modules.flatMap((m) => m.declarations ?? []).find((d) => d.tagName === 'tg-chip');
+  const itens = [...chip.attributes.map((a) => a.fieldName), ...chip.cssParts.map((p) => `part:${p.name}`), ...(chip.cssProperties ?? []).map((c) => c.name)];
+  for (const idioma of ['en', 'es']) {
+    assert.deepEqual(Object.keys(DESCRICOES['tg-chip'][idioma]).sort(), [...itens].sort(), `catálogo ${idioma} fora do manifesto`);
+  }
+});
+
+test('QA (#93): o exemplo do Button traz o rótulo no idioma da página, no componente ao vivo e nos três códigos', async () => {
+  for (const [caminho, rotulo, ausente] of [['componentes/button', 'Salvar', null], ['en/componentes/button', 'Save', 'Salvar'], ['es/componentes/button', 'Guardar', 'Salvar']]) {
+    const html = await ler(`../dist/${caminho}/exemplos/index.html`);
+    assert.match(html, new RegExp(`<div class="tg-exemplo-vivo not-content"[^>]*><tg-button color="primary" variant="filled" label="${rotulo}">`), `${caminho}: exemplo ao vivo`);
+    assert.equal(html.includes(`label="${rotulo}"`), true);
+    assert.equal((html.match(new RegExp(rotulo, 'g')) ?? []).length >= 4, true, `${caminho}: o rótulo aparece no vivo e nos três códigos`);
+    if (ausente) assert.equal(html.includes(ausente), false, `${caminho}: sobrou "${ausente}"`);
   }
 });

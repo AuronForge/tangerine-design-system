@@ -1,0 +1,13 @@
+---
+title: Text Input
+head:
+  - tag: title
+    content: "Text Input, Accessibility | Tangerine"
+---
+
+## Accessibility
+
+- The field uses a native `<input>`, so keyboard, focus and screen readers work as in HTML. Clicking the label moves focus to the field.
+- The label is visible and is the accessible name. The hint, the error and the extra description (`accessibleDescription`) are tied to the field by `aria-describedby`.
+- The error does not rely on color alone: it has an icon, text and a thicker border.
+- Do not put `aria-label` or `aria-describedby` on the element. Use `label`, `hint` and `accessibleDescription`.

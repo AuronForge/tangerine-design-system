@@ -9,7 +9,9 @@
      componentes de interface, de 3:1, nos dois modos. O tema padrão é testado; o seu não é, até você testar. */
   /* --tg-color-surface: #ffffff; */
   /* --tg-color-surface-subtle: #f5f6f7; */
+  /* --tg-color-surface-subtle-hover: #e6e8eb; */
   /* --tg-color-surface-raised: #ffffff; */
+  /* --tg-color-surface-placeholder: #e6e8eb; */
   /* --tg-color-text-primary: #121619; */
   /* --tg-color-text-secondary: #4a5057; */
   /* --tg-color-text-disabled: #646b73; */
@@ -67,6 +69,11 @@
   /* --tg-space-10: 40px; */
   /* --tg-space-12: 48px; */
   /* --tg-space-16: 64px; */
+  /* --tg-space-xs: 4px; */
+  /* --tg-space-sm: 8px; */
+  /* --tg-space-md: 16px; */
+  /* --tg-space-lg: 24px; */
+  /* --tg-space-xl: 32px; */
   /* --tg-size-control-sm: 32px; */
   /* --tg-size-control-md: 40px; */
   /* --tg-size-control-lg: 48px; */
@@ -111,7 +118,9 @@
      componentes de interface, de 3:1, nos dois modos. O tema padrão é testado; o seu não é, até você testar. */
   /* --tg-color-surface: #121619; */
   /* --tg-color-surface-subtle: #181c20; */
+  /* --tg-color-surface-subtle-hover: #2a3036; */
   /* --tg-color-surface-raised: #22272c; */
+  /* --tg-color-surface-placeholder: #2a3036; */
   /* --tg-color-text-primary: #f5f6f7; */
   /* --tg-color-text-secondary: #aeb4ba; */
   /* --tg-color-text-disabled: #9aa1a9; */
@@ -165,7 +174,9 @@
        componentes de interface, de 3:1, nos dois modos. O tema padrão é testado; o seu não é, até você testar. */
     /* --tg-color-surface: #121619; */
     /* --tg-color-surface-subtle: #181c20; */
+    /* --tg-color-surface-subtle-hover: #2a3036; */
     /* --tg-color-surface-raised: #22272c; */
+    /* --tg-color-surface-placeholder: #2a3036; */
     /* --tg-color-text-primary: #f5f6f7; */
     /* --tg-color-text-secondary: #aeb4ba; */
     /* --tg-color-text-disabled: #9aa1a9; */

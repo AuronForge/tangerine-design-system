@@ -1,0 +1,38 @@
+---
+title: Switch
+description: "Interruptor de activar y desactivar, con etiqueta y ayuda, que participa del formulario. Madurez: experimental."
+---
+
+**Madurez:** Experimental
+
+## Visión general
+
+El Switch es un interruptor para activar o desactivar un ajuste con efecto inmediato, como "Notificaciones". Muestra el riel, la etiqueta, el texto de estado ("Activado" o "Desactivado") y una ayuda, y participa del formulario como un campo nativo: el `value` se envía solo cuando está activado y el botón de restablecer vuelve al estado inicial.
+
+<div class="tg-exemplo-vivo" style="max-width: 20rem;">
+  <tg-switch label="Notificaciones" name="notificacoes" hint="Avisos por correo"></tg-switch>
+</div>
+
+## Uso
+
+- **Etiqueta (`label`):** es obligatoria y siempre visible. Describe el control, no el estado: escribe "Notificaciones", no "Activar notificaciones". El estado viene del texto "Activado" o "Desactivado" junto al riel, que el componente traduce y que queda fuera del nombre accesible.
+- **Ayuda (`hint`):** texto de ayuda debajo del campo. El lector de pantalla lo anuncia junto con el campo.
+- **Etiqueta oculta (`labelHidden`):** oculta la etiqueta solo visualmente y la mantiene en el nombre accesible. Úsala solo en la selección de filas de tabla. En los demás casos, mantén la etiqueta visible.
+- **Estado (`checked`):** el estado actual. El atributo `checked` es el estado inicial, usado al restablecer el formulario. Cambiar `checked` por código no dispara evento.
+- **`value`:** el valor enviado, solo cuando está activado. El valor predeterminado es `on`.
+- **Sin validación.** El Switch aplica el efecto al instante y no es un campo que se valide: no tiene `required`, `invalid` ni mensaje de error. Para "acepto los términos", usa el [Checkbox](/es/componentes/checkbox/).
+
+## Formulario
+
+- **Valor enviado:** activado envía `name=value`. Desactivado no envía nada, como el campo nativo.
+- **Deshabilitado (`disabled`):** el valor no se envía y el clic no cambia el campo. Un `<fieldset disabled>` alrededor también deshabilita el campo.
+- **Estado CSS:** el estado activado es `:state(checked)`.
+
+## Eventos
+
+El campo dispara dos eventos, **uno de cada por alternancia**:
+
+- **`input`:** en cada alternancia. Cuando tu oyente se ejecuta, el `checked` del host ya tiene el valor nuevo.
+- **`change`:** justo después de `input`.
+
+No hay eventos `tg-*`. Ambos son eventos comunes del DOM y llegan al host.

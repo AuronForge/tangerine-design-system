@@ -27,6 +27,10 @@ test('CT-08.01: existem as variáveis de escala com valor, conforme o contrato',
     assert.notEqual(css.escuro.get(variavel), css.claro.get(variavel), `${variavel} igual nos dois modos`);
   }
   assert.equal(css.claro.get('--tg-space-4'), '16px');
+  // HIST-48 (CT-48.12): a escala semântica aponta para os passos 1, 2, 4, 6 e 8, que continuam existindo.
+  for (const [nome, passo] of [['xs', 1], ['sm', 2], ['md', 4], ['lg', 6], ['xl', 8]]) {
+    assert.ok([`var(--tg-space-${passo})`, css.claro.get(`--tg-space-${passo}`)].includes(css.claro.get(`--tg-space-${nome}`)), `--tg-space-${nome} não aponta para o passo ${passo}`);
+  }
   assert.equal(css.claro.get('--tg-size-control-md'), '40px');
   assert.equal(css.claro.get('--tg-radius-md'), '8px');
 });
