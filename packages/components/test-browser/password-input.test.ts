@@ -139,6 +139,30 @@ describe('HIST-53 <tg-password-input>', () => {
     expect(interno(el).type).toBe('text');
   });
 
+  it('mudar revealed pelo código mantém o cursor e a seleção', async () => {
+    const el = await campo('<tg-password-input label="Senha" value="segredo123"></tg-password-input>');
+    interno(el).focus();
+    interno(el).setSelectionRange(2, 5);
+    el.revealed = true;
+    await el.updateComplete;
+    expect([interno(el).type, interno(el).selectionStart, interno(el).selectionEnd]).toEqual(['text', 2, 5]);
+    el.revealed = false;
+    await el.updateComplete;
+    expect([interno(el).type, interno(el).selectionStart, interno(el).selectionEnd]).toEqual(['password', 2, 5]);
+  });
+
+
+  it('redefinir o formulário esconde a senha na hora, sem esperar a renderização', async () => {
+    const formulario = criar('<form><tg-password-input label="Senha" name="senha" value="inicial"></tg-password-input></form>') as HTMLFormElement;
+    const el = formulario.querySelector('tg-password-input') as TgPasswordInput;
+    await el.updateComplete;
+    el.revealed = true;
+    await el.updateComplete;
+    formulario.reset();
+    expect(interno(el).type).toBe('password');
+    expect(el.revealed).toBe(false);
+  });
+
   it('a restauração do navegador nunca devolve a senha ao campo', async () => {
     const el = await campo('<tg-password-input label="Senha" name="senha"></tg-password-input>');
     el.formStateRestoreCallback('segredo');

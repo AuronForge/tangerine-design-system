@@ -1,4 +1,4 @@
-import { html } from 'lit';
+import { html, type PropertyValues } from 'lit';
 import '../icon.js';
 import { CampoDeTexto } from '../campo/campo-de-texto.js';
 import { estilosDoCampo } from '../campo/campo.styles.js';
@@ -44,7 +44,25 @@ export class TgPasswordInput extends CampoDeTexto {
 
   protected override aoRedefinir(): void {
     this.revealed = false;
+    // Na hora, sem esperar a renderização: quem lê o campo logo depois do reset nunca o vê como texto.
+    if (this.controle) this.controle.type = 'password';
     super.aoRedefinir();
+  }
+
+  // A troca de `type` reinicia a seleção do `<input>`: guarda o cursor antes de renderizar e devolve depois, venha a mudança do botão ou do código.
+  #selecao: [number | null, number | null] | null = null;
+
+  protected override willUpdate(alterados: PropertyValues): void {
+    super.willUpdate(alterados);
+    const controle = this.controle;
+    if (alterados.has('revealed') && controle && this.hasUpdated) this.#selecao = [controle.selectionStart, controle.selectionEnd];
+  }
+
+  override updated(): void {
+    super.updated();
+    const selecao = this.#selecao;
+    this.#selecao = null;
+    if (selecao && selecao[0] !== null && selecao[1] !== null) this.controle?.setSelectionRange(selecao[0], selecao[1]);
   }
 
   // A senha vai ao formulário, mas o navegador não guarda cópia dela no estado de restauração (fica vazio e é ignorado ao restaurar).
@@ -74,14 +92,8 @@ export class TgPasswordInput extends CampoDeTexto {
     if (this.controle) this.controle.type = 'password';
   };
 
-  async #alternar(): Promise<void> {
-    const controle = this.controle;
-    const inicio = controle?.selectionStart ?? null;
-    const fim = controle?.selectionEnd ?? null;
+  #alternar(): void {
     this.revealed = !this.revealed;
-    await this.updateComplete;
-    // A troca de `type` reinicia a seleção; devolve o cursor sem tirar o foco do botão.
-    if (inicio !== null && fim !== null) this.controle?.setSelectionRange(inicio, fim);
   }
 
   override render() {
@@ -94,7 +106,7 @@ export class TgPasswordInput extends CampoDeTexto {
           aria-label=${this.mensagens.t('passwordField.show')}
           aria-pressed=${this.revealed ? 'true' : 'false'}
           ?disabled=${this.desativado}
-          @click=${() => void this.#alternar()}
+          @click=${() => this.#alternar()}
         >
           <tg-icon name=${this.revealed ? 'eye-slash' : 'eye'} size="sm" aria-hidden="true"></tg-icon>
         </button>
