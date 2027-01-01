@@ -50,6 +50,7 @@ test('DA-47c: a diretiva sai em compilação parcial (consumidor liga com o link
   assert.match(js, /tg-checkbox\[formControlName\], tg-checkbox\[formControl\], tg-checkbox\[ngModel\], tg-checkbox\[checked\]/);
   assert.match(js, /tg-switch\[formControlName\], tg-switch\[formControl\], tg-switch\[ngModel\], tg-switch\[checked\]/);
   assert.match(js, /tg-radio-group\[formControlName\], tg-radio-group\[formControl\], tg-radio-group\[ngModel\], tg-radio-group\[value\]/);
+  assert.match(js, /tg-checkbox-group\[formControlName\], tg-checkbox-group\[formControl\], tg-checkbox-group\[ngModel\], tg-checkbox-group\[value\]/);
   // O Radio Group confirma no `change` e o Text Input no `input`: a diretiva escuta os dois e só age no evento do elemento em que está.
   assert.match(js, /"tg-radio-group": "change", "tg-text-input": "input"/);
   assert.match(js, /tg-text-input\[formControlName\], tg-text-input\[formControl\], tg-text-input\[ngModel\], tg-text-input\[value\]/);

@@ -33,6 +33,8 @@ export function lerElementos(manifesto) {
         tag: declaracao.tagName,
         propriedades,
         formulario: declaracao.formulario,
+        // Campo cujo valor é uma lista (Checkbox Group): a diretiva Angular não pode tipá-lo como `string`.
+        valorEmLista: (declaracao.members ?? []).some((m) => m.name === declaracao.formulario?.valor && m.type?.text?.endsWith('[]')),
         eventos: (declaracao.events ?? []).map((ev) => ev.name).sort(),
         slots: (declaracao.slots ?? []).map((s) => s.name),
         partes: (declaracao.cssParts ?? []).map((p) => p.name),
@@ -101,7 +103,11 @@ export function gerarAcessoresAngular(elementos) {
     { classe: 'TgValueAccessor', propriedade: 'value', saida: 'valueChange', tipo: 'string', vazio: "''" },
     { classe: 'TgCheckedAccessor', propriedade: 'checked', saida: 'checkedChange', tipo: 'boolean', vazio: 'false' },
   ];
-  const usados = grupos.map((g) => ({ ...g, tags: campos.filter((e) => e.formulario.valor === g.propriedade) })).filter((g) => g.tags.length);
+  // Com um campo de lista no grupo, o valor da diretiva é `any`: `string | string[]` quebraria o `[(value)]` de quem usa `string`.
+  const usados = grupos
+    .map((g) => ({ ...g, tags: campos.filter((e) => e.formulario.valor === g.propriedade) }))
+    .map((g) => ({ ...g, tipo: g.tags.some((e) => e.valorEmLista) ? 'any' : g.tipo }))
+    .filter((g) => g.tags.length);
   const cabecalho =
     `${CABECALHO}import { Directive, DoCheck, ElementRef, Injector, forwardRef, inject, output } from '@angular/core';\n` +
     `import { ControlContainer, ControlValueAccessor, NG_VALUE_ACCESSOR, NgControl } from '@angular/forms';\n\n` +

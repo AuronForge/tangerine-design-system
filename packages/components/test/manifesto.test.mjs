@@ -262,3 +262,15 @@ test('HIST-50: o manifesto do Grid traz só columns, gap e span, sem parts, even
     assert.deepEqual([elemento.cssParts ?? [], elemento.events ?? [], elemento.cssProperties ?? []], [[], [], []]);
   }
 });
+
+test('HIST-55: o manifesto do tg-checkbox-group traz a API do contrato, com value em lista e sem atributo value', () => {
+  const grupo = manifesto.modules.flatMap((m) => m.declarations ?? []).find((d) => d.tagName === 'tg-checkbox-group');
+  assert.ok(grupo, 'tg-checkbox-group no manifesto');
+  const atributos = grupo.attributes.map((a) => a.name);
+  for (const nome of ['name', 'label', 'required', 'disabled', 'orientation', 'select-all', 'hint', 'error-message']) assert.ok(atributos.includes(nome), nome);
+  assert.ok(!atributos.includes('value'));
+  assert.equal(grupo.members.find((m) => m.name === 'value').type.text, 'string[]');
+  assert.deepEqual(grupo.cssParts.map((p) => p.name).sort(), ['error', 'group', 'hint', 'label', 'select-all']);
+  assert.deepEqual(grupo.events.map((e) => e.name).sort(), ['change', 'input']);
+  assert.deepEqual(grupo.formulario, { valor: 'value', evento: 'change' });
+});
