@@ -21,6 +21,11 @@ const ROTULOS = {
 };
 // Títulos de nível 2 das páginas de antes da divisão, por componente e idioma (escritos uma vez, da develop de 29/12): nenhum pode se perder nas abas.
 const TITULOS = {
+  stack: {
+    pt: ['Visão geral', 'Uso', 'Fazer e evitar', 'Exemplo', 'API de código', 'Acessibilidade'],
+    en: ['Overview', 'Usage', 'Do and don’t', 'Example', 'Code API', 'Accessibility'],
+    es: ['Descripción general', 'Uso', 'Qué hacer y qué evitar', 'Ejemplo', 'API de código', 'Accesibilidad'],
+  },
   box: {
     pt: ['Visão geral', 'Uso', 'Box ou Surface', 'Fazer', 'Evitar', 'Exemplo', 'API de código', 'Acessibilidade'],
     en: ['Overview', 'Usage', 'Box or Surface', 'Do', 'Don’t', 'Example', 'Code API', 'Accessibility'],

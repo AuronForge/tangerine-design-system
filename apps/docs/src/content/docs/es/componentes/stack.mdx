@@ -1,0 +1,30 @@
+---
+title: Stack
+description: "Elementos en columna o en fila, con el mismo espacio entre ellos. Madurez experimental."
+---
+
+**Madurez:** Experimental
+
+## Descripción general
+
+Stack coloca elementos en columna o en fila, con el mismo espacio entre ellos (`gap`), para que no tengas que escribir CSS. No tiene rol, foco ni eventos.
+
+## Uso
+
+- **`direction`:** `column` (por defecto) o `row`.
+- **`gap`:** `none`, `xs` (4 px), `sm` (8 px), `md` (16 px, por defecto), `lg` (24 px) o `xl` (32 px). Un tema puede cambiar la escala con los tokens `--tg-space-*`.
+- **`align`:** `start`, `center`, `end` o `stretch` (por defecto). **`justify`:** `start` (por defecto), `center`, `end` o `between`.
+- **`wrap`:** en `row`, permite que los elementos pasen a otra línea. Sin él, una fila de elementos anchos puede salirse de una pantalla estrecha.
+- No hay propiedad por tamaño de pantalla: para cambiar la dirección en una pantalla estrecha, usa `flex-direction` en tu CSS, en el propio `tg-stack`.
+
+## Qué hacer y qué evitar
+
+**Hacer**
+
+- Usa Stack para espaciar elementos seguidos, como los campos de un formulario o los botones.
+- Usa `wrap` cuando los elementos en fila puedan no caber en la pantalla.
+
+**Evitar**
+
+- Dar margen a cada elemento para crear el espacio: usa `gap`.
+- Invertir el orden visual con CSS (`row-reverse`, `order`): la lectura y el teclado siguen el código.

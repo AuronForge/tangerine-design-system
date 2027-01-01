@@ -1,0 +1,13 @@
+---
+title: Stack
+head:
+  - tag: title
+    content: "Stack, Accessibility | Tangerine"
+---
+
+## Accessibility
+
+- Stack has no ARIA role, name, focus or events: screen readers read only the items, in source order.
+- The component never reverses or reorders items, so reading and keyboard order match what you see.
+- A stack of items is not a list for screen readers. When it is a list, use `ul` and `li`.
+- On 320 px screens, use `wrap` or `column` to avoid horizontal scrolling.

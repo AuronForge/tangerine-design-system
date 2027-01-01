@@ -1,0 +1,30 @@
+---
+title: Stack
+description: "Items in a column or a row, with the same space between them. Experimental maturity."
+---
+
+**Maturity:** Experimental
+
+## Overview
+
+Stack places items in a column or a row, with the same space between them (`gap`), so you do not need to write CSS. It has no role, focus or events.
+
+## Usage
+
+- **`direction`:** `column` (default) or `row`.
+- **`gap`:** `none`, `xs` (4 px), `sm` (8 px), `md` (16 px, default), `lg` (24 px) or `xl` (32 px). A theme can change the scale through the `--tg-space-*` tokens.
+- **`align`:** `start`, `center`, `end` or `stretch` (default). **`justify`:** `start` (default), `center`, `end` or `between`.
+- **`wrap`:** in `row`, lets the items wrap. Without it, a row of wide items can overflow a narrow screen.
+- There is no per-breakpoint prop: to change the direction on a narrow screen, use `flex-direction` in your CSS, on `tg-stack` itself.
+
+## Do and don’t
+
+**Do**
+
+- Use Stack to space consecutive items, such as form fields or buttons.
+- Use `wrap` when items in a row may not fit the screen.
+
+**Don’t**
+
+- Add a margin to each item to create the space: use `gap`.
+- Reverse the visual order with CSS (`row-reverse`, `order`): reading and keyboard follow the source.

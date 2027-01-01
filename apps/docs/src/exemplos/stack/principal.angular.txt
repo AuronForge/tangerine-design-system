@@ -1,0 +1,17 @@
+import { CUSTOM_ELEMENTS_SCHEMA, Component } from '@angular/core';
+import '@auronforge/tangerine-components/box.js';
+import '@auronforge/tangerine-components/stack.js';
+
+@Component({
+  selector: 'app-exemplo',
+  standalone: true,
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  template: `
+    <tg-stack gap="sm">
+      <tg-box padding="sm" surface="subtle">Tangerine 1</tg-box>
+      <tg-box padding="sm" surface="subtle">Tangerine 2</tg-box>
+      <tg-box padding="sm" surface="subtle">Tangerine 3</tg-box>
+    </tg-stack>
+  `,
+})
+export class ExemploComponent {}

@@ -3,6 +3,7 @@
 export const TROCAS = {
   text: { en: [], es: [] },
   box: { en: [], es: [] },
+  stack: { en: [], es: [] },
   button: { en: [['Salvar', 'Save']], es: [['Salvar', 'Guardar']] },
   'icon-button': { en: [['Fechar', 'Close']], es: [['Fechar', 'Cerrar']] },
   'text-input': {

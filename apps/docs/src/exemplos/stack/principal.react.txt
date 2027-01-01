@@ -1,0 +1,11 @@
+import { TgBox, TgStack } from '@auronforge/tangerine-react';
+
+export function Exemplo() {
+  return (
+    <TgStack gap="sm">
+      <TgBox padding="sm" surface="subtle">Tangerine 1</TgBox>
+      <TgBox padding="sm" surface="subtle">Tangerine 2</TgBox>
+      <TgBox padding="sm" surface="subtle">Tangerine 3</TgBox>
+    </TgStack>
+  );
+}
