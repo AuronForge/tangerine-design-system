@@ -1,0 +1,37 @@
+---
+title: Container
+description: "Limits the width of the content and centers it. Experimental maturity."
+---
+
+**Maturity:** Experimental
+
+## Overview
+
+Container limits the width of the content and centers it on the page, with a 16 px margin on each side. It has no role, focus or events.
+
+## Usage
+
+- **`size`:** `sm` (640 px), `md` (768 px), `lg` (1024 px, default), `xl` (1280 px) or `full` (no limit).
+- The width includes the 16 px side margin on each side: with `lg`, 992 px are left for the content.
+- On text pages, use `md`.
+- It is not a page region: put `<main>` inside or around it.
+
+For another maximum width, set `--tg-container-max-width`. It replaces the one from `size`.
+
+```css
+tg-container.article {
+  --tg-container-max-width: 42rem;
+}
+```
+
+## Do and don't
+
+**Do**
+
+- Use a Container around the page content, so lines do not get too long on wide screens.
+- Use `full` when the content should take the whole width and keep the side margin.
+
+**Don't**
+
+- Put a Container inside another: the side margins add up.
+- Use Container instead of `<main>` or another page region.
