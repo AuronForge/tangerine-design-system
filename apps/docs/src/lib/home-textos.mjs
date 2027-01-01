@@ -2,6 +2,7 @@
 // Os títulos das seções "Componentes em destaque" e "Guias" seguem o esboço aprovado e esperam a revisão da UX Writer.
 export const HOME = {
   pt: {
+    chamada: { rotulo: 'Exemplo ao vivo', nome: 'Nome', avisos: 'Avisos', salvar: 'Salvar' },
     titulo: 'Design system para produtos web',
     frase: 'O Tangerine é um design system aberto de componentes web. Ele funciona em qualquer projeto, com ou sem framework, e tem tokens e temas nos três idiomas.',
     comecar: 'Começar',
@@ -16,6 +17,7 @@ export const HOME = {
     argumentosRotulo: 'Por que o Tangerine',
   },
   en: {
+    chamada: { rotulo: 'Live example', nome: 'Name', avisos: 'Notifications', salvar: 'Save' },
     titulo: 'Design system for web products',
     frase: 'Tangerine is an open design system of web components. It works in any project, with or without a framework, and comes with tokens and themes in three languages.',
     comecar: 'Get started',
@@ -30,6 +32,7 @@ export const HOME = {
     argumentosRotulo: 'Why Tangerine',
   },
   es: {
+    chamada: { rotulo: 'Ejemplo en vivo', nome: 'Nombre', avisos: 'Avisos', salvar: 'Guardar' },
     titulo: 'Sistema de diseño para productos web',
     frase: 'Tangerine es un sistema de diseño abierto de componentes web. Funciona en cualquier proyecto, con o sin framework, y tiene tokens y temas en tres idiomas.',
     comecar: 'Empezar',

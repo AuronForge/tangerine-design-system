@@ -203,3 +203,6 @@ button.tg-versao[aria-expanded='true'] .tg-versao-seta { transform: rotate(180de
 .tg-acao:focus-visible { outline: 2px solid var(--tg-color-focus-ring); outline-offset: 2px; }
 .tg-home-argumentos { margin-block-start: 0; }
 .tg-home-argumentos .tg-cartao h2 { margin-block-start: 0; }
+.tg-home-chamada { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-end; min-height: 6rem; margin-block: 2rem; }
+.tg-home-chamada :not(:defined) { visibility: hidden; }
+.tg-home .tg-previa { height: 7rem; }

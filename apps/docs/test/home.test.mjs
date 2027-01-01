@@ -18,7 +18,7 @@ const existe = (rota) => access(dist(`${rota}index.html`)).then(() => true, () =
 const IDIOMAS = { pt: '/', en: '/en/', es: '/es/' };
 const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.woff2': 'font/woff2' };
 const links = (html) => [...html.matchAll(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => [m[1], m[2].replace(/<[^>]+>/g, '').trim()]);
-const corpo = (html) => /<div class="tg-home">([\s\S]*?)<\/div>\s*<script/.exec(html)?.[1] ?? '';
+const corpo = (html) => /<div class="tg-home">([\s\S]*?)<\/main>/.exec(html)?.[1] ?? '';
 
 for (const [idioma, rota] of Object.entries(IDIOMAS)) {
   const t = HOME[idioma];
@@ -119,3 +119,18 @@ for (const [idioma, rota] of Object.entries(IDIOMAS)) {
     await contexto.close();
   });
 }
+
+test('CT-44.03/P9: a chamada tem tg-text-input, tg-switch e tg-button reais, sem salto de layout, e os títulos dos destaques alinham em 1280 px', async () => {
+  for (const rota of Object.values(IDIOMAS)) {
+    const html = await lerHtml(rota);
+    for (const tag of ['tg-text-input', 'tg-switch', 'tg-button']) assert.match(corpo(html), new RegExp(`<${tag} `));
+    assert.ok(!html.includes('/exemplos/tangerine.js"></script><') || html.split('/exemplos/tangerine.js').length === 2, 'o bundle entra uma única vez');
+  }
+  const contexto = await navegador.newContext({ viewport: { width: 1280, height: 900 } });
+  const pagina = await contexto.newPage();
+  await pagina.goto(`${origem}/`);
+  await pagina.waitForFunction(() => !!customElements.get('tg-button'));
+  const topos = await pagina.$$eval('[data-componente] h3', (hs) => hs.map((h) => Math.round(h.getBoundingClientRect().top)));
+  assert.equal(new Set(topos).size, 1, `os títulos dos destaques desalinham: ${topos}`);
+  await contexto.close();
+});

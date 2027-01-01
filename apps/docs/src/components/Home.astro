@@ -12,7 +12,6 @@ const { lang } = Astro.props;
 const t = HOME[lang];
 const prefixo = { pt: '', en: '/en', es: '/es' }[lang];
 const idPrefixo = { pt: '', en: 'en/', es: 'es/' }[lang];
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const destaques = COMPONENTES.filter((c) => c.destaque);
 const paginas = await getCollection('docs');
 const guias = GUIAS_DA_HOME.map((slug) => {
@@ -28,6 +27,12 @@ const guias = GUIAS_DA_HOME.map((slug) => {
     <a class="tg-acao tg-acao-primaria" href={`${prefixo}/guias/instalacao/`}>{t.comecar}</a>
     <a class="tg-acao tg-acao-secundaria" href={`${prefixo}/componentes/`}>{t.verComponentes}</a>
   </p>
+
+  <section class="tg-home-chamada" aria-label={t.chamada.rotulo}>
+    <tg-text-input label={t.chamada.nome} name="nome"></tg-text-input>
+    <tg-switch label={t.chamada.avisos} name="avisos" checked></tg-switch>
+    <tg-button color="primary" variant="filled" label={t.chamada.salvar}></tg-button>
+  </section>
 
   <section aria-label={t.argumentosRotulo}>
     <ul class="tg-cartoes tg-home-argumentos" role="list">
@@ -72,4 +77,3 @@ const guias = GUIAS_DA_HOME.map((slug) => {
     </ul>
   </section>
 </div>
-<script is:inline type="module" src={`${base}/exemplos/tangerine.js`}></script>
