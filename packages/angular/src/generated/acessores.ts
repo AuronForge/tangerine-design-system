@@ -14,7 +14,7 @@ type CampoTangerine = HTMLElement & { value?: string; checked?: boolean; disable
   selector: "tg-password-input[formControlName], tg-password-input[formControl], tg-password-input[ngModel], tg-password-input[value], tg-radio-group[formControlName], tg-radio-group[formControl], tg-radio-group[ngModel], tg-radio-group[value], tg-text-input[formControlName], tg-text-input[formControl], tg-text-input[ngModel], tg-text-input[value]",
   standalone: true,
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => TgValueAccessor), multi: true }],
-  host: { '(input)': "aoEvento('input')", '(change)': "aoEvento('change')", '(focusout)': 'aoTocar($event)' },
+  host: { '(input)': "aoEvento('input')", '(change)': "aoEvento('change')", '(focusout)': 'aoTocar()' },
 })
 export class TgValueAccessor implements ControlValueAccessor, DoCheck {
   private readonly elemento = inject<ElementRef<CampoTangerine>>(ElementRef).nativeElement;
@@ -48,10 +48,8 @@ export class TgValueAccessor implements ControlValueAccessor, DoCheck {
     this.aoMudar(valor);
     this.valueChange.emit(valor);
   }
-  /** Só conta como "tocado" quando o foco sai do elemento: ir do campo para o botão interno (como o de mostrar a senha) não é sair. @internal */
-  aoTocar(evento?: FocusEvent): void {
-    const destino = evento?.relatedTarget as Node | null | undefined;
-    if (destino && (destino === this.elemento || this.elemento.contains(destino))) return;
+  /** @internal */
+  aoTocar(): void {
     this.aoTocarRegistrado();
   }
 
@@ -74,7 +72,7 @@ export class TgValueAccessor implements ControlValueAccessor, DoCheck {
   selector: "tg-checkbox[formControlName], tg-checkbox[formControl], tg-checkbox[ngModel], tg-checkbox[checked], tg-switch[formControlName], tg-switch[formControl], tg-switch[ngModel], tg-switch[checked]",
   standalone: true,
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => TgCheckedAccessor), multi: true }],
-  host: { '(change)': 'aoAlterar()', '(focusout)': 'aoTocar($event)' },
+  host: { '(change)': 'aoAlterar()', '(focusout)': 'aoTocar()' },
 })
 export class TgCheckedAccessor implements ControlValueAccessor, DoCheck {
   private readonly elemento = inject<ElementRef<CampoTangerine>>(ElementRef).nativeElement;
@@ -103,10 +101,8 @@ export class TgCheckedAccessor implements ControlValueAccessor, DoCheck {
     this.aoMudar(valor);
     this.checkedChange.emit(valor);
   }
-  /** Só conta como "tocado" quando o foco sai do elemento: ir do campo para o botão interno (como o de mostrar a senha) não é sair. @internal */
-  aoTocar(evento?: FocusEvent): void {
-    const destino = evento?.relatedTarget as Node | null | undefined;
-    if (destino && (destino === this.elemento || this.elemento.contains(destino))) return;
+  /** @internal */
+  aoTocar(): void {
     this.aoTocarRegistrado();
   }
 

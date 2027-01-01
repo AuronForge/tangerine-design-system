@@ -123,8 +123,8 @@ export function gerarAcessoresAngular(elementos) {
       `@Directive({\n  selector: ${JSON.stringify(seletores(g.tags.map((e) => e.tag), g.propriedade))},\n  standalone: true,\n` +
       `  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => ${g.classe}), multi: true }],\n` +
       (varios
-        ? `  host: { ${eventos.map((ev) => `'(${ev})': "aoEvento('${ev}')"`).join(', ')}, '(focusout)': 'aoTocar($event)' },\n})\n`
-        : `  host: { '(${evento})': 'aoAlterar()', '(focusout)': 'aoTocar($event)' },\n})\n`) +
+        ? `  host: { ${eventos.map((ev) => `'(${ev})': "aoEvento('${ev}')"`).join(', ')}, '(focusout)': 'aoTocar()' },\n})\n`
+        : `  host: { '(${evento})': 'aoAlterar()', '(focusout)': 'aoTocar()' },\n})\n`) +
       `export class ${g.classe} implements ControlValueAccessor, DoCheck {\n` +
       `  private readonly elemento = inject<ElementRef<CampoTangerine>>(ElementRef).nativeElement;\n` +
       `  private readonly injetor = inject(Injector);\n` +
@@ -138,7 +138,7 @@ export function gerarAcessoresAngular(elementos) {
         ? `  private readonly eventoDoElemento = ${porTag}[this.elemento.localName];\n  /** @internal */\n  aoEvento(tipo: string): void {\n    if (tipo === this.eventoDoElemento) this.aoAlterar();\n  }\n`
         : '') +
       `  /** @internal */\n  aoAlterar(): void {\n    const valor = this.elemento.${g.propriedade} as ${g.tipo};\n    this.aoMudar(valor);\n    this.${g.saida}.emit(valor);\n  }\n` +
-      `  /** Só conta como "tocado" quando o foco sai do elemento: ir do campo para o botão interno (como o de mostrar a senha) não é sair. @internal */\n  aoTocar(evento?: FocusEvent): void {\n    const destino = evento?.relatedTarget as Node | null | undefined;\n    if (destino && (destino === this.elemento || this.elemento.contains(destino))) return;\n    this.aoTocarRegistrado();\n  }\n\n` +
+      `  /** @internal */\n  aoTocar(): void {\n    this.aoTocarRegistrado();\n  }\n\n` +
       `  /** Com um controle, o erro aparece quando o controle é inválido e foi tocado ou o formulário foi enviado (o \`:user-invalid\` do Angular). */\n` +
       `  ngDoCheck(): void {\n    const controle = this.injetor.get(NgControl, null, { optional: true, self: true })?.control;\n    if (!controle || !('invalid' in this.elemento)) return; // o Switch não tem \`invalid\`\n` +
       `    const formulario = this.injetor.get(ControlContainer, null, { optional: true })?.formDirective as { submitted?: boolean } | null | undefined;\n` +
