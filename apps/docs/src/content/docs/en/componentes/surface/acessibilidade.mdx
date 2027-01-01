@@ -1,0 +1,13 @@
+---
+title: Surface
+head:
+  - tag: title
+    content: "Surface, Accessibility | Tangerine"
+---
+
+## Accessibility
+
+- Surface has no ARIA role, name, focus or events: screen readers read only the content, in source order.
+- The component has no `as` or `role`. For a landmark such as `main` or `section`, put the HTML element around or inside the Surface.
+- The background is not a state signal: do not use color alone to group or highlight information.
+- The 1 px border sets the card apart from the page, including in the dark theme, where the shadow almost disappears. The shadow is only a visual reinforcement, never the only signal.

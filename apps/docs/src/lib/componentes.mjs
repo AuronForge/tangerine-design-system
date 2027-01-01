@@ -140,6 +140,13 @@ export const COMPONENTES = [
     en: { nome: 'Stack', descricao: 'Items in a column or a row, evenly spaced.', rotulo: '' },
     es: { nome: 'Stack', descricao: 'Elementos en columna o en fila, con el mismo espacio entre ellos.', rotulo: '' },
   },
+  {
+    slug: 'surface', tags: ['tg-surface'], grupo: 'layout', estado: 'experimental', destaque: false, abas: true,
+    previa: () => '<tg-surface surface="raised" elevation="low" padding="sm">Tangerine</tg-surface>',
+    pt: { nome: 'Surface', descricao: 'Cartão visual com borda, raio e sombra do tema.', rotulo: '' },
+    en: { nome: 'Surface', descricao: 'Visual card with a border, radius and theme shadow.', rotulo: '' },
+    es: { nome: 'Surface', descricao: 'Tarjeta visual con borde, radio y sombra del tema.', rotulo: '' },
+  },
 ];
 
 /** Componentes de um grupo, na ordem do registro. */

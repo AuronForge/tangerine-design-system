@@ -251,3 +251,14 @@ test('HIST-49: o manifesto do tg-stack traz os cinco atributos, sem parts, event
   assert.deepEqual(stack.events ?? [], []);
   assert.deepEqual(stack.cssProperties ?? [], []);
 });
+
+// HIST-52: contrato público do tg-surface (DA-52).
+test('HIST-52: o manifesto do tg-surface traz elevation, padding e surface, a variável --tg-surface-radius, sem parts nem eventos', async () => {
+  const manifesto = JSON.parse(await readFile(new URL('../dist/custom-elements.json', import.meta.url), 'utf8'));
+  const surface = manifesto.modules.flatMap((m) => m.declarations ?? []).find((d) => d.tagName === 'tg-surface');
+  assert.ok(surface, 'tg-surface ausente do manifesto');
+  assert.deepEqual(surface.attributes.map((a) => a.name).sort(), ['elevation', 'padding', 'surface']);
+  assert.deepEqual(surface.cssParts ?? [], []);
+  assert.deepEqual(surface.events ?? [], []);
+  assert.deepEqual((surface.cssProperties ?? []).map((c) => c.name), ['--tg-surface-radius']);
+});

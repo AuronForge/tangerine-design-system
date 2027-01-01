@@ -13,6 +13,7 @@ export { TgRadio } from './tg-radio.js';
 export { TgRadioGroup } from './tg-radio-group.js';
 export { TgSkeleton } from './tg-skeleton.js';
 export { TgStack } from './tg-stack.js';
+export { TgSurface } from './tg-surface.js';
 export { TgSwitch } from './tg-switch.js';
 export { TgText } from './tg-text.js';
 export { TgTextInput } from './tg-text-input.js';

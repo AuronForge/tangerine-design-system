@@ -39,6 +39,7 @@ export const STORIES_DA_DOCUMENTACAO = {
   'chip-playground': { meta: 'components-chip', story: 'playground' },
   'badge-playground': { meta: 'components-badge', story: 'playground' },
   'box-playground': { meta: 'components-box', story: 'playground' },
+  'surface-playground': { meta: 'components-surface', story: 'playground' },
   'stack-playground': { meta: 'components-stack', story: 'playground' },
 } as const;
 

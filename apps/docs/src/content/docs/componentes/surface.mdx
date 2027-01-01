@@ -1,0 +1,34 @@
+---
+title: Surface
+description: "Cartão visual sem ação, com borda, raio e sombra vindos dos tokens. Maturidade experimental."
+---
+
+**Maturidade:** Experimental
+
+## Visão geral
+
+A Surface é um cartão visual sem ação: uma área com fundo, borda de 1 px, cantos arredondados e, se você pedir, sombra, tudo vindo dos tokens. Ela não tem papel, foco nem eventos.
+
+## Uso
+
+- **`elevation`:** `none` (padrão, sem sombra), `low` (sombra pequena do tema) ou `high` (sombra média do tema). A sombra é a do tema claro ou escuro, e a borda continua desenhada quando a sombra quase some.
+- **`padding`:** `none`, `xs` (4 px), `sm` (8 px), `md` (16 px, padrão), `lg` (24 px) ou `xl` (32 px).
+- **`surface`:** `none` (padrão, sem fundo), `raised` (a superfície elevada do tema) ou `subtle`.
+- **Raio:** 8 px por padrão. Mude com a variável CSS `--tg-surface-radius`.
+- A `tg-surface` é um bloco. Para mudar a disposição dos filhos, use o seu CSS na própria `tg-surface`.
+
+## Box ou Surface
+
+O Box é só espaço e fundo, sem borda nem sombra. A Surface é o cartão: tem sempre borda e aceita sombra. Para separar uma área da página, use a Surface.
+
+## Fazer e evitar
+
+**Fazer**
+
+- Use a Surface para agrupar conteúdo relacionado em um cartão.
+- Coloque o `<section>` ou o `<article>` em volta ou dentro dela quando precisar de um marco.
+
+**Evitar**
+
+- Usar a Surface como cartão clicável ou como botão. Para isso, vem o Card, depois.
+- Depender só da sombra para separar uma informação: a borda e o texto também precisam dizer.

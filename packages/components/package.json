@@ -73,6 +73,10 @@
       "types": "./dist/progress.d.ts",
       "default": "./dist/progress.js"
     },
+    "./surface.js": {
+      "types": "./dist/surface.d.ts",
+      "default": "./dist/surface.js"
+    },
     "./stack.js": {
       "types": "./dist/stack.d.ts",
       "default": "./dist/stack.js"
