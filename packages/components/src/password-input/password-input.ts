@@ -52,7 +52,9 @@ export class TgPasswordInput extends CampoDeTexto {
     this.internals.setFormValue(this.value, '');
   }
 
-  protected override aoRestaurar(_estado: string): void {}
+  protected override aoRestaurar(_estado: string): void {
+    // Propositalmente vazio: a senha não volta ao campo pela restauração do navegador.
+  }
 
   // Enquanto revelada, o corretor de alguns navegadores enviaria o texto a serviços externos.
   protected override get semCorrecao(): boolean {
