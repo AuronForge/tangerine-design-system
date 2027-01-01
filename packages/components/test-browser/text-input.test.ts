@@ -347,3 +347,29 @@ describe('CT-32.16 estados de desabilitado e leitura', () => {
     expect(el.willValidate).toBe(false);
   });
 });
+
+describe('HIST-53 valor escrito pelo código e atributo value (base CampoDeTexto)', () => {
+  it('o valor escrito pelo código chega ao FormData na hora e o atributo value deixa de sobrescrevê-lo; o reset volta ao inicial', async () => {
+    const formulario = criar('<form><tg-text-input label="Nome" name="nome" value="inicial"></tg-text-input></form>') as HTMLFormElement;
+    const el = formulario.querySelector('tg-text-input') as TgTextInput;
+    await el.updateComplete;
+    expect(new FormData(formulario).get('nome')).toBe('inicial');
+    el.value = 'do-codigo';
+    expect(new FormData(formulario).get('nome')).toBe('do-codigo');
+    el.setAttribute('value', 'outro-inicial');
+    await el.updateComplete;
+    expect(el.value).toBe('do-codigo');
+    formulario.reset();
+    expect(el.value).toBe('outro-inicial');
+    expect(interno(el).value).toBe('outro-inicial');
+    expect(new FormData(formulario).get('nome')).toBe('outro-inicial');
+  });
+
+  it('sem nenhuma escrita do código, o atributo value segue mandando no valor atual', async () => {
+    const el = await campo('<tg-text-input label="Nome" value="a"></tg-text-input>');
+    el.setAttribute('value', 'b');
+    await el.updateComplete;
+    expect([el.value, interno(el).value]).toEqual(['b', 'b']);
+  });
+});
+

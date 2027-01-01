@@ -1,4 +1,4 @@
-import { html, type TemplateResult } from 'lit';
+import { html, type PropertyDeclaration, type TemplateResult } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { CampoValidavel } from './campo-validavel.js';
 
@@ -40,12 +40,44 @@ export abstract class CampoDeTexto extends CampoValidavel {
 
   #valorInicial = '';
   #alterado = false;
+  // Verdadeiro enquanto o próprio campo escreve `value` (atributo inicial, redefinição): isso não conta como o código ter alterado o valor.
+  #interno = false;
 
   constructor() {
     super();
+    this.#interno = true;
     this.value = '';
+    this.#interno = false;
     this.placeholder = '';
     this.readonly = false;
+  }
+
+  #escreverValor(valor: string): void {
+    this.#interno = true;
+    this.value = valor;
+    this.#interno = false;
+  }
+
+  /**
+   * Escrever `value` pelo código ou pela restauração do navegador vale como alteração (o atributo `value` deixa de sobrescrevê-lo) e chega
+   * na hora ao formulário e ao `<input>`, sem esperar a renderização: `FormData` e `validity` lidos logo depois já veem o valor novo.
+   *
+   * @internal
+   */
+  override requestUpdate(nome?: PropertyKey, antigo?: unknown, opcoes?: PropertyDeclaration): void {
+    if (nome === 'value') {
+      if (!this.#interno) this.#alterado = true;
+      this.#sincronizarValor();
+    }
+    super.requestUpdate(nome, antigo, opcoes);
+  }
+
+  #sincronizarValor(): void {
+    // Lit chama `requestUpdate` ainda na construção da base, antes de `internals` existir.
+    if (!this.internals) return;
+    const controle = this.controle;
+    if (controle && controle.value !== this.value) controle.value = this.value;
+    this.gravarNoFormulario();
   }
 
   protected get controle(): HTMLInputElement | null {
@@ -56,7 +88,7 @@ export abstract class CampoDeTexto extends CampoValidavel {
   override attributeChangedCallback(nome: string, antigo: string | null, novo: string | null): void {
     if (nome === 'value') {
       this.#valorInicial = novo ?? '';
-      if (!this.#alterado) this.value = this.#valorInicial;
+      if (!this.#alterado) this.#escreverValor(this.#valorInicial);
       return;
     }
     super.attributeChangedCallback(nome, antigo, novo);
@@ -64,7 +96,8 @@ export abstract class CampoDeTexto extends CampoValidavel {
 
   protected override aoRedefinir(): void {
     this.#alterado = false;
-    this.value = this.#valorInicial;
+    this.#escreverValor(this.#valorInicial);
+    this.#sincronizarValor();
   }
 
   protected override aoRestaurar(estado: string): void {

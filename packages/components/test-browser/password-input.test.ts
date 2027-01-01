@@ -139,6 +139,33 @@ describe('HIST-53 <tg-password-input>', () => {
     expect(interno(el).type).toBe('text');
   });
 
+  it('o valor escrito pelo código chega ao FormData na hora e o atributo value deixa de sobrescrevê-lo', async () => {
+    const formulario = criar('<form><tg-password-input label="Senha" name="senha" value="inicial"></tg-password-input></form>') as HTMLFormElement;
+    const el = formulario.querySelector('tg-password-input') as TgPasswordInput;
+    await el.updateComplete;
+    el.value = 'do-codigo';
+    expect(new FormData(formulario).get('senha')).toBe('do-codigo');
+    el.setAttribute('value', 'outro-inicial');
+    await el.updateComplete;
+    expect(el.value).toBe('do-codigo');
+    formulario.reset();
+    expect(el.value).toBe('outro-inicial');
+  });
+
+
+  it('redefinir o formulário devolve o valor inicial na hora, ao input e ao FormData, sem esperar a renderização', async () => {
+    const formulario = criar('<form><tg-password-input label="Senha" name="senha" value="inicial"></tg-password-input></form>') as HTMLFormElement;
+    const el = formulario.querySelector('tg-password-input') as TgPasswordInput;
+    await el.updateComplete;
+    el.value = 'digitada';
+    el.revealed = true;
+    await el.updateComplete;
+    formulario.reset();
+    expect(interno(el).value).toBe('inicial');
+    expect(new FormData(formulario).get('senha')).toBe('inicial');
+  });
+
+
   it('a restauração do navegador nunca devolve a senha ao campo', async () => {
     const el = await campo('<tg-password-input label="Senha" name="senha"></tg-password-input>');
     el.formStateRestoreCallback('segredo');
