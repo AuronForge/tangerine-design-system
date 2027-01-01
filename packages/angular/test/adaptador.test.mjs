@@ -93,3 +93,22 @@ test('CT-20.04: o import de registro sobrevive a um bundler de consumidor (sideE
   const codigo = (Array.isArray(saida) ? saida : [saida]).flatMap((s) => s.output).map((o) => o.code ?? '').join('\n');
   assert.match(codigo, /customElements\.define|registrar\(/, 'o registro do tg-button foi removido pelo bundler');
 });
+
+// Ir do campo para um botão interno (o de mostrar a senha) não é sair do elemento: não marca o controle como tocado.
+for (const nome of ['TgValueAccessor', 'TgCheckedAccessor']) test(`${nome}: o aoTocar ignora o foco que se move dentro do elemento e marca o controle quando o foco sai`, async () => {
+  const { Injector, ElementRef, runInInjectionContext } = await import('@angular/core');
+  const host = { localName: 'tg-text-input', contains: (n) => n === filho };
+  const filho = {};
+  const fora = {};
+  const injetor = Injector.create({ providers: [{ provide: ElementRef, useValue: new ElementRef(host) }] });
+  const diretiva = runInInjectionContext(injetor, () => new pacoteAngular[nome]());
+  let toques = 0;
+  diretiva.registerOnTouched(() => toques++);
+  diretiva.aoTocar({ relatedTarget: host });
+  diretiva.aoTocar({ relatedTarget: filho });
+  assert.equal(toques, 0, 'foco dentro do elemento');
+  diretiva.aoTocar({ relatedTarget: fora });
+  diretiva.aoTocar({ relatedTarget: null });
+  diretiva.aoTocar();
+  assert.equal(toques, 3, 'foco fora do elemento');
+});
