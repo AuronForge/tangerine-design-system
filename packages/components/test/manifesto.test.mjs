@@ -286,6 +286,32 @@ test('HIST-55: o manifesto do tg-checkbox-group traz a API do contrato, com valu
   assert.deepEqual(grupo.formulario, { valor: 'value', evento: 'change' });
 });
 
+// HIST-53: contrato público do tg-password-input (DA-54) e a prova de que a base interna CampoDeTexto não vaza (como no #71).
+test('HIST-53: o manifesto do tg-password-input traz revealed e os atributos do campo, sem type nem inputmode, com a part toggle', async () => {
+  const manifesto = JSON.parse(await readFile(new URL('../dist/custom-elements.json', import.meta.url), 'utf8'));
+  const senha = manifesto.modules.flatMap((m) => m.declarations ?? []).find((d) => d.tagName === 'tg-password-input');
+  assert.ok(senha, 'tg-password-input ausente do manifesto');
+  assert.deepEqual(senha.attributes.map((a) => a.name).sort(), ['accessible-description', 'autocomplete', 'disabled', 'error-message', 'hint', 'invalid', 'label', 'label-hidden', 'maxlength', 'minlength', 'name', 'pattern', 'placeholder', 'readonly', 'required', 'revealed', 'value']);
+  assert.deepEqual((senha.cssParts ?? []).map((p) => p.name).sort(), ['error', 'hint', 'input', 'label', 'toggle']);
+  assert.deepEqual((senha.events ?? []).map((e) => e.name).sort(), ['change', 'input']);
+  assert.deepEqual(senha.formulario, { valor: 'value', evento: 'input' });
+});
+
+test('HIST-53: a classe interna CampoDeTexto não aparece como elemento nem tem membro público exposto além dos de campo', async () => {
+  const manifesto = JSON.parse(await readFile(new URL('../dist/custom-elements.json', import.meta.url), 'utf8'));
+  const declaracoes = manifesto.modules.flatMap((m) => m.declarations ?? []);
+  const base = declaracoes.find((d) => d.name === 'CampoDeTexto');
+  if (base) assert.ok(!base.tagName && !base.customElement, 'CampoDeTexto não é um elemento');
+  for (const tag of ['tg-text-input', 'tg-password-input']) {
+    const el = declaracoes.find((d) => d.tagName === tag);
+    const publicos = el.members.filter((m) => m.privacy !== 'private' && m.privacy !== 'protected' && !m.static && !m.name.startsWith('_') && m.name !== 'constructor').map((m) => m.name);
+    const internos = publicos.filter((n) => ['controle', 'internals', 'mensagens', 'renderizarInput', 'renderizarCampo', 'sincronizarValidade', 'marcarInteracao', 'aoRedefinir', 'aoRestaurar', 'desativado', 'comErro', 'idsDeDescricao', 'recriarChange'].includes(n));
+    assert.deepEqual(internos, [], `${tag} vazou membro interno da base`);
+  }
+  const senha = declaracoes.find((d) => d.tagName === 'tg-password-input');
+  assert.ok(!senha.members.some((m) => m.name === 'type' || m.name === 'inputmode'), 'o Password não tem type nem inputmode');
+});
+
 // HIST-51: contrato público do tg-container (DA-52 e 52a).
 test('HIST-51: o manifesto do tg-container traz só size e a --tg-container-max-width', async () => {
   const manifesto = JSON.parse(await readFile(new URL('../dist/custom-elements.json', import.meta.url), 'utf8'));

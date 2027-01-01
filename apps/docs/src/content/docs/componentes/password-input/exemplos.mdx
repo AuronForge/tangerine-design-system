@@ -1,0 +1,30 @@
+---
+title: Password Input
+head:
+  - tag: title
+    content: "Password Input, Exemplos | Tangerine"
+---
+
+import ExemploEmAbas from '../../../../components/ExemploEmAbas.astro';
+
+## Exemplo
+
+<ExemploEmAbas story="password-input-playground" lang="pt-BR" componente="password-input" />
+
+## React
+
+Use o adaptador `TgPasswordInput` de `@auronforge/tangerine-react`, e não a tag direta.
+
+1. **Campo controlado.** Passe `value` e atualize o estado no `onInput`:
+
+   ```jsx
+   <TgPasswordInput label="Senha" value={senha} onInput={(e) => setSenha(e.currentTarget.value)} />
+   ```
+
+2. **`onChange` não é o `onChange` do React.** Aqui ele dispara na confirmação. Para reagir a cada tecla, use `onInput`.
+3. **`revealed` é uma propriedade.** Passe `revealed={visivel}` se quiser controlar a visibilidade pelo seu estado.
+4. **Bibliotecas de formulário.** Com o React Hook Form, use o `Controller`, com `onInput`, `onBlur` e `ref`.
+
+## Angular
+
+No Angular, o componente que usa o campo importa `TgValueAccessor` de `@auronforge/tangerine-angular`, além do `CUSTOM_ELEMENTS_SCHEMA`. Com a diretiva, `[formControl]`, `formControlName`, `ngModel` e `[(value)]` funcionam como no Text Input.

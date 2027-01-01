@@ -43,6 +43,7 @@ export const STORIES_DA_DOCUMENTACAO = {
   'surface-playground': { meta: 'components-surface', story: 'playground' },
   'stack-playground': { meta: 'components-stack', story: 'playground' },
   'grid-playground': { meta: 'components-grid', story: 'playground' },
+  'password-input-playground': { meta: 'components-password-input', story: 'playground' },
   'container-playground': { meta: 'components-container', story: 'playground' },
 } as const;
 

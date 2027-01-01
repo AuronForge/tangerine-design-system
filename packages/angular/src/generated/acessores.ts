@@ -6,12 +6,12 @@ import { ControlContainer, ControlValueAccessor, NG_VALUE_ACCESSOR, NgControl } 
 type CampoTangerine = HTMLElement & { value?: string; checked?: boolean; disabled: boolean; invalid: boolean };
 
 /**
- * Integra `<tg-checkbox-group>`, `<tg-radio-group>`, `<tg-text-input>` com `formControl`, `formControlName` e `ngModel` (ControlValueAccessor).
- * Sem Forms, a saída `valueChange` faz o `[(value)]` funcionar: ela só repassa o evento de cada elemento (`change` no `<tg-checkbox-group>`, `change` no `<tg-radio-group>`, `input` no `<tg-text-input>`), sem criar evento novo no DOM.
+ * Integra `<tg-checkbox-group>`, `<tg-password-input>`, `<tg-radio-group>`, `<tg-text-input>` com `formControl`, `formControlName` e `ngModel` (ControlValueAccessor).
+ * Sem Forms, a saída `valueChange` faz o `[(value)]` funcionar: ela só repassa o evento de cada elemento (`change` no `<tg-checkbox-group>`, `input` no `<tg-password-input>`, `change` no `<tg-radio-group>`, `input` no `<tg-text-input>`), sem criar evento novo no DOM.
  * Com um controle, escreve `invalid` no campo quando o controle é inválido e foi tocado ou o formulário foi enviado.
  */
 @Directive({
-  selector: "tg-checkbox-group[formControlName], tg-checkbox-group[formControl], tg-checkbox-group[ngModel], tg-checkbox-group[value], tg-radio-group[formControlName], tg-radio-group[formControl], tg-radio-group[ngModel], tg-radio-group[value], tg-text-input[formControlName], tg-text-input[formControl], tg-text-input[ngModel], tg-text-input[value]",
+  selector: "tg-checkbox-group[formControlName], tg-checkbox-group[formControl], tg-checkbox-group[ngModel], tg-checkbox-group[value], tg-password-input[formControlName], tg-password-input[formControl], tg-password-input[ngModel], tg-password-input[value], tg-radio-group[formControlName], tg-radio-group[formControl], tg-radio-group[ngModel], tg-radio-group[value], tg-text-input[formControlName], tg-text-input[formControl], tg-text-input[ngModel], tg-text-input[value]",
   standalone: true,
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => TgValueAccessor), multi: true }],
   host: { '(change)': "aoEvento('change')", '(input)': "aoEvento('input')", '(focusout)': 'aoTocar()' },
@@ -37,7 +37,7 @@ export class TgValueAccessor implements ControlValueAccessor, DoCheck {
     this.elemento.disabled = desabilitado;
   }
 
-  private readonly eventoDoElemento = { "tg-checkbox-group": "change", "tg-radio-group": "change", "tg-text-input": "input" }[this.elemento.localName];
+  private readonly eventoDoElemento = { "tg-checkbox-group": "change", "tg-password-input": "input", "tg-radio-group": "change", "tg-text-input": "input" }[this.elemento.localName];
   /** @internal */
   aoEvento(tipo: string): void {
     if (tipo === this.eventoDoElemento) this.aoAlterar();
