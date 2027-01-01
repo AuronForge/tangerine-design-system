@@ -21,9 +21,9 @@ afterEach(() => {
 
 const caixas = '<tg-checkbox value="a" label="Esporte" checked></tg-checkbox><tg-checkbox value="b" label="Música"></tg-checkbox>';
 const ESTADOS = [
-  `<tg-checkbox-group label="Interesses" select-all hint="Escolha quantas quiser">${caixas}</tg-checkbox-group>`,
-  `<tg-checkbox-group label="Com erro" invalid error-message="Selecione ao menos uma opção" orientation="horizontal">${caixas}</tg-checkbox-group>`,
-  `<tg-checkbox-group label="Desabilitado" disabled>${caixas}</tg-checkbox-group>`,
+  `<tg-checkbox-group lang="pt-BR" label="Interesses" select-all hint="Escolha quantas quiser">${caixas}</tg-checkbox-group>`,
+  `<tg-checkbox-group lang="pt-BR" label="Com erro" invalid error-message="Selecione ao menos uma opção" orientation="horizontal">${caixas}</tg-checkbox-group>`,
+  `<tg-checkbox-group lang="pt-BR" label="Desabilitado" disabled>${caixas}</tg-checkbox-group>`,
 ].join('');
 
 describe.skipIf(!ligado)('HIST-55 regressão visual do <tg-checkbox-group>', () => {
