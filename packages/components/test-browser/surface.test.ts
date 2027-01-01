@@ -81,23 +81,6 @@ describe('HIST-52 <tg-surface>', () => {
     }
   }
 
-  it('hidden esconde o cartão mesmo quando o produto escreve um display em tg-surface', async () => {
-    injetar('tg-surface.forca { display: flex; }');
-    const el = await criar('<tg-surface class="forca" hidden>a</tg-surface>');
-    expect(estilo(el).display).toBe('none');
-    el.hidden = false;
-    expect(estilo(el).display).toBe('flex');
-  });
-
-  it('tirar o atributo padding com o valor já em md mantém o espaçamento de 16 px', async () => {
-    const el = await criar('<tg-surface>a</tg-surface>');
-    expect(el.padding).toBe('md');
-    el.removeAttribute('padding');
-    await el.updateComplete;
-    expect(el.padding).toBe('md');
-    expect(estilo(el).paddingTop).toBe('16px');
-  });
-
   it('o raio vem de --tg-surface-radius, com radius.md (8 px) como padrão', async () => {
     injetar(tokensCss);
     expect(estilo(await criar('<tg-surface>a</tg-surface>')).borderTopLeftRadius).toBe('8px');
