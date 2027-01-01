@@ -26,6 +26,11 @@ const TITULOS = {
     en: ['Overview', 'Usage', 'Keyboard', 'Events', 'Example', 'React', 'Angular', 'Accessibility', 'Code API'],
     es: ['Descripción general', 'Uso', 'Teclado', 'Eventos', 'Ejemplo', 'React', 'Angular', 'Accesibilidad', 'API de código'],
   },
+  container: {
+    pt: ['Visão geral', 'Uso', 'Fazer e evitar', 'Exemplo', 'API de código', 'Acessibilidade'],
+    en: ['Overview', 'Usage', 'Do and don’t', 'Example', 'Code API', 'Accessibility'],
+    es: ['Descripción general', 'Uso', 'Qué hacer y qué evitar', 'Ejemplo', 'API de código', 'Accesibilidad'],
+  },
   grid: {
     pt: ['Visão geral', 'Uso', 'Telas menores', 'Fazer e evitar', 'Exemplo', 'API de código: tg-grid', 'API de código: tg-grid-item', 'Acessibilidade'],
     en: ['Overview', 'Usage', 'Smaller screens', 'Do and don’t', 'Example', 'Code API: tg-grid', 'Code API: tg-grid-item', 'Accessibility'],

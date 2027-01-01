@@ -1,0 +1,37 @@
+---
+title: Container
+description: "Limita a largura do conteúdo e o centraliza. Maturidade experimental."
+---
+
+**Maturidade:** Experimental
+
+## Visão geral
+
+O Container limita a largura do conteúdo e o centraliza na página, com 16 px de margem em cada lado. Não tem papel, foco nem eventos.
+
+## Uso
+
+- **`size`:** `sm` (640 px), `md` (768 px), `lg` (1024 px, padrão), `xl` (1280 px) ou `full` (sem limite).
+- A largura inclui a margem lateral de 16 px de cada lado: com `lg`, sobram 992 px para o conteúdo.
+- Em páginas de texto, use `md`.
+- Não é uma região da página: ponha o `<main>` dentro ou em volta dele.
+
+Para outra largura máxima, defina `--tg-container-max-width`. Ela substitui a do `size`.
+
+```css
+tg-container.article {
+  --tg-container-max-width: 42rem;
+}
+```
+
+## Fazer e evitar
+
+**Fazer**
+
+- Use um Container em volta do conteúdo da página, para a linha não ficar longa demais em telas largas.
+- Use `full` quando o conteúdo deve ocupar toda a largura, mantendo a margem lateral.
+
+**Evitar**
+
+- Pôr um Container dentro de outro: as margens laterais se somam.
+- Usar o Container no lugar de `<main>` ou de outra região da página.

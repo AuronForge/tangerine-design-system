@@ -1,0 +1,37 @@
+---
+title: Container
+description: "Limita el ancho del contenido y lo centra. Madurez experimental."
+---
+
+**Madurez:** Experimental
+
+## Descripción general
+
+Container limita el ancho del contenido y lo centra en la página, con 16 px de margen a cada lado. No tiene rol, foco ni eventos.
+
+## Uso
+
+- **`size`:** `sm` (640 px), `md` (768 px), `lg` (1024 px, por defecto), `xl` (1280 px) o `full` (sin límite).
+- El ancho incluye el margen lateral de 16 px de cada lado: con `lg`, quedan 992 px para el contenido.
+- En páginas de texto, usa `md`.
+- No es una región de la página: pon `<main>` dentro o alrededor.
+
+Para otro ancho máximo, define `--tg-container-max-width`. Sustituye al de `size`.
+
+```css
+tg-container.article {
+  --tg-container-max-width: 42rem;
+}
+```
+
+## Qué hacer y qué evitar
+
+**Hacer**
+
+- Usa un Container alrededor del contenido de la página, para que las líneas no queden demasiado largas en pantallas anchas.
+- Usa `full` cuando el contenido deba ocupar todo el ancho y conservar el margen lateral.
+
+**Evitar**
+
+- Poner un Container dentro de otro: los márgenes laterales se suman.
+- Usar Container en lugar de `<main>` u otra región de la página.
