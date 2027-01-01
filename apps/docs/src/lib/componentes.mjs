@@ -148,6 +148,13 @@ export const COMPONENTES = [
     es: { nome: 'Stack', descricao: 'Elementos en columna o en fila, con el mismo espacio entre ellos.', rotulo: '' },
   },
   {
+    slug: 'surface', tags: ['tg-surface'], grupo: 'layout', estado: 'experimental', destaque: false, abas: true,
+    previa: () => '<tg-surface surface="raised" elevation="low" padding="sm">Tangerine</tg-surface>',
+    pt: { nome: 'Surface', descricao: 'Cartão visual com borda, raio e sombra do tema.', rotulo: '' },
+    en: { nome: 'Surface', descricao: 'Visual card with a border, radius and theme shadow.', rotulo: '' },
+    es: { nome: 'Surface', descricao: 'Tarjeta visual con borde, radio y sombra del tema.', rotulo: '' },
+  },
+  {
     slug: 'grid', tags: ['tg-grid', 'tg-grid-item'], grupo: 'layout', estado: 'experimental', destaque: false, abas: true,
     previa: () => '<tg-grid columns="3" gap="sm" style="width:100%"><tg-grid-item span="2"><tg-box padding="sm" surface="subtle">A</tg-box></tg-grid-item><tg-box padding="sm" surface="subtle">B</tg-box><tg-box padding="sm" surface="subtle">C</tg-box></tg-grid>',
     pt: { nome: 'Grid', descricao: 'Grade de 1 a 12 colunas iguais.', rotulo: '' },

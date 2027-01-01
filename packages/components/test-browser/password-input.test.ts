@@ -126,6 +126,19 @@ describe('HIST-53 <tg-password-input>', () => {
     expect(new FormData(formulario).get('senha')).toBe('segredo');
   });
 
+  it('montar o FormData não esconde a senha: revealed só volta a false no envio e no reset (DA-54h)', async () => {
+    const formulario = criar('<form><tg-password-input label="Senha" name="senha"></tg-password-input></form>') as HTMLFormElement;
+    const el = formulario.querySelector('tg-password-input') as TgPasswordInput;
+    await el.updateComplete;
+    el.value = 'segredo';
+    el.revealed = true;
+    await el.updateComplete;
+    expect(new FormData(formulario).get('senha')).toBe('segredo');
+    await el.updateComplete;
+    expect(el.revealed).toBe(true);
+    expect(interno(el).type).toBe('text');
+  });
+
   it('a restauração do navegador nunca devolve a senha ao campo', async () => {
     const el = await campo('<tg-password-input label="Senha" name="senha"></tg-password-input>');
     el.formStateRestoreCallback('segredo');

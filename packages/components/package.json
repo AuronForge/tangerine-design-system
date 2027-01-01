@@ -77,6 +77,10 @@
       "types": "./dist/password-input.d.ts",
       "default": "./dist/password-input.js"
     },
+    "./surface.js": {
+      "types": "./dist/surface.d.ts",
+      "default": "./dist/surface.js"
+    },
     "./stack.js": {
       "types": "./dist/stack.d.ts",
       "default": "./dist/stack.js"

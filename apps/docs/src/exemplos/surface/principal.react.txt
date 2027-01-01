@@ -1,0 +1,5 @@
+import { TgSurface } from '@auronforge/tangerine-react';
+
+export function Exemplo() {
+  return <TgSurface surface="raised" elevation="low" padding="md">Tangerine</TgSurface>;
+}
