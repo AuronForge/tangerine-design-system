@@ -120,10 +120,10 @@ for (const [idioma, rota] of Object.entries(IDIOMAS)) {
   });
 }
 
-test('CT-44.03/P9: a chamada tem tg-text-input, tg-switch e tg-button reais, sem salto de layout, e os títulos dos destaques alinham em 1280 px', async () => {
+test('CT-44.03/P9: a chamada tem tg-text-input e tg-button reais (só componentes já publicados na versão estável), sem salto de layout, e os títulos dos destaques alinham em 1280 px', async () => {
   for (const rota of Object.values(IDIOMAS)) {
     const html = await lerHtml(rota);
-    for (const tag of ['tg-text-input', 'tg-switch', 'tg-button']) assert.match(corpo(html), new RegExp(`<${tag} `));
+    for (const tag of ['tg-text-input', 'tg-button']) assert.match(corpo(html), new RegExp(`<${tag} `));
     assert.ok(!html.includes('/exemplos/tangerine.js"></script><') || html.split('/exemplos/tangerine.js').length === 2, 'o bundle entra uma única vez');
   }
   const contexto = await navegador.newContext({ viewport: { width: 1280, height: 900 } });

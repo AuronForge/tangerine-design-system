@@ -2,9 +2,9 @@
 // Os títulos das seções "Componentes em destaque" e "Guias" seguem o esboço aprovado e esperam a revisão da UX Writer.
 export const HOME = {
   pt: {
-    chamada: { rotulo: 'Exemplo ao vivo', nome: 'Nome', avisos: 'Avisos', salvar: 'Salvar' },
+    chamada: { rotulo: 'Exemplo ao vivo', nome: 'Nome', salvar: 'Salvar' },
     titulo: 'Design system para produtos web',
-    frase: 'O Tangerine é um design system aberto de componentes web. Ele funciona em qualquer projeto, com ou sem framework, e tem tokens e temas nos três idiomas.',
+    frase: 'Componentes web publicados no npm, que funcionam com ou sem framework, com tokens e temas claro e escuro.',
     comecar: 'Começar',
     verComponentes: 'Ver componentes',
     argumentos: [
@@ -17,9 +17,9 @@ export const HOME = {
     argumentosRotulo: 'Por que o Tangerine',
   },
   en: {
-    chamada: { rotulo: 'Live example', nome: 'Name', avisos: 'Notifications', salvar: 'Save' },
+    chamada: { rotulo: 'Live example', nome: 'Name', salvar: 'Save' },
     titulo: 'Design system for web products',
-    frase: 'Tangerine is an open design system of web components. It works in any project, with or without a framework, and comes with tokens and themes in three languages.',
+    frase: 'Web components published on npm, that work with or without a framework, with tokens and light and dark themes.',
     comecar: 'Get started',
     verComponentes: 'See components',
     argumentos: [
@@ -32,9 +32,9 @@ export const HOME = {
     argumentosRotulo: 'Why Tangerine',
   },
   es: {
-    chamada: { rotulo: 'Ejemplo en vivo', nome: 'Nombre', avisos: 'Avisos', salvar: 'Guardar' },
+    chamada: { rotulo: 'Ejemplo en vivo', nome: 'Nombre', salvar: 'Guardar' },
     titulo: 'Sistema de diseño para productos web',
-    frase: 'Tangerine es un sistema de diseño abierto de componentes web. Funciona en cualquier proyecto, con o sin framework, y tiene tokens y temas en tres idiomas.',
+    frase: 'Componentes web publicados en npm, que funcionan con o sin framework, con tokens y temas claro y oscuro.',
     comecar: 'Empezar',
     verComponentes: 'Ver componentes',
     argumentos: [
