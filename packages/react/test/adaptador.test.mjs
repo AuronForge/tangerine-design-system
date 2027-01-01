@@ -9,7 +9,7 @@ import { test } from 'node:test';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { TgButton as ElementoTgButton } from '@auronforge/tangerine-components';
-import { TgButton, TgTextInput } from '../dist/index.js';
+import { TgButton, TgPasswordInput, TgTextInput } from '../dist/index.js';
 import { ELEMENTOS_TANGERINE } from '../dist/generated/elementos.js';
 
 
@@ -39,7 +39,7 @@ test('CT-20.03: o teste de build detecta um wrapper desatualizado (manifesto com
 
 test('CT-20.02: a API do adaptador bate com o manifesto e com a classe do elemento', () => {
   const meta = ELEMENTOS_TANGERINE.find((e) => e.tag === 'tg-button');
-  assert.deepEqual(ELEMENTOS_TANGERINE.map((e) => e.tag), ['tg-badge', 'tg-box', 'tg-button', 'tg-checkbox', 'tg-chip', 'tg-container', 'tg-grid', 'tg-grid-item', 'tg-heading', 'tg-icon', 'tg-icon-button', 'tg-link', 'tg-progress', 'tg-radio', 'tg-radio-group', 'tg-skeleton', 'tg-stack', 'tg-surface', 'tg-switch', 'tg-text', 'tg-text-input']);
+  assert.deepEqual(ELEMENTOS_TANGERINE.map((e) => e.tag), ['tg-badge', 'tg-box', 'tg-button', 'tg-checkbox', 'tg-chip', 'tg-container', 'tg-grid', 'tg-grid-item', 'tg-heading', 'tg-icon', 'tg-icon-button', 'tg-link', 'tg-password-input', 'tg-progress', 'tg-radio', 'tg-radio-group', 'tg-skeleton', 'tg-stack', 'tg-surface', 'tg-switch', 'tg-text', 'tg-text-input']);
   assert.equal(meta.tag, 'tg-button');
   assert.deepEqual([...meta.propriedades], esperadas.map((p) => p.name));
   assert.deepEqual([...meta.atributos], esperadas.map((p) => p.attribute));
@@ -63,4 +63,10 @@ test('CT-20.01: no servidor o adaptador renderiza a tag (as propriedades entram 
 test('HIST-32: o TgTextInput renderiza a tag no servidor com value e sem erro (campo controlado, DA-47b)', () => {
   const html = renderToStaticMarkup(React.createElement(TgTextInput, { label: 'Nome', value: 'Ana', onInput: () => undefined }));
   assert.match(html, /^<tg-text-input/);
+});
+
+test('HIST-53: o TgPasswordInput renderiza a tag no servidor sem erro e sem refletir o valor em atributo', () => {
+  const html = renderToStaticMarkup(React.createElement(TgPasswordInput, { label: 'Senha', value: 'segredo', onInput: () => undefined }));
+  assert.match(html, /^<tg-password-input/);
+  assert.doesNotMatch(html, /value="segredo"/);
 });

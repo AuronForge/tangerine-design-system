@@ -11,6 +11,7 @@ export { TgHeading } from './tg-heading.js';
 export { TgIcon } from './tg-icon.js';
 export { TgIconButton } from './tg-icon-button.js';
 export { TgLink } from './tg-link.js';
+export { TgPasswordInput } from './tg-password-input.js';
 export { TgProgress } from './tg-progress.js';
 export { TgRadio } from './tg-radio.js';
 export { TgRadioGroup } from './tg-radio-group.js';

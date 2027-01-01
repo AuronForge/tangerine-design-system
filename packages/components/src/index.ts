@@ -11,6 +11,7 @@ export * from './badge.js';
 export * from './progress.js';
 export * from './skeleton.js';
 export * from './box.js';
+export * from './password-input.js';
 export * from './stack.js';
 export * from './surface.js';
 export * from './grid.js';

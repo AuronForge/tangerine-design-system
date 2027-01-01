@@ -13,6 +13,10 @@ export const TROCAS = {
     en: [['Como está no documento', 'As it appears on the document'], ['Nome', 'Name']],
     es: [['Como está no documento', 'Como figura en el documento'], ['Nome', 'Nombre']],
   },
+  'password-input': {
+    en: [['Mínimo de 8 caracteres', 'At least 8 characters'], ['Senha', 'Password']],
+    es: [['Senha', 'Contraseña']],
+  },
   checkbox: {
     en: [['Receber novidades', 'Get news'], ['No máximo uma por semana', 'At most one a week']],
     es: [['Receber novidades', 'Recibir novedades'], ['No máximo uma por semana', 'Como máximo una por semana']],

@@ -1,0 +1,10 @@
+import { CUSTOM_ELEMENTS_SCHEMA, Component } from '@angular/core';
+import '@auronforge/tangerine-components/password-input.js';
+
+@Component({
+  selector: 'app-exemplo',
+  standalone: true,
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  template: `<tg-password-input label="Senha" name="senha" hint="Mínimo de 8 caracteres" autocomplete="new-password"></tg-password-input>`,
+})
+export class ExemploComponent {}

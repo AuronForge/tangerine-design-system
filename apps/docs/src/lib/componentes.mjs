@@ -50,6 +50,13 @@ export const COMPONENTES = [
     es: { nome: 'Campo de texto', descricao: 'Etiqueta, ayuda y error visibles.', rotulo: 'Nombre' },
   },
   {
+    slug: 'password-input', tags: ['tg-password-input'], grupo: 'formulario', estado: 'experimental', destaque: false, abas: true,
+    previa: (r) => `<tg-password-input label="${r}"></tg-password-input>`,
+    pt: { nome: 'Campo de senha', descricao: 'Senha com botão para mostrar e ocultar.', rotulo: 'Senha' },
+    en: { nome: 'Password Input', descricao: 'Password with a show and hide button.', rotulo: 'Password' },
+    es: { nome: 'Campo de contraseña', descricao: 'Contraseña con botón para mostrar y ocultar.', rotulo: 'Contraseña' },
+  },
+  {
     slug: 'checkbox', tags: ['tg-checkbox'], grupo: 'formulario', estado: 'experimental', destaque: false, abas: true,
     previa: (r) => `<tg-checkbox label="${r}" checked></tg-checkbox>`,
     pt: { nome: 'Caixa de seleção', descricao: 'Marcar ou desmarcar, com rótulo, dica e erro.', rotulo: 'Aceito' },
