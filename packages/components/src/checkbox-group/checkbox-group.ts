@@ -156,10 +156,12 @@ export class TgCheckboxGroup extends CampoValidavel {
     const personalizada = this.mensagemPersonalizada !== '';
     const faltando = this.required && this.value.length === 0;
     const caixas = this.#caixas();
+    const primeira = caixas.find((c) => this.#habilitada(c)) ?? caixas[0];
     return {
       flags: { valueMissing: faltando, customError: personalizada },
       mensagem: personalizada ? this.mensagemPersonalizada : faltando ? this.mensagens.t('field.selectAtLeastOne') : '',
-      ancora: caixas.find((c) => this.#habilitada(c)) ?? caixas[0],
+      // A âncora é o <input> da caixa, e não o host: no envio inválido o navegador só foca a âncora se ela mesma for focável.
+      ancora: primeira?.shadowRoot?.querySelector('input') ?? primeira,
     };
   }
 

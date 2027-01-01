@@ -156,4 +156,18 @@ describe('HIST-55 <tg-checkbox-group>', () => {
     const { g } = await criar('hidden');
     expect(getComputedStyle(g).display).toBe('none');
   });
+
+  // Último do arquivo: o envio inválido abre o balão nativo, que no Firefox engole cliques; o `blur` o fecha.
+  it.each([
+    ['', TRES, 0],
+    ['select-all', TRES, 0],
+    ['select-all', caixa('a', 'disabled') + caixa('b') + caixa('c'), 1],
+  ])('CT-55.02: o envio inválido leva o foco à primeira caixa habilitada (%s)', async (atributos, filhas, indice) => {
+    const { form, g, c } = await criar(`required ${atributos}`, filhas);
+    form.requestSubmit();
+    await assentar(g);
+    expect(document.activeElement).toBe(c[indice]);
+    expect(c[indice]!.shadowRoot!.activeElement).toBe(input(c[indice]!));
+    input(c[indice]!).blur();
+  });
 });
