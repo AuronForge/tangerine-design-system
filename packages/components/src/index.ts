@@ -13,6 +13,7 @@ export * from './progress.js';
 export * from './skeleton.js';
 export * from './box.js';
 export * from './stack.js';
+export * from './surface.js';
 export * from './grid.js';
 export * from './container.js';
 export * from './radio.js';
