@@ -1,4 +1,4 @@
-import { LitElement, html, type TemplateResult } from 'lit';
+import { LitElement, html, type PropertyValues, type TemplateResult } from 'lit';
 import { converterInteiro, converterLista } from '../atributos.js';
 import { ESPACOS, type TgSpace } from '../espaco.js';
 import { registrar } from '../registro.js';
@@ -30,6 +30,12 @@ export class TgGrid extends LitElement {
     super();
     this.columns = 12;
     this.gap = 'md';
+  }
+
+  override updated(mudou: PropertyValues<this>): void {
+    // Trocar `columns` depois refaz o aviso dos itens (na primeira renderização eles já conferem sozinhos).
+    if (mudou.get('columns') === undefined) return;
+    this.querySelectorAll<LitElement>(':scope > tg-grid-item').forEach((item) => item.requestUpdate());
   }
 
   override render(): TemplateResult {
