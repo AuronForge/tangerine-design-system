@@ -133,6 +133,13 @@ export const COMPONENTES = [
     en: { nome: 'Box', descricao: 'Container with padding and a theme background.', rotulo: '' },
     es: { nome: 'Box', descricao: 'Caja con espaciado interior y fondo del tema.', rotulo: '' },
   },
+  {
+    slug: 'stack', tags: ['tg-stack'], grupo: 'layout', estado: 'experimental', destaque: false, abas: true,
+    previa: () => '<tg-stack direction="row" gap="sm"><tg-box padding="sm" surface="subtle">A</tg-box><tg-box padding="sm" surface="subtle">B</tg-box><tg-box padding="sm" surface="subtle">C</tg-box></tg-stack>',
+    pt: { nome: 'Stack', descricao: 'Itens em coluna ou linha, com espaço igual entre eles.', rotulo: '' },
+    en: { nome: 'Stack', descricao: 'Items in a column or a row, evenly spaced.', rotulo: '' },
+    es: { nome: 'Stack', descricao: 'Elementos en columna o en fila, con el mismo espacio entre ellos.', rotulo: '' },
+  },
 ];
 
 /** Componentes de um grupo, na ordem do registro. */

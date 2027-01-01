@@ -73,6 +73,10 @@
       "types": "./dist/progress.d.ts",
       "default": "./dist/progress.js"
     },
+    "./stack.js": {
+      "types": "./dist/stack.d.ts",
+      "default": "./dist/stack.js"
+    },
     "./box.js": {
       "types": "./dist/box.d.ts",
       "default": "./dist/box.js"

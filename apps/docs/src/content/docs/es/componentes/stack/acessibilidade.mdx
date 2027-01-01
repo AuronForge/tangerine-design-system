@@ -1,0 +1,13 @@
+---
+title: Stack
+head:
+  - tag: title
+    content: "Stack, Accesibilidad | Tangerine"
+---
+
+## Accesibilidad
+
+- Stack no tiene rol ARIA, nombre, foco ni eventos: el lector de pantalla lee solo los elementos, en el orden del código.
+- El componente no invierte ni reordena elementos, así que el orden de lectura y del teclado es el visual.
+- Una pila de elementos no es una lista para el lector de pantalla. Cuando sea una lista, usa `ul` y `li`.
+- En pantallas de 320 px, usa `wrap` o `column` para evitar el desplazamiento horizontal.
