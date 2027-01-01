@@ -263,7 +263,7 @@ test('HIST-45 (PD): na aba API, em tela larga a tabela cabe sem rolar, e quando 
 test('HIST-45 (QA, CA 3): a aba Exemplos do Text tem o componente real, HTML, React, Angular e o link do playground, nos três idiomas', async () => {
   for (const [idioma, prefixo] of Object.entries(PREFIXOS)) {
     const html = await lerHtml(rotaDaAba(prefixo, 'text', 'exemplos'));
-    assert.match(html, /<div class="tg-exemplo-vivo"[^>]*data-exemplo="text"[^>]*><tg-text size="lg" weight="semibold">Tangerine<\/tg-text>/, `${idioma}: sem o exemplo real`);
+    assert.match(html, /<div class="tg-exemplo-vivo not-content"[^>]*data-exemplo="text"[^>]*><tg-text size="lg" weight="semibold">Tangerine<\/tg-text>/, `${idioma}: sem o exemplo real`);
     for (const aba of ['HTML', 'React', 'Angular']) assert.ok(html.includes(`>${aba}</a>`) || html.includes(`>${aba}<`), `${idioma}: sem a aba ${aba}`);
     assert.match(html, /TgText/, `${idioma}: sem o código React`);
     assert.match(html, /tangerine-components\/text\.js/, `${idioma}: sem o código Angular`);
@@ -287,13 +287,13 @@ for (const [slug, e] of Object.entries(EXEMPLOS_REAIS)) {
   for (const [idioma, prefixo] of Object.entries(PREFIXOS)) {
     test(`HIST-45 (CA 3): a aba Exemplos de ${slug} em ${idioma} tem o componente real, HTML, React, Angular e o link do playground`, async () => {
       const html = await lerHtml(rotaDaAba(prefixo, slug, 'exemplos'));
-      assert.match(html, new RegExp(`<div class="tg-exemplo-vivo"[^>]*data-exemplo="${slug}"[^>]*><${e.tag}[ >]`), 'sem o exemplo real');
+      assert.match(html, new RegExp(`<div class="tg-exemplo-vivo not-content"[^>]*data-exemplo="${slug}"[^>]*><${e.tag}[ >]`), 'sem o exemplo real');
       for (const aba of ['HTML', 'React', 'Angular']) assert.ok(html.includes(`>${aba}</a>`) || html.includes(`>${aba}<`), `sem a aba ${aba}`);
       assert.ok(html.includes(e.react), 'sem o código React');
       assert.match(html, new RegExp(`tangerine-components/${e.modulo}\\.js`), 'sem o código Angular');
       assert.match(html, new RegExp(`data-story="components-${slug}--playground"`), 'sem o link do playground');
       // O texto do exemplo vem no idioma da página (o arquivo-fonte é em português).
-      const vivo = /<div class="tg-exemplo-vivo"[\s\S]*?<\/div>/.exec(html)?.[0] ?? '';
+      const vivo = /<div class="tg-exemplo-vivo not-content"[\s\S]*?<\/div>/.exec(html)?.[0] ?? '';
       const PORTUGUES = { en: /Fechar|Nome|Receber novidades|Avisos|Plano|Básico|Empresa|Título da seção|Licenças|Filtro|mensagens não lidas/, es: /Fechar|Nome|Receber novidades|Plano|Título da seção|Licenças|mensagens não lidas/ };
       if (idioma !== 'pt') assert.ok(!PORTUGUES[idioma].test(vivo), `texto em português no exemplo: ${vivo}`);
     });
