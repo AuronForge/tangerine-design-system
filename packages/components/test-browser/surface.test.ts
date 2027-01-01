@@ -29,7 +29,14 @@ async function criar(marcacao: string): Promise<TgSurface> {
 }
 const estilo = (el: Element) => getComputedStyle(el);
 
+// O `declare global` de HTMLElementTagNameMap tipa `createElement` sem cast (o typecheck falha sem ele).
+const tipado: TgSurface = document.createElement('tg-surface');
+
 describe('HIST-52 <tg-surface>', () => {
+  it('createElement(\'tg-surface\') devolve um TgSurface', () => {
+    expect(tipado.localName).toBe('tg-surface');
+  });
+
   it('os padrões são elevation none, padding md e surface none', async () => {
     injetar(tokensCss);
     const el = await criar('<tg-surface>a</tg-surface>');

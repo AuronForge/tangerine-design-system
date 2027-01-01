@@ -48,3 +48,9 @@ export class TgSurface extends LitElement {
 }
 
 registrar('tg-surface', TgSurface);
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'tg-surface': TgSurface;
+  }
+}
