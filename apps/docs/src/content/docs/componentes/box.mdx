@@ -1,0 +1,30 @@
+---
+title: Box
+description: "Caixa com espaçamento interno e fundo vindos dos tokens. Maturidade experimental."
+---
+
+**Maturidade:** Experimental
+
+## Visão geral
+
+O Box é uma caixa com espaçamento interno (`padding`) e fundo (`surface`) vindos dos tokens, para você não precisar escrever CSS. Ele não tem papel, foco nem eventos.
+
+## Uso
+
+- **`padding`:** `none` (padrão), `xs` (4 px), `sm` (8 px), `md` (16 px), `lg` (24 px) ou `xl` (32 px). Um tema pode mudar a escala pelos tokens `--tg-space-*`.
+- **`surface`:** `none` (padrão, sem fundo), `default` (a cor da página) ou `subtle`.
+- O `tg-box` é um bloco. Para mudar a disposição dos filhos, use o seu CSS no próprio `tg-box`.
+
+## Box ou Surface
+
+O Box é só espaço e fundo: não tem borda nem sombra e não é um cartão. Para separar uma área da página, com borda, use a Surface (`tg-surface`, ainda não publicada).
+
+## Fazer
+
+- Use o Box para dar espaço e fundo a um bloco de conteúdo.
+- Coloque o `<main>` ou o `<section>` em volta ou dentro dele quando precisar de um marco.
+
+## Evitar
+
+- Usar o Box como cartão clicável ou como botão.
+- Depender só da cor de fundo para separar uma informação.

@@ -38,6 +38,7 @@ export const STORIES_DA_DOCUMENTACAO = {
   'link-playground': { meta: 'components-link', story: 'playground' },
   'chip-playground': { meta: 'components-chip', story: 'playground' },
   'badge-playground': { meta: 'components-badge', story: 'playground' },
+  'box-playground': { meta: 'components-box', story: 'playground' },
 } as const;
 
 export type ChaveDeStory = keyof typeof STORIES_DA_DOCUMENTACAO;

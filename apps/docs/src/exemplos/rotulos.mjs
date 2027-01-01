@@ -2,6 +2,7 @@
 // e a página troca cada trecho pelo do idioma dela, no exemplo e nos blocos de código. Ordem: o trecho mais longo primeiro.
 export const TROCAS = {
   text: { en: [], es: [] },
+  box: { en: [], es: [] },
   button: { en: [['Salvar', 'Save']], es: [['Salvar', 'Guardar']] },
   'icon-button': { en: [['Fechar', 'Close']], es: [['Fechar', 'Cerrar']] },
   'text-input': {

@@ -12,6 +12,7 @@ export const GRUPOS = {
   texto: { pt: 'Texto', en: 'Text', es: 'Texto' },
   icones: { pt: 'Ícones', en: 'Icons', es: 'Íconos' },
   exibicao: { pt: 'Exibição e feedback', en: 'Display and feedback', es: 'Visualización y retroalimentación' },
+  layout: { pt: 'Layout', en: 'Layout', es: 'Layout' },
 };
 
 export const ESTADOS = {
@@ -124,6 +125,13 @@ export const COMPONENTES = [
     pt: { nome: 'Skeleton', descricao: 'Espaço reservado para conteúdo que está carregando.', rotulo: '' },
     en: { nome: 'Skeleton', descricao: 'Placeholder for content that is still loading.', rotulo: '' },
     es: { nome: 'Skeleton', descricao: 'Espacio reservado para contenido que se está cargando.', rotulo: '' },
+  },
+  {
+    slug: 'box', tags: ['tg-box'], grupo: 'layout', estado: 'experimental', destaque: false, abas: true,
+    previa: () => '<tg-box padding="md" surface="subtle">Tangerine</tg-box>',
+    pt: { nome: 'Box', descricao: 'Caixa com espaçamento interno e fundo do tema.', rotulo: '' },
+    en: { nome: 'Box', descricao: 'Container with padding and a theme background.', rotulo: '' },
+    es: { nome: 'Box', descricao: 'Caja con espaciado interior y fondo del tema.', rotulo: '' },
   },
 ];
 

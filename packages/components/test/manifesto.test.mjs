@@ -229,3 +229,14 @@ test('HIST-41: o manifesto do tg-skeleton traz atributos, part e variável CSS d
   assert.deepEqual(skeleton.events ?? [], []);
   assert.deepEqual(skeleton.cssProperties.map((c) => c.name), ['--tg-skeleton-radius']);
 });
+
+// HIST-48: contrato público do tg-box (DA-52c).
+test('HIST-48: o manifesto do tg-box traz só padding e surface, sem parts, eventos nem variável CSS', async () => {
+  const manifesto = JSON.parse(await readFile(new URL('../dist/custom-elements.json', import.meta.url), 'utf8'));
+  const box = manifesto.modules.flatMap((m) => m.declarations ?? []).find((d) => d.tagName === 'tg-box');
+  assert.ok(box, 'tg-box ausente do manifesto');
+  assert.deepEqual(box.attributes.map((a) => a.name).sort(), ['padding', 'surface']);
+  assert.deepEqual(box.cssParts ?? [], []);
+  assert.deepEqual(box.events ?? [], []);
+  assert.deepEqual(box.cssProperties ?? [], []);
+});

@@ -10,6 +10,7 @@ export * from './chip.js';
 export * from './badge.js';
 export * from './progress.js';
 export * from './skeleton.js';
+export * from './box.js';
 export * from './radio.js';
 export * from './radio-group.js';
 export * from './text.js';
