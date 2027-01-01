@@ -126,6 +126,39 @@ describe('HIST-53 <tg-password-input>', () => {
     expect(new FormData(formulario).get('senha')).toBe('segredo');
   });
 
+  it('a montagem do FormData (caminho de form.submit(), sem evento submit) também esconde a senha', async () => {
+    const formulario = criar('<form><tg-password-input label="Senha" name="senha"></tg-password-input></form>') as HTMLFormElement;
+    const el = formulario.querySelector('tg-password-input') as TgPasswordInput;
+    await el.updateComplete;
+    el.value = 'segredo';
+    el.revealed = true;
+    await el.updateComplete;
+    expect(interno(el).type).toBe('text');
+    const dados = new FormData(formulario);
+    expect(dados.get('senha')).toBe('segredo');
+    expect(el.revealed).toBe(false);
+    expect(interno(el).type).toBe('password');
+  });
+
+  it('a restauração do navegador nunca devolve a senha ao campo', async () => {
+    const el = await campo('<tg-password-input label="Senha" name="senha"></tg-password-input>');
+    el.formStateRestoreCallback('segredo');
+    await el.updateComplete;
+    expect(el.value).toBe('');
+    expect(interno(el).value).toBe('');
+  });
+
+  it('enquanto revelada, desliga corretor, capitalização e autocorreção do input interno', async () => {
+    const el = await campo('<tg-password-input label="Senha"></tg-password-input>');
+    expect(interno(el).getAttribute('spellcheck')).toBeNull();
+    el.revealed = true;
+    await el.updateComplete;
+    expect([interno(el).getAttribute('spellcheck'), interno(el).getAttribute('autocapitalize'), interno(el).getAttribute('autocorrect')]).toEqual(['false', 'off', 'off']);
+    el.revealed = false;
+    await el.updateComplete;
+    expect(interno(el).getAttribute('spellcheck')).toBeNull();
+  });
+
   it('valida como o Text Input: required, minlength, erro e descrição ligados ao campo', async () => {
     const el = await campo('<tg-password-input label="Senha" required minlength="8" hint="Mínimo de 8" error-message="Senha curta" invalid></tg-password-input>');
     expect(el.validity.valueMissing).toBe(true);

@@ -47,11 +47,26 @@ export class TgPasswordInput extends CampoDeTexto {
     super.aoRedefinir();
   }
 
+  // A senha vai ao formulário, mas o navegador não guarda cópia dela no estado de restauração (fica vazio e é ignorado ao restaurar).
+  protected override gravarNoFormulario(): void {
+    this.internals.setFormValue(this.value, '');
+  }
+
+  protected override aoRestaurar(_estado: string): void {}
+
+  // Enquanto revelada, o corretor de alguns navegadores enviaria o texto a serviços externos.
+  protected override get semCorrecao(): boolean {
+    return this.revealed;
+  }
+
   /** @internal */
   formAssociatedCallback(formulario: HTMLFormElement | null): void {
     this.#formulario?.removeEventListener('submit', this.#aoEnviar, true);
+    this.#formulario?.removeEventListener('formdata', this.#aoEnviar);
     this.#formulario = formulario;
     formulario?.addEventListener('submit', this.#aoEnviar, true);
+    // `form.submit()` não dispara `submit`, mas monta o `FormData` (evento `formdata`): o campo volta a ocultar também nesse caminho.
+    formulario?.addEventListener('formdata', this.#aoEnviar);
   }
 
   // Fase de captura, antes de o navegador montar o `FormData`: o gerenciador de senhas nunca vê o campo como texto depois do envio.

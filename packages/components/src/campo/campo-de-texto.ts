@@ -76,8 +76,18 @@ export abstract class CampoDeTexto extends CampoValidavel {
     // "alterado pelo usuário" do navegador (e com ela `tooShort`) e moveria o cursor.
     const controle = this.controle;
     if (controle && controle.value !== this.value) controle.value = this.value;
-    this.internals.setFormValue(this.value);
+    this.gravarNoFormulario();
     super.updated();
+  }
+
+  /** Escreve o valor no formulário. O estado de restauração do navegador acompanha o valor; o campo de senha troca isso. */
+  protected gravarNoFormulario(): void {
+    this.internals.setFormValue(this.value);
+  }
+
+  /** Desliga corretor, capitalização e autocorreção do `<input>` interno (a classe concreta decide quando). */
+  protected get semCorrecao(): boolean {
+    return false;
   }
 
   /** Seleciona todo o texto do campo. */
@@ -94,7 +104,7 @@ export abstract class CampoDeTexto extends CampoValidavel {
     // O `input` nativo é composed e chega ao host sozinho; aqui só se guarda o valor, antes de qualquer ouvinte do host.
     this.value = (evento.target as HTMLInputElement).value;
     this.#alterado = true;
-    this.internals.setFormValue(this.value);
+    this.gravarNoFormulario();
     this.sincronizarValidade();
   };
 
@@ -117,6 +127,9 @@ export abstract class CampoDeTexto extends CampoValidavel {
       placeholder=${ifDefined(this.placeholder || undefined)}
       autocomplete=${ifDefined(this.autocomplete)}
       inputmode=${ifDefined(inputmode)}
+      spellcheck=${ifDefined(this.semCorrecao ? 'false' : undefined)}
+      autocapitalize=${ifDefined(this.semCorrecao ? 'off' : undefined)}
+      autocorrect=${ifDefined(this.semCorrecao ? 'off' : undefined)}
       minlength=${ifDefined(this.minlength)}
       maxlength=${ifDefined(this.maxlength)}
       pattern=${ifDefined(this.pattern)}
